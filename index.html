@@ -1,1016 +1,637 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МатТренажёр — все предметы, кабинет учителя, ОГЭ, ЕГЭ, МЦКО</title>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
-  body { min-height:100vh; color:#eaeef5; background:linear-gradient(160deg,#0f1226 0%,#1a1f4b 45%,#0f1226 100%); overflow-x:hidden; }
-
-  .float-sym { position:fixed; color:rgba(255,255,255,.07); font-size:70px; pointer-events:none; animation:float 14s ease-in-out infinite; z-index:0; }
-  @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg);} 50%{transform:translateY(-26px) rotate(8deg);} }
-  .pulse-orb { position:fixed; border-radius:50%; filter:blur(60px); opacity:.25; pointer-events:none; z-index:0; animation:drift 20s ease-in-out infinite; }
-  @keyframes drift { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(40px,-30px) scale(1.15);} 66%{transform:translate(-30px,25px) scale(.9);} }
-
-  header { padding:26px 16px 8px; text-align:center; position:relative; z-index:1; }
-  header h1 { font-size:36px; background:linear-gradient(90deg,#ffd76a,#ff7eb6,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4s ease-in-out infinite; background-size:200% auto; }
-  @keyframes shine { 0%,100%{background-position:0% center;} 50%{background-position:100% center;} }
-  header p { color:#9aa7c7; margin-top:6px; }
-  #subjLine { color:#4ecb71; font-weight:bold; margin-top:4px; min-height:20px; }
-
-  nav { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:12px; position:sticky; top:0; background:rgba(15,18,38,.94); backdrop-filter:blur(8px); z-index:5; border-bottom:1px solid rgba(255,255,255,.08); }
-  nav button { background:#1c224a; color:#cdd6f4; border:1px solid #3a4377; padding:9px 15px; border-radius:22px; cursor:pointer; font-size:14px; transition:.25s; }
-  nav button:hover { background:#2a3166; transform:translateY(-2px) scale(1.04); box-shadow:0 4px 14px rgba(124,92,255,.35); }
-  nav button.active { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; box-shadow:0 4px 18px rgba(124,92,255,.5); }
-  nav button.cab { background:#3d2a10; border-color:#8a6a2f; color:#ffd76a; }
-  nav button.cab.active { background:linear-gradient(90deg,#d4a017,#ff8c00); color:#fff; border-color:transparent; }
-
-  main { max-width:980px; margin:0 auto; padding:10px 16px 60px; position:relative; z-index:1; }
-  section.page { display:none; animation:appear .4s ease; }
-  section.page.show { display:block; }
-  @keyframes appear { from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;} }
-
-  .card { background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:22px; margin:14px 0; box-shadow:0 8px 30px rgba(0,0,0,.25); }
-  .card h2 { margin-bottom:10px; color:#ffd76a; font-size:22px; }
-  .card h3 { margin:14px 0 6px; color:#7ec8ff; font-size:18px; }
-  .card p, .card li { line-height:1.55; }
-  .card ul, .card ol { margin:6px 0 6px 22px; }
-  .formula { background:rgba(255,255,255,.07); border-left:4px solid #7c5cff; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:17px; }
-  .tip { border-left:4px solid #4ecb71; background:rgba(78,203,113,.08); padding:8px 12px; border-radius:8px; margin:8px 0; }
-  .warn { border-left:4px solid #ff7eb6; background:rgba(255,126,182,.08); padding:8px 12px; border-radius:8px; margin:8px 0; }
-  .acc-head { cursor:pointer; padding:11px 14px; background:rgba(255,255,255,.06); border-radius:10px; margin:8px 0; user-select:none; transition:.2s; }
-  .acc-head:hover { background:rgba(255,255,255,.12); }
-  .acc-body { display:none; padding:4px 10px 10px; }
-  .acc-open .acc-body { display:block; }
-
-  .qbox { font-size:34px; text-align:center; margin:14px 0; letter-spacing:2px; min-height:46px; font-weight:bold; }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; }
-  .controls select, .controls input[type=date] { padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5; font-size:15px; cursor:pointer; }
-  .controls select:focus { outline:none; border-color:#7c5cff; }
-  .btn-main { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border:none; padding:10px 22px; border-radius:12px; font-size:16px; cursor:pointer; display:inline-block; margin:4px; transition:.2s; }
-  .btn-main:hover { box-shadow:0 4px 18px rgba(124,92,255,.55); transform:translateY(-2px); }
-  .btn-main:active { transform:scale(.97); }
-  .btn-gold { background:linear-gradient(90deg,#d4a017,#ff8c00); }
-  .btn-gold:hover { box-shadow:0 4px 18px rgba(255,140,0,.55); }
-  .btn-mini { background:#22284f; color:#cdd6f4; border:1px solid #3a4377; padding:4px 10px; border-radius:8px; cursor:pointer; font-size:13px; }
-  .btn-mini:hover { background:#2e3666; }
-  .btn-mini.del { color:#ff7eb6; }
-  .btn-center { text-align:center; }
-
-  .stats { display:flex; gap:12px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
-  .stat { background:rgba(255,255,255,.07); border-radius:12px; padding:8px 16px; text-align:center; min-width:86px; }
-  .stat b { font-size:20px; color:#ffd76a; display:block; }
-  #feedback, #listFeedback { text-align:center; min-height:26px; font-size:17px; margin-top:8px; }
-  .ok { color:#4ecb71; } .bad { color:#ff7eb6; }
-  #statusBar { text-align:center; font-size:18px; min-height:28px; margin-top:4px; }
-  .lives { color:#ff7eb6; font-size:22px; letter-spacing:3px; }
-  .timer { color:#ffd76a; font-size:22px; font-weight:bold; }
-
-  .ex-list { margin:12px 0; }
-  .ex-row { display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); border:1px solid transparent; transition:background .3s, border .3s; }
-  .ex-row .num { color:#9aa7c7; min-width:28px; text-align:right; }
-  .ex-row .expr { flex:1; font-size:19px; letter-spacing:1px; }
-  .ex-row input { width:140px; padding:7px 10px; border-radius:8px; border:2px solid #3a4377; background:#151a3a; color:#fff; font-size:16px; text-align:center; }
-  .ex-row input:focus { outline:none; border-color:#7c5cff; }
-  .ex-row.right { background:rgba(78,203,113,.22); border:1px solid #4ecb71; }
-  .ex-row.wrong { background:rgba(255,60,90,.22); border:1px solid #ff5c7a; }
-  .ex-row .verdict { min-width:120px; font-size:15px; font-weight:bold; }
-  .ex-row .verdict.ok { color:#4ecb71; }
-  .ex-row .verdict.bad { color:#ff5c7a; }
-  @keyframes pop { 0%{transform:scale(1);} 50%{transform:scale(1.03);} 100%{transform:scale(1);} }
-  .ex-row.pop { animation:pop .3s ease; }
-
-  table.ex { width:100%; border-collapse:collapse; margin:8px 0; }
-  table.ex td, table.ex th { border:1px solid rgba(255,255,255,.15); padding:7px 10px; text-align:left; font-size:14px; }
-  table.ex th { background:rgba(255,255,255,.07); color:#7ec8ff; }
-
-  .grid-table { min-width:100%; }
-  .grid-table th, .grid-table td { padding:4px 2px; text-align:center; font-size:13px; }
-  .grid-table th:first-child, .grid-table td:first-child { min-width:130px; text-align:left; padding-left:8px; }
-  .grid-table .gt-name { font-weight:bold; white-space:nowrap; }
-  .cell { cursor:pointer; min-width:26px; height:30px; transition:.2s; }
-  .cell:hover { background:rgba(124,92,255,.3); }
-  .cell-empty { color:rgba(255,255,255,.22); }
-  .cell.g5 { background:rgba(78,203,113,.35); color:#4ecb71; font-weight:bold; }
-  .cell.g4 { background:rgba(126,200,255,.3); color:#7ec8ff; font-weight:bold; }
-  .cell.g3 { background:rgba(255,215,106,.3); color:#ffd76a; font-weight:bold; }
-  .cell.g2 { background:rgba(255,92,122,.35); color:#ff5c7a; font-weight:bold; }
-  .cell.cell-n { background:rgba(154,167,199,.35); color:#eaeef5; font-weight:bold; }
-  @keyframes cellpop { 0%{transform:scale(.6);} 60%{transform:scale(1.2);} 100%{transform:scale(1);} }
-  .cell.pop { animation:cellpop .35s ease; }
-
-  .contact-box { background:rgba(124,92,255,.12); border:1px dashed #7c5cff; border-radius:12px; padding:14px; }
-  .contact-row { display:flex; align-items:center; gap:10px; margin:8px 0; flex-wrap:wrap; }
-  .contact-row label { min-width:150px; color:#cdd6f4; }
-  .contact-row input, .contact-row select { flex:1; min-width:160px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:15px; }
-  #saveMsg { color:#4ecb71; font-size:14px; margin-left:8px; }
-  .class-note { text-align:center; color:#9aa7c7; font-size:14px; margin-top:4px; min-height:18px; }
-  .task-box { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px; margin:10px 0; }
-  .task-box .task-text { font-size:17px; line-height:1.55; min-height:26px; }
-  .task-box .task-ans { display:none; margin-top:6px; color:#4ecb71; font-weight:bold; }
-  .task-box .task-ans.show { display:block; }
-
-  .subj-grid { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; }
-  .subj-chip { background:#1c224a; border:1px solid #3a4377; padding:12px 18px; border-radius:14px; cursor:pointer; font-size:16px; color:#eaeef5; transition:.2s; }
-  .subj-chip:hover { background:#2a3166; transform:translateY(-3px); box-shadow:0 6px 18px rgba(124,92,255,.4); }
-  .subj-chip.sel { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; box-shadow:0 4px 18px rgba(124,92,255,.5); }
-
-  .cab-login { max-width:420px; margin:30px auto; text-align:center; padding:30px; background:rgba(255,215,106,.06); border:1px solid rgba(255,215,106,.3); border-radius:18px; }
-  .cab-login input { width:100%; padding:12px; margin:10px 0; border-radius:10px; border:2px solid #8a6a2f; background:#151a3a; color:#fff; font-size:17px; text-align:center; }
-  .cab-login input:focus { outline:none; border-color:#ffd76a; }
-  .cab-locked { color:#ff5c7a; font-weight:bold; }
-  .grade-badge { display:inline-block; min-width:32px; padding:3px 8px; border-radius:8px; font-weight:bold; font-size:16px; margin:2px; }
-  .g5 { background:rgba(78,203,113,.3); color:#4ecb71; }
-  .g4 { background:rgba(126,200,255,.25); color:#7ec8ff; }
-  .g3 { background:rgba(255,215,106,.25); color:#ffd76a; }
-  .g2 { background:rgba(255,92,122,.3); color:#ff5c7a; }
-  .send-panel, .cell-form { display:none; margin-top:10px; border-radius:12px; padding:12px; }
-  .send-panel { background:rgba(78,203,113,.08); border:1px solid #4ecb71; }
-  .send-panel.show { display:block; }
-  .cell-form { background:rgba(124,92,255,.12); border:1px solid #7c5cff; }
-  .cell-form.show { display:block; }
-  .cell-form textarea, .send-panel textarea { width:100%; min-height:60px; padding:10px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:14px; resize:vertical; }
-  .cell-form input, .cell-form select { padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:15px; }
-  .stat-line { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); flex-wrap:wrap; }
-  .stat-line .name { flex:1; font-size:16px; font-weight:bold; }
-  .stat-line .phone { color:#9aa7c7; font-size:13px; }
-  .hw-line { display:flex; gap:10px; align-items:center; padding:8px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); flex-wrap:wrap; }
-  .hw-line .hw-date { color:#ffd76a; font-weight:bold; }
-</style>
-</head>
-<body>
-<div class="pulse-orb" style="width:300px; height:300px; background:#7c5cff; top:10%; left:-80px;"></div>
-<div class="pulse-orb" style="width:260px; height:260px; background:#4f8bff; bottom:15%; right:-70px; animation-delay:5s;"></div>
-<div class="float-sym" style="top:12%; left:6%;">∑</div>
-<div class="float-sym" style="top:30%; right:8%; animation-delay:2s;">π</div>
-<div class="float-sym" style="bottom:18%; left:12%; animation-delay:4s;">√</div>
-<div class="float-sym" style="bottom:30%; right:14%; animation-delay:6s;">∞</div>
-<div class="float-sym" style="top:55%; left:45%; animation-delay:8s;">%</div>
-
-<header>
-  <h1>🧠 МатТренажёр</h1>
-  <p>Все предметы школы • Кабинет учителя • ОГЭ • ЕГЭ • МЦКО</p>
-  <p id="subjLine"></p>
-</header>
-
-<nav>
-  <button class="cab" onclick="showPage('cabinet', this)">🧑‍💼 Мой кабинет</button>
-  <button class="active" id="navTrain" onclick="showPage('train', this)">🏋️ Тренажёр</button>
-  <button onclick="showPage('subjects', this)">🎒 Предметы</button>
-  <button onclick="showPage('notes', this)">📚 Конспект</button>
-  <button onclick="showPage('tasks', this)">📝 Задачи</button>
-  <button onclick="showPage('records', this)">🏆 Рекорды</button>
-  <button onclick="showPage('oge', this)">🎯 ОГЭ</button>
-  <button onclick="showPage('ege', this)">🎓 ЕГЭ</button>
-  <button onclick="showPage('mcko', this)">🏫 МЦКО</button>
-  <button onclick="showPage('tutor', this)">👨‍🏫 Репетиторство</button>
-</nav>
-
-<main>
-  <!-- ПРЕДМЕТЫ -->
-  <section id="subjects" class="page">
-    <div class="card">
-      <h2>🎒 Все предметы школы</h2>
-      <p>Выберите предмет — и весь сайт переключится на него: тренажёр, конспект и задачи станут предметными. Класс выбирается на вкладке «Тренажёр».</p>
-      <div class="subj-grid" id="subjGrid"></div>
-      <div class="tip" style="margin-top:14px;">Математика — самый полный предмет: у неё все режимы, все 11 классов конспекта и генератор задач. У остальных — свой тренажёр, свои темы и свои задания.</div>
-    </div>
-  </section>
-
-  <!-- МОЙ КАБИНЕТ -->
-  <section id="cabinet" class="page">
-    <div id="cabLogin" class="cab-login">
-      <h2>🔐 Мой кабинет</h2>
-      <p style="color:#9aa7c7; font-size:14px;">Вход только по личному паролю учителя.</p>
-      <input type="password" id="cabPass" placeholder="Пароль" autocomplete="off">
-      <div class="btn-center"><button class="btn-main btn-gold" onclick="cabEnter()">Войти</button></div>
-      <div id="cabMsg" class="cab-locked" style="min-height:22px; font-size:14px; margin-top:6px;"></div>
-    </div>
-
-    <div id="cabMain" style="display:none;">
-      <div class="card">
-        <h2>👥 Ученики класса</h2>
-        <div class="contact-row">
-          <label>Имя ученика:</label>
-          <input id="stName" placeholder="Например: Аня Смирнова">
-        </div>
-        <div class="contact-row">
-          <label>Телефон родителя (необязательно):</label>
-          <input id="stPhone" placeholder="+7 (___) ___-__-__">
-        </div>
-        <div class="btn-center"><button class="btn-main btn-gold" onclick="addStudent()">Добавить ученика</button></div>
-        <div id="stMsg" style="text-align:center; min-height:22px; font-size:14px;"></div>
-        <div id="stList"></div>
-        <div class="btn-center"><button class="btn-mini del" onclick="clearAllStudents()">🗑 Удалить всех учеников и журнал</button></div>
-      </div>
-
-      <div class="card">
-        <h2>📓 Электронный журнал</h2>
-        <p style="color:#9aa7c7; font-size:14px;">Выберите месяц, затем нажмите на клетку напротив ученика и нужного числа.</p>
-        <div class="controls">
-          <select id="gridMonth" onchange="renderGrid()"></select>
-          <select id="gridYear" onchange="renderGrid()"></select>
-        </div>
-        <div id="gridBox"></div>
-
-        <div class="cell-form" id="cellForm">
-          <p><b style="color:#7ec8ff;">✒️ Оценка: </b><span id="cfStudent" style="font-weight:bold;"></span> — <span id="cfDate" style="color:#9aa7c7;"></span></p>
-          <div class="contact-row">
-            <label>Оценка:</label>
-            <select id="cfGrade">
-              <option value="5">5 — отлично</option>
-              <option value="4">4 — хорошо</option>
-              <option value="3">3 — удовл.</option>
-              <option value="2">2 — неудовл.</option>
-              <option value="н">Н — отсутствовал</option>
-            </select>
-            <label>Тема:</label>
-            <input id="cfTopic" placeholder="например: дроби" style="min-width:140px;">
-          </div>
-          <div class="contact-row">
-            <label>Что сделал ребёнок:</label>
-            <input id="cfDone" placeholder="например: решил контрольную, отвечал у доски">
-          </div>
-          <div class="contact-row">
-            <label>Комментарий:</label>
-            <input id="cfComment" placeholder="например: отличная работа, но ошибки в делении">
-          </div>
-          <div class="btn-center">
-            <button class="btn-main btn-gold" onclick="saveCell()">💾 Сохранить</button>
-            <button class="btn-mini del" onclick="delCell()">🗑 Удалить оценку</button>
-            <button class="btn-mini" onclick="closeCell()">✖ Закрыть</button>
-          </div>
-          <div class="send-panel" id="sendPanel">
-            <p style="color:#4ecb71; font-weight:bold;">Сообщение для родителя готово!</p>
-            <textarea id="sendText" readonly></textarea>
-            <div class="btn-center">
-              <button class="btn-mini" onclick="copyMsg()">📋 Скопировать текст</button>
-              <a id="waLink" href="#" target="_blank"><button class="btn-mini" style="color:#4ecb71;">🟢 WhatsApp</button></a>
-              <a id="tgLink" href="#" target="_blank"><button class="btn-mini" style="color:#7ec8ff;">🔵 Telegram</button></a>
-              <a id="smsLink" href="#"><button class="btn-mini" style="color:#ffd76a;">📱 СМС-приложение</button></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>📌 Домашние задания</h2>
-        <div class="contact-row">
-          <label>Дата:</label>
-          <input id="hwDate" type="date" style="flex:0; min-width:160px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff;">
-        </div>
-        <div class="contact-row">
-          <label>Задание:</label>
-          <input id="hwText" placeholder="например: с. 45, № 12–18, выучить формулы">
-        </div>
-        <div class="btn-center"><button class="btn-main btn-gold" onclick="addHw()">Задать ДЗ</button></div>
-        <div id="hwList"></div>
-      </div>
-
-      <div class="card">
-        <h2>🏁 Итоговые оценки за триместр</h2>
-        <p style="color:#9aa7c7; font-size:14px;">Средний балл считается по всем оценкам журнала.</p>
-        <div id="finalBox"></div>
-        <div class="btn-center"><button class="btn-mini" onclick="renderFinal()">🔄 Обновить итоги</button></div>
-      </div>
-
-      <div class="warn">Кабинет хранит данные в браузере этого устройства. Если очистить историю браузера — журнал пропадёт. Для сохранности записывайте важные данные отдельно.</div>
-      <div class="btn-center"><button class="btn-mini" onclick="cabLogout()">🚪 Выйти из кабинета</button></div>
-    </div>
-  </section>
-
-  <!-- ТРЕНАЖЁР -->
-  <section id="train" class="page show">
-    <div class="card">
-      <h2>🏋️ Тренажёр</h2>
-      <div class="controls">
-        <select id="classSel" onchange="onClassChange()"></select>
-        <select id="opType" onchange="onSettingsChange()"></select>
-        <select id="mode" onchange="onSettingsChange()">
-          <option value="list">📋 Список примеров</option>
-          <option value="normal">Одиночный режим</option>
-          <option value="time">⏱ На время (60 сек)</option>
-          <option value="survive">❤️ Выживание (3 жизни)</option>
-        </select>
-        <select id="count" onchange="onSettingsChange()">
-          <option value="5">5 примеров</option>
-          <option value="10" selected>10 примеров</option>
-          <option value="20">20 примеров</option>
-        </select>
-        <select id="diff" onchange="onSettingsChange()">
-          <option value="1">Легко</option>
-          <option value="2" selected>Средне</option>
-          <option value="3">Сложно</option>
-        </select>
-      </div>
-      <div class="class-note" id="classNote"></div>
-      <div id="statusBar"></div>
-
-      <div id="singleArea" style="display:none;">
-        <div class="qbox" id="question">—</div>
-        <input id="answer" type="text" placeholder="Ответ" autocomplete="off" style="display:block; margin:0 auto; font-size:24px; padding:10px; width:200px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff;">
-        <div class="btn-center"><button class="btn-main" onclick="checkSingle()">Проверить</button></div>
-        <div id="feedback"></div>
-      </div>
-
-      <div id="listArea">
-        <div class="btn-center">
-          <button class="btn-main" onclick="newList()">🔄 Новые примеры</button>
-          <button class="btn-main" onclick="checkList()">🏁 Подвести итог</button>
-          <button class="btn-main" onclick="showAnswers()">👀 Показать ответы</button>
-        </div>
-        <div class="ex-list" id="exList"></div>
-        <div id="listFeedback"></div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b id="sRight">0</b>верно</div>
-        <div class="stat"><b id="sWrong">0</b>ошибок</div>
-        <div class="stat"><b id="sStreak">0</b>серия 🔥</div>
-        <div class="stat"><b id="sBest">0</b>рекорд</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- КОНСПЕКТ -->
-  <section id="notes" class="page">
-    <div class="card">
-      <h2>📚 Конспект: <span id="notesSubjName"></span></h2>
-      <p>Выберите класс — откроются темы этого класса по выбранному предмету.</p>
-      <div class="controls">
-        <select id="notesClass" onchange="renderNotes()"></select>
-      </div>
-      <div id="notesBox"></div>
-    </div>
-  </section>
-
-  <!-- ЗАДАЧИ -->
-  <section id="tasks" class="page">
-    <div class="card">
-      <h2>📝 Задачи: <span id="tasksSubjName"></span></h2>
-      <p>Жмите «🔄 Новая задача» — каждый раз задание новое.</p>
-      <div class="controls">
-        <select id="taskClass" onchange="showTask()"></select>
-      </div>
-      <div class="task-box">
-        <div class="task-text" id="taskText">Нажмите «Новая задача»!</div>
-        <div class="btn-center">
-          <button class="btn-main" onclick="showTask()">🔄 Новая задача</button>
-          <button class="btn-mini" onclick="showTaskAnswer()">✅ Показать ответ</button>
-        </div>
-        <div class="task-ans" id="taskAns"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- РЕКОРДЫ -->
-  <section id="records" class="page">
-    <div class="card">
-      <h2>🏆 Рекорды</h2>
-      <table class="ex">
-        <tr><th>Режим</th><th>Рекорд</th></tr>
-        <tr><td>Лучшая серия верных ответов</td><td id="rStreak">0</td></tr>
-        <tr><td>Список: лучший результат из 10</td><td id="rList">—</td></tr>
-        <tr><td>На время: верных за 60 сек</td><td id="rTime">0</td></tr>
-        <tr><td>Выживание: верных за игру</td><td id="rSurv">0</td></tr>
-      </table>
-      <div class="btn-center"><button class="btn-main" onclick="resetRecords()">🗑 Сбросить рекорды</button></div>
-    </div>
-  </section>
-
-  <!-- ОГЭ -->
-  <section id="oge" class="page">
-    <div class="card">
-      <h2>🎯 ОГЭ по математике (9 класс)</h2>
-      <div class="warn">Структура периодически меняется — актуальную информацию проверяй на сайте ФИПИ (fipi.ru) и у учителя.</div>
-      <h3>Как устроен экзамен</h3>
-      <ul>
-        <li><b>Часть 1</b> — задания базового уровня с кратким ответом.</li>
-        <li><b>Часть 2</b> — повышенный уровень, ответ записывается с решением.</li>
-        <li>Темы: числа и вычисления, дроби и проценты, уравнения и неравенства, графики, геометрия, вероятность, практические задачи.</li>
-      </ul>
-      <h3>Как готовиться</h3>
-      <ol>
-        <li>Реши 2–3 демоверсии ФИПИ — поймёшь формат.</li>
-        <li>Прорешай практические задачи (шины, тарифы) — на них теряют больше всего баллов.</li>
-        <li>Веди тетрадь ошибок с объяснением «почему так нельзя».</li>
-        <li>Часть 2: пиши полное решение — за «голый ответ» снимают баллы.</li>
-      </ol>
-      <div class="tip">Чтобы сдать ОГЭ, достаточно уверенной части 1 плюс одно задание части 2. Добей базу до автоматизма.</div>
-    </div>
-  </section>
-
-  <!-- ЕГЭ -->
-  <section id="ege" class="page">
-    <div class="card">
-      <h2>🎓 ЕГЭ по математике (11 класс)</h2>
-      <div class="warn">Уровни и задания обновляются почти каждый год — сверь структуру на fipi.ru.</div>
-      <h3>База или профиль?</h3>
-      <ul>
-        <li><b>База</b> — если математика не нужна для поступления: проценты, логика, графики.</li>
-        <li><b>Профиль</b> — для технических и экономических направлений: вторая часть, параметры, экономические задачи.</li>
-      </ul>
-      <h3>Стратегия</h3>
-      <ol>
-        <li>Сначала добей первую часть — там больше всего «лёгких» баллов.</li>
-        <li>Выбери 2–3 задания второй части и разучи до автоматизма.</li>
-        <li>Параметры и «экономика» решаются по шаблонам — выучи 3–4.</li>
-        <li>Проверяй корни обратной подстановкой.</li>
-      </ol>
-      <div class="tip">Калькуляторы запрещены. Знай таблицу квадратов до 20² и считай в столбик.</div>
-    </div>
-  </section>
-
-  <!-- МЦКО -->
-  <section id="mcko" class="page">
-    <div class="card">
-      <h2>🏫 МЦКО: диагностики без стресса</h2>
-      <p>МЦКО — Московский центр качества образования. Проводит <b>диагностические работы</b> в московских школах, многие — в компьютерном формате.</p>
-      <ul>
-        <li>Результат — не «двойка», а информация для школы: что подтянуть.</li>
-        <li>Формат похож на ОГЭ/ЕГЭ — это бесплатная репетиция экзамена.</li>
-        <li>Темы те же: дроби, проценты, текстовые задачи, геометрия.</li>
-      </ul>
-      <div class="tip">Решай по 10–15 примеров из тренажёра и пару задач из генератора в день — этого достаточно.</div>
-    </div>
-  </section>
-
-  <!-- РЕПЕТИТОРСТВО -->
-  <section id="tutor" class="page">
-    <div class="card">
-      <h2>👨‍🏫 Репетиторство по математике</h2>
-      <h3>Когда репетитор нужен</h3>
-      <ul>
-        <li>Мало времени до ОГЭ/ЕГЭ, а база «проседает».</li>
-        <li>Темы в школе идут быстро, и непонятая тема тянет за собой следующие.</li>
-        <li>Нужна вторая часть профильного ЕГЭ.</li>
-      </ul>
-      <h3>Как выбрать</h3>
-      <ol>
-        <li>Возьми пробное занятие — оцени стиль объяснения.</li>
-        <li>Хороший репетитор не решает за тебя, а задаёт вопросы.</li>
-        <li>Обсуди план: темы, частота, домашние задания.</li>
-      </ol>
-      <h3>📋 Контакты и запись</h3>
-      <div class="contact-box">
-        <div class="contact-row"><label>📞 Телефон:</label><input id="cPhone" placeholder="+7 (___) ___-__-__"></div>
-        <div class="contact-row"><label>✉️ E-mail:</label><input id="cEmail" placeholder="pochta@example.ru"></div>
-        <div class="contact-row"><label>📍 Формат:</label><input id="cFormat" placeholder="онлайн / очно"></div>
-        <div class="contact-row"><label>💰 Стоимость:</label><input id="cPrice" placeholder="например, 800 ₽"></div>
-        <div class="contact-row"><label>🕐 Расписание:</label><input id="cTime" placeholder="пн и чт, 16:00–20:00"></div>
-        <div class="btn-center"><button class="btn-main" onclick="saveContacts()">💾 Сохранить</button><span id="saveMsg"></span></div>
-      </div>
-      <div class="tip">Данные сохраняются в этом браузере.</div>
-    </div>
-  </section>
-</main>
-
-<script>
-// ============================================================
-// ПАРОЛЬ КАБИНЕТА — впишите здесь СВОЙ пароль между кавычками!
-// ============================================================
-const CAB_PASSWORD = 'ММ-2026-УЧИТЕЛЬ';
-
-// ===== Навигация =====
-function showPage(id, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
-  document.getElementById(id).classList.add('show');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  if (id === 'records') showRecords();
-  if (id === 'cabinet') renderCab();
-}
-function acc(head) { head.parentElement.classList.toggle('acc-open'); }
-
-// ===== ПРЕДМЕТЫ =====
-const SUBJECTS = {
-  math:'🧮 Математика', rus:'📖 Русский язык', lit:'📚 Литература', eng:'🇬🇧 Английский язык',
-  hist:'🏛️ История', soc:'⚖️ Обществознание', geo:'🌍 География', bio:'🌱 Биология',
-  phys:'🧲 Физика', chem:'⚗️ Химия', inf:'💻 Информатика', life:'🚨 ОБЖ',
-  art:'🎨 Искусство (ИЗО и музыка)', tech:'🔧 Технология', pe:'⚽ Физкультура'
-};
-let SUBJ = localStorage.getItem('mtSubject') || 'math';
-
-function updateSubjectLine() {
-  document.getElementById('subjLine').textContent = 'Сейчас тренируетесь: ' + SUBJECTS[SUBJ] + ' • ' + classSel.value + ' класс';
-  document.getElementById('notesSubjName').textContent = SUBJECTS[SUBJ];
-  document.getElementById('tasksSubjName').textContent = SUBJECTS[SUBJ];
-}
-
-function buildSubjectGrid() {
-  const grid = document.getElementById('subjGrid');
-  grid.innerHTML = '';
-  Object.keys(SUBJECTS).forEach(k => {
-    const chip = document.createElement('button');
-    chip.className = 'subj-chip' + (k === SUBJ ? ' sel' : '');
-    chip.textContent = SUBJECTS[k];
-    chip.onclick = () => setSubject(k);
-    grid.appendChild(chip);
-  });
-}
-
-function setSubject(k) {
-  SUBJ = k;
-  localStorage.setItem('mtSubject', k);
-  buildSubjectGrid();
-  onClassChange();
-  renderNotes();
-  showTask();
-  updateSubjectLine();
-  showPage('train', document.getElementById('navTrain'));
-}
-
-// ===== Типы заданий =====
-const opNames = { mix:'Смешанный', add:'Сложение', sub:'Вычитание', mul:'Умножение', div:'Деление',
-  table:'Таблица умножения', pct:'Проценты', expr:'Порядок действий', pow:'Степени и квадраты', root:'Корни', eq:'Уравнения' };
-function opsForClass(c) {
-  if (c <= 2) return ['mix','add','sub'];
-  if (c <= 4) return ['mix','add','sub','mul','div','table'];
-  if (c <= 6) return ['mix','add','sub','mul','div','table','pct','expr'];
-  if (c <= 9) return ['mix','add','sub','mul','div','table','pct','expr','pow','root','eq'];
-  return ['mix','pct','expr','pow','root','eq'];
-}
-function typesForSubject(key, c) {
-  if (key === 'math') return opsForClass(c).map(o => [o, opNames[o]]);
-  const T = {
-    rus: [['mix','Смешанный'],['letter','Пропущенные буквы'],['pos','Части речи']],
-    lit: [['mix','Смешанный']],
-    eng: [['mix','Смешанный'],['words','Перевод слов'],['gram','Грамматика']],
-    hist: [['mix','Смешанный']],
-    soc: [['mix','Смешанный']],
-    geo: [['mix','Смешанный']],
-    bio: [['mix','Смешанный']],
-    phys: [['mix','Смешанный'],['form','Задачи на формулы'],['unit','Единицы измерения']],
-    chem: [['mix','Смешанный'],['sym','Символы элементов']],
-    inf: [['mix','Смешанный'],['num','Системы счисления']],
-    life: [['mix','Смешанный']],
-    art: [['mix','Смешанный']],
-    tech: [['mix','Смешанный']],
-    pe: [['mix','Смешанный']]
-  };
-  return T[key] || [['mix','Смешанный']];
-}
-
-const classSel = document.getElementById('classSel');
-for (let i = 1; i <= 11; i++) {
-  const o = document.createElement('option');
-  o.value = i; o.textContent = i + ' класс';
-  classSel.appendChild(o);
-}
-function noteForSubject(key, c) {
-  if (key === 'math') {
-    if (c <= 2) return 'В вашем классе: сложение и вычитание в пределах ' + (c === 1 ? '10' : '20') + '.';
-    if (c <= 4) return 'В вашем классе: четыре действия, таблица умножения, числа до ' + (c <= 3 ? '100' : '1000') + '.';
-    if (c <= 6) return 'В вашем классе: дроби, проценты, порядок действий, отрицательные числа.';
-    if (c <= 9) return 'В вашем классе: степени, корни, уравнения, графики, системы.';
-    return 'В вашем классе: логарифмы, тригонометрия, производные, уравнения высших степеней.';
-  }
-  const starts = { phys: 7, chem: 8 };
-  if (starts[key] && c < starts[key]) return '⚠️ Обычно этот предмет начинается с ' + starts[key] + ' класса — но попробовать не вредно!';
-  return 'Предмет: ' + SUBJECTS[key] + '. Выберите тип заданий и тренируйтесь!';
-}
-function onClassChange() {
-  localStorage.setItem('mtClass', classSel.value);
-  const sel = document.getElementById('opType');
-  sel.innerHTML = '';
-  typesForSubject(SUBJ, +classSel.value).forEach(t => {
-    const opt = document.createElement('option');
-    opt.value = t[0]; opt.textContent = t[1];
-    sel.appendChild(opt);
-  });
-  document.getElementById('classNote').textContent = noteForSubject(SUBJ, +classSel.value);
-  updateSubjectLine();
-  onSettingsChange();
-}
-
-// ===== Генератор примеров: математика =====
-const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
-const SYMS = { add:'+', sub:'−', mul:'×', div:'÷' };
-
-function genMath() {
-  const c = +classSel.value;
-  const op = document.getElementById('opType').value;
-  const d = +document.getElementById('diff').value;
-  const lim = d === 1 ? (c <= 2 ? 10 : 15) : d === 2 ? (c <= 2 ? 20 : c <= 4 ? 50 : 100) : (c <= 4 ? 100 : 500);
-
-  if (op === 'table') { const a = rnd(2,9), b = rnd(2,9); return { q: a + ' × ' + b, a: a*b }; }
-  if (op === 'pct') {
-    const base = [100,200,300,400,500,600,800,1200][rnd(0,7)];
-    const p = [10,20,25,50,75,5][rnd(0,5)];
-    return { q: p + '% от ' + base, a: base*p/100 };
-  }
-  if (op === 'pow') {
-    const a = rnd(2, d === 1 ? 9 : 15);
-    return rnd(0,1) ? { q: a + '²', a: a*a } : { q: a + '³', a: a*a*a };
-  }
-  if (op === 'root') {
-    const sq = [4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400];
-    const s = sq[rnd(0, d === 3 ? sq.length-1 : 10)];
-    return { q: '√' + s, a: Math.sqrt(s) };
-  }
-  if (op === 'eq') {
-    if (c >= 8 && rnd(0,1)) { const x = rnd(1,12); return { q: 'x² = ' + (x*x) + ',  x = ?', a: x }; }
-    const a = rnd(2,9), x = rnd(1,20), b = rnd(-20,20);
-    return { q: a + 'x ' + (b<0?'−':'+') + ' ' + Math.abs(b) + ' = ' + (a*x+b) + ',  x = ?', a: x };
-  }
-  if (op === 'expr') {
-    const a = rnd(2,20), b = rnd(2,9), cc = rnd(2,9);
-    if (rnd(0,1)) { const e = rnd(2,5); return { q: a + ' + ' + b + ' × ' + cc + ' − ' + e, a: a + b*cc - e }; }
-    return { q: b + ' × ' + cc + ' − ' + a, a: b*cc - a };
-  }
-  let o = op === 'mix' ? ['add','sub','mul','div'][rnd(0,3)] : op;
-  let a = rnd(2, lim), b = rnd(2, lim);
-  if (o === 'mul') { a = Math.min(a, c <= 4 ? 12 : 30); b = Math.min(b, c <= 4 ? 12 : 30); }
-  if (o === 'div') { const t = a; a = a*b; return { q: a + ' ÷ ' + b, a: t }; }
-  if (o === 'sub' && b > a) [a,b] = [b,a];
-  const res = o === 'add' ? a+b : o === 'sub' ? a-b : a*b;
-  return { q: a + ' ' + SYMS[o] + ' ' + b, a: res };
-}
-
-// ===== Базы вопросов для предметов =====
-const RUSLET = [['к_за','о'],['гр_за','о'],['л_са','и'],['пл_ты','о'],['м_лина','а'],['в_лна','о'],['т_пор','о'],['к_пуста','а'],['б_рёза','е'],['м_дведь','е'],['с_бака','о'],['т_традь','е'],['р_бята','е'],['к_рандаш','а'],['д_ван','и'],['спис_ть','и'],['ж_лтый','ё'],['ш_в','и'],['щ_вель','е'],['ч_до','у']];
-const RUSPOS = [['бежать','глагол'],['красивый','прилагательное'],['дружба','существительное'],['быстро','наречие'],['он','местоимение'],['читать','глагол'],['весёлый','прилагательное'],['город','существительное'],['пять','числительное'],['ярко','наречие'],['красивый','прилагательное'],['мастерить','глагол']];
-const ENGWORDS = [['хлеб','bread'],['кошка','cat'],['стол','table'],['красный','red'],['зима','winter'],['книга','book'],['школа','school'],['зелёный','green'],['день','day'],['вода','water'],['друг','friend'],['утро','morning']];
-const ENGGRAM = [['I ___ a pupil. (am/is/are)','am'],['She ___ my sister. (am/is/are)','is'],['They ___ friends. (am/is/are)','are'],['It ___ a book. (am/is/are)','is'],['We ___ at school. (am/is/are)','are']];
-const CHEMSYM = [['водород','H'],['кислород','O'],['железо','Fe'],['золото','Au'],['углерод','C'],['натрий','Na'],['медь','Cu'],['кальций','Ca']];
-const ATOMS = { 'H2O':'3', 'CO2':'3', 'O2':'2', 'N2':'2', 'NaCl':'2', 'H2':'2' };
-const SUBJQA = {
-  lit: [['Кто написал «Евгения Онегина»?','пушкин'],['Кто написал «Муму»?','тургенев'],['Кто написал «Мёртвые души»?','гоголь'],['Кто автор басни «Ворона и лисица»?','крылов'],['Кто написал «Конька-Горбунка»?','ершов'],['Кто написал «Уроки французского»?','распутин'],['Как называется герой былин?','богатырь'],['Кто написал «Алые паруса»?','грин']],
-  hist: [['В каком году Крещение Руси?','988'],['Кто крестил Русь?','владимир'],['Кто был первым русским царём?','иван грозный'],['В каком году началась Великая Отечественная война?','1941'],['В каком году Победа в войне?','1945'],['Кто основал Санкт-Петербург?','пётр первый'],['Первый космонавт Земли?','гагарин'],['В каком году полетел Гагарин?','1961'],['Кто отменил крепостное право?','александр второй'],['Где произошло Ледовое побоище?','чудское озеро']],
-  geo: [['Столица Франции?','париж'],['Столица Германии?','берлин'],['Столица Италии?','рим'],['Столица Японии?','токио'],['Столица России?','москва'],['Самый большой океан?','тихий'],['Самая высокая гора мира?','эверест'],['Самое глубокое озеро мира?','байкал'],['Сколько континентов на Земле?','6'],['Сколько океанов на Земле?','4'],['Самая большая пустыня мира?','сахара'],['Самая длинная река России?','обь']],
-  bio: [['Какой орган качает кровь?','сердце'],['Главные органы дыхания?','лёгкие'],['Какой орган очищает кровь?','почки'],['Самый большой орган человека?','кожа'],['Чем дышат рыбы?','жабрами'],['Орган растения для фотосинтеза?','лист'],['Что собирает корень растения?','вода'],['Царство, куда относятся мухомор и подберёзовик?','грибы']],
-  soc: [['Основной закон России?','конституция'],['Кто глава государства в РФ?','президент'],['Как называются правила поведения, установленные государством?','законы'],['Что выше: право или мораль?','это разные регуляторы'],['Как называются обязательные платежи граждан в бюджет?','налоги'],['Что такое бюджет семьи?','доходы и расходы семьи']],
-  life: [['Номер единой службы спасения?','112'],['Номер пожарной охраны?','101'],['Номер полиции?','102'],['Номер скорой помощи?','103'],['Какой цвет светофора разрешает переход?','зелёный'],['С какой стороны переходить пешеходу дорогу там, где нет тротуара?','по обочине навстречу движению']],
-  art: [['Кто написал «Мону Лизу»?','леонардо да винчи'],['Кто нарисовал «Звёздную ночь»?','ван гог'],['Сколько струн у классической гитары?','6'],['Кто написал балет «Лебединое озеро»?','чайковский'],['Кто автор «Чёрного квадрата»?','малевич'],['Сколько нот в октаве?','7'],['Кто написал музыку к балету «Щелкунчик»?','чайковский']],
-  tech: [['Чем забивают гвозди?','молоток'],['Чем разрезают бумагу?','ножницами'],['Из чего делают стекло?','из песка'],['Чем закручивают шурупы?','отвёрткой'],['Что такое чертёж?','рисунок детали с размерами'],['Как называется профессия того, кто печёт хлеб?','пекарь']],
-  pe: [['Сколько игроков в футбольной команде на поле?','11'],['Сколько минут в футбольном тайме?','45'],['Какой пояс — высший в карате?','чёрный'],['Сколько очков даёт «яблочко» в дартсе?','50'],['Сколько периодов в хоккейном матче?','3'],['Какой вид спорта — бег на 100 метров?','лёгкая атлетика']]
-};
-
-function genSubjectOne(key, type, c) {
-  if (key === 'rus') {
-    const t = type === 'mix' ? (rnd(0,1) ? 'letter' : 'pos') : type;
-    if (t === 'letter') { const p = RUSLET[rnd(0,RUSLET.length-1)]; return { q: 'Вставь букву: ' + p[0], a: p[1] }; }
-    const p = RUSPOS[rnd(0,RUSPOS.length-1)];
-    return { q: 'Какая часть речи у слова «' + p[0] + '»?', a: p[1] };
-  }
-  if (key === 'eng') {
-    const t = type === 'mix' ? (rnd(0,1) ? 'words' : 'gram') : type;
-    if (t === 'gram') { const p = ENGGRAM[rnd(0,ENGGRAM.length-1)]; return { q: p[0], a: p[1] }; }
-    const p = ENGWORDS[rnd(0,ENGWORDS.length-1)];
-    if (rnd(0,1)) return { q: 'Как по-английски «' + p[0] + '»?', a: p[1] };
-    return { q: 'Как по-русски «' + p[1] + '»?', a: p[0] };
-  }
-  if (key === 'phys') {
-    if (type === 'unit' || (type === 'mix' && rnd(0,1))) {
-      const u = [['силы','ньютон'],['скорости','м/с'],['давления','паскаль'],['мощности','ватт'],['энергии','джоуль']][rnd(0,4)];
-      return { q: 'В каких единицах измеряется ' + u[0] + '?', a: u[1] };
-    }
-    const v = rnd(0,2);
-    if (v === 0) { const sp = rnd(20,90), t = rnd(2,5); return { q: 'Машина едет со скоростью ' + sp + ' км/ч ' + t + ' ч. Какой путь она пройдёт (км)?', a: sp*t }; }
-    if (v === 1) { const t = rnd(2,5), s = rnd(2,10)*t; return { q: 'Поезд прошёл ' + s + ' км за ' + t + ' ч. Скорость (км/ч)?', a: s/t }; }
-    const ro = rnd(1,9), V = rnd(2,10);
-    return { q: 'Плотность ' + ro + ' кг/дм³, объём ' + V + ' дм³. Масса (кг)?', a: ro*V };
-  }
-  if (key === 'chem') {
-    if (type === 'sym' || (type === 'mix' && rnd(0,1))) {
-      const p = CHEMSYM[rnd(0,CHEMSYM.length-1)];
-      return { q: 'Химический символ элемента «' + p[0] + '»?', a: p[1] };
-    }
-    const e = Object.keys(ATOMS)[rnd(0,5)];
-    return { q: 'Сколько всего атомов в молекуле ' + e + '?', a: ATOMS[e] };
-  }
-  if (key === 'inf') {
-    if (type === 'num' || (type === 'mix' && rnd(0,1))) {
-      const n = rnd(1,15);
-      if (rnd(0,1)) return { q: 'Запиши число ' + n + ' в двоичной системе', a: n.toString(2) };
-      return { q: 'Число ' + n.toString(2) + ' в двоичной системе — сколько это в десятичной?', a: String(n) };
-    }
-  }
-  if (key === 'inf') {
-    const p = [['Сколько бит в байте?','8'],['Сколько байт в 1 Кбайте?','1024'],['Главная плата компьютера?','материнская плата'],['Программа для выхода в интернет?','браузер'],['CPU по-русски?','процессор'],['Какое устройство выводит звук?','колонки'],['Что такое операционная система?','главная программа компьютера']][rnd(0,6)];
-    return { q: p[0], a: p[1] };
-  }
-  const pool = SUBJQA[key];
-  if (pool) { const p = pool[rnd(0,pool.length-1)]; return { q: p[0], a: p[1] }; }
-  return genMath();
-}
-
-function genOne() {
-  if (SUBJ === 'math') return genMath();
-  return genSubjectOne(SUBJ, document.getElementById('opType').value, +classSel.value);
-}
-
-// ===== Переключение режимов =====
-function onSettingsChange() {
-  const m = document.getElementById('mode').value;
-  stopTimer();
-  document.getElementById('singleArea').style.display = (m === 'normal' || m === 'time' || m === 'survive') ? 'block' : 'none';
-  document.getElementById('listArea').style.display = m === 'list' ? 'block' : 'none';
-  right = 0; wrong = 0; streak = 0; updateStats();
-  document.getElementById('feedback').textContent = '';
-  document.getElementById('listFeedback').textContent = '';
-  document.getElementById('statusBar').innerHTML = '';
-  if (m === 'list') { newList(); }
-  else { startMode(); next(); }
-}
-
-// ===== Одиночные режимы =====
-let cur = null, right = 0, wrong = 0, streak = 0, best = 0;
-let lives = 3, timeLeft = 60, timerId = null, timeScore = 0;
-
-function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
-
-function startMode() {
-  stopTimer(); lives = 3; timeLeft = 60; timeScore = 0;
-  const m = document.getElementById('mode').value;
-  const bar = document.getElementById('statusBar');
-  if (m === 'time') {
-    bar.innerHTML = '<span class="timer">⏱ Осталось: 60 с</span>';
-    timerId = setInterval(() => {
-      timeLeft--;
-      bar.innerHTML = '<span class="timer">⏱ Осталось: ' + timeLeft + ' с</span>';
-      if (timeLeft <= 0) {
-        stopTimer();
-        const rec = +(localStorage.getItem('mtRecTime') || 0);
-        let extra = '';
-        if (timeScore > rec) { localStorage.setItem('mtRecTime', timeScore); extra = ' — новый рекорд! 🏆'; }
-        bar.innerHTML = '<span class="timer">⏰ Время вышло! Верных: ' + timeScore + extra + '</span>';
-      }
-    }, 1000);
-  } else if (m === 'survive') {
-    bar.innerHTML = '<span class="lives">❤️❤️❤️</span>';
-  }
-}
-
-function next() {
-  cur = genOne();
-  document.getElementById('question').textContent = cur.q;
-  document.getElementById('answer').value = '';
-  document.getElementById('answer').focus();
-}
-
-function updateStats() {
-  document.getElementById('sRight').textContent = right;
-  document.getElementById('sWrong').textContent = wrong;
-  document.getElementById('sStreak').textContent = streak;
-  document.getElementById('sBest').textContent = best;
-}
-
-// Умное сравнение ответов: числа или слова
-function sameAns(inp, ans) {
-  const sIn = String(inp).trim().replace(',', '.').replace('ё','е').toLowerCase();
-  const sAn = String(ans).trim().replace(',', '.').replace('ё','е').toLowerCase();
-  const nIn = parseFloat(sIn), nAn = parseFloat(sAn);
-  if (!isNaN(nIn) && !isNaN(nAn) && /^[\d\s.+\-]+$/.test(sIn) && /^[\d\s.+\-]+$/.test(sAn)) {
-    return Math.abs(nIn - nAn) < 1e-9;
-  }
-  return sIn === sAn;
-}
-
-function checkSingle() {
-  const inp = document.getElementById('answer').value;
-  const fb = document.getElementById('feedback');
-  if (inp.trim() === '') return;
-  const m = document.getElementById('mode').value;
-  if (sameAns(inp, cur.a)) {
-    right++; streak++;
-    if (streak > best) { best = streak; localStorage.setItem('mtRecStreak', best); }
-    if (m === 'time') timeScore++;
-    fb.className = 'ok';
-    fb.textContent = ['Верно! 🎉','Точно! 💪','Отлично! ⭐','Красиво! 🔥'][rnd(0,3)];
-  } else {
-    wrong++; streak = 0;
-    fb.className = 'bad';
-    fb.textContent = 'Неа. Правильно: ' + cur.a;
-    if (m === 'survive') {
-      lives--;
-      document.getElementById('statusBar').innerHTML = '<span class="lives">' + '❤️'.repeat(Math.max(lives,0)) + '🖤'.repeat(3-lives) + '</span>';
-      if (lives <= 0) {
-        const rec = +(localStorage.getItem('mtRecSurv') || 0);
-        if (right > rec) localStorage.setItem('mtRecSurv', right);
-        fb.textContent = '💀 Игра окончена! Верных ответов: ' + right;
-        right = 0; wrong = 0; streak = 0;
-        setTimeout(() => { startMode(); next(); }, 1800);
-      }
-    }
-  }
-  updateStats();
-  next();
-}
-document.getElementById('answer').addEventListener('keydown', e => { if (e.key === 'Enter') checkSingle(); });
-
-// ===== Список примеров с мгновенной проверкой =====
-let listItems = [], listScored = false;
-
-function newList() {
-  const n = +document.getElementById('count').value;
-  listItems = []; listScored = false;
-  for (let i = 0; i < n; i++) listItems.push(genOne());
-  renderList();
-}
-
-function renderList() {
-  const box = document.getElementById('exList');
-  box.innerHTML = '';
-  listItems.forEach((it, i) => {
-    const row = document.createElement('div');
-    row.className = 'ex-row';
-    row.innerHTML = '<span class="num">' + (i+1) + '.</span>' +
-      '<span class="expr">' + it.q + '</span>' +
-      '<input type="text" autocomplete="off">' +
-      '<span class="verdict"></span>';
-    row.querySelector('input').addEventListener('input', function() {
-      liveCheck(row, i, this.value);
-    });
-    box.appendChild(row);
-  });
-  document.getElementById('listFeedback').textContent = '';
-}
-
-function liveCheck(row, i, val) {
-  const vd = row.querySelector('.verdict');
-  if (val.trim() === '') {
-    row.classList.remove('right','wrong','pop');
-    vd.className = 'verdict'; vd.textContent = '';
-    return;
-  }
-  row.classList.remove('pop'); void row.offsetWidth;
-  if (sameAns(val, listItems[i].a)) {
-    row.classList.remove('wrong'); row.classList.add('right','pop');
-    vd.className = 'verdict ok'; vd.textContent = '✓ Верно!';
-  } else {
-    row.classList.remove('right'); row.classList.add('wrong','pop');
-    vd.className = 'verdict bad'; vd.textContent = '✗ Неверно';
-  }
-}
-
-function checkList() {
-  const rows = document.querySelectorAll('#exList .ex-row');
-  let good = 0, filled = 0;
-  rows.forEach((row, i) => {
-    const inp = row.querySelector('input');
-    if (inp.value.trim() === '') return;
-    filled++;
-    if (sameAns(inp.value, listItems[i].a)) good++;
-  });
-  if (filled === 0) return;
-  if (!listScored) {
-    right += good; wrong += (filled - good);
-    if (good > streak) { streak = good; if (streak > best) { best = streak; localStorage.setItem('mtRecStreak', best); } }
-    updateStats();
-    listScored = true;
-    if (+document.getElementById('count').value === 10) {
-      const prev = parseInt(localStorage.getItem('mtRecList') || '0');
-      if (good > prev) localStorage.setItem('mtRecList', String(good));
-    }
-  }
-  const n = +document.getElementById('count').value;
-  const fb = document.getElementById('listFeedback');
-  const pct = Math.round(good / n * 100);
-  let msg;
-  if (pct === 100) msg = 'Идеально! Все ' + n + ' верно! 🏆';
-  else if (pct >= 80) msg = 'Отлично! ' + good + ' из ' + n + ' (' + pct + '%) ⭐';
-  else if (pct >= 50) msg = 'Неплохо: ' + good + ' из ' + n + ' (' + pct + '%). Ещё разок?';
-  else msg = good + ' из ' + n + ' (' + pct + '%). Загляни в конспект и попробуй снова!';
-  fb.className = pct >= 50 ? 'ok' : 'bad';
-  fb.textContent = msg;
-}
-
-function showAnswers() {
-  document.querySelectorAll('#exList .ex-row').forEach((row, i) => {
-    const vd = row.querySelector('.verdict');
-    vd.className = 'verdict';
-    vd.textContent = '= ' + listItems[i].a;
-    row.querySelector('input').value = listItems[i].a;
-    row.classList.remove('wrong'); row.classList.add('right');
-  });
-}
-
-// ===== Рекорды =====
-function showRecords() {
-  document.getElementById('rStreak').textContent = localStorage.getItem('mtRecStreak') || 0;
-  document.getElementById('rList').textContent = (localStorage.getItem('mtRecList') || '—') + ' из 10';
-  document.getElementById('rTime').textContent = localStorage.getItem('mtRecTime') || 0;
-  document.getElementById('rSurv').textContent = localStorage.getItem('mtRecSurv') || 0;
-}
-function resetRecords() {
-  ['mtRecStreak','mtRecList','mtRecTime','mtRecSurv'].forEach(k => localStorage.removeItem(k));
-  showRecords();
-}
-
-// ===== Контакты =====
-const cIds = ['cPhone','cEmail','cFormat','cPrice','cTime'];
-function loadContacts() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('tutorContacts') || '{}');
-    cIds.forEach(id => { if (saved[id]) document.getElementById(id).value = saved[id]; });
-  } catch(e) {}
-}
-function saveContacts() {
-  const data = {};
-  cIds.forEach(id => data[id] = document.getElementById(id).value.trim());
-  localStorage.setItem('tutorContacts', JSON.stringify(data));
-  const msg = document.getElementById('saveMsg');
-  msg.textContent = cIds.every(id => !data[id]) ? 'Очищено' : 'Сохранено ✓';
-  setTimeout(() => msg.textContent = '', 2500);
-}
-
-// ===== КОНСПЕКТ: математика по классам =====
-const TOPICS = {
-  1: [
-    { t:'🔢 Числа и счёт до 10', h:'<p>Считаем предметы от 1 до 10 и обратно. Сравниваем: больше, меньше, равно.</p><div class="formula">5 = 2 + 3 = 1 + 4 (состав числа)</div><div class="tip">Знай пары чисел наизусть — это база всей математики!</div>' },
-    { t:'➕ Сложение в пределах 10', h:'<div class="formula">4 + 3 = 7 &nbsp;&nbsp; a + b = b + a</div><p>От перестановки слагаемых сумма не меняется.</p>' },
-    { t:'➖ Вычитание в пределах 10', h:'<div class="formula">7 − 3 = 4, потому что 4 + 3 = 7</div><div class="tip">Вычитание — обратное сложению: сомневаешься — проверь сложением.</div>' },
-    { t:'📏 Сантиметры и измерения', h:'<p>Измеряем длину линейкой в сантиметрах. Сравниваем: что длиннее, что короче.</p>' }
-  ],
-  2: [
-    { t:'➕ Сложение до 20 через десяток', h:'<div class="formula">8 + 5 = 8 + 2 + 3 = 10 + 3 = 13</div><div class="tip">Дополняем до десяти, потом прибавляем остаток.</div>' },
-    { t:'🔢 Десятки и единицы', h:'<div class="formula">47 = 4 десятка + 7 единиц</div><p>Любое двузначное число — это десятки и единицы.</p>' },
-    { t:'✖️ Умножение как повторение', h:'<div class="formula">3 × 4 = 4 + 4 + 4 = 12</div><p>Умножение — это короткая запись сложения одинаковых чисел.</p>' },
-    { t:'🧮 Числа до 100', h:'<p>Сравнение двузначных чисел: сначала смотрим на десятки, потом на единицы.</p><div class="formula">56 < 61, потому что 5 десятков < 6 десятков</div>' }
-  ],
-  3: [
-    { t:'✖️ Таблица умножения', h:'<p>Таблица до 9 × 9 — главный навык года! Учите по чуть-чуть каждый день.</p><div class="formula">7 × 8 = 56 &nbsp;&nbsp; 6 × 7 = 42 &nbsp;&nbsp; 9 × 6 = 54</div><div class="tip">От перестановки множителей результат не меняется: 7×8 = 8×7.</div>' },
-    { t:'➗ Деление', h:'<div class="formula">56 : 7 = 8, потому что 7 · 8 = 56</div><p>Деление проверяется умножением.</p>' },
-    { t:'🔢 Числа до 1000', h:'<p>Разряды: сотни, десятки, единицы. 364 = 3 сотни + 6 десятков + 4 единицы.</p>' },
-    { t:'📋 Порядок действий', h:'<div class="formula">Сначала скобки, потом × и ÷, потом + и −</div><div class="formula">10 + 2 × 3 = 10 + 6 = 16</div><div class="warn">Не считай слева направо наугад — сначала умножение!</div>' }
-  ],
-  4: [
-    { t:'🔢 Многозначные числа', h:'<p>Числа до миллиона: читаем и записываем по разрядам, складываем столбиком.</p><div class="formula">407 002 = 400 000 + 7 000 + 2</div>' },
-    { t:'📐 Единицы измерения', h:'<div class="formula">1 см = 10 мм &nbsp; 1 м = 100 см &nbsp; 1 км = 1000 м</div><div class="formula">1 ч = 60 мин &nbsp; 1 кг = 1000 г</div>' },
-    { t:'🚗 Задачи на движение', h:'<div class="formula">Путь = скорость × время &nbsp; S = v · t</div><div class="tip">Скорость — это сколько км проезжаем за 1 час.</div>' },
-    { t:'📐 Углы и фигуры', h:'<p>Прямой угол — 90°, острый — меньше, тупой — больше. Периметр — сумма всех сторон.</p><div class="formula">P прямоугольника = 2·(a + b)</div>' }
-  ],
-  5: [
-    { t:'🔢 Натуральные числа', h:'<p>Все действия столбиком, деление с остатком.</p><div class="formula">17 : 5 = 3 (ост. 2), проверка: 3·5 + 2 = 17</div>' },
-    { t:'➗ Обыкновенные дроби', h:'<div class="formula">a/b: b — знаменатель, a — числитель</div><div class="tip">Чтобы сравнить дроби, приведи к общему знаменателю: 3/4 > 2/3, так как 9/12 > 8/12.</div>' },
-    { t:'🔢 Десятичные дроби', h:'<div class="formula">0,25 = 25/100 &nbsp;&nbsp; 0,5 + 0,25 = 0,75</div><p>Запятая под запятой при сложении и вычитании!</p>' },
-    { t:'💰 Проценты', h:'<div class="formula">p% от A = A · p/100</div><div class="formula">10% = десятая часть, 50% = половина, 25% = четверть</div>' },
-    { t:'📐 Площади и объёмы', h:'<div class="formula">S прямоугольника = a·b &nbsp;&nbsp; S треугольника = ½·a·h</div><div class="formula">V параллелепипеда = a·b·c</div>' }
-  ],
-  6: [
-    { t:'➗ Все действия с дробями', h:'<div class="formula">a/b + c/d = (ad + cb)/bd &nbsp;&nbsp; a/b ÷ c/d = a·d / b·c</div><div class="warn">Сокращать можно только множители, не слагаемые!</div><div class="formula">Смешанное число: 2¾ = (2·4+3)/4 = 11/4</div>' },
-    { t:'➖ Отрицательные числа', h:'<div class="formula">(−5) + 3 = −2 &nbsp;&nbsp; (−3) · (−4) = 12 &nbsp;&nbsp; (−6) : 2 = −3</div><div class="tip">Минус на минус даёт плюс.</div>' },
-    { t:'⚖️ Пропорции', h:'<div class="formula">a/b = c/d ⟹ a·d = b·c (крест-накрест)</div>' },
-    { t:'📉 Простейшие уравнения', h:'<div class="formula">3x + 5 = 20 ⟹ 3x = 15 ⟹ x = 5</div><div class="tip">Переносим слагаемые через «равно», меняя знак.</div>' },
-    { t:'💰 Проценты и диаграммы', h:'<p>Читаем круговые и столбчатые диаграммы, считаем проценты от числа и число по проценту.</p>' }
-  ],
-  7: [
-    { t:'🔢 Формулы сокращённого умножения', h:'<div class="formula">(a ± b)² = a² ± 2ab + b²</div><div class="formula">a² − b² = (a − b)(a + b)</div><div class="warn">Частая ошибка: (a+b)² ≠ a² + b². В середине всегда есть 2ab!</div>' },
-    { t:'📉 Линейные уравнения', h:'<div class="formula">ax = b ⟹ x = b/a</div>' },
-    { t:'📊 Степень с натуральным показателем', h:'<div class="formula">aᵐ · aⁿ = aᵐ⁺ⁿ &nbsp;&nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ &nbsp;&nbsp; (aᵐ)ⁿ = aᵐⁿ</div>' },
-    { t:'📐 Треугольники', h:'<p>Сумма углов треугольника — 180°. Признаки равенства треугольников.</p>' },
-    { t:'📉 Линейная функция', h:'<div class="formula">y = kx + b — прямая линия</div><p>k > 0 — растёт, k < 0 — убывает.</p>' }
-  ],
-  8: [
-    { t:'√ Квадратные корни и Пифагор', h:'<div class="formula">√(ab) = √a · √b &nbsp;&nbsp; √a² = |a|</div><div class="formula">Теорема Пифагора: c² = a² + b²</div>' },
-    { t:'📈 Квадратные уравнения', h:'<div class="formula">D = b² − 4ac &nbsp;&nbsp; x₁,₂ = (−b ± √D) / 2a</div><ul><li>D > 0 — два корня; D = 0 — один; D < 0 — корней нет.</li><li>Теорема Виета: x₁ + x₂ = −b/a, x₁·x₂ = c/a.</li></ul>' },
-    { t:'📉 Квадратичная функция', h:'<p>y = ax² + bx + c — парабола. a > 0 — ветви вверх, a < 0 — вниз. Вершина: x₀ = −b/2a.</p>' },
-    { t:'📐 Четырёхугольники', h:'<div class="formula">S параллелограмма = a·h &nbsp;&nbsp; S трапеции = (a+b)/2 · h</div>' },
-    { t:'⚖️ Неравенства', h:'<div class="formula">При умножении на минус знак неравенства меняется!</div><div class="formula">−2x > 6 ⟹ x < −3</div>' }
-  ],
-  9: [
-    { t:'🔁 Системы уравнений', h:'<p>Методы: подстановка и сложение. Решение — точка пересечения графиков.</p>' },
-    { t:'⏱ Прогрессии', h:'<p><b>Арифметическая:</b> aₙ = a₁ + (n−1)·d, Sₙ = (a₁ + aₙ)·n/2</p><p><b>Геометрическая:</b> bₙ = b₁·qⁿ⁻¹, Sₙ = b₁(qⁿ−1)/(q−1), q ≠ 1</p>' },
-    { t:'🎲 Вероятность и статистика', h:'<div class="formula">P = благоприятные / все исходы</div><p>Мода — самое частое значение. Медиана — середина отсортированного ряда.</p>' },
-    { t:'⭕ Окружность', h:'<p>Вписанный угол вдвое меньше центрального, опирающегося на ту же дугу.</p><div class="formula">C = 2πr &nbsp;&nbsp; S круга = πr²</div>' },
-    { t:'⚖️ Метод интервалов', h:'<p>Находим нули, отмечаем на прямой, проверяем знаки между ними.</p>' }
-  ],
-  10: [
-    { t:'📐 Тригонометрия', h:'<div class="formula">sin²α + cos²α = 1 &nbsp;&nbsp; tg α = sin α / cos α</div><p>Знать таблицу значений для 0°, 30°, 45°, 60°, 90°.</p>' },
-    { t:'🔢 Логарифмы', h:'<div class="formula">log_a(b) = c ⟺ aᶜ = b</div><div class="formula">log_a(x) + log_a(y) = log_a(xy)</div><div class="warn">Логарифм отрицательного числа не существует!</div>' },
-    { t:'📊 Степени и корни', h:'<div class="formula">a^(m/n) = ⁿ√(aᵐ) &nbsp;&nbsp; a⁻ⁿ = 1/aⁿ</div>' },
-    { t:'🧊 Стереометрия: начала', h:'<p>Параллельные и пересекающиеся прямые и плоскости. Аксиомы стереометрии.</p>' },
-    { t:'➗ Многочлены', h:'<p>Разложение на множители, деление уголком, теорема Безу.</p>' }
-  ],
-  11: [
-    { t:'📉 Производная', h:'<div class="formula">(xⁿ)′ = n·xⁿ⁻¹ &nbsp;&nbsp; (sin x)′ = cos x &nbsp;&nbsp; (eˣ)′ = eˣ</div><p>Производная в точке = угловой коэффициент касательной.</p>' },
-    { t:'🔍 Исследование функций', h:'<p>Максимумы и минимумы: где f′(x) = 0. Возрастание: f′ > 0, убывание: f′ < 0.</p>' },
-    { t:'∫ Первообразная и интеграл', h:'<div class="formula">∫xⁿ dx = xⁿ⁺¹/(n+1) + C</div><p>Интеграл — площадь под графиком.</p>' },
-    { t:'🧊 Стереометрия: объёмы', h:'<div class="formula">V призмы = S·h &nbsp;&nbsp; V пирамиды = S·h/3 &nbsp;&nbsp; V шара = 4/3·πr³</div>' },
-    { t:'🎯 Задачи с параметром (ЕГЭ)', h:'<p>Параметр — «неизвестный коэффициент». Разбираем случаи, рисуем множества решений.</p>' }
-  ]
-};
-
 // ===== КОНСПЕКТ: другие предметы (по диапазонам классов) =====
 const SUBJTOPICS = {
   rus: [
     { a:1, b:4, list:[
-      { t:'🔤 Звуки и буквы', h:'<p>Гласные: а, о, у, и, ы, э, е, ё, ю, я. Согласные бывают звонкие и глухие, твёрдые и мягкие.</p><div class="tip">Гласных букв — 10, звуков — 6 (е, ё, ю, я дают два звука в начале слова).</div>' },
-      { t:'📝 Жи-ши, ча-ща, чу-щу', h:'<div class="formula">ЖИ-ШИ пиши с И, ЧА-ЩА с А, ЧУ-ЩУ с У. Всегда!</div>' },
-      { t:'✂️ Перенос слов', h:'<p>Слова переносят по слогам. Нельзя оставлять одну букву на строке и отрывать Ь от корня.</p>' },
-      { t:'🅰️ Заглавная буква', h:'<p>Имена, фамилии, клички животных и начало предложения — с большой буквы.</p>' } ]},
+      { t:'🔤 Звуки и буквы', h:'<p>Гласные: а, о, у, и, ы, э, е, ё, ю, я. Согласные бывают звонкие и глухие, твёрдые и мягкие.</p><div class="tip">Букв «гласных» — 10, звуков — 6: е, ё, ю, я в начале слова дают два звука.</div>' },
+      { t:'📝 Жи-ши, ча-ща, чу-щу', h:'<div class="formula">ЖИ-ШИ с И, ЧА-ЩА с А, ЧУ-ЩУ с У. Всегда!</div>' },
+      { t:'✂️ Перенос слов', h:'<p>Переносим по слогам. Нельзя оставлять одну букву на строке и отрывать Ь от корня.</p>' },
+      { t:'🅰️ Заглавная буква', h:'<p>Имена, фамилии, клички и начало предложения — с большой буквы.</p>' } ]},
     { a:5, b:6, list:[
-      { t:'🧩 Части речи', h:'<p>Существительное (кто? что?), прилагательное (какой?), глагол (что делает?), наречие (как?), местоимение (я, ты, он), числительное (сколько?).</p>' },
+      { t:'🧩 Части речи', h:'<p>Существительное (кто? что?), прилагательное (какой?), глагол (что делает?), наречие (как?), местоимение, числительное.</p>' },
       { t:'🌳 Состав слова', h:'<div class="formula">приставка + корень + суффикс + окончание</div><div class="tip">Корень — главная часть слова, в нём прячется смысл.</div>' },
-      { t:'🔍 Безударные гласные в корне', h:'<p>Подбери проверочное слово, чтобы гласная встала под ударение: вода — вóды.</p>' },
-      { t:'⭕ Знаки препинания', h:'<p>Обращение выделяется запятой. Простое предложение заканчивается точкой, восклицательным или вопросительным знаком.</p>' } ]},
+      { t:'🔍 Безударные гласные в корне', h:'<p>Подбери проверочное слово: вода — вóды.</p>' },
+      { t:'⭕ Знаки препинания', h:'<p>Обращение выделяется запятой. Прямая речь — с новой строки, после слов автора ставится двоеточие.</p>' } ]},
     { a:7, b:9, list:[
-      { t:'🧩 Причастие и деепричастие', h:'<p>Причастие — «какой?» (бегущий), деепричастие — «что делая?» (бегая). Причастный и деепричастный обороты выделяются запятыми.</p>' },
-      { t:'🔗 Сложные предложения', h:'<p>ССП — части соединяются союзами «и, а, но». СПП — «который, потому что, когда».</p>' },
-      { t:'📑 Обособленные члены', h:'<p>Определения, дополнения и обстоятельства могут выделяться запятыми, если они уточняют.</p>' },
-      { t:'💬 Стили речи', h:'<p>Разговорный, научный, официально-деловой, публицистический, художественный. У каждого — своя задача.</p>' } ]},
+      { t:'🧩 Причастие и деепричастие', h:'<p>Причастие — «какой?» (бегущий), деепричастие — «что делая?» (бегая). Обороты выделяются запятыми.</p>' },
+      { t:'🔗 Сложные предложения', h:'<p>ССП: союз «и, а, но» между частями. СПП: «который, потому что, когда».</p>' },
+      { t:'📑 Обособленные члены', h:'<p>Уточнения, приложения, деепричастные обороты — запятыми.</p>' },
+      { t:'💬 Стили речи', h:'<p>Разговорный, научный, официально-деловой, публицистический, художественный.</p>' } ]},
     { a:10, b:11, list:[
       { t:'✍️ Сочинение (ЕГЭ)', h:'<p>Структура: проблема → комментарий (2 примера) → позиция автора → своё мнение → вывод.</p>' },
-      { t:'🎯 Язы
+      { t:'🎯 Языковые нормы', h:'<div class="tip">Правильно: «звОнит», «тортЫ», «красИвее». Нормы проверяются по словарям.</div>' },
+      { t:'⭕ Пунктуация сложных конструкций', h:'<p>Тире, двоеточие, вложенные придаточные — тренируйте расстановку знаков.</p>' },
+      { t:'📊 Анализ текста', h:'<p>Средства связи предложений, функционально-смысловые типы речи: повествование, описание, рассуждение.</p>' } ]}
+  ],
+  lit: [
+    { a:1, b:4, list:[
+      { t:'🧙 Сказки и УНТ', h:'<p>Народные сказки: волшебные, о животных, бытовые. Пословицы и поговорки — маленькие народные премудрости.</p>' },
+      { t:'🐦 Басни Крылова', h:'<p>«Ворона и лисица», «Волк и ягнёнок», «Стрекоза и муравей». В басне есть мораль — вывод.</p>' },
+      { t:'📖 Стихотворения', h:'<p>Учите наизусть с выражением: рифма, ритм, настроение.</p>' } ]},
+    { a:5, b:9, list:[
+      { t:'📜 Фольклор и былины', h:'<p>Былины об Илье Муромце, Добрыне Никитиче, Алёше Поповиче.</p>' },
+      { t:'🏛️ Русская классика XIX века', h:'<p>Пушкин, Лермонтов, Гоголь, Тургенев, Некрасов, Чехов.</p>' },
+      { t:'🎵 Лирика', h:'<p>Тема родины, природы, дружбы, любви. Средства выразительности: метафора, эпитет, сравнение.</p>' },
+      { t:'🌍 Русская проза XX века', h:'<p>Бунин, Куприн, Шолохов, Распутин, Астафьев.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'👑 Пушкин и его эпоха', h:'<p>«Евгений Онегин» — роман в стихах, энциклопедия русской жизни.</p>' },
+      { t:'📚 Романы XIX века', h:'<p>«Война и мир» Толстого, «Преступление и наказание» Достоевского, «Обломов» Гончарова.</p>' },
+      { t:'🌙 Серебряный век', h:'<p>Символизм, акмеизм, футуризм: Блок, Ахматова, Маяковский, Есенин.</p>' },
+      { t:'🎬 Литература XX–XXI веков', h:'<p>Булгаков, Шолохов, Пастернак, Солженицын. Сочинение на ЕГЭ опирается на большой список произведений.</p>' } ]}
+  ],
+  eng: [
+    { a:2, b:4, list:[
+      { t:'🔤 Алфавит', h:'<p>26 букв, учим с транскрипцией и звуками.</p>' },
+      { t:'👍 Глагол to be', h:'<div class="formula">I am, you are, he/she/it is, we are, they are</div>' },
+      { t:'➕ Множественное число', h:'<div class="formula">cat → cats, но: box → boxes, child → children</div>' },
+      { t:'🎨 Цвета и числа', h:'<p>red, blue, green, yellow; one, two, three...</p>' } ]},
+    { a:5, b:9, list:[
+      { t:'⏰ Present Simple / Continuous', h:'<div class="formula">I read every day. / I am reading now.</div>' },
+      { t:'⏪ Past Simple', h:'<p>Правильные: +ed (played). Неправильные: go → went, see → saw — учим списком.</p>' },
+      { t:'🗂️ Нерегулярные глаголы', h:'<div class="tip">Начните с 30 самых частых — они покрывают половину речи.</div>' },
+      { t:'🚪 Модальные глаголы', h:'<p>can, must, should, may — после них инфинитив без частицы to.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'✅ Perfect tenses', h:'<div class="formula">have/has + V3 — «уже сделано к моменту».</div>' },
+      { t:'🔄 Passive Voice', h:'<div class="formula">is done, was done, will be done</div>' },
+      { t:'❓ Conditionals', h:'<p>0 тип: факт. 1: If it rains, I will stay. 2: If I had time... 3: If I had known...</p>' },
+      { t:'📝 ЕГЭ: письмо и эссе', h:'<p>Письмо: 100–140 слов, структура по шаблону. Эссе: 200–250 слов с планом.</p>' } ]}
+  ],
+  hist: [
+    { a:5, b:9, list:[
+      { t:'🏛️ Древняя Русь', h:'<p>862 — призвание Рюрика, 988 — Крещение Руси, Ярослав Мудрый.</p>' },
+      { t:'👑 Московское государство', h:'<p>Иван III объединил земли, Иван IV — первый царь, Смута 1598–1613.</p>' },
+      { t:'🦅 Российская империя', h:'<p>Пётр I — империя, 1812 — Отечественная война, 1861 — отмена крепостного права.</p>' },
+      { t:'🏭 XX век', h:'<p>1917 — революции, ВОВ 1941–1945, оттепель, перестройка.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'📜 Источники и периодизация', h:'<p>Летописи, грамоты, археология. Учим хронологию по векам и картам.</p>' },
+      { t:'⚔️ Реформы и войны', h:'<p>Судебники, реформы Петра I, Александра II, столыпинская реформа.</p>' },
+      { t:'🔨 СССР: этапы', h:'<p>Индустриализация, ВОВ, оттепель, застой, перестройка.</p>' },
+      { t:'🇷🇺 Современная Россия', h:'<p>Конституция 1993 года, экономические и политические перемены.</p>' } ]}
+  ],
+  soc: [
+    { a:6, b:9, list:[
+      { t:'👥 Человек и общество', h:'<p>Общество, социализация, личности и роли.</p>' },
+      { t:'💸 Экономика', h:'<p>Спрос, предложение, деньги, налоги, семейный бюджет.</p>' },
+      { t:'⚖️ Политика и право', h:'<p>Конституция, права ребёнка, гражданин и государство.</p>' },
+      { t:'🧑‍🤝‍🧑 Социальные отношения', h:'<p>Семья, дружба, конфликты и как их решать.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'🌐 Общество как система', h:'<p>Сферы: экономическая, политическая, социальная, духовная.</p>' },
+      { t:'📚 Право', h:'<p>Отрасли права, Конституция РФ, правонарушения и ответственность.</p>' },
+      { t:'📈 Экономика (ЕГЭ)', h:'<p>Рынок, ВВП, инфляция, банк, спрос и предложение — с расчётными задачами.</p>' },
+      { t:'🗳️ Политика', h:'<p>Типы политических режимов, выборы, политические партии.</p>' } ]}
+  ],
+  geo: [
+    { a:5, b:9, list:[
+      { t:'🗺️ Карты и масштаб', h:'<div class="formula">1:100 000 — в 1 см 1 км</div>' },
+      { t:'🌊 Природа Земли', h:'<p>Климат, ветра, течения, природные зоны.</p>' },
+      { t:'🌍 Материки и океаны', h:'<p>6 материков, 4 океана. Самая высокая точка — Эверест.</p>' },
+      { t:'🇷🇺 География России', h:'<p>Рельеф, климатические пояса, крупные реки: Обь, Лена, Амур, Волга.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'🧍 Население мира', h:'<p>Численность, миграции, урбанизация, демографические проблемы.</p>' },
+      { t:'🏭 Хозяйство мира', h:'<p>Промышленность, сельское хозяйство, транспорт, мировая торговля.</p>' },
+      { t:'🗺️ Регионы мира', h:'<p>Страны и регионы: Европа, Азия, Америка, Африка, Австралия.</p>' },
+      { t:'♻️ Глобальные проблемы', h:'<p>Экология, ресурсы, изменение климата.</p>' } ]}
+  ],
+  bio: [
+    { a:5, b:9, list:[
+      { t:'🔬 Клетка', h:'<p>Оболочка, цитоплазма, ядро, митохондрии. Клетка — «кирпичик» жизни.</p>' },
+      { t:'🌱 Растения', h:'<p>Фотосинтез: вода + углекислый газ + свет → глюкоза + кислород.</p>' },
+      { t:'🐾 Животные', h:'<p>Беспозвоночные и позвоночные: рыбы, земноводные, пресмыкающиеся, птицы, звери.</p>' },
+      { t:'🧍 Человек', h:'<p>Системы органов: дыхание, кровообращение, пищеварение, нервная система.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'🧬 Молекулярная биология', h:'<p>ДНК, РНК, белок, нуклеотиды. Генетический код — triplet (три нуклеотида = аминокислота).</p>' },
+      { t:'🧮 Генетика', h:'<div class="formula">Законы Менделя, моногибридное и дигибридное скрещивание</div>' },
+      { t:'🦎 Эволюция', h:'<p>Дарвин, естественный отбор, движущие силы эволюции.</p>' },
+      { t:'🌿 Экология', h:'<p>Цепи питания, экосистемы, биосфера.</p>' } ]}
+  ],
+  phys: [
+    { a:7, b:9, list:[
+      { t:'🏃 Механика', h:'<div class="formula">v = s/t &nbsp;&nbsp; F = m·a &nbsp;&nbsp; P = F/S (давление)</div>' },
+      { t:'💧 Давление и жидкость', h:'<div class="formula">p = ρ·g·h &nbsp;&nbsp; Архимедова сила: F = ρ·g·V</div>' },
+      { t:'⚡ Электричество', h:'<div class="formula">I = U/R (закон Ома) &nbsp;&nbsp; Q = I²·R·t</div>' },
+      { t:'🔔 Оптика и звук', h:'<p>Звук — волна; в воздухе ~340 м/с. Свет преломляется и отражается.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'🎯 Кинематика', h:'<div class="formula">s = v₀t + at²/2 &nbsp;&nbsp; свободное падение: g ≈ 9,8 м/с²</div>' },
+      { t:'⚖️ Законы сохранения', h:'<div class="formula">p = m·v (импульс) &nbsp;&nbsp; E = mv²/2 + mgh</div>' },
+      { t:'🧲 Электродинамика', h:'<div class="formula">F = qE·B·v·sinα (сила Ампера/Лоренца)</div>' },
+      { t:'⚛️ Квантовая физика', h:'<div class="formula">E = hν &nbsp;&nbsp; фотоны, атомное ядро, ЕГЭ-задачи</div>' } ]}
+  ],
+  chem: [
+    { a:8, b:9, list:[
+      { t:'⚛️ Строение атома', h:'<p>Протоны (+), нейтроны (0), электроны (−). Заряд ядра = номер элемента.</p>' },
+      { t:'📊 Периодический закон', h:'<p>Свойства элементов меняются периодически. Группы и периоды таблицы.</p>' },
+      { t:'🧪 Основные классы веществ', h:'<p>Оксиды, кислоты, основания, соли — и их реакции.</p>' },
+      { t:'🔥 Химические реакции', h:'<div class="formula">Уравнивай по числу атомов! Например: 2H₂ + O₂ = 2H₂O</div>' } ]},
+    { a:10, b:11, list:[
+      { t:'🔗 Углеводороды', h:'<p>Алканы, алкены, алкины: метан, этан, этилен. Изомеры и гомологи.</p>' },
+      { t:'🍷 Кислородные соединения', h:'<p>Спирты, альдегиды, кислоты: этанол, уксусная кислота.</p>' },
+      { t:'🥩 Азот и белки', h:'<p>Амины, аминокислоты, белки, нуклеиновые кислоты.</p>' },
+      { t:'🧮 Расчёты (ЕГЭ)', h:'<div class="formula">n = m/M &nbsp;&nbsp; выход продукта, молярный объём 22,4 л/моль</div>' } ]}
+  ],
+  inf: [
+    { a:5, b:9, list:[
+      { t:'💻 Устройство компьютера', h:'<p>Процессор, память, материнская плата, устройства ввода-вывода.</p>' },
+      { t:'📁 Файлы и папки', h:'<div class="formula">1 байт = 8 бит &nbsp; 1 Кбайт = 1024 байта</div>' },
+      { t:'🧭 Алгоритмы', h:'<p>Линейный, ветвление, цикл. Блок-схемы и исполнители.</p>' },
+      { t:'📊 Электронные таблицы', h:'<p>Ячейка, формула, адресация: копируем формулы, строим диаграммы.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'🔢 Системы счисления', h:'<div class="formula">Десятичная ↔ двоичная: 13₁₀ = 1101₂</div>' },
+      { t:'🧠 Логика', h:'<p>И (∧), ИЛИ (∨), НЕ (¬). Таблицы истинности.</p>' },
+      { t:'🐍 Программирование', h:'<p>Переменные, условия, циклы, массивы, функции (Python или любой язык).</p>' },
+      { t:'📉 Информационные модели', h:'<p>Графы, таблицы, поиск кратчайшего пути.</p>' } ]}
+  ],
+  life: [
+    { a:1, b:4, list:[
+      { t:'🚦 Дорога и светофор', h:'<p>Красный — стоп, жёлтый — внимание, зелёный — идём.</p>' },
+      { t:'🔥 Пожарная безопасность', h:'<div class="formula">101 — пожарные, 112 — спасатели</div>' },
+      { t:'🩹 Первая помощь', h:'<p>Небольшая ранка: промыть, обработать антисептиком, наложить повязку.</p>' },
+      { t:'👀 Незнакомцы', h:'<p>Не открывать дверь незнакомым, не идти никуда без разрешения.</p>' } ]},
+    { a:5, b:9, list:[
+      { t:'🌪️ ЧС природные', h:'<p>Пожар, наводнение, землетрясение: что делать, куда бежать.</p>' },
+      { t:'⚡ ЧС техногенные', h:'<p>Газ, электричество, утечки. Эвакуация: выход по плану, без лифта.</p>' },
+      { t:'📱 Безопасность в интернете', h:'<p>Не даём пароли, не верим «выигрышам», не встречаемся с незнакомцами.</p>' },
+      { t:'🩺 Здоровье', h:'<p>Режим дня, сон, спорт, отказ от вредных привычек.</p>' } ]}
+  ],
+  art: [
+    { a:1, b:4, list:[
+      { t:'🎨 Жанры живописи', h:'<p>Портрет, пейзаж, натюрморт, анималистический жанр.</p>' },
+      { t:'🌈 Цвет', h:'<p>Тёплые и холодные цвета, основные: красный, жёлтый, синий.</p>' },
+      { t:'🎻 Инструменты', h:'<p>Струнные, духовые, ударные, клавишные.</p>' },
+      { t:'🎼 Композиторы', h:'<p>Чайковский, Римский-Корсаков, Бетховен, Моцарт.</p>' } ]},
+    { a:5, b:9, list:[
+      { t:'🏛️ История искусства', h:'<p>Античность, средневековье, Ренессанс, барокко, классицизм.</p>' },
+      { t:'🖌️ Стили', h:'<p>Импрессионизм, реализм, авангард: узнавайте по признакам.</p>' },
+      { t:'🖼️ Русские художники', h:'<p>Репин, Суриков, Шишкин, Левитан, Айвазовский.</p>' },
+      { t:'🎹 Классическая музыка', h:'<p>Симфония, опера, балет, концерт. Средства: темп, динамика, лад.</p>' } ]}
+  ],
+  tech: [
+    { a:1, b:4, list:[
+      { t:'✂️ Инструменты и безопасность', h:'<p>Ножницы, клей, линейка. Правило: режем от себя, клеим на подкладке.</p>' },
+      { t:'🎨 Поделки', h:'<p>Аппликация, оригами, лепка — учимся планировать работу.</p>' },
+      { t:'🥞 Кулинария для начинающих', h:'<p>Гигиена, простые блюда, меры и приборы.</p>' },
+      { t:'🧱 Конструирование', h:'<p>Из бумаги и конструктора: устойчивость, симметрия.</p>' } ]},
+    { a:5, b:9, list:[
+      { t:'🔧 Обработка материалов', h:'<p>Дерево, металл, ткань: разметка, резание, соединение.</p>' },
+      { t:'🍳 Кулинария', h:'<p>Блюда, БЖУ, сервировка, безопасность на кухне.</p>' },
+      { t:'📐 Техника и чертёж', h:'<p>Эскиз, чертёж, масштаб, детали.</p>' },
+      { t:'💡 Проектная деятельность', h:'<p>Идея → план → изготовление → презентация.</p>' } ]}
+  ],
+  pe: [
+    { a:1, b:4, list:[
+      { t:'🤸 Разминка', h:'<p>Греем мышцы 5–10 минут: шея, плечи, спина, ноги.</p>' },
+      { t:'🏃 Бег и прыжки', h:'<p>Техника бега, прыжки в длину и высоту с места.</p>' },
+      { t:'🏀 Мяч', h:'<p>Ведение, передача, бросок — база всех игр с мячом.</p>' },
+      { t:'📋 Правила игр', h:'<p>Догонялки, эстафеты, простые командные игры.</p>' } ]},
+    { a:5, b:9, list:[
+      { t:'🎽 Лёгкая атлетика', h:'<p>Старт, бег на короткие и длинные дистанции, метания.</p>' },
+      { t:'🤾 Гимнастика', h:'<p>Кувырки, стойки, акробатические связки.</p>' },
+      { t:'⚽ Спортивные игры', h:'<p>Футбол, баскетбол, волейбол: правила и тактика.</p>' },
+      { t:'💚 ЗОЖ', h:'<p>Пульс, закаливание, режим дня.</p>' } ]}
+  ]
+};
+
+const notesClassSel = document.getElementById('notesClass');
+for (let i = 1; i <= 11; i++) {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = i + ' класс';
+  notesClassSel.appendChild(o);
+}
+function renderNotes() {
+  const c = +notesClassSel.value;
+  localStorage.setItem('mtNotesClass', c);
+  const box = document.getElementById('notesBox');
+  let list = null;
+  if (SUBJ === 'math') {
+    list = TOPICS[c];
+  } else {
+    const ranges = SUBJTOPICS[SUBJ] || [];
+    const r = ranges.find(x => c >= x.a && c <= x.b);
+    list = r ? r.list : (ranges.length ? ranges[0].list : [{ t:'ℹ️ Материала пока нет', h:'<p>Конспект по этому предмету и классу ещё не заполнен — загляните позже!</p>' }]);
+  }
+  let html = '';
+  list.forEach(tp => {
+    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h + '</div></div>';
+  });
+  box.innerHTML = html;
+}
+
+// ===== ГЕНЕРАТОР ЗАДАЧ =====
+const NAMES = ['Маша','Коля','Аня','Петя','Даша','Ваня','Соня','Лёша'];
+
+const TASKGEN = {
+  '12': function() {
+    const v = rnd(0,2);
+    if (v === 0) {
+      const n = NAMES[rnd(0,NAMES.length-1)];
+      const a = rnd(10,30), b = rnd(1,a-1);
+      return { q: 'У ' + n + ' было ' + a + ' конфет. ' + b + ' конфет передали другу. Сколько конфет осталось?', a: (a-b) + ' конфет' };
+    }
+    if (v === 1) {
+      const a = rnd(5,20), b = rnd(5,20);
+      return { q: 'В одном классе ' + a + ' учеников, в другом — ' + b + '. Сколько всего учеников в двух классах?', a: (a+b) + ' учеников' };
+    }
+    const n = rnd(2,5), k = rnd(2,6);
+    return { q: 'У Коли ' + n + ' коробки по ' + k + ' карандаша в каждой. Сколько всего карандашей?', a: (n*k) + ' карандашей' };
+  },
+  '34': function() {
+    const v = rnd(0,3);
+    if (v === 0) {
+      const r = rnd(3,9), n = rnd(2,6);
+      return { q: 'В ' + n + ' коробках всего ' + (r*n) + ' пирожных, поровну в каждой. Сколько пирожных в одной коробке?', a: String(r) };
+    }
+    if (v === 1) {
+      const v1 = rnd(40,90), t = rnd(2,5);
+      return { q: 'Поезд ехал ' + t + ' ч со скоростью ' + v1 + ' км/ч. Какой путь он прошёл?', a: (v1*t) + ' км' };
+    }
+    if (v === 2) {
+      const p = rnd(10,30), k = rnd(2,6);
+      return { q: 'Тетрадь стоит ' + p + ' рублей. Сколько заплатят за ' + k + ' тетрадей?', a: (p*k) + ' рублей' };
+    }
+    const n = [2,3,4,5][rnd(0,3)], r = rnd(2,12);
+    return { q: 'В бидоне ' + (n*r) + ' литров молока, его разлили поровну в ' + n + ' банок. Сколько литров в каждой банке?', a: r + ' л' };
+  },
+  '56': function() {
+    const v = rnd(0,3);
+    if (v === 0) {
+      const c0 = rnd(2,20)*100, p = [10,15,20,25,50][rnd(0,4)];
+      return { q: 'Товар стоил ' + c0 + ' ₽ и подешевел на ' + p + '%. Какова новая цена?', a: (c0*(100-p)/100) + ' ₽' };
+    }
+    if (v === 1) {
+      const den = [2,4,7][rnd(0,2)], num = rnd(1,den-1), N = den*rnd(4,9);
+      return { q: 'В классе ' + N + ' учеников, из них ' + num + '/' + den + ' — девочки. Сколько девочек в классе?', a: (N*num/den) + ' девочек' };
+    }
+    if (v === 2) {
+      const t = rnd(2,4), s = rnd(20,60)*t;
+      return { q: 'Велосипедист проехал ' + s + ' км за ' + t + ' ч. Какова его средняя скорость?', a: (s/t) + ' км/ч' };
+    }
+    const avg = rnd(10,30);
+    const a1 = avg + rnd(-5,5), a2 = avg + rnd(-5,5), a3 = 3*avg - a1 - a2;
+    return { q: 'Найдите среднее арифметическое чисел ' + a1 + ', ' + a2 + ' и ' + a3 + '.', a: String(avg) };
+  },
+  '79': function() {
+    const v = rnd(0,3);
+    if (v === 0) {
+      const k = rnd(2,4), x = rnd(5,20), s = x*(1+k);
+      return { q: 'Сумма двух чисел равна ' + s + ', при этом одно число больше другого в ' + k + ' раза. Найдите эти числа.', a: x + ' и ' + (k*x) };
+    }
+    if (v === 1) {
+      const r1 = rnd(1,9), r2 = rnd(1,9);
+      return { q: 'Решите уравнение: x² − ' + (r1+r2) + 'x + ' + (r1*r2) + ' = 0', a: 'x = ' + Math.min(r1,r2) + ' и x = ' + Math.max(r1,r2) };
+    }
+    if (v === 2) {
+      const u = rnd(2,5), v0 = rnd(10,30), t = rnd(2,4), d = (v0+u)*t;
+      return { q: 'Лодка прошла ' + d + ' км по течению за ' + t + ' ч. Скорость течения — ' + u + ' км/ч. Найдите собственную скорость лодки.', a: v0 + ' км/ч' };
+    }
+    const a = rnd(5,20), b = a + rnd(2,12);
+    return { q: 'Периметр прямоугольника равен ' + (2*(a+b)) + ' см, а одна сторона на ' + (b-a) + ' см больше другой. Найдите стороны.', a: a + ' см и ' + b + ' см' };
+  },
+  '1011': function() {
+    const v = rnd(0,3);
+    if (v === 0) {
+      const p = [5,10,20][rnd(0,2)], n = rnd(2,3), P = 10000*rnd(1,8);
+      const res = Math.round(P * Math.pow(1 + p/100, n) * 100) / 100;
+      return { q: 'Вклад ' + P + ' ₽ положили под ' + p + '% годовых на ' + n + ' года с капитализацией. Сколько будет на счёте в конце?', a: res.toLocaleString('ru-RU') + ' ₽' };
+    }
+    if (v === 1) {
+      const a = rnd(3,8), b = rnd(3,8);
+      const t = a*b/(a+b);
+      return { q: 'Первая труба наполняет бассейн за ' + a + ' ч, вторая — за ' + b + ' ч. За сколько часов они наполнят бассейн вместе?', a: '≈ ' + t.toFixed(1).replace('.', ',') + ' ч' };
+    }
+    if (v === 2) {
+      const k = rnd(2,5), base = [2,3][rnd(0,1)];
+      const val = Math.pow(base, k);
+      return { q: 'Решите уравнение: ' + base + 'ˣ = ' + val, a: 'x = ' + k };
+    }
+    const k = rnd(2,6);
+    return { q: 'Решите уравнение: log₂(x) = ' + k, a: 'x = ' + Math.pow(2,k) };
+  }
+};
+
+function showTask() {
+  const c = +document.getElementById('taskClass').value;
+  let t;
+  if (SUBJ === 'math') {
+    const kind = c <= 2 ? '12' : c <= 4 ? '34' : c <= 6 ? '56' : c <= 9 ? '79' : '1011';
+    t = TASKGEN[kind]();
+  } else {
+    t = genSubjectOne(SUBJ, 'mix', c);
+  }
+  document.getElementById('taskText').textContent = t.q;
+  const ans = document.getElementById('taskAns');
+  ans.textContent = 'Ответ: ' + t.a;
+  ans.classList.remove('show');
+}
+function showTaskAnswer() {
+  document.getElementById('taskAns').classList.add('show');
+}
+
+// ===== МОЙ КАБИНЕТ: один пароль, один аккаунт =====
+function students() { try { return JSON.parse(localStorage.getItem('mtStudents') || '[]'); } catch(e) { return []; } }
+function saveStudents(arr) { localStorage.setItem('mtStudents', JSON.stringify(arr)); }
+
+let failCount = 0, lockUntil = 0;
+
+function renderCab() {
+  if (sessionStorage.getItem('mtCabOpen') === '1') {
+    document.getElementById('cabLogin').style.display = 'none';
+    document.getElementById('cabMain').style.display = 'block';
+    renderStudents(); renderGrid(); renderHw(); renderFinal();
+  } else {
+    document.getElementById('cabLogin').style.display = 'block';
+    document.getElementById('cabMain').style.display = 'none';
+    document.getElementById('cabMsg').textContent = '';
+  }
+}
+
+function cabEnter() {
+  const now = Date.now();
+  if (now < lockUntil) {
+    const sec = Math.ceil((lockUntil - now) / 1000);
+    document.getElementById('cabMsg').textContent = 'Блокировка: подождите ' + sec + ' с';
+    return;
+  }
+  const val = document.getElementById('cabPass').value;
+  if (val === CAB_PASSWORD) {
+    sessionStorage.setItem('mtCabOpen', '1');
+    failCount = 0;
+    document.getElementById('cabPass').value = '';
+    document.getElementById('cabMsg').textContent = '';
+    renderCab();
+  } else {
+    failCount++;
+    document.getElementById('cabPass').value = '';
+    const msg = document.getElementById('cabMsg');
+    if (failCount >= 5) {
+      lockUntil = Date.now() + 60000;
+      msg.textContent = 'Слишком много попыток! Вход заблокирован на 60 секунд.';
+    } else {
+      msg.textContent = 'Неверный пароль! Осталось попыток: ' + (5 - failCount);
+    }
+  }
+}
+function cabLogout() {
+  sessionStorage.removeItem('mtCabOpen');
+  renderCab();
+}
+document.getElementById('cabPass').addEventListener('keydown', e => { if (e.key === 'Enter') cabEnter(); });
+
+function addStudent() {
+  const name = document.getElementById('stName').value.trim();
+  const phone = document.getElementById('stPhone').value.trim();
+  const msg = document.getElementById('stMsg');
+  if (!name) { msg.textContent = 'Введите имя ученика!'; msg.className = 'bad'; return; }
+  const list = students();
+  list.push({ id: Date.now(), name: name, phone: phone });
+  saveStudents(list);
+  document.getElementById('stName').value = '';
+  document.getElementById('stPhone').value = '';
+  msg.className = 'ok'; msg.textContent = 'Ученик добавлен ✓';
+  setTimeout(() => msg.textContent = '', 2000);
+  renderStudents(); renderGrid(); renderFinal();
+}
+
+function delStudent(id) {
+  if (!confirm('Удалить ученика и все его оценки?')) return;
+  saveStudents(students().filter(s => s.id !== id));
+  saveGrid(gridEntries().filter(r => r.sid !== id));
+  renderStudents(); renderGrid(); renderFinal();
+}
+
+function renderStudents() {
+  const list = students();
+  const box = document.getElementById('stList');
+  if (list.length === 0) {
+    box.innerHTML = '<p style="color:#9aa7c7;">Учеников пока нет. Добавьте первого выше ☝️</p>';
+  } else {
+    box.innerHTML = '';
+    list.forEach(s => {
+      const line = document.createElement('div');
+      line.className = 'stat-line';
+      line.innerHTML = '<span class="name">👤 ' + s.name + '</span>' +
+        '<span class="phone">' + (s.phone ? '📱 ' + s.phone : 'телефон не указан') + '</span>' +
+        '<button class="btn-mini del" onclick="delStudent(' + s.id + ')">✕</button>';
+      box.appendChild(line);
+    });
+  }
+}
+
+// ===== Электронный журнал (сетка как в МЭШ) =====
+const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+function gridEntries() { try { return JSON.parse(localStorage.getItem('mtGrid') || '[]'); } catch(e) { return []; } }
+function saveGrid(arr) { localStorage.setItem('mtGrid', JSON.stringify(arr)); }
+
+let cellCtx = null;
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function renderGrid() {
+  const m = +document.getElementById('gridMonth').value;
+  const y = +document.getElementById('gridYear').value;
+  localStorage.setItem('mtGridM', m); localStorage.setItem('mtGridY', y);
+  const days = new Date(y, m, 0).getDate();
+  const list = students();
+  const entries = gridEntries();
+  const box = document.getElementById('gridBox');
+  if (list.length === 0) {
+    box.innerHTML = '<p style="color:#9aa7c7;">Сначала добавьте учеников — и таблица появится.</p>';
+    return;
+  }
+  let html = '<div style="overflow-x:auto;"><table class="ex grid-table"><tr><th>Ученик</th>';
+  for (let d = 1; d <= days; d++) html += '<th>' + d + '</th>';
+  html += '</tr>';
+  list.forEach(s => {
+    html += '<tr><td class="gt-name">👤 ' + s.name + '</td>';
+    for (let d = 1; d <= days; d++) {
+      const e = entries.find(x => x.sid === s.id && x.d === d && x.m === m && x.y === y);
+      if (e) {
+        const cls = e.g === 'н' ? 'cell-n' : 'g' + e.g;
+        html += '<td class="cell ' + cls + '" data-sid="' + s.id + '" data-d="' + d + '">' + e.g + '</td>';
+      } else {
+        html += '<td class="cell cell-empty" data-sid="' + s.id + '" data-d="' + d + '">·</td>';
+      }
+    }
+    html += '</tr>';
+  });
+  html += '</table></div>';
+  box.innerHTML = html;
+  document.getElementById('cellForm').classList.remove('show');
+  document.getElementById('sendPanel').classList.remove('show');
+}
+
+document.getElementById('gridBox').addEventListener('click', function(ev) {
+  const td = ev.target.closest('.cell');
+  if (!td) return;
+  const m = +document.getElementById('gridMonth').value;
+  const y = +document.getElementById('gridYear').value;
+  cellCtx = { sid: +td.dataset.sid, d: +td.dataset.d, m: m, y: y };
+  const st = students().find(s => s.id === cellCtx.sid);
+  if (!st) return;
+  const e = gridEntries().find(x => x.sid === cellCtx.sid && x.d === cellCtx.d && x.m === cellCtx.m && x.y === cellCtx.y);
+  document.getElementById('cfStudent').textContent = st.name;
+  document.getElementById('cfDate').textContent = cellCtx.d + '.' + pad2(cellCtx.m) + '.' + cellCtx.y;
+  document.getElementById('cfGrade').value = e ? e.g : '5';
+  document.getElementById('cfTopic').value = e ? e.topic : '';
+  document.getElementById('cfDone').value = e ? e.done : '';
+  document.getElementById('cfComment').value = e ? e.comment : '';
+  document.getElementById('sendPanel').classList.remove('show');
+  const form = document.getElementById('cellForm');
+  form.classList.add('show');
+  form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function saveCell() {
+  if (!cellCtx) return;
+  const g = document.getElementById('cfGrade').value;
+  const topic = document.getElementById('cfTopic').value.trim() || 'математика';
+  const done = document.getElementById('cfDone').value.trim();
+  const comment = document.getElementById('cfComment').value.trim();
+  const arr = gridEntries();
+  const idx = arr.findIndex(x => x.sid === cellCtx.sid && x.d === cellCtx.d && x.m === cellCtx.m && x.y === cellCtx.y);
+  const entry = { sid: cellCtx.sid, d: cellCtx.d, m: cellCtx.m, y: cellCtx.y, g: g, topic: topic, done: done, comment: comment };
+  if (idx >= 0) arr[idx] = entry; else arr.push(entry);
+  saveGrid(arr);
+  renderGrid();
+  renderFinal();
+  const td = document.querySelector('.cell[data-sid="' + cellCtx.sid + '"][data-d="' + cellCtx.d + '"]');
+  if (td) { td.classList.add('pop'); setTimeout(() => td.classList.remove('pop'), 400); }
+  const st = students().find(s => s.id === cellCtx.sid);
+  if (st && st.phone) {
+    const text = 'Здравствуйте! Ваш ребёнок ' + st.name + ' ' +
+      (g === 'н' ? 'отсутствовал на занятии' : 'получил оценку ' + g) +
+      ' по математике (' + topic + ') ' + cellCtx.d + '.' + pad2(cellCtx.m) + '.' + cellCtx.y +
+      (comment ? '. Комментарий учителя: ' + comment : '') + '. Учитель.';
+    document.getElementById('sendText').value = text;
+    const clean = st.phone.replace(/[^+\d]/g,'').replace('+','');
+    document.getElementById('waLink').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(text);
+    document.getElementById('tgLink').href = 'https://t.me/share/url?url=&text=' + encodeURIComponent(text);
+    document.getElementById('smsLink').href = 'sms:' + clean + '?&body=' + encodeURIComponent(text);
+    document.getElementById('sendPanel').classList.add('show');
+  }
+  closeCell();
+}
+
+function delCell() {
+  if (!cellCtx) return;
+  saveGrid(gridEntries().filter(x => !(x.sid === cellCtx.sid && x.d === cellCtx.d && x.m === cellCtx.m && x.y === cellCtx.y)));
+  renderGrid(); renderFinal();
+}
+
+function closeCell() {
+  document.getElementById('cellForm').classList.remove('show');
+  document.getElementById('sendPanel').classList.remove('show');
+}
+
+// ===== Домашние задания =====
+function hwList() { try { return JSON.parse(localStorage.getItem('mtHw') || '[]'); } catch(e) { return []; } }
+function saveHw(arr) { localStorage.setItem('mtHw', JSON.stringify(arr)); }
+
+function addHw() {
+  const d = document.getElementById('hwDate').value;
+  const t = document.getElementById('hwText').value.trim();
+  if (!d || !t) return;
+  const [y, m, dd] = d.split('-').map(Number);
+  const arr = hwList();
+  arr.push({ d: dd, m: m, y: y, text: t });
+  saveHw(arr);
+  document.getElementById('hwText').value = '';
+  renderHw();
+}
+function delHw(i) {
+  const arr = hwList();
+  arr.splice(i, 1);
+  saveHw(arr);
+  renderHw();
+}
+function renderHw() {
+  const arr = hwList().slice().sort((a,b) => (b.y*10000 + b.m*100 + b.d) - (a.y*10000 + a.m*100 + a.d));
+  const box = document.getElementById('hwList');
+  if (arr.length === 0) { box.innerHTML = '<p style="color:#9aa7c7;">Домашних заданий пока нет.</p>'; return; }
+  box.innerHTML = '';
+  arr.forEach((h, i) => {
+    const line = document.createElement('div');
+    line.className = 'hw-line';
+    line.innerHTML = '<span class="hw-date">' + h.d + '.' + pad2(h.m) + '.' + h.y + '</span>' +
+      '<span style="flex:1;">📖 ' + h.text + '</span>' +
+      '<button class="btn-mini del" onclick="delHw(' + i + ')">✕</button>';
+    box.appendChild(line);
+  });
+}
+
+// ===== Итоговые оценки за триместр =====
+function renderFinal() {
+  const list = students();
+  const entries = gridEntries();
+  const box = document.getElementById('finalBox');
+  if (list.length === 0) { box.innerHTML = '<p style="color:#9aa7c7;">Добавьте учеников и оценки — итоги появятся здесь.</p>'; return; }
+  let html = '<div style="overflow-x:auto;"><table class="ex"><tr><th>Ученик</th><th>Оценок</th><th>Средний балл</th><th>Итоговая оценка</th></tr>';
+  list.forEach(s => {
+    const gs = entries.filter(e => e.sid === s.id && e.g !== 'н').map(e => +e.g);
+    let avg = '—', fin = '—';
+    if (gs.length) {
+      const a = gs.reduce((x,y) => x+y, 0) / gs.length;
+      avg = a.toFixed(2).replace('.', ',');
+      fin = Math.max(2, Math.min(5, Math.round(a)));
+    }
+    html += '<tr><td>👤 ' + s.name + '</td><td>' + gs.length + '</td><td>' + avg + '</td><td><span class="grade-badge g' + fin + '">' + fin + '</span></td></tr>';
+  });
+  html += '</table></div>';
+  box.innerHTML = html;
+}
+
+function copyMsg() {
+  const ta = document.getElementById('sendText');
+  ta.select();
+  try { document.execCommand('copy'); navigator.clipboard && navigator.clipboard.writeText(ta.value); } catch(e) {}
+  const btn = event.target;
+  btn.textContent = 'Скопировано ✓';
+  setTimeout(() => btn.textContent = '📋 Скопировать текст', 1500);
+}
+
+function clearJournal() {
+  if (confirm('Очистить весь журнал оценок?')) {
+    saveGrid([]);
+    renderGrid(); renderFinal();
+  }
+}
+function clearAllStudents() {
+  if (confirm('Удалить ВСЕХ учеников, журнал и ДЗ?')) {
+    saveStudents([]); saveGrid([]); saveHw([]);
+    renderStudents(); renderGrid(); renderFinal(); renderHw();
+  }
+}
+
+// ===== Старт =====
+classSel.value = localStorage.getItem('mtClass') || 5;
+onClassChange();
+buildSubjectGrid();
+notesClassSel.value = localStorage.getItem('mtNotesClass') || 5;
+renderNotes();
+const tcSel = document.getElementById('taskClass');
+for (let i = 1; i <= 11; i++) {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = i + ' класс';
+  tcSel.appendChild(o);
+}
+showTask();
+best = +(localStorage.getItem('mtRecStreak') || 0);
+updateStats();
+startMode();
+loadContacts();
+
+const gm = document.getElementById('gridMonth');
+MONTHS.forEach((name, i) => {
+  const o = document.createElement('option');
+  o.value = i + 1; o.textContent = name;
+  gm.appendChild(o);
+});
+const gy = document.getElementById('gridYear');
+const nowY = new Date().getFullYear();
+for (let yy = nowY - 1; yy <= nowY + 1; yy++) {
+  const o = document.createElement('option');
+  o.value = yy; o.textContent = yy;
+  gy.appendChild(o);
+}
+if (localStorage.getItem('mtGridM')) gm.value = localStorage.getItem('mtGridM'); else gm.value = new Date().getMonth() + 1;
+if (localStorage.getItem('mtGridY')) gy.value = localStorage.getItem('mtGridY'); else gy.value = nowY;
+</script>
+</body>
+</html>
