@@ -3,56 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МатТренажёр — все классы, конспект, ОГЭ, ЕГЭ, МЦКО</title>
+<title>МатТренажёр — 1–11 класс, конспект, ОГЭ, ЕГЭ, МЦКО</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
-  body { min-height:100vh; color:#eaeef5; background:linear-gradient(160deg,#0f1226 0%,#1a1f4b 45%,#0f1226 100%); }
-  .float-sym { position:fixed; color:rgba(255,255,255,.06); font-size:70px; pointer-events:none; animation:float 14s ease-in-out infinite; z-index:0; }
-  @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg);} 50%{transform:translateY(-26px) rotate(8deg);} }
+  body { min-height:100vh; color:#eaeef5; background:linear-gradient(160deg,#0f1226 0%,#1a1f4b 45%,#0f1226 100%); overflow-x:hidden; }
 
-  header { padding:28px 16px 10px; text-align:center; }
-  header h1 { font-size:34px; background:linear-gradient(90deg,#ffd76a,#ff7eb6,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .float-sym { position:fixed; color:rgba(255,255,255,.07); font-size:70px; pointer-events:none; animation:float 14s ease-in-out infinite; z-index:0; }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg);} 50%{transform:translateY(-26px) rotate(8deg);} }
+  .pulse-orb { position:fixed; border-radius:50%; filter:blur(60px); opacity:.25; pointer-events:none; z-index:0; animation:drift 20s ease-in-out infinite; }
+  @keyframes drift { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(40px,-30px) scale(1.15);} 66%{transform:translate(-30px,25px) scale(.9);} }
+
+  header { padding:30px 16px 10px; text-align:center; position:relative; z-index:1; }
+  header h1 { font-size:36px; background:linear-gradient(90deg,#ffd76a,#ff7eb6,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4s ease-in-out infinite; background-size:200% auto; }
+  @keyframes shine { 0%,100%{background-position:0% center;} 50%{background-position:100% center;} }
   header p { color:#9aa7c7; margin-top:6px; }
 
-  nav { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:14px; position:sticky; top:0; background:rgba(15,18,38,.94); z-index:5; border-bottom:1px solid rgba(255,255,255,.08); }
-  nav button { background:#22284f; color:#cdd6f4; border:1px solid #3a4377; padding:9px 14px; border-radius:20px; cursor:pointer; font-size:14px; transition:.2s; }
-  nav button:hover { background:#2e3666; transform:translateY(-2px); }
-  nav button.active { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; box-shadow:0 4px 16px rgba(124,92,255,.5); }
+  nav { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:14px; position:sticky; top:0; background:rgba(15,18,38,.94); backdrop-filter:blur(8px); z-index:5; border-bottom:1px solid rgba(255,255,255,.08); }
+  nav button { background:#1c224a; color:#cdd6f4; border:1px solid #3a4377; padding:9px 15px; border-radius:22px; cursor:pointer; font-size:14px; transition:.25s; }
+  nav button:hover { background:#2a3166; transform:translateY(-2px) scale(1.04); box-shadow:0 4px 14px rgba(124,92,255,.35); }
+  nav button.active { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; box-shadow:0 4px 18px rgba(124,92,255,.5); }
 
-  main { max-width:880px; margin:0 auto; padding:10px 16px 60px; }
-  section.page { display:none; animation:appear .35s ease; }
+  main { max-width:920px; margin:0 auto; padding:10px 16px 60px; position:relative; z-index:1; }
+  section.page { display:none; animation:appear .4s ease; }
   section.page.show { display:block; }
-  @keyframes appear { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+  @keyframes appear { from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;} }
 
-  .card { background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:20px; margin:14px 0; }
+  .card { background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:22px; margin:14px 0; box-shadow:0 8px 30px rgba(0,0,0,.25); }
   .card h2 { margin-bottom:10px; color:#ffd76a; font-size:22px; }
-  .card h3 { margin:12px 0 6px; color:#7ec8ff; font-size:18px; }
+  .card h3 { margin:14px 0 6px; color:#7ec8ff; font-size:18px; }
   .card p, .card li { line-height:1.55; }
   .card ul, .card ol { margin:6px 0 6px 22px; }
   .formula { background:rgba(255,255,255,.07); border-left:4px solid #7c5cff; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:17px; }
   .tip { border-left:4px solid #4ecb71; background:rgba(78,203,113,.08); padding:8px 12px; border-radius:8px; margin:8px 0; }
   .warn { border-left:4px solid #ff7eb6; background:rgba(255,126,182,.08); padding:8px 12px; border-radius:8px; margin:8px 0; }
-  .acc-head { cursor:pointer; padding:10px 12px; background:rgba(255,255,255,.06); border-radius:10px; margin:8px 0; user-select:none; }
+  .acc-head { cursor:pointer; padding:11px 14px; background:rgba(255,255,255,.06); border-radius:10px; margin:8px 0; user-select:none; transition:.2s; }
   .acc-head:hover { background:rgba(255,255,255,.12); }
   .acc-body { display:none; padding:4px 10px 10px; }
   .acc-open .acc-body { display:block; }
 
-  .qbox { font-size:34px; text-align:center; margin:14px 0; letter-spacing:2px; min-height:46px; }
+  .qbox { font-size:34px; text-align:center; margin:14px 0; letter-spacing:2px; min-height:46px; font-weight:bold; }
   .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; }
-  .controls select, .controls button { padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5; font-size:15px; cursor:pointer; }
+  .controls select { padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5; font-size:15px; cursor:pointer; }
   .controls select:focus { outline:none; border-color:#7c5cff; }
-  #answer { font-size:24px; padding:10px; width:170px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff; display:block; margin:0 auto; }
-  #answer:focus { outline:none; border-color:#7c5cff; }
-  .btn-main { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border:none; padding:10px 22px; border-radius:12px; font-size:16px; cursor:pointer; margin:12px auto; display:block; }
+  .btn-main { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border:none; padding:10px 22px; border-radius:12px; font-size:16px; cursor:pointer; display:inline-block; margin:4px; transition:.2s; }
+  .btn-main:hover { box-shadow:0 4px 18px rgba(124,92,255,.55); transform:translateY(-2px); }
   .btn-main:active { transform:scale(.97); }
+  .btn-center { text-align:center; }
+
   .stats { display:flex; gap:12px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
   .stat { background:rgba(255,255,255,.07); border-radius:12px; padding:8px 16px; text-align:center; min-width:86px; }
   .stat b { font-size:20px; color:#ffd76a; display:block; }
-  #feedback { text-align:center; min-height:26px; font-size:17px; margin-top:8px; }
+  #feedback, #listFeedback { text-align:center; min-height:26px; font-size:17px; margin-top:8px; }
   .ok { color:#4ecb71; } .bad { color:#ff7eb6; }
-  #statusBar { text-align:center; font-size:18px; min-height:26px; margin-top:4px; }
+  #statusBar { text-align:center; font-size:18px; min-height:28px; margin-top:4px; }
   .lives { color:#ff7eb6; font-size:22px; letter-spacing:3px; }
   .timer { color:#ffd76a; font-size:22px; font-weight:bold; }
+
+  .ex-list { margin:12px 0; }
+  .ex-row { display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); border:1px solid transparent; transition:background .3s, border .3s; }
+  .ex-row:hover { background:rgba(255,255,255,.1); }
+  .ex-row .num { color:#9aa7c7; min-width:28px; text-align:right; }
+  .ex-row .expr { flex:1; font-size:19px; letter-spacing:1px; }
+  .ex-row input { width:110px; padding:7px 10px; border-radius:8px; border:2px solid #3a4377; background:#151a3a; color:#fff; font-size:16px; text-align:center; }
+  .ex-row input:focus { outline:none; border-color:#7c5cff; }
+  /* мгновенная подсветка строки */
+  .ex-row.right { background:rgba(78,203,113,.22); border:1px solid #4ecb71; }
+  .ex-row.wrong { background:rgba(255,60,90,.22); border:1px solid #ff5c7a; }
+  .ex-row .verdict { min-width:120px; font-size:15px; font-weight:bold; }
+  .ex-row .verdict.ok { color:#4ecb71; }
+  .ex-row .verdict.bad { color:#ff5c7a; }
+  @keyframes pop { 0%{transform:scale(1);} 50%{transform:scale(1.03);} 100%{transform:scale(1);} }
+  .ex-row.pop { animation:pop .3s ease; }
+
   table.ex { width:100%; border-collapse:collapse; margin:8px 0; }
   table.ex td, table.ex th { border:1px solid rgba(255,255,255,.15); padding:7px 10px; text-align:left; }
   table.ex th { background:rgba(255,255,255,.07); color:#7ec8ff; }
@@ -65,18 +87,21 @@
   .spoiler-btn { background:#22284f; color:#7ec8ff; border:1px solid #3a4377; padding:4px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
   .spoiler { display:none; color:#4ecb71; font-weight:bold; }
   .spoiler.show { display:inline; }
-  .class-note { text-align:center; color:#9aa7c7; font-size:14px; margin-top:4px; }
+  .class-note { text-align:center; color:#9aa7c7; font-size:14px; margin-top:4px; min-height:18px; }
 </style>
 </head>
 <body>
+<div class="pulse-orb" style="width:300px; height:300px; background:#7c5cff; top:10%; left:-80px;"></div>
+<div class="pulse-orb" style="width:260px; height:260px; background:#4f8bff; bottom:15%; right:-70px; animation-delay:5s;"></div>
 <div class="float-sym" style="top:12%; left:6%;">∑</div>
 <div class="float-sym" style="top:30%; right:8%; animation-delay:2s;">π</div>
 <div class="float-sym" style="bottom:18%; left:12%; animation-delay:4s;">√</div>
 <div class="float-sym" style="bottom:30%; right:14%; animation-delay:6s;">∞</div>
+<div class="float-sym" style="top:55%; left:45%; animation-delay:8s;">%</div>
 
 <header>
   <h1>🧠 МатТренажёр</h1>
-  <p>1–11 класс • Тренажёр • Конспект • ОГЭ • ЕГЭ • МЦКО • Репетиторство</p>
+  <p>1–11 класс • Мгновенная проверка • Конспект • ОГЭ • ЕГЭ • МЦКО • Репетиторство</p>
 </header>
 
 <nav>
@@ -96,27 +121,45 @@
     <div class="card">
       <h2>🏋️ Тренажёр</h2>
       <div class="controls">
-        <select id="classSel" onchange="onClassChange()">
-          <option value="1">1 класс</option><option value="2">2 класс</option>
-          <option value="3">3 класс</option><option value="4">4 класс</option>
-          <option value="5">5 класс</option><option value="6">6 класс</option>
-          <option value="7">7 класс</option><option value="8">8 класс</option>
-          <option value="9">9 класс</option><option value="10">10 класс</option>
-          <option value="11">11 класс</option>
-        </select>
-        <select id="opType" onchange="next()"></select>
-        <select id="mode">
-          <option value="normal">Обычный режим</option>
+        <select id="classSel" onchange="onClassChange()"></select>
+        <select id="opType" onchange="onSettingsChange()"></select>
+        <select id="mode" onchange="onSettingsChange()">
+          <option value="list">📋 Список примеров</option>
+          <option value="normal">Одиночный режим</option>
           <option value="time">⏱ На время (60 сек)</option>
           <option value="survive">❤️ Выживание (3 жизни)</option>
+        </select>
+        <select id="count" onchange="onSettingsChange()">
+          <option value="5">5 примеров</option>
+          <option value="10" selected>10 примеров</option>
+          <option value="20">20 примеров</option>
+        </select>
+        <select id="diff" onchange="onSettingsChange()">
+          <option value="1">Легко</option>
+          <option value="2" selected>Средне</option>
+          <option value="3">Сложно</option>
         </select>
       </div>
       <div class="class-note" id="classNote"></div>
       <div id="statusBar"></div>
-      <div class="qbox" id="question">—</div>
-      <input id="answer" type="number" placeholder="Ответ" autocomplete="off">
-      <button class="btn-main" onclick="check()">Проверить</button>
-      <div id="feedback"></div>
+
+      <div id="singleArea" style="display:none;">
+        <div class="qbox" id="question">—</div>
+        <input id="answer" type="number" placeholder="Ответ" autocomplete="off" style="display:block; margin:0 auto; font-size:24px; padding:10px; width:170px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff;">
+        <div class="btn-center"><button class="btn-main" onclick="checkSingle()">Проверить</button></div>
+        <div id="feedback"></div>
+      </div>
+
+      <div id="listArea">
+        <div class="btn-center">
+          <button class="btn-main" onclick="newList()">🔄 Новые примеры</button>
+          <button class="btn-main" onclick="checkList()">🏁 Подвести итог</button>
+          <button class="btn-main" onclick="showAnswers()">👀 Показать ответы</button>
+        </div>
+        <div class="ex-list" id="exList"></div>
+        <div id="listFeedback"></div>
+      </div>
+
       <div class="stats">
         <div class="stat"><b id="sRight">0</b>верно</div>
         <div class="stat"><b id="sWrong">0</b>ошибок</div>
@@ -142,88 +185,67 @@
   <section id="notes" class="page">
     <div class="card">
       <h2>📚 Большой конспект по математике</h2>
-      <p>Нажимай на заголовок — раздел откроется. Справочник перед контрольной, МЦКО и экзаменами.</p>
-
+      <p>Нажимай на заголовок — раздел откроется.</p>
       <div class="acc-head" onclick="acc(this)">➕ Сложение и вычитание (1–2 класс)</div>
       <div class="acc-body">
         <div class="formula">a + b = b + a (от перестановки слагаемых сумма не меняется)</div>
         <div class="formula">a − b = c ⟹ c + b = a (проверка вычитания)</div>
-        <div class="tip">Удобно считать через десяток: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.</div>
+        <div class="tip">Считай через десяток: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.</div>
       </div>
-
       <div class="acc-head" onclick="acc(this)">✖️ Умножение и деление (3–4 класс)</div>
       <div class="acc-body">
         <div class="formula">a · b = b · a &nbsp;&nbsp; (a·b)·c = a·(b·c) &nbsp;&nbsp; a·(b+c) = a·b + a·c</div>
         <div class="formula">Деление — обратное умножению: 56 : 7 = 8, потому что 7 · 8 = 56</div>
-        <div class="warn">Делить на ноль нельзя! Ни в каком классе, никогда 🙂</div>
+        <div class="warn">Делить на ноль нельзя!</div>
       </div>
-
-      <div class="acc-head" onclick="acc(this)">➗ Дроби и действия с ними (5–6 класс)</div>
+      <div class="acc-head" onclick="acc(this)">➗ Дроби (5–6 класс)</div>
       <div class="acc-body">
         <div class="formula">a/b + c/d = (ad + cb) / bd</div>
         <div class="formula">a/b · c/d = ac / bd &nbsp;&nbsp;|&nbsp;&nbsp; a/b ÷ c/d = a·d / b·c</div>
-        <div class="tip">Чтобы сравнить дроби — приведи к общему знаменателю. 3/4 > 2/3, потому что 9/12 > 8/12.</div>
-        <ul><li>Сокращать можно только множители (общие сверху и снизу), не слагаемые!</li>
+        <div class="tip">Сравнивай через общий знаменатель: 3/4 > 2/3, потому что 9/12 > 8/12.</div>
+        <ul><li>Сокращать можно только множители, не слагаемые!</li>
         <li>Смешанное число: 2¾ = (2·4+3)/4 = 11/4.</li></ul>
       </div>
-
-      <div class="acc-head" onclick="acc(this)">🔢 Формулы сокращённого умножения (7+ класс)</div>
+      <div class="acc-head" onclick="acc(this)">🔢 Формулы сокращённого умножения</div>
       <div class="acc-body">
         <div class="formula">(a ± b)² = a² ± 2ab + b²</div>
         <div class="formula">a² − b² = (a − b)(a + b)</div>
         <div class="formula">(a ± b)³ = a³ ± 3a²b + 3ab² ± b³</div>
         <div class="warn">Частая ошибка: (a+b)² ≠ a² + b². В середине всегда есть 2ab!</div>
       </div>
-
-      <div class="acc-head" onclick="acc(this)">📈 Квадратные уравнения (8–9 класс)</div>
+      <div class="acc-head" onclick="acc(this)">📈 Квадратные уравнения</div>
       <div class="acc-body">
         <p>ax² + bx + c = 0, где a ≠ 0.</p>
         <div class="formula">D = b² − 4ac &nbsp;&nbsp; x₁,₂ = (−b ± √D) / 2a</div>
         <ul><li>D > 0 — два корня; D = 0 — один; D < 0 — корней нет.</li>
         <li>Теорема Виета: x₁ + x₂ = −b/a, x₁·x₂ = c/a.</li></ul>
       </div>
-
-      <div class="acc-head" onclick="acc(this)">📐 Геометрия: площади и углы</div>
+      <div class="acc-head" onclick="acc(this)">📐 Геометрия</div>
       <div class="acc-body">
-        <div class="formula">S треугольника = ½ · a · h</div>
-        <div class="formula">S прямоугольника = a · b &nbsp;&nbsp; S параллелограмма = a · h</div>
-        <div class="formula">S круга = πr² &nbsp;&nbsp; Длина окружности C = 2πr</div>
-        <div class="formula">Теорема Пифагора: c² = a² + b²</div>
-        <ul><li>Сумма углов треугольника — 180°.</li>
-        <li>Сумма углов четырёхугольника — 360°.</li></ul>
+        <div class="formula">S треугольника = ½ · a · h &nbsp;&nbsp; S прямоугольника = a · b</div>
+        <div class="formula">S круга = πr² &nbsp;&nbsp; C = 2πr &nbsp;&nbsp; Пифагор: c² = a² + b²</div>
+        <ul><li>Сумма углов треугольника — 180°, четырёхугольника — 360°.</li></ul>
       </div>
-
-      <div class="acc-head" onclick="acc(this)">💰 Проценты (любимая тема МЦКО!)</div>
+      <div class="acc-head" onclick="acc(this)">💰 Проценты</div>
       <div class="acc-body">
         <div class="formula">p% от A = A · p/100</div>
         <p>Увеличить на p%: A·(1 + p/100). Уменьшить: A·(1 − p/100).</p>
-        <p>Цена 2000 ₽ выросла на 15%: 2000·1,15 = 2300 ₽. Снизилась на 10%: 2000·0,9 = 1800 ₽.</p>
-        <div class="tip">Скидка 20%, потом ещё 20% — это НЕ минус 40%, а ×0,8·0,8 = 0,64, т.е. минус 36%.</div>
+        <div class="tip">Скидка 20%, потом ещё 20% — это НЕ минус 40%, а ×0,8·0,8 = минус 36%.</div>
       </div>
-
       <div class="acc-head" onclick="acc(this)">📊 Степени и корни</div>
       <div class="acc-body">
-        <div class="formula">aᵐ · aⁿ = aᵐ⁺ⁿ &nbsp;&nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ</div>
-        <div class="formula">(aᵐ)ⁿ = aᵐⁿ &nbsp;&nbsp; a⁻ⁿ = 1/aⁿ &nbsp;&nbsp; a⁰ = 1 (a ≠ 0)</div>
-        <div class="formula">ⁿ√(ab) = ⁿ√a · ⁿ√b &nbsp;&nbsp; √a² = |a|</div>
+        <div class="formula">aᵐ · aⁿ = aᵐ⁺ⁿ &nbsp;&nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ &nbsp;&nbsp; (aᵐ)ⁿ = aᵐⁿ</div>
+        <div class="formula">a⁻ⁿ = 1/aⁿ &nbsp;&nbsp; a⁰ = 1 &nbsp;&nbsp; √(ab) = √a · √b &nbsp;&nbsp; √a² = |a|</div>
       </div>
-
       <div class="acc-head" onclick="acc(this)">📉 Функции и графики</div>
       <div class="acc-body">
-        <ul><li>y = kx + b — прямая. k > 0 — возрастает, k < 0 — убывает.</li>
-        <li>y = x² — парабола, ветви вверх; y = −x² — ветви вниз.</li>
-        <li>y = k/x — гипербола (k>0 — в I и III четвертях).</li>
-        <li>y = √x — начинается в нуле, идёт вправо.</li></ul>
+        <ul><li>y = kx + b — прямая; y = x² — парабола; y = k/x — гипербола; y = √x — ветвь.</li></ul>
       </div>
-
       <div class="acc-head" onclick="acc(this)">🎲 Вероятность и статистика</div>
       <div class="acc-body">
-        <div class="formula">P(события) = благоприятные / все</div>
-        <p>Кубик: P(чётного) = 3/6 = 0,5. P(больше 4) = 2/6 ≈ 0,33.</p>
-        <div class="formula">Среднее арифметическое = сумма всех / количество</div>
+        <div class="formula">P = благоприятные / все</div>
         <p>Мода — самое частое значение. Медиана — середина отсортированного ряда.</p>
       </div>
-
       <div class="acc-head" onclick="acc(this)">⏱ Прогрессии</div>
       <div class="acc-body">
         <p><b>Арифметическая:</b> aₙ = a₁ + (n−1)·d, &nbsp; Sₙ = (a₁ + aₙ)·n/2</p>
@@ -236,41 +258,35 @@
   <section id="tasks" class="page">
     <div class="card">
       <h2>📝 Текстовые задачи с ответами</h2>
-      <p>Реши задачу на бумаге, потом нажми «Ответ» и сверься. Задачи разложены по классам.</p>
-
       <div class="acc-head" onclick="acc(this)">🟢 1–2 класс</div>
       <div class="acc-body">
-        <p><b>1.</b> У Маши было 12 конфет, 5 она отдала подруге. Сколько осталось? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">7 конфет</span></p>
-        <p><b>2.</b> В автобусе ехало 9 человек, на остановке вошло ещё 6. Сколько стало? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">15 человек</span></p>
-        <p><b>3.</b> У Коли 3 коробки по 4 карандаша. Сколько всего карандашей? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">12 карандашей</span></p>
+        <p><b>1.</b> У Маши 12 конфет, 5 она отдала. Сколько осталось? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">7 конфет</span></p>
+        <p><b>2.</b> В автобусе 9 человек, вошло ещё 6. Сколько стало? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">15 человек</span></p>
+        <p><b>3.</b> У Коли 3 коробки по 4 карандаша. Всего? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">12 карандашей</span></p>
       </div>
-
       <div class="acc-head" onclick="acc(this)">🟡 3–4 класс</div>
       <div class="acc-body">
-        <p><b>1.</b> В 4 коробках 48 пирожных. Сколько пирожных в одной коробке? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">12</span></p>
-        <p><b>2.</b> Поезд ехал 3 часа со скоростью 60 км/ч. Какой путь он прошёл? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">180 км</span></p>
-        <p><b>3.</b> Купили 5 тетрадей по 18 рублей. Сколько заплатили? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">90 рублей</span></p>
+        <p><b>1.</b> В 4 коробках 48 пирожных. В одной? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">12</span></p>
+        <p><b>2.</b> Поезд ехал 3 ч со скоростью 60 км/ч. Путь? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">180 км</span></p>
+        <p><b>3.</b> 5 тетрадей по 18 ₽. Сколько заплатили? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">90 ₽</span></p>
       </div>
-
       <div class="acc-head" onclick="acc(this)">🟠 5–6 класс</div>
       <div class="acc-body">
         <p><b>1.</b> Товар стоил 800 ₽, подешевел на 25%. Новая цена? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">600 ₽</span></p>
-        <p><b>2.</b> В классе 28 учеников, 3/7 из них — девочки. Сколько девочек? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">12 девочек</span></p>
-        <p><b>3.</b> Велосипедист проехал 36 км за 2,4 часа. Средняя скорость? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">15 км/ч</span></p>
+        <p><b>2.</b> В классе 28 учеников, 3/7 — девочки. Сколько девочек? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">12</span></p>
+        <p><b>3.</b> Велосипедист проехал 36 км за 2,4 ч. Скорость? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">15 км/ч</span></p>
       </div>
-
       <div class="acc-head" onclick="acc(this)">🔴 7–9 класс</div>
       <div class="acc-body">
-        <p><b>1.</b> Лодка идёт по течению 4 ч, против течения 6 ч и проходит 108 км против и 120 км по течению. Скорость течения? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">2 км/ч (собственная 28 км/ч)</span></p>
-        <p><b>2.</b> Сумма двух чисел 45, одно больше другого в 2 раза. Найдите числа. <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">15 и 30</span></p>
-        <p><b>3.</b> Решите уравнение: x² − 7x + 12 = 0. <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">x = 3 и x = 4</span></p>
+        <p><b>1.</b> Сумма двух чисел 45, одно больше другого в 2 раза. Найдите их. <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">15 и 30</span></p>
+        <p><b>2.</b> Решите: x² − 7x + 12 = 0. <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">x = 3 и x = 4</span></p>
+        <p><b>3.</b> Моторная лодка прошла 48 км по течению за 3 ч, против течения за 4 ч. Скорость течения? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">2 км/ч</span></p>
       </div>
-
       <div class="acc-head" onclick="acc(this)">⚫ 10–11 класс</div>
       <div class="acc-body">
-        <p><b>1.</b> Вклад 50 000 ₽ под 10% годовых на 2 года (проценты на проценты). Сколько будет в конце? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">60 500 ₽</span></p>
-        <p><b>2.</b> Труба наполняет бассейн за 6 ч, вторая — за 4 ч. За сколько наполнят вместе? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">2,4 часа</span></p>
-        <p><b>3.</b> Найдите корень уравнения: 2ˣ⁺¹ = 32. <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">x = 4</span></p>
+        <p><b>1.</b> Вклад 50 000 ₽ под 10% годовых на 2 года. Сколько в конце? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">60 500 ₽</span></p>
+        <p><b>2.</b> Две трубы наполняют бассейн за 6 ч и 4 ч. Вместе? <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">2,4 часа</span></p>
+        <p><b>3.</b> Решите: 2ˣ⁺¹ = 32. <button class="spoiler-btn" onclick="spoiler(this)">Ответ</button> <span class="spoiler">x = 4</span></p>
       </div>
     </div>
   </section>
@@ -279,14 +295,14 @@
   <section id="records" class="page">
     <div class="card">
       <h2>🏆 Рекорды</h2>
-      <p>Лучшие результаты сохраняются в вашем браузере.</p>
       <table class="ex">
         <tr><th>Режим</th><th>Рекорд</th></tr>
         <tr><td>Лучшая серия верных ответов</td><td id="rStreak">0</td></tr>
-        <tr><td>На время: больше всего верных за 60 сек</td><td id="rTime">0</td></tr>
-        <tr><td>Выживание: больше всего верных подряд</td><td id="rSurv">0</td></tr>
+        <tr><td>Список: лучший результат из 10</td><td id="rList">—</td></tr>
+        <tr><td>На время: верных за 60 сек</td><td id="rTime">0</td></tr>
+        <tr><td>Выживание: верных за игру</td><td id="rSurv">0</td></tr>
       </table>
-      <button class="btn-main" onclick="resetRecords()">🗑 Сбросить рекорды</button>
+      <div class="btn-center"><button class="btn-main" onclick="resetRecords()">🗑 Сбросить рекорды</button></div>
     </div>
   </section>
 
@@ -294,21 +310,21 @@
   <section id="oge" class="page">
     <div class="card">
       <h2>🎯 ОГЭ по математике (9 класс)</h2>
-      <div class="warn">Структура и задания периодически меняются — актуальную информацию каждый год проверяй на сайте ФИПИ (fipi.ru) и у своего учителя.</div>
+      <div class="warn">Структура периодически меняется — актуальную информацию проверяй на сайте ФИПИ (fipi.ru) и у учителя.</div>
       <h3>Как устроен экзамен</h3>
       <ul>
-        <li><b>Часть 1</b> — задания базового уровня с кратким ответом (число). Это большая часть работы.</li>
-        <li><b>Часть 2</b> — задания повышенного уровня, ответ нужно записать с решением.</li>
-        <li>Работа проверяет: числа и вычисления, дроби и проценты, уравнения и неравенства, графики, геометрию, вероятность и статистику, практические задачи (план участка, шины, квартиры).</li>
+        <li><b>Часть 1</b> — задания базового уровня с кратким ответом.</li>
+        <li><b>Часть 2</b> — повышенный уровень, ответ записывается с решением.</li>
+        <li>Темы: числа и вычисления, дроби и проценты, уравнения и неравенства, графики, геометрия, вероятность, практические задачи (план участка, шины, квартиры).</li>
       </ul>
       <h3>Как готовиться</h3>
       <ol>
-        <li>Реши 2–3 демоверсии с сайта ФИПИ — поймёшь формат.</li>
-        <li>Прорешай задачи с практическим содержанием (шины, тарифы, участки) — их боятся все, а они самые «дорогие» по потерянным баллам.</li>
-        <li>Веди тетрадь ошибок: каждую ошибку записывай с объяснением «почему так нельзя».</li>
-        <li>Часть 2: пиши полное решение — за «голый ответ» баллы снимают.</li>
+        <li>Реши 2–3 демоверсии ФИПИ — поймёшь формат.</li>
+        <li>Прорешай практические задачи (шины, тарифы) — на них теряют больше всего баллов.</li>
+        <li>Веди тетрадь ошибок с объяснением «почему так нельзя».</li>
+        <li>Часть 2: пиши полное решение — за «голый ответ» снимают баллы.</li>
       </ol>
-      <div class="tip">Чтобы сдать ОГЭ, достаточно уверенно решать всю часть 1 плюс одно задание части 2. Не распыляйся — добей базу до автоматизма.</div>
+      <div class="tip">Чтобы сдать ОГЭ, достаточно уверенной части 1 плюс одно задание части 2. Добей базу до автоматизма.</div>
     </div>
   </section>
 
@@ -316,20 +332,20 @@
   <section id="ege" class="page">
     <div class="card">
       <h2>🎓 ЕГЭ по математике (11 класс)</h2>
-      <div class="warn">Уровни и количество заданий обновляются почти каждый год — сверь структуру на fipi.ru перед подготовкой.</div>
+      <div class="warn">Уровни и задания обновляются почти каждый год — сверь структуру на fipi.ru.</div>
       <h3>База или профиль?</h3>
       <ul>
-        <li><b>База</b> — для тех, кому математика не нужна для поступления. Проверяет повседневную математику: проценты, логика, чтение графиков.</li>
-        <li><b>Профиль</b> — нужен для поступления на технические, экономические, IT-направления. Сложнее: вторая часть с развёрнутым решением, задачи на параметры и экономику.</li>
+        <li><b>База</b> — если математика не нужна для поступления: проценты, логика, графики.</li>
+        <li><b>Профиль</b> — для технических и экономических направлений: вторая часть, параметры, экономические задачи.</li>
       </ul>
-      <h3>Стратегия подготовки</h3>
+      <h3>Стратегия</h3>
       <ol>
-        <li>Сначала добей первую часть — она даёт больше всего «лёгких» баллов.</li>
-        <li>Потом выбирай 2–3 задания второй части и разучивай их до автоматизма, а не «чуть-чуть все».</li>
-        <li>Задача с параметром и «экономика» (кредиты, вклады) решаются по шаблонам — выучи 3–4 шаблона.</li>
-        <li>Проверяй решение обратной подстановкой: подставил корень — убедился, что сходится.</li>
+        <li>Сначала добей первую часть — там больше всего «лёгких» баллов.</li>
+        <li>Выбери 2–3 задания второй части и разучи до автоматизма.</li>
+        <li>Параметры и «экономика» решаются по шаблонам — выучи 3–4.</li>
+        <li>Проверяй корни обратной подстановкой.</li>
       </ol>
-      <div class="tip">На ЕГЭ запрещены калькуляторы и справочники. Все вычисления — вручную. Тренируйся считать в столбик и знать таблицу квадратов до 20².</div>
+      <div class="tip">Калькуляторы запрещены. Знай таблицу квадратов до 20² и считай в столбик.</div>
     </div>
   </section>
 
@@ -337,21 +353,13 @@
   <section id="mcko" class="page">
     <div class="card">
       <h2>🏫 МЦКО: диагностики без стресса</h2>
-      <p>МЦКО — Московский центр качества образования. Он проводит <b>диагностические (проверочные) работы</b> в московских школах: по математике, русскому и другим предметам. Многие — в компьютерном формате.</p>
-      <h3>Чем это отличается от экзамена</h3>
+      <p>МЦКО — Московский центр качества образования. Проводит <b>диагностические работы</b> в московских школах, многие — в компьютерном формате.</p>
       <ul>
-        <li>Результат диагностики — не «двойка», а <b>информация для школы</b>: что подтянуть в обучении.</li>
-        <li>Формат похож на ОГЭ/ЕГЭ — поэтому это бесплатная репетиция экзамена.</li>
-        <li>Встречаются задания из ВПР и подобных проверок — те же темы: дроби, проценты, текстовые задачи, геометрия.</li>
+        <li>Результат — не «двойка», а информация для школы: что подтянуть.</li>
+        <li>Формат похож на ОГЭ/ЕГЭ — это бесплатная репетиция экзамена.</li>
+        <li>Темы те же: дроби, проценты, текстовые задачи, геометрия.</li>
       </ul>
-      <h3>Как подготовиться к диагностике</h3>
-      <ol>
-        <li>Повтори конспект (вкладка «Конспект») — диагностические работы почти всегда проверяют базу.</li>
-        <li>Отработай задания с кратким ответом: там важна только финальная цифра, поэтому перечитывай условие дважды.</li>
-        <li>Тренируйся на таймере: режим «На время» в тренажёре здесь как раз кстати.</li>
-        <li>Расписание и детали работ школа сообщает заранее — уточни у классного руководителя.</li>
-      </ol>
-      <div class="tip">Лучший способ сдать диагностику спокойно — решать по 10–15 задач из тренажёра каждый день.</div>
+      <div class="tip">Решай по 10–15 примеров из тренажёра в день — режим «Список» идеально подходит.</div>
     </div>
   </section>
 
@@ -359,33 +367,28 @@
   <section id="tutor" class="page">
     <div class="card">
       <h2>👨‍🏫 Репетиторство по математике</h2>
-      <p>В этом разделе — что важно знать о занятиях с репетитором и как организовать подготовку.</p>
-      <h3>Когда репетитор действительно нужен</h3>
+      <h3>Когда репетитор нужен</h3>
       <ul>
-        <li>Осталось мало времени (2–3 месяца) до ОГЭ/ЕГЭ, а база «проседает».</li>
-        <li>В школе темы идут быстро, и ты не успеваешь понять одну — она тянется во все следующие.</li>
-        <li>Нужна вторая часть профильного ЕГЭ (параметры, экономика, стереометрия) — там без наставника сложно.</li>
+        <li>Мало времени до ОГЭ/ЕГЭ, а база «проседает».</li>
+        <li>Темы в школе идут быстро, и непонятая тема тянет за собой следующие.</li>
+        <li>Нужна вторая часть профильного ЕГЭ.</li>
       </ul>
-      <h3>Как выбрать репетитора</h3>
+      <h3>Как выбрать</h3>
       <ol>
-        <li>Попроси <b>пробное занятие</b> — нормальная практика, на нём репетитор оценивает уровень, а ты — стиль объяснения.</li>
-        <li>Хороший репетитор не решает за тебя, а задаёт вопросы и добивается, чтобы ты решал сам.</li>
-        <li>Обсуди план: какие темы, сколько занятий в неделю, что даётся на дом.</li>
-        <li>Проверяй, что между занятиями ты решаешь сам — без домашней работы занятия почти не работают.</li>
+        <li>Возьми пробное занятие — оцени стиль объяснения.</li>
+        <li>Хороший репетитор не решает за тебя, а задаёт вопросы.</li>
+        <li>Обсуди план: темы, частота, домашние задания.</li>
       </ol>
       <h3>📋 Контакты и запись</h3>
       <div class="contact-box">
         <div class="contact-row"><label>📞 Телефон:</label><input id="cPhone" placeholder="+7 (___) ___-__-__"></div>
         <div class="contact-row"><label>✉️ E-mail:</label><input id="cEmail" placeholder="pochta@example.ru"></div>
-        <div class="contact-row"><label>📍 Формат занятий:</label><input id="cFormat" placeholder="онлайн / очно / у ученика"></div>
-        <div class="contact-row"><label>💰 Стоимость:</label><input id="cPrice" placeholder="например, 800 ₽ за занятие"></div>
-        <div class="contact-row"><label>🕐 Расписание:</label><input id="cTime" placeholder="например, пн и чт, 16:00–20:00"></div>
-        <div style="text-align:center; margin-top:10px;">
-          <button class="btn-main" style="margin:0;" onclick="saveContacts()">💾 Сохранить</button>
-          <span id="saveMsg"></span>
-        </div>
+        <div class="contact-row"><label>📍 Формат:</label><input id="cFormat" placeholder="онлайн / очно"></div>
+        <div class="contact-row"><label>💰 Стоимость:</label><input id="cPrice" placeholder="например, 800 ₽"></div>
+        <div class="contact-row"><label>🕐 Расписание:</label><input id="cTime" placeholder="пн и чт, 16:00–20:00"></div>
+        <div class="btn-center"><button class="btn-main" onclick="saveContacts()">💾 Сохранить</button><span id="saveMsg"></span></div>
       </div>
-      <div class="tip">Введённые данные сохраняются в этом браузере: закрыл страницу, открыл снова — всё на месте. Чтобы начать с чистого листа, нажми «Сохранить» с пустыми полями.</div>
+      <div class="tip">Данные сохраняются в этом браузере.</div>
     </div>
   </section>
 </main>
@@ -402,13 +405,9 @@ function showPage(id, btn) {
 function acc(head) { head.parentElement.classList.toggle('acc-open'); }
 function spoiler(btn) { btn.nextElementSibling.classList.toggle('show'); }
 
-// ===== Класс и доступные операции =====
-const opNames = {
-  mix: 'Смешанный режим', add: 'Сложение', sub: 'Вычитание', mul: 'Умножение',
-  div: 'Деление', table: 'Таблица умножения', pct: 'Проценты',
-  expr: 'Примеры на порядок действий', pow: 'Степени и квадраты',
-  root: 'Корни', eq: 'Уравнения'
-};
+// ===== Классы и операции =====
+const opNames = { mix:'Смешанный', add:'Сложение', sub:'Вычитание', mul:'Умножение', div:'Деление',
+  table:'Таблица умножения', pct:'Проценты', expr:'Порядок действий', pow:'Степени и квадраты', root:'Корни', eq:'Уравнения' };
 function opsForClass(c) {
   if (c <= 2) return ['mix','add','sub'];
   if (c <= 4) return ['mix','add','sub','mul','div','table'];
@@ -416,97 +415,120 @@ function opsForClass(c) {
   if (c <= 9) return ['mix','add','sub','mul','div','table','pct','expr','pow','root','eq'];
   return ['mix','pct','expr','pow','root','eq'];
 }
+function notesForClass(c) {
+  if (c <= 2) return 'В вашем классе: сложение и вычитание в пределах ' + (c === 1 ? '10' : '20') + '.';
+  if (c <= 4) return 'В вашем классе: четыре действия, таблица умножения, числа до ' + (c <= 3 ? '100' : '1000') + '.';
+  if (c <= 6) return 'В вашем классе: дроби, проценты, порядок действий, отрицательные числа.';
+  if (c <= 9) return 'В вашем классе: степени, корни, уравнения, графики, системы.';
+  return 'В вашем классе: логарифмы, тригонометрия, производные, уравнения высших степеней.';
+}
+const classSel = document.getElementById('classSel');
+for (let i = 1; i <= 11; i++) {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = i + ' класс';
+  classSel.appendChild(o);
+}
 function onClassChange() {
-  const c = +document.getElementById('classSel').value;
-  localStorage.setItem('mtClass', c);
+  localStorage.setItem('mtClass', classSel.value);
   const sel = document.getElementById('opType');
   sel.innerHTML = '';
-  opsForClass(c).forEach(o => {
+  opsForClass(+classSel.value).forEach(o => {
     const opt = document.createElement('option');
     opt.value = o; opt.textContent = opNames[o];
     sel.appendChild(opt);
   });
-  next();
+  document.getElementById('classNote').textContent = notesForClass(+classSel.value);
+  onSettingsChange();
 }
 
-// ===== Тренажёр =====
-let cur = null, right = 0, wrong = 0, streak = 0, best = 0;
-let lives = 3, timeLeft = 60, timerId = null, timeScore = 0;
+// ===== Генератор =====
 const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
-const SYMS = {'add':'+','sub':'−','mul':'×','div':'÷'};
+const SYMS = { add:'+', sub:'−', mul:'×', div:'÷' };
 
-function gen() {
-  const c = +document.getElementById('classSel').value;
+function genOne() {
+  const c = +classSel.value;
   const op = document.getElementById('opType').value;
+  const d = +document.getElementById('diff').value;
+  const lim = d === 1 ? (c <= 2 ? 10 : 15) : d === 2 ? (c <= 2 ? 20 : c <= 4 ? 50 : 100) : (c <= 4 ? 100 : 500);
 
   if (op === 'table') { const a = rnd(2,9), b = rnd(2,9); return { q: a + ' × ' + b, a: a*b }; }
   if (op === 'pct') {
     const base = [100,200,300,400,500,600,800,1200][rnd(0,7)];
     const p = [10,20,25,50,75,5][rnd(0,5)];
-    return { q: p + '% от ' + base, a: base * p / 100 };
+    return { q: p + '% от ' + base, a: base*p/100 };
   }
   if (op === 'pow') {
-    const a = rnd(2,12);
-    if (rnd(0,1)) return { q: a + '²', a: a*a };
-    const b = rnd(2,4); return { q: '2' + '⁵'.repeat(0) + a + '³', a: a*a*a };
+    const a = rnd(2, d === 1 ? 9 : 15);
+    return rnd(0,1) ? { q: a + '²', a: a*a } : { q: a + '³', a: a*a*a };
   }
   if (op === 'root') {
-    const sq = [4,9,16,25,36,49,64,81,100,121,144,169,196,225][rnd(0,13)];
-    return { q: '√' + sq, a: Math.sqrt(sq) };
+    const sq = [4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400];
+    const s = sq[rnd(0, d === 3 ? sq.length-1 : 10)];
+    return { q: '√' + s, a: Math.sqrt(s) };
   }
   if (op === 'eq') {
-    // ax + b = c  или  x² = n (для 8+)
-    if (c >= 8 && rnd(0,1)) {
-      const x = rnd(1,12); return { q: 'x² = ' + (x*x) + ',  x = ?', a: x };
-    }
+    if (c >= 8 && rnd(0,1)) { const x = rnd(1,12); return { q: 'x² = ' + (x*x) + ',  x = ?', a: x }; }
     const a = rnd(2,9), x = rnd(1,20), b = rnd(-20,20);
-    const cc = a*x + b;
-    return { q: a + 'x ' + (b<0?'−':'+') + ' ' + Math.abs(b) + ' = ' + cc + ',  x = ?', a: x };
+    return { q: a + 'x ' + (b<0?'−':'+') + ' ' + Math.abs(b) + ' = ' + (a*x+b) + ',  x = ?', a: x };
   }
   if (op === 'expr') {
-    // порядок действий: a + b · c
     const a = rnd(2,20), b = rnd(2,9), cc = rnd(2,9);
-    if (rnd(0,1)) return { q: a + ' + ' + b + ' × ' + cc, a: a + b*cc };
+    if (rnd(0,1)) { const e = rnd(2,5); return { q: a + ' + ' + b + ' × ' + cc + ' − ' + e, a: a + b*cc - e }; }
     return { q: b + ' × ' + cc + ' − ' + a, a: b*cc - a };
   }
-
-  const ops = op === 'mix' ? opsForClass(c).filter(o => ['add','sub','mul','div'].includes(o)) : [op];
-  const o = ops[rnd(0, ops.length-1)];
-  let lim = c <= 1 ? 10 : c <= 2 ? 20 : c <= 4 ? 100 : 200;
-  if (c >= 10) lim = 300;
+  let o = op === 'mix' ? ['add','sub','mul','div'][rnd(0,3)] : op;
   let a = rnd(2, lim), b = rnd(2, lim);
-  if (o === 'mul') { a = Math.min(a, c <= 4 ? 10 : 30); b = Math.min(b, c <= 4 ? 10 : 30); }
-  if (o === 'div') { const t = a; a = a*b; b = b; return { q: a + ' ÷ ' + b, a: t }; }
-  if (o === 'sub' && b > a) [a, b] = [b, a];
-  const res = o === 'add' ? a + b : o === 'sub' ? a - b : a * b;
+  if (o === 'mul') { a = Math.min(a, c <= 4 ? 12 : 30); b = Math.min(b, c <= 4 ? 12 : 30); }
+  if (o === 'div') { const t = a; a = a*b; return { q: a + ' ÷ ' + b, a: t }; }
+  if (o === 'sub' && b > a) [a,b] = [b,a];
+  const res = o === 'add' ? a+b : o === 'sub' ? a-b : a*b;
   return { q: a + ' ' + SYMS[o] + ' ' + b, a: res };
 }
+
+// ===== Переключение режимов =====
+function onSettingsChange() {
+  const m = document.getElementById('mode').value;
+  stopTimer();
+  document.getElementById('singleArea').style.display = (m === 'normal' || m === 'time' || m === 'survive') ? 'block' : 'none';
+  document.getElementById('listArea').style.display = m === 'list' ? 'block' : 'none';
+  right = 0; wrong = 0; streak = 0; updateStats();
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('listFeedback').textContent = '';
+  document.getElementById('statusBar').innerHTML = '';
+  if (m === 'list') { newList(); }
+  else { startMode(); next(); }
+}
+
+// ===== Одиночные режимы =====
+let cur = null, right = 0, wrong = 0, streak = 0, best = 0;
+let lives = 3, timeLeft = 60, timerId = null, timeScore = 0;
 
 function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
 
 function startMode() {
-  stopTimer(); timeScore = 0; lives = 3; timeLeft = 60;
-  updateStats(); document.getElementById('statusBar').innerHTML = '';
+  stopTimer(); lives = 3; timeLeft = 60; timeScore = 0;
   const m = document.getElementById('mode').value;
+  const bar = document.getElementById('statusBar');
   if (m === 'time') {
+    bar.innerHTML = '<span class="timer">⏱ Осталось: 60 с</span>';
     timerId = setInterval(() => {
       timeLeft--;
-      document.getElementById('statusBar').innerHTML = '<span class="timer">⏱ Осталось: ' + timeLeft + ' с</span>';
+      bar.innerHTML = '<span class="timer">⏱ Осталось: ' + timeLeft + ' с</span>';
       if (timeLeft <= 0) {
         stopTimer();
-        document.getElementById('statusBar').innerHTML = '<span class="timer">⏰ Время вышло! Верных ответов: ' + timeScore + '</span>';
         const rec = +(localStorage.getItem('mtRecTime') || 0);
-        if (timeScore > rec) { localStorage.setItem('mtRecTime', timeScore); document.getElementById('statusBar').innerHTML += ' — новый рекорд! 🏆'; }
+        let extra = '';
+        if (timeScore > rec) { localStorage.setItem('mtRecTime', timeScore); extra = ' — новый рекорд! 🏆'; }
+        bar.innerHTML = '<span class="timer">⏰ Время вышло! Верных: ' + timeScore + extra + '</span>';
       }
     }, 1000);
-    document.getElementById('statusBar').innerHTML = '<span class="timer">⏱ Осталось: 60 с</span>';
   } else if (m === 'survive') {
-    document.getElementById('statusBar').innerHTML = '<span class="lives">❤️❤️❤️</span>';
+    bar.innerHTML = '<span class="lives">❤️❤️❤️</span>';
   }
 }
 
 function next() {
-  cur = gen();
+  cur = genOne();
   document.getElementById('question').textContent = cur.q;
   document.getElementById('answer').value = '';
   document.getElementById('answer').focus();
@@ -519,49 +541,136 @@ function updateStats() {
   document.getElementById('sBest').textContent = best;
 }
 
-function check() {
+function checkSingle() {
   const inp = document.getElementById('answer').value;
   const fb = document.getElementById('feedback');
   if (inp === '') return;
   const m = document.getElementById('mode').value;
-  const isRight = Math.abs(parseFloat(inp) - cur.a) < 1e-9;
-
-  if (isRight) {
-    right++; streak++; if (streak > best) { best = streak; localStorage.setItem('mtRecStreak', best); }
+  if (Math.abs(parseFloat(inp) - cur.a) < 1e-9) {
+    right++; streak++;
+    if (streak > best) { best = streak; localStorage.setItem('mtRecStreak', best); }
     if (m === 'time') timeScore++;
-    fb.className = 'ok'; fb.textContent = ['Верно! 🎉','Точно! 💪','Отлично! ⭐','Красиво! 🔥'][rnd(0,3)];
+    fb.className = 'ok';
+    fb.textContent = ['Верно! 🎉','Точно! 💪','Отлично! ⭐','Красиво! 🔥'][rnd(0,3)];
   } else {
     wrong++; streak = 0;
-    fb.className = 'bad'; fb.textContent = 'Неа. Правильно: ' + cur.a;
+    fb.className = 'bad';
+    fb.textContent = 'Неа. Правильно: ' + cur.a;
     if (m === 'survive') {
       lives--;
-      document.getElementById('statusBar').innerHTML = '<span class="lives">' + '❤️'.repeat(lives) + '🖤'.repeat(3-lives) + '</span>';
+      document.getElementById('statusBar').innerHTML = '<span class="lives">' + '❤️'.repeat(Math.max(lives,0)) + '🖤'.repeat(3-lives) + '</span>';
       if (lives <= 0) {
         const rec = +(localStorage.getItem('mtRecSurv') || 0);
         if (right > rec) localStorage.setItem('mtRecSurv', right);
         fb.textContent = '💀 Игра окончена! Верных ответов: ' + right;
-        right = 0; wrong = 0; streak = 0; lives = 3;
-        setTimeout(startMode, 1800);
+        right = 0; wrong = 0; streak = 0;
+        setTimeout(() => { startMode(); next(); }, 1800);
       }
     }
   }
   updateStats();
   next();
 }
+document.getElementById('answer').addEventListener('keydown', e => { if (e.key === 'Enter') checkSingle(); });
 
-document.getElementById('answer').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
-document.getElementById('mode').addEventListener('change', () => {
-  right = 0; wrong = 0; streak = 0; updateStats(); startMode(); next();
-});
+// ===== Список примеров с мгновенной проверкой =====
+let listItems = [], listScored = false;
+
+function newList() {
+  const n = +document.getElementById('count').value;
+  listItems = []; listScored = false;
+  for (let i = 0; i < n; i++) listItems.push(genOne());
+  renderList();
+}
+
+function renderList() {
+  const box = document.getElementById('exList');
+  box.innerHTML = '';
+  listItems.forEach((it, i) => {
+    const row = document.createElement('div');
+    row.className = 'ex-row';
+    row.innerHTML = '<span class="num">' + (i+1) + '.</span>' +
+      '<span class="expr">' + it.q + ' = </span>' +
+      '<input type="number" autocomplete="off">' +
+      '<span class="verdict"></span>';
+    // мгновенная проверка прямо при вводе
+    row.querySelector('input').addEventListener('input', function() {
+      liveCheck(row, i, this.value);
+    });
+    box.appendChild(row);
+  });
+  document.getElementById('listFeedback').textContent = '';
+}
+
+function liveCheck(row, i, val) {
+  const vd = row.querySelector('.verdict');
+  if (val === '') { // поле очистили — убираем подсветку
+    row.classList.remove('right','wrong','pop');
+    vd.className = 'verdict'; vd.textContent = '';
+    return;
+  }
+  row.classList.remove('pop'); void row.offsetWidth; // перезапуск анимации
+  if (Math.abs(parseFloat(val) - listItems[i].a) < 1e-9) {
+    row.classList.remove('wrong'); row.classList.add('right','pop');
+    vd.className = 'verdict ok'; vd.textContent = '✓ Верно!';
+  } else {
+    row.classList.remove('right'); row.classList.add('wrong','pop');
+    vd.className = 'verdict bad'; vd.textContent = '✗ Неверно';
+  }
+}
+
+function checkList() {
+  const rows = document.querySelectorAll('#exList .ex-row');
+  let good = 0, filled = 0;
+  rows.forEach((row, i) => {
+    const inp = row.querySelector('input');
+    if (inp.value === '') return;
+    filled++;
+    if (Math.abs(parseFloat(inp.value) - listItems[i].a) < 1e-9) good++;
+  });
+  if (filled === 0) return;
+  // очки считаем один раз за список
+  if (!listScored) {
+    right += good; wrong += (filled - good);
+    if (good > streak) { streak = good; if (streak > best) { best = streak; localStorage.setItem('mtRecStreak', best); } }
+    updateStats();
+    listScored = true;
+    if (+document.getElementById('count').value === 10) {
+      const prev = parseInt(localStorage.getItem('mtRecList') || '0');
+      if (good > prev) localStorage.setItem('mtRecList', String(good));
+    }
+  }
+  const n = +document.getElementById('count').value;
+  const fb = document.getElementById('listFeedback');
+  const pct = Math.round(good / n * 100);
+  let msg;
+  if (pct === 100) msg = 'Идеально! Все ' + n + ' верно! 🏆';
+  else if (pct >= 80) msg = 'Отлично! ' + good + ' из ' + n + ' (' + pct + '%) ⭐';
+  else if (pct >= 50) msg = 'Неплохо: ' + good + ' из ' + n + ' (' + pct + '%). Ещё разок?';
+  else msg = good + ' из ' + n + ' (' + pct + '%). Загляни в конспект и попробуй снова!';
+  fb.className = pct >= 50 ? 'ok' : 'bad';
+  fb.textContent = msg;
+}
+
+function showAnswers() {
+  document.querySelectorAll('#exList .ex-row').forEach((row, i) => {
+    const vd = row.querySelector('.verdict');
+    vd.className = 'verdict';
+    vd.textContent = '= ' + listItems[i].a;
+    row.querySelector('input').value = listItems[i].a;
+    row.classList.remove('wrong'); row.classList.add('right');
+  });
+}
 
 // ===== Рекорды =====
 function showRecords() {
   document.getElementById('rStreak').textContent = localStorage.getItem('mtRecStreak') || 0;
+  document.getElementById('rList').textContent = (localStorage.getItem('mtRecList') || '—') + ' из 10';
   document.getElementById('rTime').textContent = localStorage.getItem('mtRecTime') || 0;
   document.getElementById('rSurv').textContent = localStorage.getItem('mtRecSurv') || 0;
 }
 function resetRecords() {
-  localStorage.removeItem('mtRecStreak'); localStorage.removeItem('mtRecTime'); localStorage.removeItem('mtRecSurv');
+  ['mtRecStreak','mtRecList','mtRecTime','mtRecSurv'].forEach(k => localStorage.removeItem(k));
   showRecords();
 }
 
@@ -578,14 +687,12 @@ function saveContacts() {
   cIds.forEach(id => data[id] = document.getElementById(id).value.trim());
   localStorage.setItem('tutorContacts', JSON.stringify(data));
   const msg = document.getElementById('saveMsg');
-  const empty = cIds.every(id => !data[id]);
-  msg.textContent = empty ? 'Очищено' : 'Сохранено ✓';
+  msg.textContent = cIds.every(id => !data[id]) ? 'Очищено' : 'Сохранено ✓';
   setTimeout(() => msg.textContent = '', 2500);
 }
 
 // ===== Старт =====
-const savedClass = +(localStorage.getItem('mtClass') || 5);
-document.getElementById('classSel').value = savedClass;
+classSel.value = localStorage.getItem('mtClass') || 5;
 onClassChange();
 best = +(localStorage.getItem('mtRecStreak') || 0);
 updateStats();
