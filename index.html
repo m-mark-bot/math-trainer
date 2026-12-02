@@ -3,27 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МатТренажёр — конспект, ОГЭ, ЕГЭ, МЦКО</title>
+<title>МатТренажёр — все классы, конспект, ОГЭ, ЕГЭ, МЦКО</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
-  body {
-    min-height:100vh; color:#eaeef5;
-    background:linear-gradient(160deg,#0f1226 0%,#1a1f4b 45%,#0f1226 100%);
-  }
-  /* атмосфера: плавающие символы */
-  .float-sym { position:fixed; color:rgba(255,255,255,.06); font-size:70px; pointer-events:none; animation:float 14s ease-in-out infinite; }
+  body { min-height:100vh; color:#eaeef5; background:linear-gradient(160deg,#0f1226 0%,#1a1f4b 45%,#0f1226 100%); }
+  .float-sym { position:fixed; color:rgba(255,255,255,.06); font-size:70px; pointer-events:none; animation:float 14s ease-in-out infinite; z-index:0; }
   @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg);} 50%{transform:translateY(-26px) rotate(8deg);} }
 
   header { padding:28px 16px 10px; text-align:center; }
   header h1 { font-size:34px; background:linear-gradient(90deg,#ffd76a,#ff7eb6,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
   header p { color:#9aa7c7; margin-top:6px; }
 
-  nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:16px; position:sticky; top:0; background:rgba(15,18,38,.92); z-index:5; }
-  nav button { background:#22284f; color:#cdd6f4; border:1px solid #3a4377; padding:9px 16px; border-radius:20px; cursor:pointer; font-size:15px; transition:.2s; }
-  nav button:hover { background:#2e3666; }
-  nav button.active { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; }
+  nav { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:14px; position:sticky; top:0; background:rgba(15,18,38,.94); z-index:5; border-bottom:1px solid rgba(255,255,255,.08); }
+  nav button { background:#22284f; color:#cdd6f4; border:1px solid #3a4377; padding:9px 14px; border-radius:20px; cursor:pointer; font-size:14px; transition:.2s; }
+  nav button:hover { background:#2e3666; transform:translateY(-2px); }
+  nav button.active { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; box-shadow:0 4px 16px rgba(124,92,255,.5); }
 
-  main { max-width:860px; margin:0 auto; padding:10px 16px 60px; }
+  main { max-width:880px; margin:0 auto; padding:10px 16px 60px; }
   section.page { display:none; animation:appear .35s ease; }
   section.page.show { display:block; }
   @keyframes appear { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
@@ -36,325 +32,19 @@
   .formula { background:rgba(255,255,255,.07); border-left:4px solid #7c5cff; padding:8px 12px; border-radius:8px; margin:8px 0; font-size:17px; }
   .tip { border-left:4px solid #4ecb71; background:rgba(78,203,113,.08); padding:8px 12px; border-radius:8px; margin:8px 0; }
   .warn { border-left:4px solid #ff7eb6; background:rgba(255,126,182,.08); padding:8px 12px; border-radius:8px; margin:8px 0; }
-  .acc-head { cursor:pointer; padding:10px; background:rgba(255,255,255,.06); border-radius:10px; margin:8px 0; user-select:none; }
-  .acc-head:hover { background:rgba(255,255,255,.11); }
+  .acc-head { cursor:pointer; padding:10px 12px; background:rgba(255,255,255,.06); border-radius:10px; margin:8px 0; user-select:none; }
+  .acc-head:hover { background:rgba(255,255,255,.12); }
   .acc-body { display:none; padding:4px 10px 10px; }
   .acc-open .acc-body { display:block; }
 
-  /* тренажёр */
-  .qbox { font-size:34px; text-align:center; margin:18px 0; letter-spacing:2px; }
+  .qbox { font-size:34px; text-align:center; margin:14px 0; letter-spacing:2px; min-height:46px; }
   .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; }
   .controls select, .controls button { padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5; font-size:15px; cursor:pointer; }
-  #answer { font-size:24px; padding:10px; width:160px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff; display:block; margin:0 auto; }
+  .controls select:focus { outline:none; border-color:#7c5cff; }
+  #answer { font-size:24px; padding:10px; width:170px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff; display:block; margin:0 auto; }
+  #answer:focus { outline:none; border-color:#7c5cff; }
   .btn-main { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border:none; padding:10px 22px; border-radius:12px; font-size:16px; cursor:pointer; margin:12px auto; display:block; }
   .btn-main:active { transform:scale(.97); }
-  .stats { display:flex; gap:14px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
-  .stat { background:rgba(255,255,255,.07); border-radius:12px; padding:8px 18px; text-align:center; min-width:90px; }
-  .stat b { font-size:20px; color:#ffd76a; display:block; }
-  #feedback { text-align:center; min-height:26px; font-size:17px; margin-top:8px; }
-  .ok { color:#4ecb71; } .bad { color:#ff7eb6; }
-  table.ex { width:100%; border-collapse:collapse; margin:8px 0; }
-  table.ex td, table.ex th { border:1px solid rgba(255,255,255,.15); padding:7px 10px; text-align:left; }
-  table.ex th { background:rgba(255,255,255,.07); color:#7ec8ff; }
-  .contact-box { background:rgba(124,92,255,.12); border:1px dashed #7c5cff; border-radius:12px; padding:14px; }
-</style>
-</head>
-<body>
-<div class="float-sym" style="top:12%; left:6%;">∑</div>
-<div class="float-sym" style="top:30%; right:8%; animation-delay:2s;">π</div>
-<div class="float-sym" style="bottom:18%; left:12%; animation-delay:4s;">√</div>
-<div class="float-sym" style="bottom:30%; right:14%; animation-delay:6s;">∞</div>
-
-<header>
-  <h1>🧠 МатТренажёр</h1>
-  <p>Тренажёр • Конспект • ОГЭ • ЕГЭ • МЦКО • Репетиторство</p>
-</header>
-
-<nav>
-  <button class="active" onclick="showPage('train', this)">🏋️ Тренажёр</button>
-  <button onclick="showPage('notes', this)">📚 Конспект</button>
-  <button onclick="showPage('oge', this)">🎯 ОГЭ</button>
-  <button onclick="showPage('ege', this)">🎓 ЕГЭ</button>
-  <button onclick="showPage('mcko', this)">🏫 МЦКО</button>
-  <button onclick="showPage('tutor', this)">👨‍🏫 Репетиторство</button>
-</nav>
-
-<main>
-  <!-- ТРЕНАЖЁР -->
-  <section id="train" class="page show">
-    <div class="card">
-      <h2>🏋️ Тренажёр</h2>
-      <div class="controls">
-        <select id="opType">
-          <option value="mix">Смешанный режим</option>
-          <option value="+">Сложение</option>
-          <option value="-">Вычитание</option>
-          <option value="*">Умножение</option>
-          <option value="/">Деление</option>
-          <option value="pct">Проценты</option>
-        </select>
-        <select id="diff">
-          <option value="1">Легко</option>
-          <option value="2" selected>Средне</option>
-          <option value="3">Сложно</option>
-        </select>
-      </div>
-      <div class="qbox" id="question">—</div>
-      <input id="answer" type="number" placeholder="Ответ" autocomplete="off">
-      <button class="btn-main" onclick="check()">Проверить</button>
-      <div id="feedback"></div>
-      <div class="stats">
-        <div class="stat"><b id="sRight">0</b>верно</div>
-        <div class="stat"><b id="sWrong">0</b>ошибок</div>
-        <div class="stat"><b id="sStreak">0</b>серия 🔥</div>
-        <div class="stat"><b id="sBest">0</b>рекорд</div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>⚡ Быстрая таблица</h2>
-      <table class="ex">
-        <tr><th>Пример</th><th>Ответ</th></tr>
-        <tr><td>7 × 8</td><td>56</td></tr>
-        <tr><td>12 × 11</td><td>132</td></tr>
-        <tr><td>25% от 80</td><td>20</td></tr>
-        <tr><td>7²</td><td>49</td></tr>
-        <tr><td>√144</td><td>12</td></tr>
-        <tr><td>13 × 5</td><td>65</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <!-- КОНСПЕКТ -->
-  <section id="notes" class="page">
-    <div class="card">
-      <h2>📚 Большой конспект по математике</h2>
-      <p>Нажимай на заголовок — раздел откроется. Это твой справочник перед контрольной, МЦКО и экзаменами.</p>
-
-      <div class="acc-head" onclick="acc(this)">➗ Дроби и действия с ними</div>
-      <div class="acc-body">
-        <div class="formula">a/b + c/d = (ad + cb) / bd</div>
-        <div class="formula">a/b · c/d = ac / bd &nbsp;&nbsp;|&nbsp;&nbsp; a/b ÷ c/d = a·d / b·c</div>
-        <div class="tip">Чтобы сравнить дроби — приведи к общему знаменателю. 3/4 > 2/3, потому что 9/12 > 8/12.</div>
-        <ul><li>Сокращать можно только множители (общие сверху и снизу), не слагаемые!</li>
-        <li>Смешанное число: 2¾ = (2·4+3)/4 = 11/4.</li></ul>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">🔢 Формулы сокращённого умножения</div>
-      <div class="acc-body">
-        <div class="formula">(a ± b)² = a² ± 2ab + b²</div>
-        <div class="formula">a² − b² = (a − b)(a + b)</div>
-        <div class="formula">(a ± b)³ = a³ ± 3a²b + 3ab² ± b³</div>
-        <div class="warn">Частая ошибка: (a+b)² ≠ a² + b². В середине всегда есть 2ab!</div>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">📈 Квадратные уравнения</div>
-      <div class="acc-body">
-        <p>ax² + bx + c = 0, где a ≠ 0.</p>
-        <div class="formula">D = b² − 4ac &nbsp;&nbsp; x₁,₂ = (−b ± √D) / 2a</div>
-        <ul><li>D > 0 — два корня; D = 0 — один; D < 0 — корней нет.</li>
-        <li>Теорема Виета: x₁ + x₂ = −b/a, x₁·x₂ = c/a.</li></ul>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">📐 Геометрия: площади и углы</div>
-      <div class="acc-body">
-        <div class="formula">S треугольника = ½ · a · h</div>
-        <div class="formula">S прямоугольника = a · b &nbsp;&nbsp; S параллелограмма = a · h</div>
-        <div class="formula">S круга = πr² &nbsp;&nbsp; Длина окружности C = 2πr</div>
-        <div class="formula">Теорема Пифагора: c² = a² + b²</div>
-        <ul><li>Сумма углов треугольника — 180°.</li>
-        <li>Сумма углов четырёхугольника — 360°.</li></ul>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">💰 Проценты (любимая тема МЦКО!)</div>
-      <div class="acc-body">
-        <div class="formula">p% от A = A · p/100</div>
-        <p>Увеличить на p%: A·(1 + p/100). Уменьшить: A·(1 − p/100).</p>
-        <p>Цена 2000 ₽ выросла на 15%: 2000·1,15 = 2300 ₽. Снизилась на 10%: 2000·0,9 = 1800 ₽.</p>
-        <div class="tip">Скидка 20%, потом ещё 20% — это НЕ минус 40%, а ×0,8·0,8 = 0,64, т.е. минус 36%.</div>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">📊 Степени и корни</div>
-      <div class="acc-body">
-        <div class="formula">aᵐ · aⁿ = aᵐ⁺ⁿ &nbsp;&nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ</div>
-        <div class="formula">(aᵐ)ⁿ = aᵐⁿ &nbsp;&nbsp; a⁻ⁿ = 1/aⁿ &nbsp;&nbsp; a⁰ = 1 (a ≠ 0)</div>
-        <div class="formula">ⁿ√(ab) = ⁿ√a · ⁿ√b &nbsp;&nbsp; √a² = |a|</div>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">📉 Функции и графики</div>
-      <div class="acc-body">
-        <ul><li>y = kx + b — прямая. k > 0 — возрастает, k < 0 — убывает.</li>
-        <li>y = x² — парабола, ветви вверх; y = −x² — ветви вниз.</li>
-        <li>y = k/x — гипербола (k>0 — в I и III четвертях).</li>
-        <li>y = √x — начинается в нуле, идёт вправо.</li></ul>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">🎲 Вероятность и статистика</div>
-      <div class="acc-body">
-        <div class="formula">P(события) = благоприятные / все</div>
-        <p>Кубик: P(чётного) = 3/6 = 0,5. P(больше 4) = 2/6 ≈ 0,33.</p>
-        <div class="formula">Среднее арифметическое = сумма всех / количество</div>
-        <p>Мода — самое частое значение. Медиана — середина отсортированного ряда.</p>
-      </div>
-
-      <div class="acc-head" onclick="acc(this)">⏱ Прогрессии</div>
-      <div class="acc-body">
-        <p><b>Арифметическая:</b> aₙ = a₁ + (n−1)·d, &nbsp; Sₙ = (a₁ + aₙ)·n/2</p>
-        <p><b>Геометрическая:</b> bₙ = b₁·qⁿ⁻¹, &nbsp; Sₙ = b₁(qⁿ−1)/(q−1), q ≠ 1</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ОГЭ -->
-  <section id="oge" class="page">
-    <div class="card">
-      <h2>🎯 ОГЭ по математике (9 класс)</h2>
-      <div class="warn">Структура и задания периодически меняются — актуальную информацию каждый год проверяй на сайте ФИПИ (fipi.ru) и у своего учителя.</div>
-      <h3>Как устроен экзамен</h3>
-      <ul>
-        <li><b>Часть 1</b> — задания базового уровня с кратким ответом (число). Это большая часть работы.</li>
-        <li><b>Часть 2</b> — задания повышенного уровня, ответ нужно записать с решением.</li>
-        <li>Работа проверяет: числа и вычисления, дроби и проценты, уравнения и неравенства, графики, геометрию, вероятность и статистику, практические задачи (план участка, шины, квартиры).</li>
-      </ul>
-      <h3>Как готовиться</h3>
-      <ol>
-        <li>Реши 2–3 демоверсии с сайта ФИПИ — поймёшь формат.</li>
-        <li>Прорешай задачи с практическим содержанием (шины, тарифы, участки) — их боятся все, а они самые «дорогие» по потерянным баллам.</li>
-        <li>Веди тетрадь ошибок: каждую ошибку записывай с объяснением «почему так нельзя».</li>
-        <li>Часть 2: пиши полное решение — за «голый ответ» баллы снимают.</li>
-      </ol>
-      <div class="tip">Чтобы сдать ОГЭ, достаточно уверенно решать всю часть 1 плюс одно задание части 2. Не распыляйся — добей базу до автоматизма.</div>
-    </div>
-  </section>
-
-  <!-- ЕГЭ -->
-  <section id="ege" class="page">
-    <div class="card">
-      <h2>🎓 ЕГЭ по математике (11 класс)</h2>
-      <div class="warn">Уровни и количество заданий обновляются почти каждый год — сверь структуру на fipi.ru перед подготовкой.</div>
-      <h3>База или профиль?</h3>
-      <ul>
-        <li><b>База</b> — для тех, кому математика не нужна для поступления. Проверяет everyday-математику: проценты, логика, чтение графиков.</li>
-        <li><b>Профиль</b> — нужен для поступления на технические, экономические, IT-направления. Сложнее: вторая часть с развёрнутым решением, задачи на параметры и экономику.</li>
-      </ul>
-      <h3>Стратегия подготовки</h3>
-      <ol>
-        <li>Сначала добей первую часть — она даёт больше всего «лёгких» баллов.</li>
-        <li>Потом выбирай 2–3 задания второй части и разучивай их до автоматизма, а не «чуть-чуть все».</li>
-        <li>Задача с параметром и «экономика» (кредиты, вклады) решаются по шаблонам — выучи 3–4 шаблона.</li>
-        <li>Проверяй решение обратной подстановкой: подставил корень — убедился, что сходится.</li>
-      </ol>
-      <div class="tip">На ЕГЭ запрещены калькуляторы и справочники. Все вычисления — вручную. Тренируйся считать в столбик и знать таблицу квадратов до 20².</div>
-    </div>
-  </section>
-
-  <!-- МЦКО -->
-  <section id="mcko" class="page">
-    <div class="card">
-      <h2>🏫 МЦКО: диагностики без стресса</h2>
-      <p>МЦКО — Московский центр качества образования. Он проводит <b>диагностические (проверочные) работы</b> в московских школах: по математике, русскому и другим предметам. Многие — в компьютерном формате.</p>
-      <h3>Чем это отличается от экзамена</h3>
-      <ul>
-        <li>Результат диагностики — не «двойка», а <b>информация для школы</b>: что подтянуть в обучении.</li>
-        <li>Формат похож на ОГЭ/ЕГЭ — поэтому это бесплатная репетиция экзамена.</li>
-        <li>Встречаются задания из ВПР и подобных проверок — те же темы: дроби, проценты, текстовые задачи, геометрия.</li>
-      </ul>
-      <h3>Как подготовиться к диагностике</h3>
-      <ol>
-        <li>Повтори конспект (вкладка «Конспект») — диагностические работы почти всегда проверяют базу.</li>
-        <li>Отработай задания с кратким ответом: там важна только финальная цифра, поэтому перечитывай условие дважды.</li>
-        <li>Тренируйся на таймере: на диагностике время идёт быстро.</li>
-        <li>Расписание и детали работ школа сообщает заранее — уточни у классного руководителя.</li>
-      </ol>
-      <div class="tip">Лучший способ сдать диагностику спокойно — решать по 10–15 задач из тренажёра каждый день. Режим «Сложно» здесь как раз кстати.</div>
-    </div>
-  </section>
-
-  <!-- РЕПЕТИТОРСТВО -->
-  <section id="tutor" class="page">
-    <div class="card">
-      <h2>👨‍🏫 Репетиторство по математике</h2>
-      <p>В этом разделе — что важно знать о занятиях с репетитором и как организовать подготовку.</p>
-      <h3>Когда репетитор действительно нужен</h3>
-      <ul>
-        <li>Осталось мало времени (2–3 месяца) до ОГЭ/ЕГЭ, а база «проседает».</li>
-        <li>В школе темы идут быстро, и ты не успеваешь понять одну — она тянется во все следующие.</li>
-        <li>Нужна вторая часть профильного ЕГЭ (параметры, экономика, стереометрия) — там без наставника сложно.</li>
-      </ul>
-      <h3>Как выбрать репетитора</h3>
-      <ol>
-        <li>Попроси <b>пробное занятие</b> — нормальная практика, на нём репетитор оценивает уровень, а ты — стиль объяснения.</li>
-        <li>Хороший репетитор не решает за тебя, а задаёт вопросы и добивается, чтобы ты решал сам.</li>
-        <li>Обсуди план: какие темы, сколько занятий в неделю, что даётся на дом.</li>
-        <li>Проверяй, что между занятиями ты решаешь сам — без домашней работы занятия почти не работают.</li>
-      </ol>
-      <h3>Занятие со мной (если ты репетитор — заполни ниже)</h3>
-      <div class="contact-box">
-        <p>📞 Телефон: <b>укажите свой номер</b></p>
-        <p>✉️ E-mail: <b>укажите вашу почту</b></p>
-        <p>📍 Формат: онлайн (Zoom/Яндекс.Телемост) или очно — укажите</p>
-        <p>💰 Стоимость занятия: <b>укажите</b></p>
-        <p style="margin-top:8px; color:#9aa7c7;">Открой код файла (карандашик в GitHub) и впиши свои данные вместо выделенного текста.</p>
-      </div>
-      <div class="tip">Открыв этот файл в GitHub на редактирование, найди в коде раздел «Репетиторство» и впиши в него реальные контакты, цену и расписание.</div>
-    </div>
-  </section>
-</main>
-
-<script>
-// Навигация
-function showPage(id, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
-  document.getElementById(id).classList.add('show');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-// Аккордеон
-function acc(head) { head.parentElement.classList.toggle('acc-open'); }
-
-// Тренажёр
-let cur = null, right = 0, wrong = 0, streak = 0, best = 0;
-const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
-
-function gen() {
-  const op = document.getElementById('opType').value;
-  const d = +document.getElementById('diff').value;
-  const ops = ['+','-','*','/'];
-  const o = op === 'mix' ? ops[rnd(0,3)] : op;
-  if (o === 'pct') {
-    const base = [100, 200, 300, 400, 500, 600, 800][rnd(0,6)];
-    const p = [10, 20, 25, 50, 75][rnd(0,4)];
-    return { q: p + '% от ' + base, a: base * p / 100 };
-  }
-  const lim = d === 1 ? 10 : d === 2 ? 30 : 100;
-  let a = rnd(2, lim), b = rnd(2, lim);
-  if (o === '/' ) { const t = a; a = a*b; b = b; return { q: a + ' ÷ ' + b, a: t }; }
-  if (o === '-' && b > a) [a, b] = [b, a];
-  if (o === '*' && d < 3) { a = Math.min(a, 12); b = Math.min(b, 12); }
-  const res = o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : a / b;
-  return { q: a + ' ' + (o==='+'?'+':o==='-'?'−':o==='*'?'×':'÷') + ' ' + b, a: res };
-}
-
-function next() { cur = gen(); document.getElementById('question').textContent = cur.q; document.getElementById('answer').value = ''; document.getElementById('answer').focus(); }
-
-function check() {
-  const inp = document.getElementById('answer').value;
-  const fb = document.getElementById('feedback');
-  if (inp === '') return;
-  if (Math.abs(parseFloat(inp) - cur.a) < 1e-9) {
-    right++; streak++; if (streak > best) best = streak;
-    fb.className = 'ok'; fb.textContent = ['Верно! 🎉','Точно! 💪','Отлично! ⭐','Красиво! 🔥'][rnd(0,3)];
-  } else {
-    wrong++; streak = 0;
-    fb.className = 'bad'; fb.textContent = 'Неа. Правильно: ' + cur.a;
-  }
-  document.getElementById('sRight').textContent = right;
-  document.getElementById('sWrong').textContent = wrong;
-  document.getElementById('sStreak').textContent = streak;
-  document.getElementById('sBest').textContent = best;
-  next();
-}
-document.getElementById('answer').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
-next();
-</script>
-</body>
-</html>
+  .stats { display:flex; gap:12px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+  .stat { background:rgba(255,255,255,.07); border-radius:12px; padding:8px 16px; text-align:center; min-width:86px; }
+  .stat
