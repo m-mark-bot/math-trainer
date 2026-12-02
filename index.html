@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МатТренажёр — 1–11 класс, кабинет учителя, ОГЭ, ЕГЭ, МЦКО</title>
+<title>МатТренажёр — все предметы, кабинет учителя, ОГЭ, ЕГЭ, МЦКО</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
   body { min-height:100vh; color:#eaeef5; background:linear-gradient(160deg,#0f1226 0%,#1a1f4b 45%,#0f1226 100%); overflow-x:hidden; }
@@ -17,6 +17,7 @@
   header h1 { font-size:36px; background:linear-gradient(90deg,#ffd76a,#ff7eb6,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4s ease-in-out infinite; background-size:200% auto; }
   @keyframes shine { 0%,100%{background-position:0% center;} 50%{background-position:100% center;} }
   header p { color:#9aa7c7; margin-top:6px; }
+  #subjLine { color:#4ecb71; font-weight:bold; margin-top:4px; min-height:20px; }
 
   nav { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:12px; position:sticky; top:0; background:rgba(15,18,38,.94); backdrop-filter:blur(8px); z-index:5; border-bottom:1px solid rgba(255,255,255,.08); }
   nav button { background:#1c224a; color:#cdd6f4; border:1px solid #3a4377; padding:9px 15px; border-radius:22px; cursor:pointer; font-size:14px; transition:.25s; }
@@ -25,7 +26,7 @@
   nav button.cab { background:#3d2a10; border-color:#8a6a2f; color:#ffd76a; }
   nav button.cab.active { background:linear-gradient(90deg,#d4a017,#ff8c00); color:#fff; border-color:transparent; }
 
-  main { max-width:920px; margin:0 auto; padding:10px 16px 60px; position:relative; z-index:1; }
+  main { max-width:980px; margin:0 auto; padding:10px 16px 60px; position:relative; z-index:1; }
   section.page { display:none; animation:appear .4s ease; }
   section.page.show { display:block; }
   @keyframes appear { from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;} }
@@ -45,7 +46,7 @@
 
   .qbox { font-size:34px; text-align:center; margin:14px 0; letter-spacing:2px; min-height:46px; font-weight:bold; }
   .controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; }
-  .controls select { padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5; font-size:15px; cursor:pointer; }
+  .controls select, .controls input[type=date] { padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5; font-size:15px; cursor:pointer; }
   .controls select:focus { outline:none; border-color:#7c5cff; }
   .btn-main { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border:none; padding:10px 22px; border-radius:12px; font-size:16px; cursor:pointer; display:inline-block; margin:4px; transition:.2s; }
   .btn-main:hover { box-shadow:0 4px 18px rgba(124,92,255,.55); transform:translateY(-2px); }
@@ -70,7 +71,7 @@
   .ex-row { display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); border:1px solid transparent; transition:background .3s, border .3s; }
   .ex-row .num { color:#9aa7c7; min-width:28px; text-align:right; }
   .ex-row .expr { flex:1; font-size:19px; letter-spacing:1px; }
-  .ex-row input { width:110px; padding:7px 10px; border-radius:8px; border:2px solid #3a4377; background:#151a3a; color:#fff; font-size:16px; text-align:center; }
+  .ex-row input { width:140px; padding:7px 10px; border-radius:8px; border:2px solid #3a4377; background:#151a3a; color:#fff; font-size:16px; text-align:center; }
   .ex-row input:focus { outline:none; border-color:#7c5cff; }
   .ex-row.right { background:rgba(78,203,113,.22); border:1px solid #4ecb71; }
   .ex-row.wrong { background:rgba(255,60,90,.22); border:1px solid #ff5c7a; }
@@ -84,10 +85,25 @@
   table.ex td, table.ex th { border:1px solid rgba(255,255,255,.15); padding:7px 10px; text-align:left; font-size:14px; }
   table.ex th { background:rgba(255,255,255,.07); color:#7ec8ff; }
 
+  .grid-table { min-width:100%; }
+  .grid-table th, .grid-table td { padding:4px 2px; text-align:center; font-size:13px; }
+  .grid-table th:first-child, .grid-table td:first-child { min-width:130px; text-align:left; padding-left:8px; }
+  .grid-table .gt-name { font-weight:bold; white-space:nowrap; }
+  .cell { cursor:pointer; min-width:26px; height:30px; transition:.2s; }
+  .cell:hover { background:rgba(124,92,255,.3); }
+  .cell-empty { color:rgba(255,255,255,.22); }
+  .cell.g5 { background:rgba(78,203,113,.35); color:#4ecb71; font-weight:bold; }
+  .cell.g4 { background:rgba(126,200,255,.3); color:#7ec8ff; font-weight:bold; }
+  .cell.g3 { background:rgba(255,215,106,.3); color:#ffd76a; font-weight:bold; }
+  .cell.g2 { background:rgba(255,92,122,.35); color:#ff5c7a; font-weight:bold; }
+  .cell.cell-n { background:rgba(154,167,199,.35); color:#eaeef5; font-weight:bold; }
+  @keyframes cellpop { 0%{transform:scale(.6);} 60%{transform:scale(1.2);} 100%{transform:scale(1);} }
+  .cell.pop { animation:cellpop .35s ease; }
+
   .contact-box { background:rgba(124,92,255,.12); border:1px dashed #7c5cff; border-radius:12px; padding:14px; }
   .contact-row { display:flex; align-items:center; gap:10px; margin:8px 0; flex-wrap:wrap; }
   .contact-row label { min-width:150px; color:#cdd6f4; }
-  .contact-row input { flex:1; min-width:180px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:15px; }
+  .contact-row input, .contact-row select { flex:1; min-width:160px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:15px; }
   #saveMsg { color:#4ecb71; font-size:14px; margin-left:8px; }
   .class-note { text-align:center; color:#9aa7c7; font-size:14px; margin-top:4px; min-height:18px; }
   .task-box { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:14px; margin:10px 0; }
@@ -95,21 +111,32 @@
   .task-box .task-ans { display:none; margin-top:6px; color:#4ecb71; font-weight:bold; }
   .task-box .task-ans.show { display:block; }
 
-  /* ===== КАБИНЕТ ===== */
+  .subj-grid { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; }
+  .subj-chip { background:#1c224a; border:1px solid #3a4377; padding:12px 18px; border-radius:14px; cursor:pointer; font-size:16px; color:#eaeef5; transition:.2s; }
+  .subj-chip:hover { background:#2a3166; transform:translateY(-3px); box-shadow:0 6px 18px rgba(124,92,255,.4); }
+  .subj-chip.sel { background:linear-gradient(90deg,#7c5cff,#4f8bff); color:#fff; border-color:transparent; box-shadow:0 4px 18px rgba(124,92,255,.5); }
+
   .cab-login { max-width:420px; margin:30px auto; text-align:center; padding:30px; background:rgba(255,215,106,.06); border:1px solid rgba(255,215,106,.3); border-radius:18px; }
   .cab-login input { width:100%; padding:12px; margin:10px 0; border-radius:10px; border:2px solid #8a6a2f; background:#151a3a; color:#fff; font-size:17px; text-align:center; }
   .cab-login input:focus { outline:none; border-color:#ffd76a; }
+  .cab-locked { color:#ff5c7a; font-weight:bold; }
   .grade-badge { display:inline-block; min-width:32px; padding:3px 8px; border-radius:8px; font-weight:bold; font-size:16px; margin:2px; }
   .g5 { background:rgba(78,203,113,.3); color:#4ecb71; }
   .g4 { background:rgba(126,200,255,.25); color:#7ec8ff; }
   .g3 { background:rgba(255,215,106,.25); color:#ffd76a; }
   .g2 { background:rgba(255,92,122,.3); color:#ff5c7a; }
-  .send-panel { display:none; margin-top:10px; background:rgba(78,203,113,.08); border:1px solid #4ecb71; border-radius:12px; padding:12px; }
+  .send-panel, .cell-form { display:none; margin-top:10px; border-radius:12px; padding:12px; }
+  .send-panel { background:rgba(78,203,113,.08); border:1px solid #4ecb71; }
   .send-panel.show { display:block; }
-  .send-panel textarea { width:100%; min-height:70px; padding:10px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:14px; resize:vertical; }
+  .cell-form { background:rgba(124,92,255,.12); border:1px solid #7c5cff; }
+  .cell-form.show { display:block; }
+  .cell-form textarea, .send-panel textarea { width:100%; min-height:60px; padding:10px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:14px; resize:vertical; }
+  .cell-form input, .cell-form select { padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff; font-size:15px; }
   .stat-line { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); flex-wrap:wrap; }
   .stat-line .name { flex:1; font-size:16px; font-weight:bold; }
   .stat-line .phone { color:#9aa7c7; font-size:13px; }
+  .hw-line { display:flex; gap:10px; align-items:center; padding:8px 12px; border-radius:10px; margin:5px 0; background:rgba(255,255,255,.05); flex-wrap:wrap; }
+  .hw-line .hw-date { color:#ffd76a; font-weight:bold; }
 </style>
 </head>
 <body>
@@ -123,12 +150,14 @@
 
 <header>
   <h1>🧠 МатТренажёр</h1>
-  <p>1–11 класс • Кабинет учителя • Генератор задач • ОГЭ • ЕГЭ • МЦКО</p>
+  <p>Все предметы школы • Кабинет учителя • ОГЭ • ЕГЭ • МЦКО</p>
+  <p id="subjLine"></p>
 </header>
 
 <nav>
   <button class="cab" onclick="showPage('cabinet', this)">🧑‍💼 Мой кабинет</button>
-  <button class="active" onclick="showPage('train', this)">🏋️ Тренажёр</button>
+  <button class="active" id="navTrain" onclick="showPage('train', this)">🏋️ Тренажёр</button>
+  <button onclick="showPage('subjects', this)">🎒 Предметы</button>
   <button onclick="showPage('notes', this)">📚 Конспект</button>
   <button onclick="showPage('tasks', this)">📝 Задачи</button>
   <button onclick="showPage('records', this)">🏆 Рекорды</button>
@@ -139,25 +168,29 @@
 </nav>
 
 <main>
+  <!-- ПРЕДМЕТЫ -->
+  <section id="subjects" class="page">
+    <div class="card">
+      <h2>🎒 Все предметы школы</h2>
+      <p>Выберите предмет — и весь сайт переключится на него: тренажёр, конспект и задачи станут предметными. Класс выбирается на вкладке «Тренажёр».</p>
+      <div class="subj-grid" id="subjGrid"></div>
+      <div class="tip" style="margin-top:14px;">Математика — самый полный предмет: у неё все режимы, все 11 классов конспекта и генератор задач. У остальных — свой тренажёр, свои темы и свои задания.</div>
+    </div>
+  </section>
+
   <!-- МОЙ КАБИНЕТ -->
   <section id="cabinet" class="page">
-    <!-- Вход -->
     <div id="cabLogin" class="cab-login">
       <h2>🔐 Мой кабинет</h2>
-      <p style="color:#9aa7c7; font-size:14px;">Кабинет виден только вам. При первом входе придумайте пароль — дальше он будет запрашиваться.</p>
+      <p style="color:#9aa7c7; font-size:14px;">Вход только по личному паролю учителя.</p>
       <input type="password" id="cabPass" placeholder="Пароль" autocomplete="off">
-      <div class="btn-center">
-        <button class="btn-main btn-gold" onclick="cabEnter()">Войти</button>
-        <button class="btn-mini" onclick="cabReset()">Сбросить пароль</button>
-      </div>
-      <div id="cabMsg" style="min-height:22px; font-size:14px; margin-top:6px;"></div>
+      <div class="btn-center"><button class="btn-main btn-gold" onclick="cabEnter()">Войти</button></div>
+      <div id="cabMsg" class="cab-locked" style="min-height:22px; font-size:14px; margin-top:6px;"></div>
     </div>
 
-    <!-- Сам кабинет -->
     <div id="cabMain" style="display:none;">
       <div class="card">
-        <h2>🧑‍💼 Мой кабинет <span style="font-size:14px; color:#9aa7c7;">(журнал учителя)</span></h2>
-        <h3>➕ Добавить ученика</h3>
+        <h2>👥 Ученики класса</h2>
         <div class="contact-row">
           <label>Имя ученика:</label>
           <input id="stName" placeholder="Например: Аня Смирнова">
@@ -168,51 +201,81 @@
         </div>
         <div class="btn-center"><button class="btn-main btn-gold" onclick="addStudent()">Добавить ученика</button></div>
         <div id="stMsg" style="text-align:center; min-height:22px; font-size:14px;"></div>
-      </div>
-
-      <div class="card">
-        <h2>📓 Журнал: поставить оценку</h2>
-        <div class="contact-row">
-          <label>Ученик:</label>
-          <select id="jStudent" style="flex:1; min-width:200px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5;"></select>
-        </div>
-        <div class="contact-row">
-          <label>Оценка:</label>
-          <select id="jGrade" style="padding:8px 14px; border-radius:10px; border:1px solid #3a4377; background:#22284f; color:#eaeef5;">
-            <option value="5">5</option><option value="4">4</option>
-            <option value="3">3</option><option value="2">2</option>
-          </select>
-          <label>Тема:</label>
-          <input id="jTopic" placeholder="например: дроби" style="flex:1; min-width:140px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff;">
-        </div>
-        <div class="btn-center"><button class="btn-main btn-gold" onclick="putGrade()">✒️ Поставить оценку</button></div>
-
-        <!-- Отправка родителю -->
-        <div class="send-panel" id="sendPanel">
-          <p style="color:#4ecb71; font-weight:bold;">Сообщение для родителя готово!</p>
-          <textarea id="sendText" readonly></textarea>
-          <div class="btn-center">
-            <button class="btn-mini" onclick="copyMsg()">📋 Скопировать текст</button>
-            <a id="waLink" href="#" target="_blank"><button class="btn-mini" style="color:#4ecb71;">🟢 WhatsApp</button></a>
-            <a id="tgLink" href="#" target="_blank"><button class="btn-mini" style="color:#7ec8ff;">🔵 Telegram</button></a>
-            <a id="smsLink" href="#"><button class="btn-mini" style="color:#ffd76a;">📱 СМС-приложение</button></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>👥 Ученики</h2>
         <div id="stList"></div>
         <div class="btn-center"><button class="btn-mini del" onclick="clearAllStudents()">🗑 Удалить всех учеников и журнал</button></div>
       </div>
 
       <div class="card">
-        <h2>📖 Журнал оценок</h2>
-        <div id="journalBox"></div>
-        <div class="btn-center"><button class="btn-mini del" onclick="clearJournal()">🗑 Очистить журнал</button></div>
+        <h2>📓 Электронный журнал</h2>
+        <p style="color:#9aa7c7; font-size:14px;">Выберите месяц, затем нажмите на клетку напротив ученика и нужного числа.</p>
+        <div class="controls">
+          <select id="gridMonth" onchange="renderGrid()"></select>
+          <select id="gridYear" onchange="renderGrid()"></select>
+        </div>
+        <div id="gridBox"></div>
+
+        <div class="cell-form" id="cellForm">
+          <p><b style="color:#7ec8ff;">✒️ Оценка: </b><span id="cfStudent" style="font-weight:bold;"></span> — <span id="cfDate" style="color:#9aa7c7;"></span></p>
+          <div class="contact-row">
+            <label>Оценка:</label>
+            <select id="cfGrade">
+              <option value="5">5 — отлично</option>
+              <option value="4">4 — хорошо</option>
+              <option value="3">3 — удовл.</option>
+              <option value="2">2 — неудовл.</option>
+              <option value="н">Н — отсутствовал</option>
+            </select>
+            <label>Тема:</label>
+            <input id="cfTopic" placeholder="например: дроби" style="min-width:140px;">
+          </div>
+          <div class="contact-row">
+            <label>Что сделал ребёнок:</label>
+            <input id="cfDone" placeholder="например: решил контрольную, отвечал у доски">
+          </div>
+          <div class="contact-row">
+            <label>Комментарий:</label>
+            <input id="cfComment" placeholder="например: отличная работа, но ошибки в делении">
+          </div>
+          <div class="btn-center">
+            <button class="btn-main btn-gold" onclick="saveCell()">💾 Сохранить</button>
+            <button class="btn-mini del" onclick="delCell()">🗑 Удалить оценку</button>
+            <button class="btn-mini" onclick="closeCell()">✖ Закрыть</button>
+          </div>
+          <div class="send-panel" id="sendPanel">
+            <p style="color:#4ecb71; font-weight:bold;">Сообщение для родителя готово!</p>
+            <textarea id="sendText" readonly></textarea>
+            <div class="btn-center">
+              <button class="btn-mini" onclick="copyMsg()">📋 Скопировать текст</button>
+              <a id="waLink" href="#" target="_blank"><button class="btn-mini" style="color:#4ecb71;">🟢 WhatsApp</button></a>
+              <a id="tgLink" href="#" target="_blank"><button class="btn-mini" style="color:#7ec8ff;">🔵 Telegram</button></a>
+              <a id="smsLink" href="#"><button class="btn-mini" style="color:#ffd76a;">📱 СМС-приложение</button></a>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="warn">Кабинет хранит данные в браузере этого устройства. Если очистить историю браузера — журнал и пароль пропадут. Для сохранности записывайте важные данные отдельно.</div>
+      <div class="card">
+        <h2>📌 Домашние задания</h2>
+        <div class="contact-row">
+          <label>Дата:</label>
+          <input id="hwDate" type="date" style="flex:0; min-width:160px; padding:8px 12px; border-radius:10px; border:1px solid #3a4377; background:#151a3a; color:#fff;">
+        </div>
+        <div class="contact-row">
+          <label>Задание:</label>
+          <input id="hwText" placeholder="например: с. 45, № 12–18, выучить формулы">
+        </div>
+        <div class="btn-center"><button class="btn-main btn-gold" onclick="addHw()">Задать ДЗ</button></div>
+        <div id="hwList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🏁 Итоговые оценки за триместр</h2>
+        <p style="color:#9aa7c7; font-size:14px;">Средний балл считается по всем оценкам журнала.</p>
+        <div id="finalBox"></div>
+        <div class="btn-center"><button class="btn-mini" onclick="renderFinal()">🔄 Обновить итоги</button></div>
+      </div>
+
+      <div class="warn">Кабинет хранит данные в браузере этого устройства. Если очистить историю браузера — журнал пропадёт. Для сохранности записывайте важные данные отдельно.</div>
       <div class="btn-center"><button class="btn-mini" onclick="cabLogout()">🚪 Выйти из кабинета</button></div>
     </div>
   </section>
@@ -246,7 +309,7 @@
 
       <div id="singleArea" style="display:none;">
         <div class="qbox" id="question">—</div>
-        <input id="answer" type="number" placeholder="Ответ" autocomplete="off" style="display:block; margin:0 auto; font-size:24px; padding:10px; width:170px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff;">
+        <input id="answer" type="text" placeholder="Ответ" autocomplete="off" style="display:block; margin:0 auto; font-size:24px; padding:10px; width:200px; text-align:center; border-radius:10px; border:2px solid #3a4377; background:#151a3a; color:#fff;">
         <div class="btn-center"><button class="btn-main" onclick="checkSingle()">Проверить</button></div>
         <div id="feedback"></div>
       </div>
@@ -268,25 +331,13 @@
         <div class="stat"><b id="sBest">0</b>рекорд</div>
       </div>
     </div>
-    <div class="card">
-      <h2>⚡ Быстрая таблица</h2>
-      <table class="ex">
-        <tr><th>Пример</th><th>Ответ</th></tr>
-        <tr><td>7 × 8</td><td>56</td></tr>
-        <tr><td>12 × 11</td><td>132</td></tr>
-        <tr><td>25% от 80</td><td>20</td></tr>
-        <tr><td>7²</td><td>49</td></tr>
-        <tr><td>√144</td><td>12</td></tr>
-        <tr><td>13 × 5</td><td>65</td></tr>
-      </table>
-    </div>
   </section>
 
-  <!-- КОНСПЕКТ ПО КЛАССАМ -->
+  <!-- КОНСПЕКТ -->
   <section id="notes" class="page">
     <div class="card">
-      <h2>📚 Конспект по классам</h2>
-      <p>Выберите класс — откроются все темы, которые проходят в этом классе.</p>
+      <h2>📚 Конспект: <span id="notesSubjName"></span></h2>
+      <p>Выберите класс — откроются темы этого класса по выбранному предмету.</p>
       <div class="controls">
         <select id="notesClass" onchange="renderNotes()"></select>
       </div>
@@ -294,11 +345,11 @@
     </div>
   </section>
 
-  <!-- ЗАДАЧИ-ГЕНЕРАТОР -->
+  <!-- ЗАДАЧИ -->
   <section id="tasks" class="page">
     <div class="card">
-      <h2>📝 Задачи с бесконечной генерацией</h2>
-      <p>Выберите класс — и жмите «🔄 Новая задача». Каждый раз условия и числа новые.</p>
+      <h2>📝 Задачи: <span id="tasksSubjName"></span></h2>
+      <p>Жмите «🔄 Новая задача» — каждый раз задание новое.</p>
       <div class="controls">
         <select id="taskClass" onchange="showTask()"></select>
       </div>
@@ -310,7 +361,6 @@
         </div>
         <div class="task-ans" id="taskAns"></div>
       </div>
-      <div class="tip">Задача генерируется заново при каждом нажатии — повторов почти не бывает.</div>
     </div>
   </section>
 
@@ -417,6 +467,11 @@
 </main>
 
 <script>
+// ============================================================
+// ПАРОЛЬ КАБИНЕТА — впишите здесь СВОЙ пароль между кавычками!
+// ============================================================
+const CAB_PASSWORD = 'ММ-2026-УЧИТЕЛЬ';
+
 // ===== Навигация =====
 function showPage(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
@@ -424,11 +479,49 @@ function showPage(id, btn) {
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   if (id === 'records') showRecords();
-  if (id === 'cabinet') { renderCab(); }
+  if (id === 'cabinet') renderCab();
 }
 function acc(head) { head.parentElement.classList.toggle('acc-open'); }
 
-// ===== Классы и операции (тренажёр) =====
+// ===== ПРЕДМЕТЫ =====
+const SUBJECTS = {
+  math:'🧮 Математика', rus:'📖 Русский язык', lit:'📚 Литература', eng:'🇬🇧 Английский язык',
+  hist:'🏛️ История', soc:'⚖️ Обществознание', geo:'🌍 География', bio:'🌱 Биология',
+  phys:'🧲 Физика', chem:'⚗️ Химия', inf:'💻 Информатика', life:'🚨 ОБЖ',
+  art:'🎨 Искусство (ИЗО и музыка)', tech:'🔧 Технология', pe:'⚽ Физкультура'
+};
+let SUBJ = localStorage.getItem('mtSubject') || 'math';
+
+function updateSubjectLine() {
+  document.getElementById('subjLine').textContent = 'Сейчас тренируетесь: ' + SUBJECTS[SUBJ] + ' • ' + classSel.value + ' класс';
+  document.getElementById('notesSubjName').textContent = SUBJECTS[SUBJ];
+  document.getElementById('tasksSubjName').textContent = SUBJECTS[SUBJ];
+}
+
+function buildSubjectGrid() {
+  const grid = document.getElementById('subjGrid');
+  grid.innerHTML = '';
+  Object.keys(SUBJECTS).forEach(k => {
+    const chip = document.createElement('button');
+    chip.className = 'subj-chip' + (k === SUBJ ? ' sel' : '');
+    chip.textContent = SUBJECTS[k];
+    chip.onclick = () => setSubject(k);
+    grid.appendChild(chip);
+  });
+}
+
+function setSubject(k) {
+  SUBJ = k;
+  localStorage.setItem('mtSubject', k);
+  buildSubjectGrid();
+  onClassChange();
+  renderNotes();
+  showTask();
+  updateSubjectLine();
+  showPage('train', document.getElementById('navTrain'));
+}
+
+// ===== Типы заданий =====
 const opNames = { mix:'Смешанный', add:'Сложение', sub:'Вычитание', mul:'Умножение', div:'Деление',
   table:'Таблица умножения', pct:'Проценты', expr:'Порядок действий', pow:'Степени и квадраты', root:'Корни', eq:'Уравнения' };
 function opsForClass(c) {
@@ -438,37 +531,64 @@ function opsForClass(c) {
   if (c <= 9) return ['mix','add','sub','mul','div','table','pct','expr','pow','root','eq'];
   return ['mix','pct','expr','pow','root','eq'];
 }
-function notesForClass(c) {
-  if (c <= 2) return 'В вашем классе: сложение и вычитание в пределах ' + (c === 1 ? '10' : '20') + '.';
-  if (c <= 4) return 'В вашем классе: четыре действия, таблица умножения, числа до ' + (c <= 3 ? '100' : '1000') + '.';
-  if (c <= 6) return 'В вашем классе: дроби, проценты, порядок действий, отрицательные числа.';
-  if (c <= 9) return 'В вашем классе: степени, корни, уравнения, графики, системы.';
-  return 'В вашем классе: логарифмы, тригонометрия, производные, уравнения высших степеней.';
+function typesForSubject(key, c) {
+  if (key === 'math') return opsForClass(c).map(o => [o, opNames[o]]);
+  const T = {
+    rus: [['mix','Смешанный'],['letter','Пропущенные буквы'],['pos','Части речи']],
+    lit: [['mix','Смешанный']],
+    eng: [['mix','Смешанный'],['words','Перевод слов'],['gram','Грамматика']],
+    hist: [['mix','Смешанный']],
+    soc: [['mix','Смешанный']],
+    geo: [['mix','Смешанный']],
+    bio: [['mix','Смешанный']],
+    phys: [['mix','Смешанный'],['form','Задачи на формулы'],['unit','Единицы измерения']],
+    chem: [['mix','Смешанный'],['sym','Символы элементов']],
+    inf: [['mix','Смешанный'],['num','Системы счисления']],
+    life: [['mix','Смешанный']],
+    art: [['mix','Смешанный']],
+    tech: [['mix','Смешанный']],
+    pe: [['mix','Смешанный']]
+  };
+  return T[key] || [['mix','Смешанный']];
 }
+
 const classSel = document.getElementById('classSel');
 for (let i = 1; i <= 11; i++) {
   const o = document.createElement('option');
   o.value = i; o.textContent = i + ' класс';
   classSel.appendChild(o);
 }
+function noteForSubject(key, c) {
+  if (key === 'math') {
+    if (c <= 2) return 'В вашем классе: сложение и вычитание в пределах ' + (c === 1 ? '10' : '20') + '.';
+    if (c <= 4) return 'В вашем классе: четыре действия, таблица умножения, числа до ' + (c <= 3 ? '100' : '1000') + '.';
+    if (c <= 6) return 'В вашем классе: дроби, проценты, порядок действий, отрицательные числа.';
+    if (c <= 9) return 'В вашем классе: степени, корни, уравнения, графики, системы.';
+    return 'В вашем классе: логарифмы, тригонометрия, производные, уравнения высших степеней.';
+  }
+  const starts = { phys: 7, chem: 8 };
+  if (starts[key] && c < starts[key]) return '⚠️ Обычно этот предмет начинается с ' + starts[key] + ' класса — но попробовать не вредно!';
+  return 'Предмет: ' + SUBJECTS[key] + '. Выберите тип заданий и тренируйтесь!';
+}
 function onClassChange() {
   localStorage.setItem('mtClass', classSel.value);
   const sel = document.getElementById('opType');
   sel.innerHTML = '';
-  opsForClass(+classSel.value).forEach(o => {
+  typesForSubject(SUBJ, +classSel.value).forEach(t => {
     const opt = document.createElement('option');
-    opt.value = o; opt.textContent = opNames[o];
+    opt.value = t[0]; opt.textContent = t[1];
     sel.appendChild(opt);
   });
-  document.getElementById('classNote').textContent = notesForClass(+classSel.value);
+  document.getElementById('classNote').textContent = noteForSubject(SUBJ, +classSel.value);
+  updateSubjectLine();
   onSettingsChange();
 }
 
-// ===== Генератор примеров =====
+// ===== Генератор примеров: математика =====
 const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
 const SYMS = { add:'+', sub:'−', mul:'×', div:'÷' };
 
-function genOne() {
+function genMath() {
   const c = +classSel.value;
   const op = document.getElementById('opType').value;
   const d = +document.getElementById('diff').value;
@@ -506,6 +626,79 @@ function genOne() {
   if (o === 'sub' && b > a) [a,b] = [b,a];
   const res = o === 'add' ? a+b : o === 'sub' ? a-b : a*b;
   return { q: a + ' ' + SYMS[o] + ' ' + b, a: res };
+}
+
+// ===== Базы вопросов для предметов =====
+const RUSLET = [['к_за','о'],['гр_за','о'],['л_са','и'],['пл_ты','о'],['м_лина','а'],['в_лна','о'],['т_пор','о'],['к_пуста','а'],['б_рёза','е'],['м_дведь','е'],['с_бака','о'],['т_традь','е'],['р_бята','е'],['к_рандаш','а'],['д_ван','и'],['спис_ть','и'],['ж_лтый','ё'],['ш_в','и'],['щ_вель','е'],['ч_до','у']];
+const RUSPOS = [['бежать','глагол'],['красивый','прилагательное'],['дружба','существительное'],['быстро','наречие'],['он','местоимение'],['читать','глагол'],['весёлый','прилагательное'],['город','существительное'],['пять','числительное'],['ярко','наречие'],['красивый','прилагательное'],['мастерить','глагол']];
+const ENGWORDS = [['хлеб','bread'],['кошка','cat'],['стол','table'],['красный','red'],['зима','winter'],['книга','book'],['школа','school'],['зелёный','green'],['день','day'],['вода','water'],['друг','friend'],['утро','morning']];
+const ENGGRAM = [['I ___ a pupil. (am/is/are)','am'],['She ___ my sister. (am/is/are)','is'],['They ___ friends. (am/is/are)','are'],['It ___ a book. (am/is/are)','is'],['We ___ at school. (am/is/are)','are']];
+const CHEMSYM = [['водород','H'],['кислород','O'],['железо','Fe'],['золото','Au'],['углерод','C'],['натрий','Na'],['медь','Cu'],['кальций','Ca']];
+const ATOMS = { 'H2O':'3', 'CO2':'3', 'O2':'2', 'N2':'2', 'NaCl':'2', 'H2':'2' };
+const SUBJQA = {
+  lit: [['Кто написал «Евгения Онегина»?','пушкин'],['Кто написал «Муму»?','тургенев'],['Кто написал «Мёртвые души»?','гоголь'],['Кто автор басни «Ворона и лисица»?','крылов'],['Кто написал «Конька-Горбунка»?','ершов'],['Кто написал «Уроки французского»?','распутин'],['Как называется герой былин?','богатырь'],['Кто написал «Алые паруса»?','грин']],
+  hist: [['В каком году Крещение Руси?','988'],['Кто крестил Русь?','владимир'],['Кто был первым русским царём?','иван грозный'],['В каком году началась Великая Отечественная война?','1941'],['В каком году Победа в войне?','1945'],['Кто основал Санкт-Петербург?','пётр первый'],['Первый космонавт Земли?','гагарин'],['В каком году полетел Гагарин?','1961'],['Кто отменил крепостное право?','александр второй'],['Где произошло Ледовое побоище?','чудское озеро']],
+  geo: [['Столица Франции?','париж'],['Столица Германии?','берлин'],['Столица Италии?','рим'],['Столица Японии?','токио'],['Столица России?','москва'],['Самый большой океан?','тихий'],['Самая высокая гора мира?','эверест'],['Самое глубокое озеро мира?','байкал'],['Сколько континентов на Земле?','6'],['Сколько океанов на Земле?','4'],['Самая большая пустыня мира?','сахара'],['Самая длинная река России?','обь']],
+  bio: [['Какой орган качает кровь?','сердце'],['Главные органы дыхания?','лёгкие'],['Какой орган очищает кровь?','почки'],['Самый большой орган человека?','кожа'],['Чем дышат рыбы?','жабрами'],['Орган растения для фотосинтеза?','лист'],['Что собирает корень растения?','вода'],['Царство, куда относятся мухомор и подберёзовик?','грибы']],
+  soc: [['Основной закон России?','конституция'],['Кто глава государства в РФ?','президент'],['Как называются правила поведения, установленные государством?','законы'],['Что выше: право или мораль?','это разные регуляторы'],['Как называются обязательные платежи граждан в бюджет?','налоги'],['Что такое бюджет семьи?','доходы и расходы семьи']],
+  life: [['Номер единой службы спасения?','112'],['Номер пожарной охраны?','101'],['Номер полиции?','102'],['Номер скорой помощи?','103'],['Какой цвет светофора разрешает переход?','зелёный'],['С какой стороны переходить пешеходу дорогу там, где нет тротуара?','по обочине навстречу движению']],
+  art: [['Кто написал «Мону Лизу»?','леонардо да винчи'],['Кто нарисовал «Звёздную ночь»?','ван гог'],['Сколько струн у классической гитары?','6'],['Кто написал балет «Лебединое озеро»?','чайковский'],['Кто автор «Чёрного квадрата»?','малевич'],['Сколько нот в октаве?','7'],['Кто написал музыку к балету «Щелкунчик»?','чайковский']],
+  tech: [['Чем забивают гвозди?','молоток'],['Чем разрезают бумагу?','ножницами'],['Из чего делают стекло?','из песка'],['Чем закручивают шурупы?','отвёрткой'],['Что такое чертёж?','рисунок детали с размерами'],['Как называется профессия того, кто печёт хлеб?','пекарь']],
+  pe: [['Сколько игроков в футбольной команде на поле?','11'],['Сколько минут в футбольном тайме?','45'],['Какой пояс — высший в карате?','чёрный'],['Сколько очков даёт «яблочко» в дартсе?','50'],['Сколько периодов в хоккейном матче?','3'],['Какой вид спорта — бег на 100 метров?','лёгкая атлетика']]
+};
+
+function genSubjectOne(key, type, c) {
+  if (key === 'rus') {
+    const t = type === 'mix' ? (rnd(0,1) ? 'letter' : 'pos') : type;
+    if (t === 'letter') { const p = RUSLET[rnd(0,RUSLET.length-1)]; return { q: 'Вставь букву: ' + p[0], a: p[1] }; }
+    const p = RUSPOS[rnd(0,RUSPOS.length-1)];
+    return { q: 'Какая часть речи у слова «' + p[0] + '»?', a: p[1] };
+  }
+  if (key === 'eng') {
+    const t = type === 'mix' ? (rnd(0,1) ? 'words' : 'gram') : type;
+    if (t === 'gram') { const p = ENGGRAM[rnd(0,ENGGRAM.length-1)]; return { q: p[0], a: p[1] }; }
+    const p = ENGWORDS[rnd(0,ENGWORDS.length-1)];
+    if (rnd(0,1)) return { q: 'Как по-английски «' + p[0] + '»?', a: p[1] };
+    return { q: 'Как по-русски «' + p[1] + '»?', a: p[0] };
+  }
+  if (key === 'phys') {
+    if (type === 'unit' || (type === 'mix' && rnd(0,1))) {
+      const u = [['силы','ньютон'],['скорости','м/с'],['давления','паскаль'],['мощности','ватт'],['энергии','джоуль']][rnd(0,4)];
+      return { q: 'В каких единицах измеряется ' + u[0] + '?', a: u[1] };
+    }
+    const v = rnd(0,2);
+    if (v === 0) { const sp = rnd(20,90), t = rnd(2,5); return { q: 'Машина едет со скоростью ' + sp + ' км/ч ' + t + ' ч. Какой путь она пройдёт (км)?', a: sp*t }; }
+    if (v === 1) { const t = rnd(2,5), s = rnd(2,10)*t; return { q: 'Поезд прошёл ' + s + ' км за ' + t + ' ч. Скорость (км/ч)?', a: s/t }; }
+    const ro = rnd(1,9), V = rnd(2,10);
+    return { q: 'Плотность ' + ro + ' кг/дм³, объём ' + V + ' дм³. Масса (кг)?', a: ro*V };
+  }
+  if (key === 'chem') {
+    if (type === 'sym' || (type === 'mix' && rnd(0,1))) {
+      const p = CHEMSYM[rnd(0,CHEMSYM.length-1)];
+      return { q: 'Химический символ элемента «' + p[0] + '»?', a: p[1] };
+    }
+    const e = Object.keys(ATOMS)[rnd(0,5)];
+    return { q: 'Сколько всего атомов в молекуле ' + e + '?', a: ATOMS[e] };
+  }
+  if (key === 'inf') {
+    if (type === 'num' || (type === 'mix' && rnd(0,1))) {
+      const n = rnd(1,15);
+      if (rnd(0,1)) return { q: 'Запиши число ' + n + ' в двоичной системе', a: n.toString(2) };
+      return { q: 'Число ' + n.toString(2) + ' в двоичной системе — сколько это в десятичной?', a: String(n) };
+    }
+  }
+  if (key === 'inf') {
+    const p = [['Сколько бит в байте?','8'],['Сколько байт в 1 Кбайте?','1024'],['Главная плата компьютера?','материнская плата'],['Программа для выхода в интернет?','браузер'],['CPU по-русски?','процессор'],['Какое устройство выводит звук?','колонки'],['Что такое операционная система?','главная программа компьютера']][rnd(0,6)];
+    return { q: p[0], a: p[1] };
+  }
+  const pool = SUBJQA[key];
+  if (pool) { const p = pool[rnd(0,pool.length-1)]; return { q: p[0], a: p[1] }; }
+  return genMath();
+}
+
+function genOne() {
+  if (SUBJ === 'math') return genMath();
+  return genSubjectOne(SUBJ, document.getElementById('opType').value, +classSel.value);
 }
 
 // ===== Переключение режимов =====
@@ -564,12 +757,23 @@ function updateStats() {
   document.getElementById('sBest').textContent = best;
 }
 
+// Умное сравнение ответов: числа или слова
+function sameAns(inp, ans) {
+  const sIn = String(inp).trim().replace(',', '.').replace('ё','е').toLowerCase();
+  const sAn = String(ans).trim().replace(',', '.').replace('ё','е').toLowerCase();
+  const nIn = parseFloat(sIn), nAn = parseFloat(sAn);
+  if (!isNaN(nIn) && !isNaN(nAn) && /^[\d\s.+\-]+$/.test(sIn) && /^[\d\s.+\-]+$/.test(sAn)) {
+    return Math.abs(nIn - nAn) < 1e-9;
+  }
+  return sIn === sAn;
+}
+
 function checkSingle() {
   const inp = document.getElementById('answer').value;
   const fb = document.getElementById('feedback');
-  if (inp === '') return;
+  if (inp.trim() === '') return;
   const m = document.getElementById('mode').value;
-  if (Math.abs(parseFloat(inp) - cur.a) < 1e-9) {
+  if (sameAns(inp, cur.a)) {
     right++; streak++;
     if (streak > best) { best = streak; localStorage.setItem('mtRecStreak', best); }
     if (m === 'time') timeScore++;
@@ -613,8 +817,8 @@ function renderList() {
     const row = document.createElement('div');
     row.className = 'ex-row';
     row.innerHTML = '<span class="num">' + (i+1) + '.</span>' +
-      '<span class="expr">' + it.q + ' = </span>' +
-      '<input type="number" autocomplete="off">' +
+      '<span class="expr">' + it.q + '</span>' +
+      '<input type="text" autocomplete="off">' +
       '<span class="verdict"></span>';
     row.querySelector('input').addEventListener('input', function() {
       liveCheck(row, i, this.value);
@@ -626,13 +830,13 @@ function renderList() {
 
 function liveCheck(row, i, val) {
   const vd = row.querySelector('.verdict');
-  if (val === '') {
+  if (val.trim() === '') {
     row.classList.remove('right','wrong','pop');
     vd.className = 'verdict'; vd.textContent = '';
     return;
   }
   row.classList.remove('pop'); void row.offsetWidth;
-  if (Math.abs(parseFloat(val) - listItems[i].a) < 1e-9) {
+  if (sameAns(val, listItems[i].a)) {
     row.classList.remove('wrong'); row.classList.add('right','pop');
     vd.className = 'verdict ok'; vd.textContent = '✓ Верно!';
   } else {
@@ -646,9 +850,9 @@ function checkList() {
   let good = 0, filled = 0;
   rows.forEach((row, i) => {
     const inp = row.querySelector('input');
-    if (inp.value === '') return;
+    if (inp.value.trim() === '') return;
     filled++;
-    if (Math.abs(parseFloat(inp.value) - listItems[i].a) < 1e-9) good++;
+    if (sameAns(inp.value, listItems[i].a)) good++;
   });
   if (filled === 0) return;
   if (!listScored) {
@@ -712,7 +916,7 @@ function saveContacts() {
   setTimeout(() => msg.textContent = '', 2500);
 }
 
-// ===== КОНСПЕКТ ПО КЛАССАМ =====
+// ===== КОНСПЕКТ: математика по классам =====
 const TOPICS = {
   1: [
     { t:'🔢 Числа и счёт до 10', h:'<p>Считаем предметы от 1 до 10 и обратно. Сравниваем: больше, меньше, равно.</p><div class="formula">5 = 2 + 3 = 1 + 4 (состав числа)</div><div class="tip">Знай пары чисел наизусть — это база всей математики!</div>' },
@@ -789,314 +993,24 @@ const TOPICS = {
   ]
 };
 
-const notesClassSel = document.getElementById('notesClass');
-for (let i = 1; i <= 11; i++) {
-  const o = document.createElement('option');
-  o.value = i; o.textContent = i + ' класс';
-  notesClassSel.appendChild(o);
-}
-function renderNotes() {
-  const c = +notesClassSel.value;
-  localStorage.setItem('mtNotesClass', c);
-  const box = document.getElementById('notesBox');
-  let html = '';
-  TOPICS[c].forEach(tp => {
-    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h + '</div></div>';
-  });
-  box.innerHTML = html;
-}
-
-// ===== ГЕНЕРАТОР ЗАДАЧ =====
-const NAMES = ['Маша','Коля','Аня','Петя','Даша','Ваня','Соня','Лёша'];
-
-const TASKGEN = {
-  '12': function() {
-    const v = rnd(0,2);
-    if (v === 0) {
-      const n = NAMES[rnd(0,NAMES.length-1)];
-      const a = rnd(10,30), b = rnd(1,a-1);
-      return { q: 'У ' + n + ' было ' + a + ' конфет. ' + b + ' конфет передали другу. Сколько конфет осталось?', a: (a-b) + ' конфет' };
-    }
-    if (v === 1) {
-      const a = rnd(5,20), b = rnd(5,20);
-      return { q: 'В одном классе ' + a + ' учеников, в другом — ' + b + '. Сколько всего учеников в двух классах?', a: (a+b) + ' учеников' };
-    }
-    const n = rnd(2,5), k = rnd(2,6);
-    return { q: 'У Коли ' + n + ' коробки по ' + k + ' карандаша в каждой. Сколько всего карандашей?', a: (n*k) + ' карандашей' };
-  },
-  '34': function() {
-    const v = rnd(0,3);
-    if (v === 0) {
-      const r = rnd(3,9), n = rnd(2,6);
-      return { q: 'В ' + n + ' коробках всего ' + (r*n) + ' пирожных, поровну в каждой. Сколько пирожных в одной коробке?', a: String(r) };
-    }
-    if (v === 1) {
-      const v1 = rnd(40,90), t = rnd(2,5);
-      return { q: 'Поезд ехал ' + t + ' ч со скоростью ' + v1 + ' км/ч. Какой путь он прошёл?', a: (v1*t) + ' км' };
-    }
-    if (v === 2) {
-      const p = rnd(10,30), k = rnd(2,6);
-      return { q: 'Тетрадь стоит ' + p + ' рублей. Сколько заплатят за ' + k + ' тетрадей?', a: (p*k) + ' рублей' };
-    }
-    const n = [2,3,4,5][rnd(0,3)], r = rnd(2,12);
-    return { q: 'В бидоне ' + (n*r) + ' литров молока, его разлили поровну в ' + n + ' банок. Сколько литров в каждой банке?', a: r + ' л' };
-  },
-  '56': function() {
-    const v = rnd(0,3);
-    if (v === 0) {
-      const c0 = rnd(2,20)*100, p = [10,15,20,25,50][rnd(0,4)];
-      return { q: 'Товар стоил ' + c0 + ' ₽ и подешевел на ' + p + '%. Какова новая цена?', a: (c0*(100-p)/100) + ' ₽' };
-    }
-    if (v === 1) {
-      const den = [2,4,7][rnd(0,2)], num = rnd(1,den-1), N = den*rnd(4,9);
-      return { q: 'В классе ' + N + ' учеников, из них ' + num + '/' + den + ' — девочки. Сколько девочек в классе?', a: (N*num/den) + ' девочек' };
-    }
-    if (v === 2) {
-      const t = rnd(2,4), s = rnd(20,60)*t;
-      return { q: 'Велосипедист проехал ' + s + ' км за ' + t + ' ч. Какова его средняя скорость?', a: (s/t) + ' км/ч' };
-    }
-    const avg = rnd(10,30);
-    const a1 = avg + rnd(-5,5), a2 = avg + rnd(-5,5), a3 = 3*avg - a1 - a2;
-    return { q: 'Найдите среднее арифметическое чисел ' + a1 + ', ' + a2 + ' и ' + a3 + '.', a: String(avg) };
-  },
-  '79': function() {
-    const v = rnd(0,3);
-    if (v === 0) {
-      const k = rnd(2,4), x = rnd(5,20), s = x*(1+k);
-      return { q: 'Сумма двух чисел равна ' + s + ', при этом одно число больше другого в ' + k + ' раза. Найдите эти числа.', a: x + ' и ' + (k*x) };
-    }
-    if (v === 1) {
-      const r1 = rnd(1,9), r2 = rnd(1,9);
-      return { q: 'Решите уравнение: x² − ' + (r1+r2) + 'x + ' + (r1*r2) + ' = 0', a: 'x = ' + Math.min(r1,r2) + ' и x = ' + Math.max(r1,r2) };
-    }
-    if (v === 2) {
-      const u = rnd(2,5), v0 = rnd(10,30), t = rnd(2,4), d = (v0+u)*t;
-      return { q: 'Лодка прошла ' + d + ' км по течению за ' + t + ' ч. Скорость течения — ' + u + ' км/ч. Найдите собственную скорость лодки.', a: v0 + ' км/ч' };
-    }
-    const a = rnd(5,20), b = a + rnd(2,12);
-    return { q: 'Периметр прямоугольника равен ' + (2*(a+b)) + ' см, а одна сторона на ' + (b-a) + ' см больше другой. Найдите стороны.', a: a + ' см и ' + b + ' см' };
-  },
-  '1011': function() {
-    const v = rnd(0,3);
-    if (v === 0) {
-      const p = [5,10,20][rnd(0,2)], n = rnd(2,3), P = 10000*rnd(1,8);
-      const res = Math.round(P * Math.pow(1 + p/100, n) * 100) / 100;
-      return { q: 'Вклад ' + P + ' ₽ положили под ' + p + '% годовых на ' + n + ' года с капитализацией. Сколько будет на счёте в конце?', a: res.toLocaleString('ru-RU') + ' ₽' };
-    }
-    if (v === 1) {
-      const a = rnd(3,8), b = rnd(3,8);
-      const t = a*b/(a+b);
-      return { q: 'Первая труба наполняет бассейн за ' + a + ' ч, вторая — за ' + b + ' ч. За сколько часов они наполнят бассейн вместе?', a: '≈ ' + t.toFixed(1).replace('.', ',') + ' ч' };
-    }
-    if (v === 2) {
-      const k = rnd(2,5), base = [2,3][rnd(0,1)];
-      const val = Math.pow(base, k);
-      return { q: 'Решите уравнение: ' + base + 'ˣ = ' + val, a: 'x = ' + k };
-    }
-    const k = rnd(2,6);
-    return { q: 'Решите уравнение: log₂(x) = ' + k, a: 'x = ' + Math.pow(2,k) };
-  }
-};
-
-function showTask() {
-  const kind = document.getElementById('taskClass').value;
-  const t = TASKGEN[kind]();
-  document.getElementById('taskText').textContent = t.q;
-  const ans = document.getElementById('taskAns');
-  ans.textContent = 'Ответ: ' + t.a;
-  ans.classList.remove('show');
-}
-function showTaskAnswer() {
-  document.getElementById('taskAns').classList.add('show');
-}
-
-// ===== МОЙ КАБИНЕТ =====
-function students() { try { return JSON.parse(localStorage.getItem('mtStudents') || '[]'); } catch(e) { return []; } }
-function saveStudents(arr) { localStorage.setItem('mtStudents', JSON.stringify(arr)); }
-function journal() { try { return JSON.parse(localStorage.getItem('mtJournal') || '[]'); } catch(e) { return []; } }
-function saveJournal(arr) { localStorage.setItem('mtJournal', JSON.stringify(arr)); }
-
-function renderCab() {
-  const pass = localStorage.getItem('mtCabPass');
-  if (pass && sessionStorage.getItem('mtCabOpen') === '1') {
-    document.getElementById('cabLogin').style.display = 'none';
-    document.getElementById('cabMain').style.display = 'block';
-    renderStudents(); renderJournal();
-  } else {
-    document.getElementById('cabLogin').style.display = 'block';
-    document.getElementById('cabMain').style.display = 'none';
-    document.getElementById('cabMsg').textContent = pass ? 'Введите пароль' : 'Пароль ещё не установлен — придумайте его сейчас';
-  }
-}
-
-function cabEnter() {
-  const val = document.getElementById('cabPass').value;
-  const saved = localStorage.getItem('mtCabPass');
-  if (!saved) {
-    if (val.length < 3) { document.getElementById('cabMsg').textContent = 'Пароль должен быть хотя бы 3 символа'; return; }
-    localStorage.setItem('mtCabPass', val);
-    sessionStorage.setItem('mtCabOpen', '1');
-    document.getElementById('cabPass').value = '';
-    renderCab();
-    return;
-  }
-  if (val === saved) {
-    sessionStorage.setItem('mtCabOpen', '1');
-    document.getElementById('cabPass').value = '';
-    document.getElementById('cabMsg').textContent = '';
-    renderCab();
-  } else {
-    document.getElementById('cabMsg').textContent = 'Неверный пароль!';
-  }
-}
-function cabReset() {
-  if (confirm('Сбросить пароль кабинета? Ученики и журнал сохранятся.')) {
-    localStorage.removeItem('mtCabPass');
-    sessionStorage.removeItem('mtCabOpen');
-    renderCab();
-  }
-}
-function cabLogout() {
-  sessionStorage.removeItem('mtCabOpen');
-  renderCab();
-}
-
-function addStudent() {
-  const name = document.getElementById('stName').value.trim();
-  const phone = document.getElementById('stPhone').value.trim();
-  const msg = document.getElementById('stMsg');
-  if (!name) { msg.textContent = 'Введите имя ученика!'; msg.className = 'bad'; return; }
-  const list = students();
-  list.push({ id: Date.now(), name: name, phone: phone });
-  saveStudents(list);
-  document.getElementById('stName').value = '';
-  document.getElementById('stPhone').value = '';
-  msg.className = 'ok'; msg.textContent = 'Ученик добавлен ✓';
-  setTimeout(() => msg.textContent = '', 2000);
-  renderStudents();
-}
-
-function delStudent(id) {
-  if (!confirm('Удалить ученика и все его оценки?')) return;
-  saveStudents(students().filter(s => s.id !== id));
-  saveJournal(journal().filter(r => r.sid !== id));
-  renderStudents(); renderJournal();
-}
-
-function renderStudents() {
-  const list = students();
-  const box = document.getElementById('stList');
-  const sel = document.getElementById('jStudent');
-  const cur = sel.value;
-  sel.innerHTML = '';
-  if (list.length === 0) {
-    box.innerHTML = '<p style="color:#9aa7c7;">Учеников пока нет. Добавьте первого выше ☝️</p>';
-  } else {
-    box.innerHTML = '';
-    list.forEach(s => {
-      const line = document.createElement('div');
-      line.className = 'stat-line';
-      line.innerHTML = '<span class="name">👤 ' + s.name + '</span>' +
-        '<span class="phone">' + (s.phone ? '📱 ' + s.phone : 'телефон не указан') + '</span>' +
-        '<button class="btn-mini del" onclick="delStudent(' + s.id + ')">✕</button>';
-      box.appendChild(line);
-    });
-  }
-  list.forEach(s => {
-    const o = document.createElement('option');
-    o.value = s.id; o.textContent = s.name;
-    sel.appendChild(o);
-  });
-  if (cur) sel.value = cur;
-}
-
-function putGrade() {
-  const sid = +document.getElementById('jStudent').value;
-  const grade = +document.getElementById('jGrade').value;
-  const topic = document.getElementById('jTopic').value.trim() || 'математика';
-  const list = students();
-  if (list.length === 0) { alert('Сначала добавьте учеников!'); return; }
-  const st = list.find(s => s.id === sid);
-  if (!st) return;
-  const date = new Date().toLocaleDateString('ru-RU');
-  const arr = journal();
-  arr.push({ sid: sid, name: st.name, g: grade, topic: topic, date: date });
-  saveJournal(arr);
-  document.getElementById('jTopic').value = '';
-  renderJournal();
-  // Уведомление родителю
-  if (st.phone) {
-    const text = 'Здравствуйте! Ваш ребёнок ' + st.name + ' получил оценку ' + grade +
-      ' по предмету «' + topic + '» ' + date + '. Учитель.';
-    document.getElementById('sendText').value = text;
-    const clean = st.phone.replace(/[^+\d]/g,'').replace('+','');
-    document.getElementById('waLink').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(text);
-    document.getElementById('tgLink').href = 'https://t.me/share/url?url=&text=' + encodeURIComponent(text);
-    document.getElementById('smsLink').href = 'sms:' + clean + '?&body=' + encodeURIComponent(text);
-    document.getElementById('sendPanel').classList.add('show');
-  } else {
-    document.getElementById('sendPanel').classList.remove('show');
-  }
-}
-
-function copyMsg() {
-  const ta = document.getElementById('sendText');
-  ta.select();
-  try { document.execCommand('copy'); navigator.clipboard && navigator.clipboard.writeText(ta.value); } catch(e) {}
-  const btn = event.target;
-  btn.textContent = 'Скопировано ✓';
-  setTimeout(() => btn.textContent = '📋 Скопировать текст', 1500);
-}
-
-function clearJournal() {
-  if (confirm('Очистить весь журнал оценок?')) { saveJournal([]); renderJournal(); }
-}
-function clearAllStudents() {
-  if (confirm('Удалить ВСЕХ учеников и весь журнал?')) {
-    saveStudents([]); saveJournal([]);
-    renderStudents(); renderJournal();
-  }
-}
-
-function renderJournal() {
-  const arr = journal().slice().reverse();
-  const box = document.getElementById('journalBox');
-  const list = students();
-  if (arr.length === 0) {
-    box.innerHTML = '<p style="color:#9aa7c7;">Журнал пуст. Поставьте первую оценку ☝️</p>';
-    return;
-  }
-  let html = '<table class="ex"><tr><th>Дата</th><th>Ученик</th><th>Оценка</th><th>Тема</th></tr>';
-  arr.forEach(r => {
-    html += '<tr><td>' + r.date + '</td><td>' + r.name + '</td><td><span class="grade-badge g' + r.g + '">' + r.g + '</span></td><td>' + r.topic + '</td></tr>';
-  });
-  html += '</table>';
-  // средние оценки
-  html += '<h3>📊 Средний балл по ученикам</h3>';
-  list.forEach(s => {
-    const gs = journal().filter(r => r.sid === s.id).map(r => r.g);
-    const avg = gs.length ? (gs.reduce((a,b)=>a+b,0)/gs.length).toFixed(2).replace('.', ',') : '—';
-    html += '<p>👤 ' + s.name + ': <b>' + avg + '</b> ' + (gs.length ? '(' + gs.length + ' оценок)' : '') + '</p>';
-  });
-  box.innerHTML = html;
-}
-
-// ===== Старт =====
-classSel.value = localStorage.getItem('mtClass') || 5;
-onClassChange();
-notesClassSel.value = localStorage.getItem('mtNotesClass') || 5;
-renderNotes();
-const tcSel = document.getElementById('taskClass');
-[['12','1–2 класс'],['34','3–4 класс'],['56','5–6 класс'],['79','7–9 класс'],['1011','10–11 класс']].forEach(p => {
-  const o = document.createElement('option');
-  o.value = p[0]; o.textContent = p[1];
-  tcSel.appendChild(o);
-});
-showTask();
-best = +(localStorage.getItem('mtRecStreak') || 0);
-updateStats();
-startMode();
-loadContacts();
-</script>
-</body>
-</html>
+// ===== КОНСПЕКТ: другие предметы (по диапазонам классов) =====
+const SUBJTOPICS = {
+  rus: [
+    { a:1, b:4, list:[
+      { t:'🔤 Звуки и буквы', h:'<p>Гласные: а, о, у, и, ы, э, е, ё, ю, я. Согласные бывают звонкие и глухие, твёрдые и мягкие.</p><div class="tip">Гласных букв — 10, звуков — 6 (е, ё, ю, я дают два звука в начале слова).</div>' },
+      { t:'📝 Жи-ши, ча-ща, чу-щу', h:'<div class="formula">ЖИ-ШИ пиши с И, ЧА-ЩА с А, ЧУ-ЩУ с У. Всегда!</div>' },
+      { t:'✂️ Перенос слов', h:'<p>Слова переносят по слогам. Нельзя оставлять одну букву на строке и отрывать Ь от корня.</p>' },
+      { t:'🅰️ Заглавная буква', h:'<p>Имена, фамилии, клички животных и начало предложения — с большой буквы.</p>' } ]},
+    { a:5, b:6, list:[
+      { t:'🧩 Части речи', h:'<p>Существительное (кто? что?), прилагательное (какой?), глагол (что делает?), наречие (как?), местоимение (я, ты, он), числительное (сколько?).</p>' },
+      { t:'🌳 Состав слова', h:'<div class="formula">приставка + корень + суффикс + окончание</div><div class="tip">Корень — главная часть слова, в нём прячется смысл.</div>' },
+      { t:'🔍 Безударные гласные в корне', h:'<p>Подбери проверочное слово, чтобы гласная встала под ударение: вода — вóды.</p>' },
+      { t:'⭕ Знаки препинания', h:'<p>Обращение выделяется запятой. Простое предложение заканчивается точкой, восклицательным или вопросительным знаком.</p>' } ]},
+    { a:7, b:9, list:[
+      { t:'🧩 Причастие и деепричастие', h:'<p>Причастие — «какой?» (бегущий), деепричастие — «что делая?» (бегая). Причастный и деепричастный обороты выделяются запятыми.</p>' },
+      { t:'🔗 Сложные предложения', h:'<p>ССП — части соединяются союзами «и, а, но». СПП — «который, потому что, когда».</p>' },
+      { t:'📑 Обособленные члены', h:'<p>Определения, дополнения и обстоятельства могут выделяться запятыми, если они уточняют.</p>' },
+      { t:'💬 Стили речи', h:'<p>Разговорный, научный, официально-деловой, публицистический, художественный. У каждого — своя задача.</p>' } ]},
+    { a:10, b:11, list:[
+      { t:'✍️ Сочинение (ЕГЭ)', h:'<p>Структура: проблема → комментарий (2 примера) → позиция автора → своё мнение → вывод.</p>' },
+      { t:'🎯 Язы
