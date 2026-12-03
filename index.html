@@ -1626,5 +1626,52 @@ for (let yy = nowY - 1; yy <= nowY + 1; yy++) {
 if (localStorage.getItem('mtGridM')) gm.value = localStorage.getItem('mtGridM'); else gm.value = new Date().getMonth() + 1;
 if (localStorage.getItem('mtGridY')) gy.value = localStorage.getItem('mtGridY'); else gy.value = nowY;
 </script>
-</body>
+</body><div id="genFab" style="position:fixed;bottom:18px;right:18px;z-index:9999;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">🧾 Генератор работ</div>
+<div id="genPanel" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(8,10,28,.97);overflow:auto;padding:24px 16px">
+<div style="max-width:640px;margin:0 auto;color:#e8eaf6;font-family:sans-serif">
+<h2 style="color:#fbbf24">🧾 Генератор работ</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<select id="gType" style="background:#1e2145;color:#fff;border:1px solid #4a4e78;border-radius:10px;padding:10px"><option>Домашняя работа</option><option>Самостоятельная</option><option>Проверочная</option><option>Контрольная</option></select>
+<select id="gClass" style="background:#1e2145;color:#fff;border:1px solid #4a4e78;border-radius:10px;padding:10px"></select>
+<select id="gTopic" style="background:#1e2145;color:#fff;border:1px solid #4a4e78;border-radius:10px;padding:10px"></select>
+</div>
+<button id="gGo" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700">🔄 Сгенерировать</button>
+<div id="gOut" style="background:rgba(255,255,255,.05);border-radius:12px;padding:14px;margin:12px 0"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button id="gAns" style="background:#1e2145;color:#fff;border:1px solid #4a4e78;border-radius:12px;padding:10px 16px">👁 Показать ответы</button>
+<button id="gPrint" style="background:#16a34a;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:600">🖨 Печать</button>
+<button id="gClose" style="background:#3a3d5c;color:#fff;border:0;border-radius:12px;padding:10px 16px">✕ Закрыть</button>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var F=function(id){return document.getElementById(id)};
+var cs=F('gClass');for(var i=1;i<=11;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' класс';if(i===5)o.selected=true;cs.appendChild(o);}
+function topicsFor(c){var t=['Сложение и вычитание','Умножение и деление','Порядок действий'];if(c>=5)t=t.concat(['Дроби','Проценты']);if(c>=6)t=t.concat(['Отрицательные числа','Уравнения']);if(c>=7)t=t.concat(['Степени','Пропорции']);return t;}
+function fillT(){var c=+cs.value;F('gTopic').innerHTML=topicsFor(c).map(function(x){return'<option>'+x+'</option>'}).join('');}
+fillT();cs.onchange=fillT;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function gcd(x,y){while(y){var t=x%y;x=y;y=t}return x}
+var GENS={
+'Сложение и вычитание':function(c){var m=c<=2?20:c<=4?100:1000,a=rnd(2,m),b=rnd(2,m);if(Math.random()<0.5)return[a+' + '+b,''+(a+b)];return[a+' − '+b,''+(a-b)]},
+'Умножение и деление':function(c){var m=c<=3?10:c<=6?30:100,a=rnd(2,m),b=rnd(2,m);if(Math.random()<0.5)return[a+' · '+b,''+(a*b)];return[(a*b)+' : '+b,''+a]},
+'Порядок действий':function(c){var m=c<=4?20:60,a=rnd(2,m),b=rnd(2,m),d=rnd(2,9);if(Math.random()<0.5)return[a+' + '+b+' · '+d,''+(a+b*d)];return[(a+b)+' · '+d+' − '+b,''+((a+b)*d-b)]},
+'Дроби':function(c){var b=rnd(2,12),d=rnd(2,12);if(b===d)d=b+1;var a=rnd(1,b-1),e=rnd(1,d-1),mn=Math.random()<0.5,n=mn?a*d-e*b:a*d+e*b,q=b*d,g=gcd(Math.abs(n),q),s=a+'/'+b+(mn?' − ':' + ')+e+'/'+d;if(n<0){mn=false;n=-n}return[s,(n/g)+'/'+(q/g)]},
+'Проценты':function(c){var p=[10,20,25,50,75][rnd(0,4)],n=rnd(2,50)*20;return[p+'% от '+n,''+(n*p/100)]},
+'Отрицательные числа':function(c){var a=rnd(1,30),b=rnd(1,30);if(Math.random()<0.5)return['−'+a+' + '+b,''+(b-a)];return['−'+a+' − '+b,'−'+(a+b)]},
+'Уравнения':function(c){var a=rnd(2,9),x=rnd(2,20);if(Math.random()<0.5)return['x + '+a+' = '+(x+a),'x = '+x];return[a+' · x = '+(a*x),'x = '+x]},
+'Степени':function(c){var a=rnd(2,9),n=rnd(2,3);return[a+' в степени '+n,''+Math.pow(a,n)]},
+'Пропорции':function(c){var b=rnd(2,6),m=rnd(2,5),d=rnd(2,9);return[(b*m)+' : '+b+' = x : '+d,'x = '+(m*d)]}
+};
+var COUNTS={'Домашняя работа':10,'Самостоятельная':8,'Проверочная':6,'Контрольная':12};
+var last=null;
+F('gGo').onclick=function(){var c=+cs.value,topic=F('gTopic').value,type=F('gType').value,n=COUNTS[type]||10,ts=[],as=[];for(var i=0;i<n;i++){var r=GENS[topic](c);ts.push(r[0]);as.push(r[1]);}last={type:type,cls:c,topic:topic,ts:ts,as:as};F('gOut').innerHTML='<ol style="line-height:2.2">'+ts.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ol>';F('gAns').textContent='👁 Показать ответы';};
+F('gAns').onclick=function(){if(!last)return;var open=this.textContent.indexOf('скрыть')<0;this.textContent=open?'🙈 Скрыть ответы':'👁 Показать ответы';F('gOut').innerHTML='<ol style="line-height:2.2">'+last.ts.map(function(t,i){return'<li>'+t+(open?' <b style="color:#4ade80">→ '+last.as[i]+'</b>':'')+'</li>'}).join('')+'</ol>';};
+F('gPrint').onclick=function(){if(!last)return;var w=window.open('','_blank');if(!w)return;var h='<html><head><title>'+last.type+'</title></head><body style="font-family:Arial,sans-serif;padding:24px"><h2>'+last.type+' — '+last.topic+' ('+last.cls+' класс)</h2><p>ФИО: ______________________ &nbsp;&nbsp; Дата: ____________ &nbsp;&nbsp; Вариант 1</p><ol style="line-height:2.4;font-size:17px">'+last.ts.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ol><p style="margin-top:30px;font-weight:bold">Ответы</p><ol>'+last.as.map(function(a){return'<li>'+a+'</li>'}).join('')+'</ol></body></html>';w.document.write(h);w.document.close();};
+F('gClose').onclick=function(){F('genPanel').style.display='none'};
+F('genFab').onclick=function(){F('genPanel').style.display='block';fillT()};
+})();
+</script>
+
 </html>
