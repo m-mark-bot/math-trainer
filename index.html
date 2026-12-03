@@ -1626,7 +1626,139 @@ for (let yy = nowY - 1; yy <= nowY + 1; yy++) {
 if (localStorage.getItem('mtGridM')) gm.value = localStorage.getItem('mtGridM'); else gm.value = new Date().getMonth() + 1;
 if (localStorage.getItem('mtGridY')) gy.value = localStorage.getItem('mtGridY'); else gy.value = nowY;
 </script>
-</body><div id="genFab" style="position:fixed;bottom:18px;right:18px;z-index:9999;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">🧾 Генератор работ</div>
+</body><style>
+.jrIn{background:#1e2145;color:#fff;border:1px solid #4a4e78;border-radius:10px;padding:10px;width:100%;box-sizing:border-box;font-size:15px;margin-bottom:8px}
+.jrBtn{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+.jrBtn2{background:#1e2145;color:#fff;border:1px solid #4a4e78;border-radius:12px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}
+.jrLab{color:#9aa0c0;font-size:13px;margin:10px 0 4px}
+</style>
+<div id="jrFab" style="position:fixed;bottom:76px;right:18px;z-index:9999;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">📒 Журнал учителя</div>
+<div id="jrGate" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(8,10,28,.97)">
+ <div style="max-width:340px;margin:20% auto;color:#e8eaf6;font-family:sans-serif;text-align:center;padding:0 16px">
+  <h2 style="color:#fbbf24">🔐 Кабинет учителя</h2>
+  <input id="jrPass" type="password" placeholder="Пароль" class="jrIn" style="text-align:center">
+  <div id="jrErr" style="color:#f87171;min-height:20px;font-size:13px"></div>
+  <button id="jrEnter" class="jrBtn" style="width:100%">Войти</button>
+ </div>
+</div>
+<div id="jrPanel" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(8,10,28,.97);overflow:auto;padding:20px 14px">
+ <div style="max-width:640px;margin:0 auto;color:#e8eaf6;font-family:sans-serif">
+  <h2 style="color:#fbbf24">📒 Электронный журнал</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+   <button class="jrTab jrBtn2" data-t="jrT1">Оценки и ДЗ</button>
+   <button class="jrTab jrBtn2" data-t="jrT2">Ученики</button>
+   <button class="jrTab jrBtn2" data-t="jrT3">Настройки отправки</button>
+   <button id="jrClose" class="jrBtn2" style="margin-left:auto">✕ Закрыть</button>
+  </div>
+  <div id="jrT1">
+   <div class="jrLab">Ученик</div>
+   <select id="jrWho" class="jrIn"></select>
+   <div class="jrLab">Оценка</div>
+   <select id="jrGrade" class="jrIn"><option value="">— без оценки —</option><option>5</option><option>4</option><option>3</option><option>2</option></select>
+   <div class="jrLab">Комментарий к оценке</div>
+   <input id="jrComm" class="jrIn" placeholder="Например: молодец, но повтори дроби">
+   <div class="jrLab">Домашнее задание</div>
+   <textarea id="jrHw" class="jrIn" rows="3" placeholder="Что задано (если не в учебнике — прикрепи файл ниже)"></textarea>
+   <div class="jrLab">Прикрепить файл (фото страницы, скан работы)</div>
+   <input id="jrFile" type="file" class="jrIn" style="padding:8px">
+   <div class="jrLab">Или прикрепить работу из генератора</div>
+   <button id="jrPull" class="jrBtn2">📎 Вставить последнюю работу из генератора</button>
+   <textarea id="jrWork" class="jrIn" rows="3" placeholder="Текст работы"></textarea>
+   <div class="jrLab">Отправить в чаты:</div>
+   <div id="jrChatChk" style="margin-bottom:6px"></div>
+   <button id="jrPost" class="jrBtn" style="width:100%">💾 Сохранить и отправить</button>
+   <div id="jrStatus" style="min-height:22px;font-size:14px;margin-top:6px"></div>
+   <div class="jrLab">История записей</div>
+   <div id="jrLog"></div>
+  </div>
+  <div id="jrT2" style="display:none">
+   <div class="jrLab">Добавить ученика</div>
+   <input id="jrName" class="jrIn" placeholder="Иванов Иван, 5А">
+   <button id="jrAdd" class="jrBtn">➕ Добавить ученика</button>
+   <div class="jrLab">Список класса</div>
+   <ol id="jrList"></ol>
+  </div>
+  <div id="jrT3" style="display:none">
+   <div class="jrLab">Токен Telegram-бота (создаётся у @BotFather)</div>
+   <input id="jrToken" class="jrIn" placeholder="123456789:AA...">
+   <div class="jrLab">Чаты — по одному в строке: Имя | chat_id</div>
+   <textarea id="jrChats" class="jrIn" rows="4" placeholder="5А родители | -100123456789&#10;Ивановы | 123456789"></textarea>
+   <button id="jrSaveSet" class="jrBtn">💾 Сохранить настройки</button>
+   <button id="jrTest" class="jrBtn2">🔍 Проверить связь</button>
+   <p style="color:#9aa0c0;font-size:13px;line-height:1.5">Чаты отмечай галочками на вкладке «Оценки и ДЗ» — сообщение уйдёт только в выбранные.</p>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+var F=function(id){return document.getElementById(id)};
+var PASS='math2026'; /* ← поменяй пароль здесь на свой */
+function store(k,v){if(v===undefined){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}localStorage.setItem(k,JSON.stringify(v))}
+var sess=false;
+F('jrFab').onclick=function(){if(sess){F('jrPanel').style.display='block';renderAll()}else{F('jrGate').style.display='block';F('jrPass').value='';F('jrErr').textContent=''}};
+F('jrEnter').onclick=function(){if(F('jrPass').value===PASS){sess=true;F('jrGate').style.display='none';F('jrPanel').style.display='block';renderAll()}else{F('jrErr').textContent='Неверный пароль'}};
+F('jrPass').onkeydown=function(e){if(e.key==='Enter')F('jrEnter').click()};
+F('jrClose').onclick=function(){F('jrPanel').style.display='none'};
+var tabs=document.querySelectorAll('.jrTab');
+for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){showTab(this.getAttribute('data-t'))};
+function showTab(id){['jrT1','jrT2','jrT3'].forEach(function(t){F(t).style.display=(t===id?'block':'none')});if(id==='jrT3')fillSet()}
+
+/* ученики */
+function students(){return store('jr_students')||[]}
+F('jrAdd').onclick=function(){var v=F('jrName').value.trim();if(!v)return;var s=students();s.push(v);store('jr_students',s);F('jrName').value='';renderStudents()};
+F('jrList').onclick=function(e){if(e.target.classList.contains('jrDel')){var s=students();s.splice(+e.target.getAttribute('data-i'),1);store('jr_students',s);renderStudents()}};
+function renderStudents(){var s=students();
+ F('jrList').innerHTML=s.length?s.map(function(n,i){return '<li style="margin:6px 0">'+n+' <button class="jrDel" data-i="'+i+'" style="color:#f87171;background:none;border:0;cursor:pointer">✕</button></li>'}).join(''):'<i style="color:#9aa0c0">Пока пусто</i>';
+ F('jrWho').innerHTML=s.map(function(n){return '<option>'+n+'</option>'}).join('')}
+
+/* настройки */
+function chats(){return store('jr_chats')||[]}
+function fillSet(){F('jrToken').value=localStorage.getItem('jr_token')||'';
+ F('jrChats').value=chats().map(function(x){return x.name+' | '+x.id}).join('\n');
+ renderChecks()}
+F('jrSaveSet').onclick=function(){localStorage.setItem('jr_token',F('jrToken').value.trim());
+ var c=F('jrChats').value.split('\n').map(function(l){var p=l.split('|');return p.length===2?{name:p[0].trim(),id:p[1].trim()}:null}).filter(Boolean);
+ store('jr_chats',c);renderChecks();F('jrStatus').textContent='Настройки сохранены ✓'};
+F('jrTest').onclick=function(){tgSend('🔍 Проверка связи из электронного журнала',null).then(function(ok){F('jrStatus').textContent=ok?'Тест отправлен ✓':'Ошибка: проверь токен и chat_id'})};
+function chosen(){var r=[];document.querySelectorAll('.jrChk').forEach(function(c){if(c.checked)r.push(c.value)});return r}
+function renderChecks(){F('jrChatChk').innerHTML=chats().length?chats().map(function(c){return '<label style="display:block;margin:4px 0"><input type="checkbox" class="jrChk" value="'+c.id+'" checked> '+c.name+' <span style="color:#9aa0c0">('+c.id+')</span></label>'}).join(''):'<i style="color:#9aa0c0">Чаты не заданы — вкладка «Настройки отправки»</i>'}
+
+/* Telegram */
+function tgSend(text,file,fname){
+ var tok=localStorage.getItem('jr_token')||'';
+ if(!tok)return Promise.resolve(false);
+ var ids=chosen();if(!ids.length)return Promise.resolve(false);
+ return Promise.all(ids.map(function(id){
+  var fd=new FormData();fd.append('chat_id',id);
+  if(file){fd.append('caption',text.slice(0,1000));fd.append('document',file,fname||'rabota')}
+  else fd.append('text',text);
+  return fetch('https://api.telegram.org/bot'+tok+(file?'/sendDocument':'/sendMessage'),{method:'POST',body:fd}).then(function(r){return r.ok})
+ })).then(function(rs){return rs.every(function(x){return x})})}
+
+function pullGen(){var g=F('gOut'),t=F('gType');if(!g||!g.textContent.trim())return '';
+ var type=t?t.value:'';var txt=g.innerText.replace(/\s+/g,' ').trim();
+ return (type?type+': ':'')+txt.slice(0,400)}
+F('jrPull').onclick=function(){var w=pullGen();if(!w){F('jrStatus').textContent='Сначала сгенерируй работу в генераторе';return}F('jrWork').value=w;F('jrStatus').textContent=''}
+
+/* оценка и ДЗ */
+F('jrPost').onclick=function(){
+ var who=F('jrWho').value;if(!who){F('jrStatus').textContent='Сначала добавь учеников (вкладка «Ученики»)';return}
+ var gr=F('jrGrade').value,cm=F('jrComm').value.trim(),hw=F('jrHw').value.trim(),wk=F('jrWork').value.trim();
+ var file=F('jrFile').files[0]||null;
+ if(!gr&&!cm&&!hw&&!wk&&!file){F('jrStatus').textContent='Заполни хотя бы что-то одно';return}
+ var d=new Date().toLocaleDateString('ru-RU');
+ var log=store('jr_log')||[];log.unshift({d:d,who:who,gr:gr,cm:cm,hw:hw,wk:wk,file:!!file});store('jr_log',log);
+ var msg='📅 Электронный журнал — '+d+'\n👤 '+who+(gr?'\n✅ Оценка: '+gr:'')+(cm?'\n💬 '+cm:'')+(hw?'\n📝 ДЗ: '+hw:'')+(wk?'\n📎 Работа: '+wk:'')+(file?'\n📎 Файл прикреплён к сообщению':'');
+ F('jrStatus').textContent='Отправляю…';
+ tgSend(msg,file,file?file.name:null).then(function(ok){F('jrStatus').textContent=ok?'Отправлено в выбранные чаты ✓':'Не отправлено: проверь токен, chat_id и выбранный чат'});
+ F('jrComm').value='';F('jrHw').value='';F('jrWork').value='';F('jrFile').value='';
+ renderLog()};
+function renderLog(){var log=store('jr_log')||[];
+ F('jrLog').innerHTML=log.length?log.map(function(e){return '<div style="background:rgba(255,255,255,.05);border-radius:10px;padding:10px;margin:8px 0;font-size:14px"><b>'+e.d+' — '+e.who+'</b>'+(e.gr?' · оценка '+e.gr:'')+(e.cm?'<br>'+e.cm:'')+(e.hw?'<br>ДЗ: '+e.hw:'')+(e.wk?'<br>📎 работа прикреплена':'')+(e.file?'<br>📎 файл отправлен в чат':'')+'</div>'}).join(''):'<i style="color:#9aa0c0">Записей пока нет</i>'}
+function renderAll(){renderStudents();fillSet();renderLog()}
+})();
+</script>
+<div id="genFab" style="position:fixed;bottom:18px;right:18px;z-index:9999;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer">🧾 Генератор работ</div>
 <div id="genPanel" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(8,10,28,.97);overflow:auto;padding:24px 16px">
 <div style="max-width:640px;margin:0 auto;color:#e8eaf6;font-family:sans-serif">
 <h2 style="color:#fbbf24">🧾 Генератор работ</h2>
