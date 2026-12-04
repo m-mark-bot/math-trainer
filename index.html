@@ -137,7 +137,7 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
 <section id="subjects" class="page">
   <div class="card">
     <h2>🎒 Выберите предмет</h2>
-    <p style="color:#9aa7c7;">Меняйте предмет — весь сайт меняет вайб вместе с вами!</p>
+    <p style="color:#9aa7c7;">Меняйте предмет — цвет и живой фон сайта меняются вместе с вами!</p>
     <div class="subj-grid" id="subjGrid"></div>
   </div>
 </section>
@@ -268,14 +268,13 @@ const SUBJ_LIST = [
   ['art','🎨','Искусство'],['tech','🔧','Технология'],['pe','⚽','Физкультура']
 ];
 const THEME_NAMES = {
-  math:'математический вайб: космос и формулы', rus:'зелёный вайб: тетради и чернила',
-  lit:'бархатный вайб: романы и стихи', eng:'океанский вайб: Лондон и путешествия',
-  hist:'античный вайб: карты и свитки', soc:'государственный вайб: законы и флаги',
-  geo:'изумрудный вайб: океаны и континенты', bio:'природный вайб: лес и микроскоп',
-  phys:'глубокий синий вайб: звёзды и атомы', chem:'кислотный вайб: колбы и реакции',
-  inf:'неоновый вайб: код и киберпространство', life:'сигнальный вайб: дозоры и уставы',
-  art:'палитра вайб: краски и мольберты', tech:'механический вайб: мастерская и чертежи',
-  pe:'полевой вайб: стадион и финиш'
+  math:'математический вайб: формулы и цифры плывут в космосе', rus:'зелёный вайб: буквы плывут, как чернила в воде',
+  lit:'бархатный вайб: буквы и строки, как в романе', eng:'океанский вайб: английские слова плывут по течению',
+  hist:'античный вайб: даты и эпохи дрейфуют по картам', soc:'вайб законов: параграфы и символы общества',
+  geo:'изумрудный вайб: румбы и градусы над океаном', bio:'природный вайб: спирали ДНК и буквы генов',
+  phys:'глубокий синий вайб: формулы физики дрейфуют в пространстве', chem:'кислотный вайб: элементы вступают в реакцию',
+  inf:'неоновый вайб: нули и единицы в киберпространстве', life:'сигнальный вайб: дозоры и уставы',
+  art:'вайб палитры: краски и ноты плывут по холсту', tech:'вайб мастерской: чертежи и размеры', pe:'полевой вайб: стадион и финиш'
 };
 let SUBJ = 'math';
 function setSubject(k){
@@ -354,61 +353,71 @@ const SUBJQA = {
     ['Безударная гласная в слове «вода» проверяется словом…','воды'],
     ['Члены предложения, отвечающие на вопрос «какой?» — это…','определение'],
     ['Причастный оборот выделяется запятыми, если стоит…','после определяемого слова'],
-    ['Сколько букв и звуков в слове «яма»?','3 буквы, 3 звука']
+    ['Сколько букв и звуков в слове «яма»?','3 буквы, 3 звука'],
+    ['Падеж, отвечающий на вопрос «кому?»','дательный']
   ],
   eng: [
     ['Переведите: «She has already done it»','Она уже сделала это'],
     ['Вторая форма глагола go — это…','went'],
     ['Выберите: I ___ a student (am/is/are)','am'],
-    ['Множественное число от «child»','children']
+    ['Множественное число от «child»','children'],
+    ['Слово-подсказка для Present Perfect','already']
   ],
   phys: [
     ['Единица силы','ньютон'],
     ['Формула пути','s = v · t'],
     ['72 км/ч — это сколько м/с?','20 м/с'],
-    ['Прибор для измерения силы','динамометр']
+    ['Прибор для измерения силы','динамометр'],
+    ['Единица мощности','ватт']
   ],
   chem: [
     ['M(H2O) — молярная масса воды (г/моль)','18'],
     ['NaOH — это кислота, основание или соль?','основание'],
     ['Число протонов в атоме натрия (Na, №11)','11'],
-    ['Уравняйте: 2H2 + O2 → ?','2H2O']
+    ['Уравняйте: 2H2 + O2 → ?','2H2O'],
+    ['Формула оксида углерода (IV)','CO2']
   ],
   bio: [
     ['Орган, фильтрующий кровь','почки'],
     ['Газообмен в лёгких происходит в…','альвеолах'],
     ['Цепь питания: трава → заяц → ?','лиса (хищник)'],
-    ['Клеточное дыхание происходит в…','митохондриях']
+    ['Клеточное дыхание происходит в…','митохондриях'],
+    ['Носитель наследственности','ДНК']
   ],
   geo: [
     ['Масштаб 1:100000: сколько км в 1 см?','1 км'],
     ['Самое глубокое озеро мира','Байкал'],
     ['Природная зона тайги — какие леса?','хвойные'],
-    ['Волга впадает в…','Каспийское море']
+    ['Волга впадает в…','Каспийское море'],
+    ['Пустыни лежат ближе к…','экватору (тропикам)']
   ],
   hist: [
     ['В каком году произошло Крещение Руси?','988'],
     ['Ледовое побоище — год','1242'],
     ['Отмена крепостного права — год','1861'],
-    ['Отечественная война 1812 года — с кем?','с Наполеоном (Франция)']
+    ['Отечественная война 1812 года — с кем?','с Наполеоном (Франция)'],
+    ['Первый русский царь','Иван IV Грозный']
   ],
   soc: [
     ['Термин: обязательные платежи в бюджет','налоги'],
     ['Основной закон РФ','Конституция'],
     ['Возраст полной дееспособности в РФ','18 лет'],
-    ['Социальная группа из родителей и детей','семья']
+    ['Социальная группа из родителей и детей','семья'],
+    ['Сфера: производство и обмен товаров','экономика']
   ],
   inf: [
     ['Число 13 в двоичной системе','1101'],
     ['Сколько бит в байте?','8'],
     ['Устройство для вывода информации на экран','монитор'],
-    ['1024 байта — это…','1 Кбайт']
+    ['1024 байта — это…','1 Кбайт'],
+    ['Логическое И в схемах','конъюнкция (and)']
   ],
   lit: [
     ['Кто написал «Муму»?','И. С. Тургенев'],
     ['Главный герой «Капитанской дочки»','Пётр Гринёв'],
     ['«Евгений Онегин» — кто автор?','А. С. Пушкин'],
-    ['Сравнение с союзом «как» — это…','сравнение (троп)']
+    ['Сравнение с союзом «как» — это…','сравнение (троп)'],
+    ['Автор пьесы «Гроза»','А. Н. Островский']
   ],
   life: [
     ['Номер вызова экстренных служб с мобильного','112'],
@@ -416,7 +425,8 @@ const SUBJQA = {
   ],
   art: [
     ['Кто написал «Чёрный квадрат»?','Казимир Малевич'],
-    ['Назовите три основных цвета в живописи','красный, жёлтый, синий']
+    ['Назовите три основных цвета в живописи','красный, жёлтый, синий'],
+    ['Автор «Девочки с персиками»','В. А. Серов']
   ],
   tech: [
     ['Инструмент для распила дерева','пила (ножовка)'],
@@ -515,7 +525,11 @@ const CONSPEKT = {
   }
   box.innerHTML = html;
 })();
-  // ===== ОГЭ: типы заданий и тренажёр =====
+
+// ===== Экзамены: общие блоки =====
+const OGE_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
+let EXAM_CLASS = 9;
+function examGen(op){ return genMath(op, EXAM_CLASS, 2); }
 function subjQ(key){
   const pool = SUBJQA[key];
   if (pool && pool.length){
@@ -602,6 +616,8 @@ const OGE_DATA = {
     { t:'3️⃣ Программирование', h:'Пиши на языке, который знаешь лучше всего, и не меняй его на экзамене. Отрабатывай циклы и массивы до автоматизма.', ex:'for i in range(1, 11): s += i', gen:()=>subjQ('inf') }
   ]}
 };
+
+// ===== ОГЭ: панель подготовки =====
 (function buildOge(){
   const sec = document.getElementById('oge');
   const card = document.createElement('div');
@@ -629,8 +645,8 @@ function renderOgeTypes(){
 }
 let ogCur = null;
 function ogTrain(i){
-  const key = document.getElementById('ogeSubj').value;
-  ogCur = OGE_DATA[key].types[i].gen();
+  EXAM_CLASS = 9;
+  ogCur = OGE_DATA[document.getElementById('ogeSubj').value].types[i].gen();
   document.getElementById('ogArea' + i).innerHTML =
     '<div class="task-box"><div class="task-text">' + ogCur.q + '</div>' +
     '<input id="ogInp' + i + '" placeholder="Ответ" style="width:200px"> ' +
@@ -648,7 +664,7 @@ function ogCheck(i){
   }
 }
 
-// ===== ЕГЭ: типы заданий и тренажёр =====
+// ===== ЕГЭ: панель подготовки =====
 const EGE_LIST = [['mathp','Математика (профиль)'],['mathb','Математика (база)'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
 function egeGen(op){ return genMath(op, 11, 3); }
 const EGE_DATA = {
@@ -761,20 +777,8 @@ function egCheck(i){
   }
 }
 
-// ===== МЦКО: подготовка =====
+// ===== МЦКО: подготовка (формат ОГЭ) =====
 const MCKO_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['inf','Информатика']];
-const MCKO_TIPS = {
-  math:'<p><b>Что проверяют:</b> вычисления, проценты, текстовые задачи, чтение графиков и таблиц.</p><div class="tip">Главные потери — невнимательное чтение условия. Читайте дважды, выписывайте числа.</div>',
-  rus:'<p><b>Что проверяют:</b> орфографию, пунктуацию, анализ текста, письменную речь.</p><div class="tip">В заданиях с текстом сначала читайте вопрос — потом текст.</div>',
-  eng:'<p><b>Что проверяют:</b> лексику, грамматику, чтение и аудирование.</p><div class="tip">Первое прослушивание — для понимания, второе — для ответов.</div>',
-  phys:'<p><b>Что проверяют:</b> формулы, единицы измерения, чтение графиков и схем опыта.</p><div class="tip">Переводите единицы в СИ до подстановки в формулу.</div>',
-  chem:'<p><b>Что проверяют:</b> строение атома, классы веществ, простые расчёты по формулам.</p><div class="tip">Таблица растворимости и молярные массы — два главных помощника.</div>',
-  bio:'<p><b>Что проверяют:</b> системы органов, цепи питания, строение клетки, признаки живого.</p><div class="tip">Учите через смысл: каждая структура организма что-то делает — зачем?</div>',
-  geo:'<p><b>Что проверяют:</b> карты, масштаб, климат, природные зоны, статистику.</p><div class="tip">Масштаб и «севернее/южнее» — самые частые темы, повторите их.</div>',
-  hist:'<p><b>Что проверяют:</b> даты, термины, личности, работу с исторической картой.</p><div class="tip">Лента времени из ключевых дат решает половину заданий.</div>',
-  soc:'<p><b>Что проверяют:</b> термины по обществу, права и обязанности, экономическую грамотность.</p><div class="tip">Учите термин триадой: определение → признак → пример из жизни.</div>',
-  inf:'<p><b>Что проверяют:</b> устройства компьютера, файлы, алгоритмы, простое программирование.</p><div class="tip">Тренируйте пошаговое «исполнение» алгоритма на бумаге — как робот.</div>'
-};
 let mckoCur = null;
 (function buildMcko(){
   const sec = document.getElementById('mcko');
@@ -783,30 +787,46 @@ let mckoCur = null;
   card.innerHTML = '<h2>🧭 Подготовка к МЦКО: выберите предмет диагностики</h2>' +
     '<div class="controls"><select id="mckoSubj"></select>' +
     '<select id="mckoStep"><option value="45">4–5 классы (стартовая диагностика)</option><option value="69" selected>6–9 классы (основной этап)</option></select></div>' +
-    '<p style="color:#9aa7c7;font-size:14px;">МЦКО проверяет те же навыки, что и школьные контрольные, в компьютерном формате. Перечень диагностируемых классов и предметов на каждый год утверждается в начале учебного года — сверяйтесь с анонсами на mcko.ru.</p>' +
-    '<div id="mckoTips"></div>' +
-    '<div class="task-box"><div class="task-text" id="mckoQ">Нажмите «Новый вопрос»!</div>' +
-    '<div class="btn-center"><button class="btn-main" onclick="mckoNew()">🔄 Новый вопрос</button>' +
-    '<button class="btn-mini" onclick="document.getElementById(\'mckoA\').textContent = \'Ответ: \' + mckoCur.a;">✅ Показать ответ</button></div>' +
-    '<div class="feedback" id="mckoA"></div></div>';
+    '<p style="color:#9aa7c7;font-size:14px;">Типы заданий с объяснениями и тренажёром. Перечень диагностик на каждый год смотрите на mcko.ru.</p>' +
+    '<div id="mckoTypes"></div>';
   sec.appendChild(card);
   const sel = card.querySelector('#mckoSubj');
   MCKO_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
-  sel.onchange = renderMckoTips;
-  document.getElementById('mckoStep').onchange = renderMckoTips;
-  renderMckoTips();
+  sel.onchange = renderMckoTypes;
+  document.getElementById('mckoStep').onchange = renderMckoTypes;
+  renderMckoTypes();
 })();
-function renderMckoTips(){
-  document.getElementById('mckoTips').innerHTML = MCKO_TIPS[document.getElementById('mckoSubj').value] || '';
-  mckoNew();
-}
-function mckoNew(){
+function renderMckoTypes(){
   const key = document.getElementById('mckoSubj').value;
-  const step = document.getElementById('mckoStep').value;
-  mckoCur = genSubjectOne(key, 'mix', step === '45' ? 4 : 7);
-  document.getElementById('mckoQ').textContent = mckoCur.q;
-  const a = document.getElementById('mckoA');
-  a.textContent = '';
+  let html = '';
+  OGE_DATA[key].types.forEach((tp, i) => {
+    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h +
+      (tp.ex ? '<div class="formula">Пример: ' + tp.ex + '</div>' : '') +
+      '<button class="btn-main" onclick="mcTrain(' + i + ')">▶️ Тренироваться по этому типу</button>' +
+      '<div id="mcArea' + i + '"></div></div></div>';
+  });
+  document.getElementById('mckoTypes').innerHTML = html;
+}
+function mcTrain(i){
+  EXAM_CLASS = document.getElementById('mckoStep').value === '45' ? 4 : 7;
+  mckoCur = OGE_DATA[document.getElementById('mckoSubj').value].types[i].gen();
+  EXAM_CLASS = 9;
+  document.getElementById('mcArea' + i).innerHTML =
+    '<div class="task-box"><div class="task-text">' + mckoCur.q + '</div>' +
+    '<input id="mcInp' + i + '" placeholder="Ответ" style="width:200px"> ' +
+    '<button class="btn-mini" onclick="mcCheck(' + i + ')">Проверить</button> ' +
+    '<button class="btn-mini" onclick="mcTrain(' + i + ')">Ещё пример</button>' +
+    '<div class="feedback" id="mcFb' + i + '"></div></div>';
+  const inp = document.getElementById('mcInp' + i);
+  if (inp) inp.focus();
+}
+function mcCheck(i){
+  const fb = document.getElementById('mcFb' + i);
+  if (sameAns(document.getElementById('mcInp' + i).value, mckoCur.a)){
+    fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
+  } else {
+    fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + mckoCur.a;
+  }
 }
 
 // ===== Генератор печатных работ =====
@@ -913,10 +933,57 @@ function cabExit(){
   document.getElementById('cabLogin').style.display = 'block';
   document.getElementById('cabPass').value = '';
 }
+
+// ===== Живой фон: символы предмета плывут по экрану =====
+(function fxSetup(){
+  const st = document.createElement('style');
+  st.textContent = '#fxLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}' +
+    '#fxLayer span{position:absolute;bottom:-70px;font-weight:700;animation:fxFloat linear infinite}' +
+    '@keyframes fxFloat{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.18}90%{opacity:.14}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}' +
+    'header,nav,main,footer{position:relative;z-index:1}';
+  document.head.appendChild(st);
+  const layer = document.createElement('div');
+  layer.id = 'fxLayer';
+  document.body.appendChild(layer);
+  const FX = {
+    math:['7','9','+','×','÷','%','π','√','=','x²','3,14'],
+    rus:['а','б','в','г','д','ё','ж','ы','э','ю','я'],
+    lit:['к','р','т','я','о','…','«»','—'],
+    eng:['A','B','the','is','on','?','!'],
+    hist:['988','1242','1812','1861','1941','XVII'],
+    soc:['§','№','₽','✓'],
+    geo:['N','S','E','W','°','55°','km'],
+    bio:['A','T','C','G','🧬','🌿'],
+    phys:['E=mc²','F','v','λ','Ω','c','J'],
+    chem:['H','O','Na','Cl','Fe','Cu','pH'],
+    inf:['0','1','01','1010','{ }','i++'],
+    life:['112','⚠','!','✓'],
+    art:['♪','✦','○','△','✧'],
+    tech:['⚙','mm','cm','±','△'],
+    pe:['●','▶','∞','s','m']
+  };
+  const COLORS = { math:'#8fb4ff', rus:'#a8e6a1', lit:'#ff9ec4', eng:'#7ec8ff', hist:'#ffd76a', soc:'#9fb0ff', geo:'#7ef0d4', bio:'#a1e08a', phys:'#8fd4ff', chem:'#d4f06a', inf:'#00e5ff', life:'#ffb36a', art:'#ff9ee6', tech:'#e0c97e', pe:'#a1ff8a' };
+  const orig = setSubject;
+  setSubject = function(k){
+    orig(k);
+    const col = COLORS[k] || '#8fb4ff';
+    const syms = FX[k] || FX.math;
+    layer.innerHTML = '';
+    for (let i = 0; i < 36; i++){
+      const s = document.createElement('span');
+      s.textContent = syms[Math.floor(Math.random()*syms.length)];
+      s.style.left = (Math.random()*100) + '%';
+      s.style.fontSize = (14 + Math.random()*26) + 'px';
+      s.style.color = col;
+      s.style.animationDuration = (14 + Math.random()*22) + 's';
+      s.style.animationDelay = '-' + (Math.random()*20) + 's';
+      layer.appendChild(s);
+    }
+  };
+  setSubject('math');
+})();
+
 renderJournal();
 </script>
 </body>
 </html>
-
-
-
