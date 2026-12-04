@@ -1436,6 +1436,261 @@ const nowY = new Date().getFullYear();
 for (let yy = nowY - 1; yy <= nowY + 1; yy++) { const o = document.createElement('option'); o.value = yy; o.textContent = yy; gy.appendChild(o); }
 gm.value = localStorage.getItem('mtGridM') || (new Date().getMonth() + 1);
 gy.value = localStorage.getItem('mtGridY') || nowY;
+  // ===== АТМОСФЕРА: тема меняется вместе с предметом =====
+(function injectThemes(){
+  const css = `
+  body[data-theme="rus"] { background:linear-gradient(160deg,#0e2018 0%,#1d4d33 45%,#0e2018 100%); }
+  body[data-theme="rus"] header h1 { background:linear-gradient(90deg,#a8e6a1,#ffd76a,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="rus"] nav button.active { background:linear-gradient(90deg,#2e7d4f,#54b36f); }
+  body[data-theme="lit"] { background:linear-gradient(160deg,#2a0e1a 0%,#5a1f38 45%,#2a0e1a 100%); }
+  body[data-theme="lit"] header h1 { background:linear-gradient(90deg,#ffb3c6,#ff7eb6,#ffd76a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="lit"] nav button.active { background:linear-gradient(90deg,#a13a5e,#d9668a); }
+  body[data-theme="eng"] { background:linear-gradient(160deg,#0a2233 0%,#14486b 45%,#0a2233 100%); }
+  body[data-theme="eng"] header h1 { background:linear-gradient(90deg,#7ec8ff,#e0f7ff,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="eng"] nav button.active { background:linear-gradient(90deg,#1d6fa5,#3fa9d9); }
+  body[data-theme="hist"] { background:linear-gradient(160deg,#2b1d0e 0%,#5c3d17 45%,#2b1d0e 100%); }
+  body[data-theme="hist"] header h1 { background:linear-gradient(90deg,#ffd76a,#d4a017,#ffe9b3); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="hist"] nav button.active { background:linear-gradient(90deg,#8a6a2f,#b8913f); }
+  body[data-theme="soc"] { background:linear-gradient(160deg,#101a33 0%,#23386b 45%,#101a33 100%); }
+  body[data-theme="soc"] header h1 { background:linear-gradient(90deg,#ffd76a,#7ec8ff,#cdd6f4); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="soc"] nav button.active { background:linear-gradient(90deg,#2f4a8a,#4a6fc9); }
+  body[data-theme="geo"] { background:linear-gradient(160deg,#0e2a26 0%,#1d5a4f 45%,#0e2a26 100%); }
+  body[data-theme="geo"] header h1 { background:linear-gradient(90deg,#7ef0d4,#4ecb71,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="geo"] nav button.active { background:linear-gradient(90deg,#1f7a68,#35b397); }
+  body[data-theme="bio"] { background:linear-gradient(160deg,#12260f 0%,#2f5c1f 45%,#12260f 100%); }
+  body[data-theme="bio"] header h1 { background:linear-gradient(90deg,#b3f0a1,#4ecb71,#e6ffcc); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="bio"] nav button.active { background:linear-gradient(90deg,#3d7a2e,#63b34a); }
+  body[data-theme="phys"] { background:linear-gradient(160deg,#0a1e2e 0%,#123a5c 45%,#0a1e2e 100%); }
+  body[data-theme="phys"] header h1 { background:linear-gradient(90deg,#7ec8ff,#a6f0ff,#4f8bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="phys"] nav button.active { background:linear-gradient(90deg,#1a6f9e,#2fa3d9); }
+  body[data-theme="chem"] { background:linear-gradient(160deg,#1a2a0e 0%,#4a5c17 45%,#1a2a0e 100%); }
+  body[data-theme="chem"] header h1 { background:linear-gradient(90deg,#d4f06a,#a8e63a,#ffd76a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="chem"] nav button.active { background:linear-gradient(90deg,#6f8a2f,#a3b34a); }
+  body[data-theme="inf"] { background:linear-gradient(160deg,#0e0e2e 0%,#1f1f66 45%,#0e0e2e 100%); }
+  body[data-theme="inf"] header h1 { background:linear-gradient(90deg,#00e5ff,#7c5cff,#7ec8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="inf"] nav button.active { background:linear-gradient(90deg,#3838b3,#5c5cff); }
+  body[data-theme="life"] { background:linear-gradient(160deg,#2e1508 0%,#6b3210 45%,#2e1508 100%); }
+  body[data-theme="life"] header h1 { background:linear-gradient(90deg,#ffb36a,#ff7e4f,#ffd76a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="life"] nav button.active { background:linear-gradient(90deg,#b35c1f,#d97f3a); }
+  body[data-theme="art"] { background:linear-gradient(160deg,#2a0e2e 0%,#5c175f 45%,#2a0e2e 100%); }
+  body[data-theme="art"] header h1 { background:linear-gradient(90deg,#ff9ee6,#ffd76a,#b47cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="art"] nav button.active { background:linear-gradient(90deg,#8a3aa1,#b866d9); }
+  body[data-theme="tech"] { background:linear-gradient(160deg,#26261a 0%,#4f4f2e 45%,#26261a 100%); }
+  body[data-theme="tech"] header h1 { background:linear-gradient(90deg,#e0c97e,#b8a35a,#ffe9b3); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="tech"] nav button.active { background:linear-gradient(90deg,#7a7a3f,#a3a35c); }
+  body[data-theme="pe"] { background:linear-gradient(160deg,#0e2e12 0%,#1f5c26 45%,#0e2e12 100%); }
+  body[data-theme="pe"] header h1 { background:linear-gradient(90deg,#a1ff8a,#ffd76a,#4ecb71); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  body[data-theme="pe"] nav button.active { background:linear-gradient(90deg,#2e7d2e,#54a34a); }
+  `;
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+})();
+const THEME_NAMES = { math:'математический вайб: космос и формулы', rus:'зелёный вайб: тетради и чернила', lit:'бархатный вайб: романы и стихи', eng:'океанский вайб: Лондон и путешествия', hist:'античный вайб: карты и свитки', soc:'государственный вайб: законы и флаги', geo:'изумрудный вайб: океаны и континенты', bio:'природный вайб: лес и микроскоп', phys:'глубокий синий вайб: звёзды и атомы', chem:'кислотный вайб: колбы и реакции', inf:'неоновый вайб: код и киберпространство', life:'сигнальный вайб: дозоры и уставы', art:'палитра вайб: краски и мольберты', tech:'механический вайб: мастерская и чертежи', pe:'полевой вайб: стадион и финиш' };
+(function hookTheme(){
+  const orig = setSubject;
+  setSubject = function(k) {
+    orig(k);
+    document.body.dataset.theme = k;
+  };
+  document.body.dataset.theme = SUBJ;
+})();
+// ===== ПОДГОТОВКА К ОГЭ =====
+const OGE_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
+function examGen(op) {
+  const oc = classSel.value, ot = document.getElementById('opType'), oo = ot.value, od = document.getElementById('diff').value;
+  classSel.value = '9'; ot.value = op; document.getElementById('diff').value = '2';
+  const r = genMath();
+  classSel.value = oc; document.getElementById('diff').value = od; ot.value = oo;
+  return r;
+}
+function subjQ(key) {
+  const pool = SUBJQA[key];
+  if (pool) { const p = pool[rnd(0, pool.length-1)]; return { q: p[0], a: p[1] }; }
+  return examGen('mix');
+}
+function geomQ() {
+  const T = [[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]];
+  const t = T[rnd(0,4)];
+  return rnd(0,1) ? { q: 'Катеты прямоугольного треугольника — ' + t[0] + ' и ' + t[1] + '. Чему равна гипотенуза?', a: String(t[2]) } : { q: 'Гипотенуза равна ' + t[2] + ', один катет — ' + t[0] + '. Найдите второй катет.', a: String(t[1]) };
+}
+function probQ() {
+  const tot = [10,12,20,25][rnd(0,3)], good = rnd(1, tot-1);
+  return { q: 'В ящике ' + tot + ' шаров, из них ' + good + ' красные. Вероятность вытащить красный шар (десятичной дробью)?', a: String(Math.round(good/tot*100)/100) };
+}
+function practicalQ() {
+  const rate = rnd(2,9)/10, min = rnd(100,400);
+  return { q: 'Тариф: ' + rate.toFixed(1).replace('.', ',') + ' ₽ за минуту разговора. Израсходовано ' + min + ' минут. Итоговая сумма (в ₽)?', a: String(Math.round(rate*min*100)/100) };
+}
+const OGE_DATA = {
+  math: { types: [
+    { t:'1️⃣ Числа и вычисления', h:'Порядок действий: скобки → степени → × и ÷ → + и −. Считайте аккуратно, калькулятора нет.', ex:'23 + 5 × 4 = 23 + 20 = 43', gen:()=>examGen('expr') },
+    { t:'2️⃣ Дроби и проценты', h:'p% от числа = число × p/100. Скидка: старая цена × (100−p)/100. Обыкновенные дроби приводи к общему знаменателю.',
+// ===== ПОДГОТОВКА К ЕГЭ =====
+const EGE_LIST = [['mathp','Математика (профиль)'],['mathb','Математика (база)'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
+function egeGen(op) {
+  const oc = classSel.value, ot = document.getElementById('opType'), oo = ot.value, od = document.getElementById('diff').value;
+  classSel.value = '11'; ot.value = op; document.getElementById('diff').value = '3';
+  const r = genMath();
+  classSel.value = oc; document.getElementById('diff').value = od; ot.value = oo;
+  return r;
+}
+const EGE_DATA = {
+  mathp: { types: [
+    { t:'1️⃣ Первая часть: лёгкие баллы', h:'Задания на проценты, графики, площади. Паника не нужна: внимательно читайте условие и единицы.', ex:'Товар 2000 ₽, скидка 20% → 1600 ₽', gen:()=>egeGen('pct') },
+    { t:'2️⃣ Уравнения и преобразования', h:'Тригонометрия, логарифмы, показатели. Учите таблицу формул: sin²α + cos²α = 1 и логарифмические правила — это половина второй части.', ex:'log₂(x) = 5 → x = 32', gen:()=>egeGen('eq') },
+    { t:'3️⃣ Производная и исследование функций', h:'Максимум/минимум: найди f′(x), приравняй к нулю, проверь знаки. В ответе — точка, где максимум, а не значение функции!', ex:'f(x) = x³ − 3x → f′ = 3x² − 3 = 0 → x = ±1', gen:()=>egeGen('eq') },
+    { t:'4️⃣ Экономическая задача', h:'Кредиты и вклады решаются таблицей начислений по месяцам. Формула сложного процента: A · (1 + p/100)ⁿ. Отрабатывайте 3–4 шаблона — они повторяются.', ex:'100 000 ₽ под 10% на год → 110 000 ₽', gen:()=>egeGen('pct') },
+    { t:'5️⃣ Задача с параметром', h:'Параметр — «неизвестный коэффициент». Рисуй график и двигай его, либо разбивай на случаи. Начинайте с простых линейных параметров.', ex:'При каком a корень x = a уравнения x − a = 2 единственный?', gen:()=>egeGen('eq') }
+  ]},
+  mathb: { types: [
+    { t:'1️⃣ Вычисления и проценты', h:'База проверяет не сложность, а внимательность. Считайте в столбик, проверяйте знаки.', ex:'25% от 480 = 120', gen:()=>egeGen('pct') },
+    { t:'2️⃣ Графики и таблицы', h:'Читай подписи осей и единицы. Частая ловушка: просят температуру «в полдень», а в таблице — в полночь.', ex:'Между делениями 5 и 10 — цена деления 1', gen:()=>egeGen('expr') },
+    { t:'3️⃣ Практическая арифметика', h:'Квитанции, тарифы, марки. Считайте по шагам, не в уме.', ex:'4 марки по 15 ₽ + 2 по 8 ₽ = 76 ₽', gen:()=>egeGen('expr') },
+    { t:'4️⃣ Стереометрия и площади', h:'Формулы площадей и объёмов — наизусть: V призмы = S·h, V пирамиды = S·h/3, V шара = 4/3·πr³.', ex:'Призма S = 12, h = 5 → V = 60', gen:()=>egeGen('expr') }
+  ]},
+  rus: { types: [
+    { t:'1️⃣ Орфография и словоформы', h:'Учите блоками: приставки пре/при, н/нн, суффиксы. Каждое правило — с 5 словами-примерами.', ex:'дровос_к → дровОсЕк', gen:()=>subjQ('rus') },
+    { t:'2️⃣ Текст и языковые средства', h:'Средства связи предложений: местоимения, союзы, лексический повтор. Ищите «замену» в соседнем предложении.', ex:'«Он» в новом предложении заменяет персонажа из предыдущего.', gen:()=>subjQ('rus') },
+    { t:'3️⃣ Сочинение (27-е задание)', h:'Структура жёсткая: проблема → комментарий с 2 примерами и связкой между ними → позиция автора → своё мнение + обоснование → вывод. Объём 150–300 слов, следите за критериями.', ex:'Проблема формулируется вопросом: «Что такое равнодушие?»', gen:()=>subjQ('rus') }
+  ]},
+  eng: { types: [
+    { t:'1️⃣ Аудирование и чтение', h:'В аудировании слушай выборочно: сначала пойми вопрос, потом лови ответ. В чтении — заголовки по смыслу абзаца.', ex:'Заголовок «First day at work» ↔ абзац про первый рабочий день', gen:()=>subjQ('eng') },
+    { t:'2️⃣ Грамматика и словообразование', h:'Смотри на слова-маркеры: since/already → Perfect, yesterday → Past. В словообразовании определи часть речи по окончанию: -ness, -tion, -able.', ex:'happy → happiness (существительное)', gen:()=>subjQ('eng') },
+    { t:'3️⃣ Письмо и эссе', h:'Письмо: 100–140 слов, строгий шаблон. Эссе: 200–250 слов, план из 5 пунктов,观点 balanced («с одной стороны… с другой…»).', ex:'ОбращениеDear Ben, с запятой на отдельной строке.', gen:()=>subjQ('eng') }
+  ]},
+  phys: { types: [
+    { t:'1️⃣ Кинематика и динамика', h:'Начинайте с чертежа сил. Переводите всё в СИ до подстановки. Проверка размерности ловит половину ошибок.', ex:'72 км/ч = 20 м/с', gen:()=>subjQ('phys') },
+    { t:'2️⃣ Законы сохранения', h:'Импульс векторно, энергия скалярно. При неупругом ударе тела «склеиваются»: m₁v₁ + m₂v₂ = (m₁+m₂)v.', ex:'После удара скорость общая — считай массы вместе.', gen:()=>subjQ('phys') },
+    { t:'3️⃣ Электричество и вторая часть', h:'Соединения: последовательно R = R₁+R₂, параллельно 1/R = 1/R₁ + 1/R₂. Вторая часть — полное решение, каждый шаг обоснован.', ex:'R₁ = R₂ = 6 Ом параллельно → R = 3 Ом', gen:()=>subjQ('phys') }
+  ]},
+  chem: { types: [
+    { t:'1️⃣ Строение атома и таблица', h:'Номер элемента = заряд ядра = число протонов. Радиус растёт вниз и влево, электроотрицательность — вверх и вправо.', ex:'Na: 11 протонов', gen:()=>subjQ('chem') },
+    { t:'2️⃣ Расчётные задачи', h:'Три ключевых формулы: n = m/M, n = V/22,4 (для газов при н.у.), выход = практический/теоретический × 100%.', ex:'36 г воды: n = 36/18 = 2 моль', gen:()=>subjQ('chem') },
+    { t:'3️⃣ Органика и цепочки', h:'Учите классы цепочками превращений: алкан → галогеналкан → спирт → альдегид → кислота. Каждая стрелка — реакция с условиями.', ex:'CH₄ → CH₃Cl → CH₃OH → HCHO → HCOOH', gen:()=>subjQ('chem') }
+  ]},
+  bio: { types: [
+    { t:'1️⃣ Ботаника и зоология', h:'Учите по систематике: царство → тип/отдел → класс. У растений двойное оплодотворение, у членистоногих — хитин.', ex:'Покрытосеменные: цветок, плод, двойное оплодотворение.', gen:()=>subjQ('bio') },
+    { t:'2️⃣ Человек', h:'Системы органов учите «функция → орган → процесс». В кровь поступают кислород и питательные вещества, забирает CO₂ лёгкими.', ex:'Газообмен происходит в альвеолах.', gen:()=>subjQ('bio') },
+    { t:'3️⃣ Генетика (вторая часть)', h:'Оформляй схемой: P: ♀Aa × ♂Aa → G: A, a → F₁: AA, Aa, aa. Задачи на сцепление и группы крови — тренированные шаблоны.', ex:'Aa × Aa → расщепление 3:1', gen:()=>subjQ('bio') }
+  ]},
+  geo: { types: [
+    { t:'1️⃣ Источники информации', h:'Работа с картами, таблицами, графиками — половина экзамена. Тренируй чтение климатограмм и роз ветров.', ex:'Климатограмма: скошенный пик осадков — средиземноморский климат.', gen:()=>subjQ('geo') },
+    { t:'2️⃣ Природа России и мира', h:'Знай крайние точки России, крупные формы рельефа, реки по бассейнам океанов.', ex:'Волга — бассейн внутреннего стока (Каспий).', gen:()=>subjQ('geo') },
+    { t:'3️⃣ Хозяйство и расчёты', h:'Плотность населения, естественный прирост = рождаемость − смертность. Считай по таблицам статистики.', ex:'Р = 12 − 14 = −2‰ (убыль)', gen:()=>subjQ('geo') }
+  ]},
+  hist: { types: [
+    { t:'1️⃣ Хронология', h:'Собери ленту времени из 40 ключевых дат и учи связками «событие → событие», а не по отдельности.', ex:'1861 — отмена крепостного права → 1864 — судебная реформа.', gen:()=>subjQ('hist') },
+    { t:'2️⃣ Термины и тексты', h:'В заданиях с текстом ищи «подсказки»: имена, города, названия документов — они указывают эпоху.', ex:'«Боярская дума» в тексте → до XVIII века.', gen:()=>subjQ('hist') },
+    { t:'3️⃣ Аргументация (вторая часть)', h:'Аргумент — конкретное событие + его связь с периодом. «Была война» — не аргумент; «в 1703 году основан Петербург» — аргумент.', ex:'Формула: факт + год + значение.', gen:()=>subjQ('hist') }
+  ]},
+  soc: { types: [
+    { t:'1️⃣ Термины по блокам', h:'Пять блоков: человек, экономика, политика, право, социальные отношения. Термин учи триадой: определение → признак → пример.', ex:'Монополия: рынок с одним продавцом, пример — «РЖД».', gen:()=>subjQ('soc') },
+    { t:'2️⃣ Работа с текстом', h:'Ответ на вопрос цитирует текст своими словами + добавляет знания из курса. Не выдумывай то, чего в тексте нет.', ex:'«По тексту автор считает…, это подтверждается словами…»', gen:()=>subjQ('soc') },
+    { t:'3️⃣ Развёрнутые задания (вторая часть)', h:'План и мини-сочинение имеют шаблоны. В плане — минимум 3 пункта с подпунктами. Учите готовые структуры по каждой сфере.', ex:'План «Социальные группы»: 1) определение, 2) виды, 3) примеры.', gen:()=>subjQ('soc') }
+  ]},
+  lit: { types: [
+    { t:'1️⃣ Знание текстов', h:'Составьте таблицу «автор → произведения → герои → проблемы» и гоняйте её в обе стороны.', ex:'Обломов → лень и «обломовщина».', gen:()=>subjQ('lit') },
+    { t:'2️⃣ Термины и средства', h:'Учите тропы и фигуры с примерами. В кимах просят не только назвать, но и показать на примере.', ex:'Анафора в стихах Есенина.', gen:()=>subjQ('lit') },
+    { t:'3️⃣ Сочинения', h:'Мини-сочинения (5, 10, 11) по 5–7 предложений: тезис, цитата-аргумент, связь. Большое сочинение — не менее 250 слов с опорой на текст.', ex:'Тезис → «Например, в стихотворении…» → вывод.', gen:()=>subjQ('lit') }
+  ]},
+  inf: { types: [
+    { t:'1️⃣ Системы счисления и объёмы', h:'Переводы между системами и объём информации (N = 2^i) — обязательный минимум. Считай степени двойки до 2¹⁰ = 1024 наизусть.', ex:'128 = 2⁷ → 7 бит', gen:()=>subjQ('inf') },
+    { t:'2️⃣ Графы и таблицы', h:'Задачи на дороги решаются таблицей достижимости. Тренируйте аккуратность — одна ошибка рушит всё задание.', ex:'A→B→D и A→C→D — два пути из трёх.', gen:()=>subjQ('inf') },
+    { t:'3️⃣ Программирование (вторая часть)', h:'Пиши на одном языке весь год. Отрабатывайте массивы, строки, обработку файлов — это задания 17, 24–27.', ex:'s = sum(int(x) for x in open("a.txt"))', gen:()=>subjQ('inf') }
+  ]}
+};
+(function buildEge(){
+  const sec = document.getElementById('ege');
+  const card = document.createElement('div');
+  card.className = 'card'; card.id = 'egePrep';
+  card.innerHTML = '<h2>🧭 Подготовка к ЕГЭ: выберите экзамен</h2>' +
+    '<div class="controls"><select id="egeSubj"></select></div>' +
+    '<p style="color:#9aa7c7;font-size:14px;">Типовые типы заданий с объяснениями и тренажёром. Точную структуру КИМ на ваш год смотрите в демоверсии на fipi.ru — она обновляется осенью.</p>' +
+    '<div id="egeTypes"></div>';
+  sec.appendChild(card);
+  const sel = card.querySelector('#egeSubj');
+  EGE_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
+  sel.onchange = renderEgeTypes;
+  renderEgeTypes();
+})();
+function renderEgeTypes() {
+  const raw = document.getElementById('egeSubj').value;
+  const key = raw === 'mathb' ? 'mathb' : raw === 'mathp' ? 'mathp' : raw;
+  const box = document.getElementById('egeTypes');
+  let html = '';
+  EGE_DATA[key].types.forEach((tp, i) => {
+    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h +
+      (tp.ex ? '<div class="formula">Пример: ' + tp.ex + '</div>' : '') +
+      '<button class="btn-main" onclick="egTrain(\'' + key + '\',' + i + ')">▶️ Тренироваться по этому типу</button>' +
+      '<div id="egArea' + i + '"></div></div></div>';
+  });
+  box.innerHTML = html;
+}
+let egCur = null;
+function egTrain(key, i) {
+  egCur = EGE_DATA[key].types[i].gen();
+  document.getElementById('egArea' + i).innerHTML =
+    '<div class="task-box"><div class="task-text">' + egCur.q + '</div>' +
+    '<input id="egInp" placeholder="Ответ" style="padding:8px;border-radius:8px;border:2px solid #3a4377;background:#151a3a;color:#fff;width:200px;"> ' +
+    '<button class="btn-mini" onclick="egCheck(' + i + ')">Проверить</button> ' +
+    '<button class="btn-mini" onclick="egTrain(\'' + key + '\',' + i + ')">Ещё пример</button>' +
+    '<div id="egFb' + i + '" style="min-height:22px;margin-top:6px;"></div></div>';
+  document.getElementById('egInp').focus();
+}
+function egCheck(i) {
+  const fb = document.getElementById('egFb' + i);
+  if (sameAns(document.getElementById('egInp').value, egCur.a)) { fb.className = 'ok'; fb.textContent = 'Верно! 🎉'; }
+  else { fb.className = 'bad'; fb.textContent = 'Правильный ответ: ' + egCur.a; }
+}
+
+// ===== ПОДГОТОВКА К МЦКО =====
+const MCKO_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['inf','Информатика']];
+(function buildMcko(){
+  const sec = document.getElementById('mcko');
+  const card = document.createElement('div');
+  card.className = 'card'; card.id = 'mckoPrep';
+  card.innerHTML = '<h2>🧭 Подготовка к МЦКО: выберите предмет диагностики</h2>' +
+    '<div class="controls"><select id="mckoSubj"></select><select id="mckoStep"><option value="45">4–5 классы (стартовая диагностика)</option><option value="69" selected>6–9 классы (основной этап)</option></select></div>' +
+    '<p style="color:#9aa7c7;font-size:14px;">МЦКО проверяет те же навыки, что и школьные контрольные, в компьютерном формате. Ниже — на что смотрят в диагностике и тренажёр. Перечень диагностируемых классов и предметов на каждый учебный год утверждается в начале года — сверяйтесь с анонсами на сайте МЦКО (mcko.ru).</p>' +
+    '<div id="mckoTips"></div>' +
+    '<div class="task-box"><div class="task-text" id="mckoQ">Нажмите «Новый вопрос»!</div>' +
+    '<div class="btn-center"><button class="btn-main" onclick="mckoNew()">🔄 Новый вопрос</button><button class="btn-mini" onclick="document.getElementById(\'mckoA\').textContent = \'Ответ: \' + mckoCur.a;">✅ Показать ответ</button></div>' +
+    '<div class="task-ans" id="mckoA"></div></div>';
+  sec.appendChild(card);
+  const sel = card.querySelector('#mckoSubj');
+  MCKO_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
+  sel.onchange = renderMckoTips;
+  document.getElementById('mckoStep').onchange = renderMckoTips;
+  renderMckoTips();
+})();
+const MCKO_TIPS = {
+  math: '<p><b>Что проверяют:</b> вычисления, проценты, текстовые задачи, чтение графиков и таблиц.</p><div class="tip">Главные потери — невнимательное чтение условия. Читайте дважды, выписывайте числа.</div>',
+  rus: '<p><b>Что проверяют:</b> орфографию, пунктуацию, анализ текста, грамотную письменную речь.</p><div class="tip">В заданиях с текстом сначала читайте вопрос — потом текст.</div>',
+  eng: '<p><b>Что проверяют:</b> лексику, грамматику, чтение и аудирование.</p><div class="tip">В аудировании первый прослушивание — для понимания, второе — для ответов.</div>',
+  phys: '<p><b>Что проверяют:</b> формулы, единицы измерения, чтение графиков и схем опыта.</p><div class="tip">Переводите единицы в СИ до подстановки в формулу.</div>',
+  chem: '<p><b>Что проверяют:</b> строение атома, классы веществ, простые расчёты по формулам.</p><div class="tip">Таблица растворимости и молярные массы — два главных помощника.</div>',
+  bio: '<p><b>Что проверяют:</b> системы органов, цепи питания, строение клетки, признаки живого.</p><div class="tip">Учите через смысл: каждая структура организма что-то делает — зачем?</div>',
+  geo: '<p><b>Что проверяют:</b> карты, масштаб, климат, природные зоны, статистику.</p><div class="tip">Масштаб и «севернее/южнее» — самые частые темы, повторите их.</div>',
+  hist: '<p><b>Что проверяют:</b> даты, термины, личности, работу с исторической картой.</p><div class="tip">Лента времени из ключевых дат решает половину заданий.</div>',
+  soc: '<p><b>Что проверяют:</b> термины по обществу, права и обязанности, экономическую грамотность.</p><div class="tip">Учите термин триадой: определение → признак → пример из жизни.</div>',
+  inf: '<p><b>Что проверяют:</b> устройства компьютера, файлы, алгоритмы, простое программирование.</p><div class="tip">Тренируйте пошаговое «исполнение» алгоритма на бумаге — как робот.</div>'
+};
+let mckoCur = null;
+function renderMckoTips() {
+  document.getElementById('mckoTips').innerHTML = MCKO_TIPS[document.getElementById('mckoSubj').value] || '';
+  mckoNew();
+}
+function mckoNew() {
+  const key = document.getElementById('mckoSubj').value;
+  const step = document.getElementById('mckoStep').value;
+  mckoCur = genSubjectOne(key, 'mix', step === '45' ? 4 : 7);
+  document.getElementById('mckoQ').textContent = mckoCur.q;
+  const a = document.getElementById('mckoA');
+  a.textContent = '';
+  a.classList.remove('show');
+}
+ 
 </script>
 </body>
 </html>
