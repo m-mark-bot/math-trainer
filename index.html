@@ -21,12 +21,13 @@ main{max-width:900px;margin:0 auto;padding:10px 14px 40px}
 .card{background:rgba(20,26,58,.85);border:1px solid #2e3a7a;border-radius:18px;padding:22px;margin:14px 0}
 h2{margin-bottom:12px;font-size:22px}
 h3{margin:14px 0 8px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
 select,input{background:#151a3a;border:2px solid #3a4377;color:#fff;padding:9px 12px;border-radius:10px;font-size:15px}
 .btn-center{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .btn-main{background:linear-gradient(90deg,#4a6fc9,#7c5cff);border:none;color:#fff;padding:11px 20px;border-radius:12px;font-size:15px;cursor:pointer;transition:.25s}
 .btn-main:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .btn-mini{background:#1b2350;border:2px solid #2e3a7a;color:#dfe6ff;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn-mini:hover{border-color:#7ec8ff}
 .task-box{background:#10173a;border:1px solid #2e3a7a;border-radius:14px;padding:16px;margin:10px 0}
 .task-text{font-size:18px;margin-bottom:10px}
 .ok{color:#7dff9b}
@@ -43,8 +44,8 @@ select,input{background:#151a3a;border:2px solid #3a4377;color:#fff;padding:9px 
 .formula{background:#10173a;padding:8px 12px;border-radius:8px;margin:8px 0;color:#ffd76a}
 table.ex{width:100%;border-collapse:collapse;margin-top:10px}
 table.ex th,table.ex td{border:1px solid #2e3a7a;padding:8px;text-align:left}
-#journal{list-style:none;margin-top:10px}
-#journal li{background:#10173a;border:1px solid #2e3a7a;border-radius:10px;padding:8px 12px;margin:6px 0}
+#journal,#hwList{list-style:none;margin-top:10px}
+#journal li,#hwList li{background:#10173a;border:1px solid #2e3a7a;border-radius:10px;padding:8px 12px;margin:6px 0}
 footer{text-align:center;color:#6f7ba3;padding:18px;font-size:13px}
 /* ==== ВАЙБЫ ПРЕДМЕТОВ ==== */
 body[data-theme="rus"]{background:linear-gradient(160deg,#0e2018 0%,#1d4d33 45%,#0e2018 100%)}
@@ -227,11 +228,39 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
       <div class="feedback" id="cabFb"></div>
     </div>
     <div id="cabPanel" style="display:none">
-      <h3>Журнал оценок</h3>
-      <input id="stName" placeholder="Имя ученика" style="width:200px">
-      <input id="stGrade" placeholder="Оценка" style="width:110px">
-      <button class="btn-main" onclick="stAdd()">Добавить</button>
-      <ul id="journal"></ul>
+      <div class="acc-wrap">
+        <div class="acc-head" onclick="acc(this)">📒 Журнал оценок и комментариев</div>
+        <div class="acc-body">
+          <div class="controls">
+            <input id="stName" placeholder="Имя ученика" style="width:200px">
+            <select id="stGrade">
+              <option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5" selected>5</option>
+            </select>
+            <input id="stComm" placeholder="Комментарий (необязательно)" style="width:240px">
+          </div>
+          <button class="btn-main" onclick="stAdd()">Добавить</button>
+          <ul id="journal"></ul>
+        </div>
+      </div>
+      <div class="acc-wrap">
+        <div class="acc-head" onclick="acc(this)">📋 Домашние задания</div>
+        <div class="acc-body">
+          <div class="controls">
+            <select id="hwSubj"></select>
+            <input id="hwText" placeholder="Что задано" style="width:260px">
+          </div>
+          <div class="controls">
+            <input type="file" id="hwFile">
+            <button class="btn-main" onclick="hwAdd()">Добавить задание</button>
+          </div>
+          <ul id="hwList"></ul>
+        </div>
+      </div>
+      <div class="acc-wrap">
+        <div class="acc-head" onclick="acc(this)">📊 Статистика</div>
+        <div class="acc-body" id="statsBody"></div>
+      </div>
       <button class="btn-mini" onclick="cabExit()">Выйти</button>
     </div>
   </div>
@@ -294,6 +323,30 @@ function setSubject(k){
   });
   setSubject('math');
 })();
+
+// ===== Рекорды, серия дней и общий счёт =====
+let REC = {};
+try { REC = JSON.parse(localStorage.getItem('mmRecords') || '{}'); } catch(e){ REC = {}; }
+function saveRec(){ localStorage.setItem('mmRecords', JSON.stringify(REC)); }
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function yesterdayStr(){ const d = new Date(Date.now() - 86400000); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function bumpStreak(){
+  const t = todayStr();
+  if (REC.lastDay !== t){
+    REC.streak = (REC.lastDay === yesterdayStr()) ? (REC.streak || 0) + 1 : 1;
+    REC.lastDay = t;
+  }
+  saveRec();
+}
+function updScoreLine(){
+  const ck = 'c' + document.getElementById('classSel').value;
+  const b = REC[ck];
+  let s = 'Результат: ' + score + ' из ' + total;
+  if (REC.streak) s += ' • 🔥 серия: ' + REC.streak + ' дн. подряд';
+  if (b && b.best) s += ' • Рекорд для ' + ck.slice(1) + ' класса: ' + b.best + ' подряд';
+  if (REC.solved) s += ' • Всего решено: ' + REC.solved;
+  document.getElementById('scoreLine').textContent = s;
+}
 
 // ===== Генератор примеров =====
 const OP_NAMES = {
@@ -482,12 +535,21 @@ let cur = null, score = 0, total = 0;
     const fb = document.getElementById('fb');
     total++;
     if (sameAns(document.getElementById('answer').value, cur.a)){
-      score++; fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
+      score++;
+      REC.solved = (REC.solved || 0) + 1;
+      bumpStreak();
+      const ck = 'c' + document.getElementById('classSel').value;
+      if (!REC[ck]) REC[ck] = { best: 0 };
+      if (score > REC[ck].best){ REC[ck].best = score; fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉 Новый рекорд!'; }
+      else { fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉'; }
+      saveRec();
     } else {
+      score = 0;
       fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + cur.a;
     }
-    document.getElementById('scoreLine').textContent = 'Результат: ' + score + ' из ' + total;
+    updScoreLine();
   };
+  updScoreLine();
 })();
 
 // ===== Задачи =====
@@ -659,6 +721,7 @@ function ogCheck(i){
   const fb = document.getElementById('ogFb' + i);
   if (sameAns(document.getElementById('ogInp' + i).value, ogCur.a)){
     fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
+    REC.solved = (REC.solved || 0) + 1; bumpStreak(); saveRec();
   } else {
     fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + ogCur.a;
   }
@@ -772,6 +835,7 @@ function egCheck(i){
   const fb = document.getElementById('egFb' + i);
   if (sameAns(document.getElementById('egInp' + i).value, egCur.a)){
     fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
+    REC.solved = (REC.solved || 0) + 1; bumpStreak(); saveRec();
   } else {
     fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + egCur.a;
   }
@@ -824,6 +888,7 @@ function mcCheck(i){
   const fb = document.getElementById('mcFb' + i);
   if (sameAns(document.getElementById('mcInp' + i).value, mckoCur.a)){
     fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
+    REC.solved = (REC.solved || 0) + 1; bumpStreak(); saveRec();
   } else {
     fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + mckoCur.a;
   }
@@ -897,13 +962,63 @@ function printWork(){
 })();
 
 // ===== Кабинет учителя =====
-let JOURNAL = [];
+let JOURNAL = [], HW = [];
 try { JOURNAL = JSON.parse(localStorage.getItem('mmJournal') || '[]'); } catch(e){ JOURNAL = []; }
-function saveJournal(){ localStorage.setItem('mmJournal', JSON.stringify(JOURNAL)); }
+try { HW = JSON.parse(localStorage.getItem('mmHW') || '[]'); } catch(e){ HW = []; }
+function saveData(){
+  localStorage.setItem('mmJournal', JSON.stringify(JOURNAL));
+  localStorage.setItem('mmHW', JSON.stringify(HW));
+}
 function renderJournal(){
-  document.getElementById('journal').innerHTML = JOURNAL.length
-    ? JOURNAL.map(e => '<li>' + e.n + ' — оценка ' + e.g + '</li>').join('')
-    : '<li>Пока пусто</li>';
+  const nums = JOURNAL.map(e => +e.g).filter(g => g >= 2 && g <= 5);
+  const avg = nums.length ? round2(nums.reduce((a,b) => a+b, 0) / nums.length) : null;
+  document.getElementById('journal').innerHTML =
+    (JOURNAL.length
+      ? JOURNAL.map((e, i) => '<li>' + e.n + ' — оценка <b>' + e.g + '</b>' +
+          (e.c ? ' — <i>' + e.c + '</i>' : '') +
+          ' <button class="btn-mini" onclick="stDel(' + i + ')">✖</button></li>').join('')
+      : '<li>Пока пусто</li>') +
+    (avg !== null ? '<li>📊 Средний балл: <b>' + avg + '</b> (по ' + nums.length + ' оценкам)</li>' : '');
+}
+function stAdd(){
+  const n = document.getElementById('stName').value.trim();
+  if (!n) return;
+  JOURNAL.push({
+    n: n,
+    g: document.getElementById('stGrade').value,
+    c: document.getElementById('stComm').value.trim()
+  });
+  saveData(); renderJournal();
+  document.getElementById('stName').value = '';
+  document.getElementById('stComm').value = '';
+}
+function stDel(i){ JOURNAL.splice(i, 1); saveData(); renderJournal(); }
+function renderHW(){
+  document.getElementById('hwList').innerHTML = HW.length
+    ? HW.map((e, i) => '<li><b>' + e.s + '</b>: ' + e.t + (e.f ? ' 📎 ' + e.f : '') +
+        ' <button class="btn-mini" onclick="hwDel(' + i + ')">✖</button></li>').join('')
+    : '<li>Заданий нет</li>';
+}
+function hwAdd(){
+  const s = document.getElementById('hwSubj').value;
+  const t = document.getElementById('hwText').value.trim();
+  const fi = document.getElementById('hwFile');
+  const fname = fi.files.length ? fi.files[0].name : '';
+  if (!t && !fname) return;
+  HW.push({ s: s, t: t || '(смотрите файл)', f: fname });
+  saveData(); renderHW();
+  document.getElementById('hwText').value = '';
+  fi.value = '';
+}
+function hwDel(i){ HW.splice(i, 1); saveData(); renderHW(); }
+function renderStats(){
+  const ck = 'c' + document.getElementById('classSel').value;
+  const b = REC[ck];
+  document.getElementById('statsBody').innerHTML =
+    '<p>Всего решено задач: <b>' + (REC.solved || 0) + '</b></p>' +
+    '<p>🔥 Серия занятий: <b>' + (REC.streak || 0) + '</b> дн. подряд</p>' +
+    '<p>Рекорд тренажёра (' + ck.slice(1) + ' класс): <b>' + (b && b.best ? b.best : 'ещё нет') + '</b> подряд</p>' +
+    '<p>Оценок в журнале: <b>' + JOURNAL.length + '</b>, домашних заданий: <b>' + HW.length + '</b></p>';
 }
 function cabTry(){
   const v = document.getElementById('cabPass').value;
@@ -912,27 +1027,26 @@ function cabTry(){
     document.getElementById('cabLogin').style.display = 'none';
     document.getElementById('cabPanel').style.display = 'block';
     fb.textContent = '';
-    renderJournal();
+    renderJournal(); renderHW(); renderStats();
   } else {
     fb.className = 'feedback bad';
     fb.textContent = 'Неверный пароль';
   }
-}
-function stAdd(){
-  const n = document.getElementById('stName').value.trim();
-  const g = document.getElementById('stGrade').value.trim();
-  if (!n || !g) return;
-  JOURNAL.push({ n: n, g: g });
-  saveJournal();
-  renderJournal();
-  document.getElementById('stName').value = '';
-  document.getElementById('stGrade').value = '';
 }
 function cabExit(){
   document.getElementById('cabPanel').style.display = 'none';
   document.getElementById('cabLogin').style.display = 'block';
   document.getElementById('cabPass').value = '';
 }
+(function fillHwSubj(){
+  const hs = document.getElementById('hwSubj');
+  SUBJ_LIST.forEach(p => {
+    const o = document.createElement('option');
+    o.value = p[2]; o.textContent = p[2];
+    hs.appendChild(o);
+  });
+})();
+renderJournal(); renderHW();
 
 // ===== Живой фон: символы предмета плывут по экрану =====
 (function fxSetup(){
@@ -982,8 +1096,6 @@ function cabExit(){
   };
   setSubject('math');
 })();
-
-renderJournal();
 </script>
 </body>
 </html>
