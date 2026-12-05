@@ -22,7 +22,7 @@ main{max-width:900px;margin:0 auto;padding:10px 14px 40px}
 h2{margin-bottom:12px;font-size:22px}
 h3{margin:14px 0 8px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
-select,input{background:#151a3a;border:2px solid #3a4377;color:#fff;padding:9px 12px;border-radius:10px;font-size:15px}
+select,input,textarea{background:#151a3a;border:2px solid #3a4377;color:#fff;padding:9px 12px;border-radius:10px;font-size:15px}
 .btn-center{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .btn-main{background:linear-gradient(90deg,#4a6fc9,#7c5cff);border:none;color:#fff;padding:11px 20px;border-radius:12px;font-size:15px;cursor:pointer;transition:.25s}
 .btn-main:hover{filter:brightness(1.15);transform:translateY(-2px)}
@@ -191,7 +191,7 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
 
 <section id="prints" class="page">
   <div class="card">
-    <h2>🖨 Генератор работ</h2>
+    <h2>🖨 Конструктор работ</h2>
     <div class="controls">
       <select id="prTitle">
         <option>Домашняя работа</option>
@@ -201,20 +201,25 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
         <option>Математический диктант</option>
       </select>
       <select id="prClass"></select>
-      <select id="prOp"></select>
-      <select id="prCount">
-        <option>10</option><option selected>15</option><option>20</option><option>30</option>
+      <select id="prNum">
+        <option value="Задание">Задание 1, 2, 3…</option>
+        <option value="Номер">Номер 1, 2, 3…</option>
+        <option value="№">№ 1, 2, 3…</option>
       </select>
-      <select id="prDiff">
-        <option value="1">Легко</option><option value="2" selected>Средне</option><option value="3">Сложно</option>
-      </select>
+      <label style="font-size:14px;color:#9aa7c7;">Начать с номера
+        <input id="prStart" type="number" value="1" min="1" style="width:70px">
+      </label>
     </div>
+    <p style="color:#9aa7c7;font-size:14px;">Собирайте работу из блоков — каждый блок станет отдельным заданием. Свой текст — любое задание своими словами. Готовую работу печатайте кнопкой «Печать / PDF»: в окне печати выберите «Сохранить как PDF».</p>
+    <div id="prBlocks"></div>
     <div class="btn-center">
+      <button class="btn-mini" onclick="prAdd('examples')">➕ Примеры</button>
+      <button class="btn-mini" onclick="prAdd('word')">➕ Текстовая задача</button>
+      <button class="btn-mini" onclick="prAdd('subj')">➕ Вопрос по предмету</button>
+      <button class="btn-mini" onclick="prAdd('custom')">➕ Свой текст</button>
       <button class="btn-main" onclick="makeWork()">🔄 Сформировать</button>
-      <button class="btn-main" onclick="printWork()">🖨 Печать</button>
-      <button class="btn-mini" onclick="prShowAns=!prShowAns;makeWork();">👀 Ответы вкл/выкл</button>
+      <button class="btn-main" onclick="printWork()">🖨 Печать / PDF</button>
     </div>
-    <p style="color:#9aa7c7;font-size:14px;">Печать откроется в новом окне. С включёнными ответами вторым листом идёт страница для учителя.</p>
     <div id="prPreview"></div>
   </div>
 </section>
@@ -261,7 +266,10 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
         <div class="acc-head" onclick="acc(this)">📊 Статистика</div>
         <div class="acc-body" id="statsBody"></div>
       </div>
-      <button class="btn-mini" onclick="cabExit()">Выйти</button>
+      <div class="btn-center">
+        <button class="btn-main" onclick="downloadReport()">📥 Скачать отчёт</button>
+        <button class="btn-mini" onclick="cabExit()">Выйти</button>
+      </div>
     </div>
   </div>
 </section>
@@ -588,7 +596,7 @@ const CONSPEKT = {
   box.innerHTML = html;
 })();
 
-// ===== Экзамены: общие блоки =====
+// ===== ОГЭ: данные =====
 const OGE_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
 let EXAM_CLASS = 9;
 function examGen(op){ return genMath(op, EXAM_CLASS, 2); }
@@ -894,71 +902,194 @@ function mcCheck(i){
   }
 }
 
-// ===== Генератор печатных работ =====
-let prData = null, prShowAns = false;
+// ===== Конструктор работ =====
+let prData = null;
+let prBlocks = [];
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+function prDefaultBlocks(){
+  prBlocks = [
+    { type:'examples', count:10, op:'mix', diff:2 },
+    { type:'word', count:2 }
+  ];
+  renderPrBlocks();
+}
+function prAdd(t){
+  if (t === 'examples') prBlocks.push({ type:'examples', count:10, op:'mix', diff:2 });
+  if (t === 'word') prBlocks.push({ type:'word', count:2 });
+  if (t === 'subj') prBlocks.push({ type:'subj', key:'math', count:5 });
+  if (t === 'custom') prBlocks.push({ type:'custom', text:'', ans:'' });
+  renderPrBlocks();
+}
+function prDel(i){ prBlocks.splice(i,1); renderPrBlocks(); }
+function prUp(i){
+  if (i > 0){
+    const b = prBlocks.splice(i,1)[0];
+    prBlocks.splice(i-1,0,b);
+    renderPrBlocks();
+  }
+}
+function genWord(c){
+  if (c <= 4){
+    const t = rnd(0,2);
+    if (t === 0){
+      const a = rnd(3,12), b = rnd(2,9), p = rnd(2, a*b - 1);
+      return { q:'В ' + a + ' ящиках по ' + b + ' кг яблок. Продали ' + p + ' кг. Сколько килограммов яблок осталось?', a:String(a*b - p) };
+    }
+    if (t === 1){
+      const a = rnd(4,15), k = rnd(2,4);
+      return { q:'Тетрадь стоит ' + a + ' р., а альбом — в ' + k + ' раза дороже. Сколько рублей стоят тетрадь и альбом вместе?', a:String(a*(1+k)) };
+    }
+    const v = rnd(6,15), tt = rnd(2,5);
+    return { q:'Пешеход шёл ' + tt + ' ч со скоростью ' + v + ' км/ч. Какой путь он прошёл (км)?', a:String(v*tt) };
+  }
+  if (c <= 7){
+    const t = rnd(0,2);
+    if (t === 0){
+      const v = rnd(40,90), tt = rnd(2,6);
+      return { q:'Мотоциклист проехал ' + (v*tt) + ' км за ' + tt + ' ч. Найдите его скорость (км/ч).', a:String(v) };
+    }
+    if (t === 1){
+      const p = [10,15,20,25][rnd(0,3)], n = rnd(2,20)*10;
+      return { q:'Цена товара — ' + n + ' р. Она выросла на ' + p + '%. Какова новая цена (в рублях)?', a:String(round2(n*(100+p)/100)) };
+    }
+    const v = rnd(50,90), tt = rnd(2,5);
+    return { q:'Поезд шёл ' + tt + ' ч со скоростью ' + v + ' км/ч, затем ещё ' + (tt-1) + ' ч со скоростью ' + (v+10) + ' км/ч. Найдите весь путь (км).', a:String(v*tt + (v+10)*(tt-1)) };
+  }
+  const t = rnd(0,1);
+  if (t === 0){
+    const a = rnd(2,9), x = rnd(2,12);
+    return { q:'В одном шкафу ' + (a*x) + ' книг — это в ' + a + ' раза больше, чем во втором. Сколько книг в двух шкафах вместе?', a:String(a*x + x) };
+  }
+  const s = rnd(3,8), tt = rnd(2,6), vv = rnd(25,40);
+  return { q:'Катер шёл ' + tt + ' ч по течению со скоростью ' + (vv+s) + ' км/ч и ' + tt + ' ч против течения со скоростью ' + (vv-s) + ' км/ч. Найдите весь путь (км).', a:String((vv+s)*tt + (vv-s)*tt) };
+}
+function renderPrBlocks(){
+  const box = document.getElementById('prBlocks');
+  let h = '';
+  prBlocks.forEach((b, i) => {
+    const nm = b.type==='examples' ? 'Примеры' : b.type==='word' ? 'Текстовые задачи' : b.type==='subj' ? 'Вопросы по предмету' : 'Свой текст';
+    h += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">🧩 ' + nm +
+      ' <button class="btn-mini" onclick="event.stopPropagation();prDel(' + i + ')">✖</button></div><div class="acc-body open">';
+    if (b.type === 'examples'){
+      h += '<div class="controls">Количество: <select onchange="prBlocks[' + i + '].count=+this.value">' +
+        [5,10,15,20].map(n => '<option' + (n===b.count?' selected':'') + '>' + n + '</option>').join('') + '</select>' +
+        ' Тип: <select onchange="prBlocks[' + i + '].op=this.value">' +
+        Object.keys(OP_NAMES).map(op => '<option value="' + op + '"' + (op===b.op?' selected':'') + '>' + OP_NAMES[op] + '</option>').join('') + '</select>' +
+        ' Сложность: <select onchange="prBlocks[' + i + '].diff=+this.value">' +
+        [1,2,3].map(d => '<option value="' + d + '"' + (d===b.diff?' selected':'') + '>' + ['Легко','Средне','Сложно'][d-1] + '</option>').join('') + '</select></div>';
+    }
+    if (b.type === 'word'){
+      h += '<div class="controls">Количество задач: <select onchange="prBlocks[' + i + '].count=+this.value">' +
+        [1,2,3,5].map(n => '<option' + (n===b.count?' selected':'') + '>' + n + '</option>').join('') + '</select>' +
+        '<span style="color:#9aa7c7;font-size:13px;">Задачи подстраиваются под класс работы.</span></div>';
+    }
+    if (b.type === 'subj'){
+      h += '<div class="controls">Предмет: <select onchange="prBlocks[' + i + '].key=this.value">' +
+        SUBJ_LIST.map(p => '<option value="' + p[0] + '"' + (p[0]===b.key?' selected':'') + '>' + p[2] + '</option>').join('') + '</select>' +
+        ' Количество: <select onchange="prBlocks[' + i + '].count=+this.value">' +
+        [3,5,10].map(n => '<option' + (n===b.count?' selected':'') + '>' + n + '</option>').join('') + '</select></div>';
+    }
+    if (b.type === 'custom'){
+      h += '<textarea oninput="prBlocks[' + i + '].text=this.value" placeholder="Напишите своё задание, например: Решите уравнение: 3x + 5 = 20" style="width:100%;min-height:60px;background:#151a3a;border:2px solid #3a4377;color:#fff;border-radius:10px;padding:9px;">' + esc(b.text||'') + '</textarea>' +
+        '<div class="controls">Ответ (для листа ответов): <input oninput="prBlocks[' + i + '].ans=this.value" value="' + esc(b.ans||'') + '" style="width:220px"></div>';
+    }
+    h += '<button class="btn-mini" onclick="prUp(' + i + ')">⬆ Выше</button></div></div>';
+  });
+  box.innerHTML = h || '<p style="color:#9aa7c7;">Добавьте хотя бы один блок — «Примеры», «Текстовая задача», «Вопрос по предмету» или «Свой текст».</p>';
+}
 function makeWork(){
-  const op = document.getElementById('prOp').value;
   const c = +document.getElementById('prClass').value;
-  const d = +document.getElementById('prDiff').value;
-  const n = +document.getElementById('prCount').value;
-  const arr = [];
-  for (let i = 0; i < n; i++) arr.push(genMath(op, c, d));
-  prData = { title: document.getElementById('prTitle').value, items: arr };
+  const numbering = document.getElementById('prNum').value;
+  const start = Math.max(1, +document.getElementById('prStart').value || 1);
+  const groups = [];
+  let n = start;
+  prBlocks.forEach(b => {
+    const items = [];
+    if (b.type === 'examples'){
+      for (let i = 0; i < b.count; i++){
+        const g = genMath(b.op, c, b.diff);
+        items.push({ q: g.q, a: g.a, tx:false });
+      }
+    } else if (b.type === 'word'){
+      for (let i = 0; i < b.count; i++){
+        const g = genWord(c);
+        items.push({ q: g.q, a: g.a, tx:true });
+      }
+    } else if (b.type === 'subj'){
+      for (let i = 0; i < b.count; i++){
+        const g = genSubjectOne(b.key, 'mix', c);
+        items.push({ q: g.q, a: g.a, tx:true });
+      }
+    } else if (b.type === 'custom'){
+      if (b.text && b.text.trim()) items.push({ q: b.text.trim(), a: (b.ans || '—'), tx:true });
+    }
+    if (items.length){
+      groups.push({ name: numbering === '№' ? '№ ' + n : numbering + ' ' + n, items: items });
+      n++;
+    }
+  });
+  if (!groups.length){ alert('Добавьте хотя бы один блок с заданиями!'); return; }
+  prData = { title: document.getElementById('prTitle').value, groups: groups };
   renderPr();
 }
 function renderPr(){
   if (!prData) return;
-  let h = '<table class="ex"><tr><th>№</th><th>Задание</th>' + (prShowAns ? '<th>Ответ</th>' : '') + '</tr>';
-  prData.items.forEach((it, i) => {
-    h += '<tr><td>' + (i+1) + '</td><td>' + it.q + ' =</td>' + (prShowAns ? '<td><b>' + it.a + '</b></td>' : '') + '</tr>';
+  let h = '';
+  prData.groups.forEach(g => {
+    h += '<h3>' + g.name + '</h3>';
+    g.items.forEach((it, i) => {
+      h += '<div class="task-text" style="font-size:16px;">' +
+        (g.items.length > 1 ? (i+1) + ') ' : '') + esc(it.q) + (it.tx ? '' : ' =') +
+        ' <span style="color:#888;">____</span></div>';
+    });
   });
-  h += '</table>';
   document.getElementById('prPreview').innerHTML = h;
 }
 function printWork(){
   if (!prData) makeWork();
+  if (!prData) return;
   const w = window.open('', '_blank');
   if (!w){ alert('Разрешите всплывающие окна — без них не открыть печать!'); return; }
-  const cells = prData.items.map((it, i) =>
-    '<div class="pi">' + (i+1) + '. ' + it.q + ' = <span class="pa">______</span></div>'
-  ).join('');
-  const ansPage = prShowAns
-    ? '<div class="pb"></div><h2>Ответы: ' + prData.title + '</h2><div class="cols">' +
-      prData.items.map((it, i) => '<div>' + (i+1) + ') ' + it.a + '</div>').join('') + '</div>'
-    : '';
+  let body = '';
+  prData.groups.forEach(g => {
+    body += '<h3 class="gn">' + g.name + '</h3>';
+    g.items.forEach((it, i) => {
+      body += '<div class="pi">' + (g.items.length > 1 ? (i+1) + ') ' : '') + it.q + (it.tx ? '' : ' =') + ' <span class="pa">______</span></div>';
+    });
+  });
+  let ansPage = '<div class="pb"></div><h2>Ответы: ' + prData.title + '</h2>';
+  prData.groups.forEach(g => {
+    ansPage += '<h3>' + g.name + '</h3><div class="cols">' +
+      g.items.map((it, i) => '<div>' + (i+1) + ') ' + it.a + '</div>').join('') + '</div>';
+  });
   w.document.write('<html><head><title>' + prData.title + '</title><style>' +
     'body{font-family:Arial,sans-serif;font-size:14pt;color:#111;}' +
     'h2{text-align:center;margin:10px 0;}' +
+    '.gn{margin:18px 0 6px;font-size:16pt;}' +
     '.meta{margin:6px 0 18px;}' +
     '.cols{column-count:2;column-gap:40px;}' +
-    '.pi{margin:16px 0;}' +
+    '.pi{margin:14px 0;}' +
     '.pa{letter-spacing:2px;color:#888;}' +
     '.pb{page-break-before:always;}' +
     '</style></head><body>');
   w.document.write('<h2>' + prData.title + '</h2>');
   w.document.write('<div class="meta">Фамилия: ____________________ &nbsp; Класс: ______ &nbsp; Дата: ____________</div>');
-  w.document.write('<div class="cols">' + cells + '</div>' + ansPage);
+  w.document.write(body + ansPage);
   w.document.write('</body></html>');
   w.document.close();
   w.print();
 }
-(function fillPrintSel(){
-  const pc = document.getElementById('prClass'), po = document.getElementById('prOp');
+(function initPrints(){
+  const pc = document.getElementById('prClass');
   for (let i = 1; i <= 11; i++){
     const o = document.createElement('option');
     o.value = i; o.textContent = i + ' класс';
     pc.appendChild(o);
   }
   pc.value = '5';
-  pc.onchange = function(){
-    po.innerHTML = '';
-    opsForClass(+pc.value).forEach(op => {
-      const o = document.createElement('option');
-      o.value = op; o.textContent = OP_NAMES[op];
-      po.appendChild(o);
-    });
-  };
-  pc.onchange();
+  prDefaultBlocks();
 })();
 
 // ===== Кабинет учителя =====
@@ -1047,6 +1178,41 @@ function cabExit(){
   });
 })();
 renderJournal(); renderHW();
+
+function downloadReport(){
+  let t = 'Училка+ — отчёт учителя\n';
+  t += 'Дата: ' + new Date().toLocaleDateString('ru-RU') + '\n';
+  t += '\n=== ЖУРНАЛ ОЦЕНОК ===\n';
+  if (JOURNAL.length){
+    JOURNAL.forEach(e => {
+      t += e.n + ' — оценка ' + e.g + (e.c ? ' («' + e.c + '»)' : '') + '\n';
+    });
+    const nums = JOURNAL.map(e => +e.g).filter(g => g >= 2 && g <= 5);
+    if (nums.length){
+      t += 'Средний балл: ' + round2(nums.reduce((a,b) => a+b, 0) / nums.length) + '\n';
+    }
+  } else {
+    t += 'Пока пусто\n';
+  }
+  t += '\n=== ДОМАШНИЕ ЗАДАНИЯ ===\n';
+  if (HW.length){
+    HW.forEach(e => {
+      t += e.s + ': ' + e.t + (e.f ? ' (файл: ' + e.f + ')' : '') + '\n';
+    });
+  } else {
+    t += 'Заданий нет\n';
+  }
+  t += '\n=== СТАТИСТИКА ТРЕНАЖЁРА ===\n';
+  t += 'Всего решено задач: ' + (REC.solved || 0) + '\n';
+  t += 'Серия занятий: ' + (REC.streak || 0) + ' дн. подряд\n';
+  const blob = new Blob(['\uFEFF' + t], { type:'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'otchet_uchilka.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
 
 // ===== Живой фон: символы предмета плывут по экрану =====
 (function fxSetup(){
