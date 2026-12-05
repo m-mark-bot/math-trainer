@@ -1467,4 +1467,30 @@ function downloadReport(){
     tech:['⚙','mm','cm','±','△'],
     pe:['●','▶','∞','s','m']
   };
-  const COLORS = { math:'#8fb4ff', rus:'#a8e6a1', lit:'#ff9ec4', eng:'#7ec8ff', hist:'#ffd76a', soc:'#9fb0ff', geo:'#7ef0d4', bio:'#a1e08a', phys:'#8fd4ff', chem:'#d4f06a', inf:'#00e5ff', life:'#ffb
+  const COLORS = {
+    math:'#8fb4ff', rus:'#a8e6a1', lit:'#ff9ec4', eng:'#7ec8ff', hist:'#ffd76a',
+    soc:'#9fb0ff', geo:'#7ef0d4', bio:'#a1e08a', phys:'#8fd4ff', chem:'#d4f06a',
+    inf:'#00e5ff', life:'#ffb36a', art:'#ff9ee6', tech:'#e0c97e', pe:'#a1ff8a'
+  };
+  const orig = setSubject;
+  setSubject = function(k){
+    orig(k);
+    const col = COLORS[k] || '#8fb4ff';
+    const syms = FX[k] || FX.math;
+    layer.innerHTML = '';
+    for (let i = 0; i < 36; i++){
+      const s = document.createElement('span');
+      s.textContent = syms[Math.floor(Math.random()*syms.length)];
+      s.style.left = (Math.random()*100) + '%';
+      s.style.fontSize = (14 + Math.random()*26) + 'px';
+      s.style.color = col;
+      s.style.animationDuration = (14 + Math.random()*22) + 's';
+      s.style.animationDelay = '-' + (Math.random()*20) + 's';
+      layer.appendChild(s);
+    }
+  };
+  setSubject('math');
+})();
+</script>
+</body>
+</html>
