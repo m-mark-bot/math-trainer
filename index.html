@@ -44,6 +44,11 @@ select,input,textarea{background:#151a3a;border:2px solid #3a4377;color:#fff;pad
 .formula{background:#10173a;padding:8px 12px;border-radius:8px;margin:8px 0;color:#ffd76a}
 table.ex{width:100%;border-collapse:collapse;margin-top:10px}
 table.ex th,table.ex td{border:1px solid #2e3a7a;padding:8px;text-align:left}
+table.gr{width:100%;border-collapse:collapse;margin-top:10px}
+table.gr th,table.gr td{border:1px solid #2e3a7a;padding:4px;text-align:center;font-size:14px}
+table.gr td.cell{cursor:pointer;min-width:44px;height:32px;background:#10173a;user-select:none}
+table.gr td.cell:hover{border-color:#7ec8ff}
+table.gr th.nm,table.gr td.nm{text-align:left;padding-left:8px}
 #journal,#hwList{list-style:none;margin-top:10px}
 #journal li,#hwList li{background:#10173a;border:1px solid #2e3a7a;border-radius:10px;padding:8px 12px;margin:6px 0}
 footer{text-align:center;color:#6f7ba3;padding:18px;font-size:13px}
@@ -112,7 +117,8 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
 
 <section id="train" class="page show">
   <div class="card">
-    <h2>🏋️ Тренажёр</h2>
+    <h2>🏋️ Тренажёр примеров</h2>
+    <p style="color:#9aa7c7;">Только вычислительные примеры — с полным набором настроек: класс, тип действий, сложность. Текстовые задачи живут на вкладке «📝 Задачи».</p>
     <div class="controls">
       <select id="classSel"></select>
       <select id="opType"></select>
@@ -146,9 +152,13 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
 <section id="tasks" class="page">
   <div class="card">
     <h2>📝 Задачи</h2>
-    <p style="color:#9aa7c7;">Текущий предмет: <b id="taskSubjName">Математика</b>. Задачи подстраиваются под выбранный класс.</p>
+    <p style="color:#9aa7c7;">Только текстовые задачи: выберите класс и тему — получите задачу именно по ним.</p>
+    <div class="controls">
+      <select id="taskClass"></select>
+      <select id="taskTopic"></select>
+    </div>
     <div class="task-box">
-      <div class="task-text" id="taskQ">Нажмите «Новая задача»!</div>
+      <div class="task-text" id="taskQ">Выберите класс и тему, затем нажмите «Новая задача»!</div>
       <div class="btn-center">
         <button class="btn-main" onclick="newTask()">🔄 Новая задача</button>
         <button class="btn-mini" onclick="showTaskAns()">✅ Показать ответ</button>
@@ -161,7 +171,7 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
 <section id="conspekt" class="page">
   <div class="card">
     <h2>📚 Конспект</h2>
-    <p style="color:#9aa7c7;">Выберите класс — увидите главные темы года.</p>
+    <p style="color:#9aa7c7;">Раскройте класс — внутри каждая тема с настоящим конспектом: определения, правила, формулы и примеры.</p>
     <div id="conspektBox"></div>
   </div>
 </section>
@@ -235,6 +245,19 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
     </div>
     <div id="cabPanel" style="display:none">
       <div class="acc-wrap">
+        <div class="acc-head" onclick="acc(this)">🗓 Журнал по клеточкам (электронный)</div>
+        <div class="acc-body">
+          <div class="controls">
+            <input id="grStudent" placeholder="Имя ученика" style="width:180px">
+            <button class="btn-mini" onclick="grAddStudent()">➕ Ученик</button>
+            <input id="grDate" placeholder="Дата урока, например 05.12" style="width:170px">
+            <button class="btn-mini" onclick="grAddDate()">➕ Урок</button>
+          </div>
+          <p style="color:#9aa7c7;font-size:13px;">Клик по клетке меняет оценку по кругу: пусто → 5 → 4 → 3 → 2 → н → пусто.</p>
+          <div id="grTable"></div>
+        </div>
+      </div>
+      <div class="acc-wrap">
         <div class="acc-head" onclick="acc(this)">📒 Журнал оценок и комментариев</div>
         <div class="acc-body">
           <div class="controls">
@@ -289,6 +312,9 @@ const round2 = n => Math.round(n*100)/100;
 function sameAns(a,b){
   const f = v => String(v).trim().replace(',','.').replace(/\s+/g,'');
   return f(a) === f(b);
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 }
 function showPage(id, btn){
   document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
@@ -562,38 +588,179 @@ let cur = null, score = 0, total = 0;
   updScoreLine();
 })();
 
-// ===== Задачи =====
+// ===== Задачи: текстовые задачи по классу и теме =====
+const TASK_TOPICS = [
+  ['all','Все темы'],
+  ['move','Движение'],
+  ['pct','Проценты'],
+  ['shop','Покупки и цены'],
+  ['frac','Доли и дроби'],
+  ['work','Работа и время']
+];
+function genMove(c){
+  if (c <= 4){
+    const v = rnd(6,15), t = rnd(2,5);
+    return { q:'Пешеход шёл ' + t + ' ч со скоростью ' + v + ' км/ч. Какой путь он прошёл (км)?', a:String(v*t) };
+  }
+  if (c <= 7){
+    const t = rnd(0,1);
+    if (t === 0){
+      const v = rnd(40,90), tt = rnd(2,6);
+      return { q:'Мотоциклист проехал ' + (v*tt) + ' км за ' + tt + ' ч. Найдите его скорость (км/ч).', a:String(v) };
+    }
+    const v = rnd(50,90), tt = rnd(2,5);
+    return { q:'Поезд шёл ' + tt + ' ч со скоростью ' + v + ' км/ч, затем ещё ' + (tt-1) + ' ч со скоростью ' + (v+10) + ' км/ч. Найдите весь путь (км).', a:String(v*tt + (v+10)*(tt-1)) };
+  }
+  const s = rnd(3,8), t = rnd(2,6), v = rnd(25,40);
+  return { q:'Катер шёл ' + t + ' ч по течению со скоростью ' + (v+s) + ' км/ч и ' + t + ' ч против течения со скоростью ' + (v-s) + ' км/ч. Найдите весь путь (км).', a:String((v+s)*t + (v-s)*t) };
+}
+function genPct(c){
+  const p = [10,15,20,25,50][rnd(0,4)], n = rnd(2,20)*10;
+  if (c <= 6){
+    return { q:'Найдите ' + p + '% от числа ' + n + '.', a:String(round2(n*p/100)) };
+  }
+  return { q:'Цена товара — ' + n + ' р. Она выросла на ' + p + '%. Какова новая цена (в рублях)?', a:String(round2(n*(100+p)/100)) };
+}
+function genShop(c){
+  if (c <= 4){
+    const a = rnd(4,15), k = rnd(2,4);
+    return { q:'Тетрадь стоит ' + a + ' р., а альбом — в ' + k + ' раза дороже. Сколько рублей стоят тетрадь и альбом вместе?', a:String(a*(1+k)) };
+  }
+  if (c <= 7){
+    const p1 = rnd(2,30), k1 = rnd(2,6), p2 = rnd(2,30), k2 = rnd(2,5);
+    return { q:'Купили ' + k1 + ' ручки по ' + p1 + ' р. и ' + k2 + ' тетради по ' + p2 + ' р. Сколько рублей заплатили?', a:String(p1*k1 + p2*k2) };
+  }
+  const n = rnd(2,20)*10, p = [10,20,25][rnd(0,2)];
+  return { q:'На товар сделали скидку ' + p + '%. Новая цена — ' + n + ' р. Какой была цена до скидки (в рублях)?', a:String(round2(n*100/(100-p))) };
+}
+function genFrac(c){
+  if (c <= 4){
+    const n = [20,40,60,80,100][rnd(0,4)], d = [2,4,5][rnd(0,2)];
+    return { q:'Найдите 1/' + d + ' от числа ' + n + '.', a:String(n/d) };
+  }
+  if (c <= 7){
+    const n = rnd(3,12)*6, a = rnd(1,4), b = a + rnd(1,4);
+    return { q:'В классе ' + n + ' учебников. ' + a + '/' + b + ' из них — математика. Сколько учебников математики?', a:String(n*a/b) };
+  }
+  const a = rnd(1,9), b = rnd(2,9), c2 = rnd(1,9), d = rnd(2,9);
+  return { q:'Вычислите: ' + a + '/' + b + ' + ' + c2 + '/' + d + ' (десятичной дробью).', a:String(round2((a*d + c2*b)/(b*d))) };
+}
+function genWork(c){
+  if (c <= 4){
+    const p = rnd(5,20), t = rnd(2,9);
+    return { q:'Машина выпускает ' + p + ' деталей в час. Сколько деталей она выпустит за ' + t + ' часов?', a:String(p*t) };
+  }
+  if (c <= 7){
+    const p = rnd(10,30), n = p*rnd(3,8);
+    return { q:'Рабочий делает ' + p + ' деталей в час. За сколько часов он сделает ' + n + ' деталей?', a:String(n/p) };
+  }
+  const a = rnd(2,6), b = rnd(2,6), t = rnd(3,10);
+  return { q:'Первая труба наполняет бассейн за ' + a + ' ч, вторая — за ' + b + ' ч. За сколько часов наполнят бассейн обе трубы вместе (десятичной дробью)?',
+           a:String(round2(a*b/(a+b))) };
+}
+function genWordTopic(c, topic){
+  const pool = [];
+  if (!topic || topic === 'move') pool.push(()=>genMove(c));
+  if (!topic || topic === 'pct')  pool.push(()=>genPct(c));
+  if (!topic || topic === 'shop') pool.push(()=>genShop(c));
+  if (!topic || topic === 'frac') pool.push(()=>genFrac(c));
+  if (!topic || topic === 'work') pool.push(()=>genWork(c));
+  return pool[rnd(0, pool.length-1)]();
+}
+function genWord(c){ return genWordTopic(c, null); }
+(function buildTasks(){
+  const tc = document.getElementById('taskClass');
+  for (let i = 1; i <= 11; i++){
+    const o = document.createElement('option');
+    o.value = i; o.textContent = i + ' класс';
+    tc.appendChild(o);
+  }
+  tc.value = '5';
+  const tt = document.getElementById('taskTopic');
+  TASK_TOPICS.forEach(p => {
+    const o = document.createElement('option');
+    o.value = p[0]; o.textContent = p[1];
+    tt.appendChild(o);
+  });
+})();
 function newTask(){
-  const lvl = +document.getElementById('classSel').value;
-  cur = genSubjectOne(SUBJ, 'mix', lvl);
+  const c = +document.getElementById('taskClass').value;
+  const tp = document.getElementById('taskTopic').value;
+  cur = genWordTopic(c, tp === 'all' ? null : tp);
   document.getElementById('taskQ').textContent = cur.q;
-  const a = document.getElementById('taskA');
-  a.textContent = '';
+  document.getElementById('taskA').textContent = '';
 }
 function showTaskAns(){
   if (cur) document.getElementById('taskA').textContent = 'Ответ: ' + cur.a;
 }
 
-// ===== Конспект =====
+// ===== Конспект: настоящие конспекты по темам =====
 const CONSPEKT = {
-  1:['Числа от 1 до 100: счёт и сравнение','Таблица сложения и вычитания','Периметр фигур'],
-  2:['Табличное умножение и деление','Порядок действий в выражениях','Час, минута, метр, сантиметр'],
-  3:['Умножение и деление в столбик','Доли и единицы площади','Время: сутки, месяц, год'],
-  4:['Многозначные числа: умножение и деление','Дроби: доли и части величин','Углы, диаграммы, скорость движения'],
-  5:['Натуральные числа и координатный луч','Обыкновенные и десятичные дроби','Проценты и задачи на движение'],
-  6:['Делимость чисел и признаки делимости','Отношения, пропорции, масштаб','Рациональные числа и координаты'],
-  7:['Тождественные преобразования и формулы','Уравнения и решение задач алгеброй','Треугольники и признаки равенства'],
-  8:['Квадратные корни','Квадратные уравнения и дробно-рациональные','Четырёхугольники и площади фигур'],
-  9:['Неравенства и системы неравенств','Прогрессии и проценты в задачах','Векторы, метод координат, окружности'],
-  10:['Тригонометрия: единичная окружность и формулы','Производная и её смысл','Параллельность в пространстве'],
-  11:['Первообразная и интеграл','Логарифмы и показательные уравнения','Объёмы тел и задачи с параметром']
+  1: [
+    { t:'Числа от 1 до 100: счёт и сравнение', c:'Счёт идёт по одному и десятками: 10, 20, 30… Разряды — единицы и десятки. Число 47 — это 4 десятка и 7 единиц. Сравнение: сначала сравниваем десятки, потом единицы: 47 > 39, потому что 4 десятка больше 3 десятков.' },
+    { t:'Таблица сложения и вычитания', c:'Сложение — объединение групп: 3 + 5 = 8. Вычитание — обратное действие: 8 − 5 = 3. Состав числа 10 нужно знать наизусть: 9+1, 8+2, 7+3, 6+4, 5+5. Приём «по частям»: 8 + 5 = 8 + 2 + 3 = 13 (сначала дополняем до 10).' },
+    { t:'Периметр фигур', c:'Периметр — сумма длин всех сторон фигуры. Прямоугольник: P = 2 × (a + b). Квадрат: P = 4 × a. Пример: квадрат со стороной 5 см имеет периметр 4 × 5 = 20 см. Единицы: 1 дм = 10 см, 1 м = 100 см.' }
+  ],
+  2: [
+    { t:'Табличное умножение и деление', c:'Умножение — краткая запись суммы одинаковых слагаемых: 4 × 3 = 4 + 4 + 4 = 12. Деление — обратное умножению: 12 ÷ 4 = 3. Таблицу до 9 × 9 учим наизусть. Связь: если 4 × 3 = 12, то 12 ÷ 3 = 4 и 12 ÷ 4 = 3.' },
+    { t:'Порядок действий в выражениях', c:'Порядок: 1) скобки; 2) умножение и деление — слева направо; 3) сложение и вычитание — слева направо. Пример: 2 + 3 × 4 = 2 + 12 = 14. Если есть скобки: (2 + 3) × 4 = 5 × 4 = 20 — ответ другой!' },
+    { t:'Час, минута, метр, сантиметр', c:'Единицы длины: 1 м = 10 дм = 100 см. Единицы времени: 1 ч = 60 мин, 1 мин = 60 с, 1 сутки = 24 ч. Перевод: 2 м 30 см = 230 см. На часах: часовая стрелка показывает часы, минутная — минуты.' }
+  ],
+  3: [
+    { t:'Умножение и деление в столбик', c:'Записываем число под числом, разряд под разрядом. Сложение начинаем с единиц: если получается 10 и больше — десяток «в уме» переносим. Умножение в столбик: сначала на единицы, потом на десятки, результаты складываем. Пример: 23 × 4 = 92.' },
+    { t:'Доли и единицы площади', c:'Доля — равная часть целого. Если торт разрезали на 4 равные части и взяли одну — это 1/4 торта. Дробь: числитель (сколько взяли) / знаменатель (на сколько частей разделили). 3/8 пиццы — взяли 3 куска из 8. Площадь: S прямоугольника = a × b, S квадрата = a × a.' },
+    { t:'Время: сутки, месяц, год', c:'1 год = 12 месяцев = 365 суток (в високосный — 366). 1 сутки = 24 часа. 1 ч = 60 мин, 1 мин = 60 с. Часовая стрелка делает круг за 12 часов, минутная — за 1 час. Чтобы найти время конца события: начальное время + длительность.' }
+  ],
+  4: [
+    { t:'Многозначные числа: умножение и деление', c:'Разряды объединяются в классы по три: единицы, тысячи, миллионы. Число 1 234 567 читается: один миллион двести тридцать четыре тысячи пятьсот шестьдесят семь. Умножение на 10, 100: справа дописываем нули — 45 × 100 = 4500. Деление на 10, 100 — убираем нули.' },
+    { t:'Дроби: доли и части величин', c:'Правильная дробь — числитель меньше знаменателя (3/5), неправильная — больше или равен (7/5). Смешанное число = целая часть + дробная: 7/5 = 1 2/5. Сравнение дробей с одинаковым знаменателем: у кого числитель больше, та и больше. Нахождение доли числа: 1/4 от 80 = 80 ÷ 4 = 20.' },
+    { t:'Углы, диаграммы, скорость движения', c:'Углы: прямой = 90°, острый — меньше 90°, тупой — больше. Столбчатая диаграмма сравнивает величины столбиками. Скорость = путь ÷ время: v = s : t. Пример: 120 км за 2 ч → v = 60 км/ч. При встречном движении скорости складываются.' }
+  ],
+  5: [
+    { t:'Натуральные числа и координатный луч', c:'Натуральные числа — числа счёта: 1, 2, 3… Нуль — не натуральный. Координатный луч: начало в точке 0, выбираем единичный отрезок. Законы: переместительный a + b = b + a; сочетательный (a + b) + c = a + (b + c); распределительный a × (b + c) = a×b + a×c. Пример: 25 × 4 = (20 + 5) × 4 = 80 + 20 = 100.' },
+    { t:'Обыкновенные и десятичные дроби', c:'Дробь a/b: a — числитель, b — знаменатель. Правильная — числитель меньше знаменателя; неправильную можно записать смешанным числом: 13/4 = 3 1/4. Сложение с разными знаменателями — приводим к общему: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Десятичная запись: 3/10 = 0,3; 25/100 = 0,25. Сравнение десятичных: 0,7 > 0,65, потому что 0,70 > 0,65.' },
+    { t:'Проценты и задачи на движение', c:'1% — это 1/100 часть. p% от числа A = A × p/100. Пример: 15% от 400 = 400 × 0,15 = 60. Обратная задача: если 25% числа равны 50, то число = 50 : 0,25 = 200. Движение: s = v × t, v = s : t, t = s : v. Движение по реке: по течению v + течение, против — v − течение.' }
+  ],
+  6: [
+    { t:'Делимость чисел и признаки делимости', c:'Делитель — на что делится, кратное — что делится само. Признаки: на 2 — последняя цифра чётная; на 3 — сумма цифр делится на 3 (123: 1+2+3=6, делится); на 5 — оканчивается на 0 или 5; на 9 — сумма цифр делится на 9. НОД — наибольший общий делитель, НОК — наименьшее общее кратное. Пример: НОД(12, 18) = 6; НОК(4, 6) = 12.' },
+    { t:'Отношения, пропорции, масштаб', c:'Отношение — деление двух чисел: 12 : 4 = 3. Пропорция — равенство двух отношений: a/b = c/d. Основное свойство: произведение крайних равно произведению средних: a×d = b×c. Масштаб 1:1000 означает: в 1 см на карте — 1000 см = 10 м в реальности. Задача: 5 см на карте × 10 м = 50 м.' },
+    { t:'Рациональные числа и координаты', c:'Рациональные числа — положительные, отрицательные и нуль. Модуль — расстояние до нуля: |−5| = 5, |5| = 5. Сложение: −7 + 3 = −4 (из большего модуля вычитаем меньший, знак — у большего). Умножение: минус на минус даёт плюс: (−3) × (−4) = 12. Координатная плоскость: оси x (абсцисс) и y (ординат), точка записывается (x; y).' }
+  ],
+  7: [
+    { t:'Тождественные преобразования и формулы', c:'Подобные слагаемые имеют одинаковую буквенную часть: 3x + 5x = 8x. Формулы сокращённого умножения: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; a² − b² = (a − b)(a + b). Пример: (x + 3)² = x² + 6x + 9. Разложение на множители — вынесение общего множителя и формулы.' },
+    { t:'Уравнения и решение задач алгеброй', c:'Линейное уравнение сводится к виду ax = b. Правила: слагаемое можно переносить через «равно», меняя знак; обе части можно умножать или делить на одно и то же число. Пример: 3x − 5 = 10 → 3x = 15 → x = 5. Схема решения задач: обозначаем неизвестное за x, составляем уравнение по условию, решаем, проверяем.' },
+    { t:'Треугольники и признаки равенства', c:'Сумма углов треугольника = 180°. Признаки равенства: 1) по двум сторонам и углу между ними; 2) по стороне и двум прилежащим углам; 3) по трём сторонам. Медиана — отрезок к середине стороны; биссектриса — делит угол пополам; высота — перпендикуляр к стороне. В прямоугольном треугольнике катеты образуют прямой угол, гипотенуза — напротив него.' }
+  ],
+  8: [
+    { t:'Квадратные корни', c:'√a — неотрицательное число, квадрат которого равен a: √16 = 4, √0,25 = 0,5. Свойства: √(a·b) = √a × √b; √(a/b) = √a/√b. Пример: √72 = √36 × √2 = 6√2. Иррациональные числа — бесконечные непериодические десятичные: √2 ≈ 1,41.' },
+    { t:'Квадратные уравнения и дробно-рациональные', c:'Квадратное уравнение ax² + bx + c = 0, где a ≠ 0. Дискриминант D = b² − 4ac. Если D > 0 — два корня: x = (−b ± √D) / 2a; D = 0 — один корень; D < 0 — корней нет. Теорема Виета: x₁ + x₂ = −b/a, x₁ × x₂ = c/a. Пример: x² − 5x + 6 = 0 → D = 25 − 24 = 1 → x = 2, x = 3.' },
+    { t:'Четырёхугольники и площади фигур', c:'Параллелограмм — стороны попарно параллельны, S = a × h. Прямоугольник: S = a × b. Ромб: S = ½ × d₁ × d₂ (через диагонали). Квадрат: S = a². Трапеция: S = (a + b)/2 × h. Сумма углов выпуклого n-угольника = (n − 2) × 180°.' }
+  ],
+  9: [
+    { t:'Неравенства и системы неравенств', c:'При умножении или делении обеих частей на отрицательное число знак неравенства меняется: −2x > 6 → x < −3. Система («и») — пересечение решений; совокупность («или») — объединение. Метод интервалов: находим нули, расставляем знаки на промежутках, выбираем нужные. Пример: (x − 1)(x − 3) > 0 → x < 1 или x > 3.' },
+    { t:'Прогрессии и проценты в задачах', c:'Арифметическая прогрессия: aₙ = a₁ + (n − 1) × d; сумма Sₙ = (a₁ + aₙ) × n / 2. Пример: 2, 5, 8… d = 3, десятый член = 2 + 9×3 = 29. Геометрическая прогрессия: bₙ = b₁ × qⁿ⁻¹. Сложный процент: сумма растёт как геометрическая прогрессия: A × (1 + p/100)ⁿ.' },
+    { t:'Векторы, метод координат, окружности', c:'Вектор — направленный отрезок с координатами (x; y). Длина вектора: |v| = √(x² + y²). Сложение — правило треугольника. Расстояние между точками: √((x₂−x₁)² + (y₂−y₁)²). Уравнение окружности: (x − a)² + (y − b)² = R², где (a; b) — центр.' }
+  ],
+  10: [
+    { t:'Тригонометрия: единичная окружность и формулы', c:'На единичной окружности sin α — координата y, cos α — координата x. Основное тождество: sin²α + cos²α = 1. Тангенс: tg α = sin α / cos α. Таблица значений: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, sin 90° = 1, cos 0° = 1. Знаки по четвертям: в I все положительны, во II только синус.' },
+    { t:'Производная и её смысл', c:'Производная f′(x) показывает скорость изменения функции. Правила: (xⁿ)′ = n × xⁿ⁻¹; (sin x)′ = cos x; (cos x)′ = −sin x; (eˣ)′ = eˣ; (ln x)′ = 1/x. Геометрический смысл: f′ в точке — угловой коэффициент касательной. Экстремумы: где f′ = 0 и меняет знак — там максимум или минимум.' },
+    { t:'Параллельность в пространстве', c:'Параллельные прямые не пересекаются и лежат в одной плоскости. Признак: если накрест лежащие углы при секущей равны — прямые параллельны. Аксиома: через точку вне прямой проходит ровно одна параллельная ей прямая. В пространстве различают параллельность прямых, прямой и плоскости, плоскостей. Расстояние от точки до плоскости — длина перпендикуляра.' }
+  ],
+  11: [
+    { t:'Первообразная и интеграл', c:'F(x) — первообразная функции f, если F′(x) = f(x). Таблица: xⁿ → xⁿ⁺¹/(n+1); 1/x → ln|x|; cos x → sin x; sin x → −cos x. Интеграл — площадь под графиком кривой. Формула Ньютона — Лейбница: ∫ от a до b f(x)dx = F(b) − F(a). Пример: ∫ от 0 до 2 x²dx = 8/3 − 0 = 8/3.' },
+    { t:'Логарифмы и показательные уравнения', c:'Логарифм: log_a b = x означает aˣ = b. Пример: log₂ 32 = 5, так как 2⁵ = 32. Свойства: log(ab) = log a + log b; log(a/b) = log a − log b; log aⁿ = n × log a. Показательные уравнения сводим к одинаковому основанию: 4ˣ = 32 → 2²ˣ = 2⁵ → 2x = 5 → x = 2,5.' },
+    { t:'Объёмы тел и задачи с параметром', c:'Объёмы: призма V = S × h; пирамида V = S × h/3; цилиндр V = πr²h; конус V = πr²h/3; шар V = 4/3 × πr³. Пример: шар радиуса 3 → V = 36π. Задачи с параметром: перебор случаев или графический метод — строим график и смотрим, при каких значениях параметра выполняется условие.' }
+  ]
 };
 (function buildConspekt(){
   const box = document.getElementById('conspektBox');
   let html = '';
   for (let c = 1; c <= 11; c++){
-    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">Класс ' + c + '</div>' +
-      '<div class="acc-body"><ul>' + CONSPEKT[c].map(t => '<li>' + t + '</li>').join('') + '</ul></div></div>';
+    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">📘 Класс ' + c + ' — ' + CONSPEKT[c].length + ' темы с конспектами</div><div class="acc-body">';
+    CONSPEKT[c].forEach(tp => {
+      html += '<div class="acc-wrap" style="margin:6px 0;"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.c + '</div></div>';
+    });
+    html += '</div></div>';
   }
   box.innerHTML = html;
 })();
@@ -907,9 +1074,6 @@ function mcCheck(i){
 // ===== Конструктор работ =====
 let prData = null;
 let prBlocks = [];
-function esc(s){
-  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-}
 function prDefaultBlocks(){
   prBlocks = [
     { type:'examples', count:10, op:'mix', diff:2 },
@@ -931,41 +1095,6 @@ function prUp(i){
     prBlocks.splice(i-1,0,b);
     renderPrBlocks();
   }
-}
-function genWord(c){
-  if (c <= 4){
-    const t = rnd(0,2);
-    if (t === 0){
-      const a = rnd(3,12), b = rnd(2,9), p = rnd(2, a*b - 1);
-      return { q:'В ' + a + ' ящиках по ' + b + ' кг яблок. Продали ' + p + ' кг. Сколько килограммов яблок осталось?', a:String(a*b - p) };
-    }
-    if (t === 1){
-      const a = rnd(4,15), k = rnd(2,4);
-      return { q:'Тетрадь стоит ' + a + ' р., а альбом — в ' + k + ' раза дороже. Сколько рублей стоят тетрадь и альбом вместе?', a:String(a*(1+k)) };
-    }
-    const v = rnd(6,15), tt = rnd(2,5);
-    return { q:'Пешеход шёл ' + tt + ' ч со скоростью ' + v + ' км/ч. Какой путь он прошёл (км)?', a:String(v*tt) };
-  }
-  if (c <= 7){
-    const t = rnd(0,2);
-    if (t === 0){
-      const v = rnd(40,90), tt = rnd(2,6);
-      return { q:'Мотоциклист проехал ' + (v*tt) + ' км за ' + tt + ' ч. Найдите его скорость (км/ч).', a:String(v) };
-    }
-    if (t === 1){
-      const p = [10,15,20,25][rnd(0,3)], n = rnd(2,20)*10;
-      return { q:'Цена товара — ' + n + ' р. Она выросла на ' + p + '%. Какова новая цена (в рублях)?', a:String(round2(n*(100+p)/100)) };
-    }
-    const v = rnd(50,90), tt = rnd(2,5);
-    return { q:'Поезд шёл ' + tt + ' ч со скоростью ' + v + ' км/ч, затем ещё ' + (tt-1) + ' ч со скоростью ' + (v+10) + ' км/ч. Найдите весь путь (км).', a:String(v*tt + (v+10)*(tt-1)) };
-  }
-  const t = rnd(0,1);
-  if (t === 0){
-    const a = rnd(2,9), x = rnd(2,12);
-    return { q:'В одном шкафу ' + (a*x) + ' книг — это в ' + a + ' раза больше, чем во втором. Сколько книг в двух шкафах вместе?', a:String(a*x + x) };
-  }
-  const s = rnd(3,8), tt = rnd(2,6), vv = rnd(25,40);
-  return { q:'Катер шёл ' + tt + ' ч по течению со скоростью ' + (vv+s) + ' км/ч и ' + tt + ' ч против течения со скоростью ' + (vv-s) + ' км/ч. Найдите весь путь (км).', a:String((vv+s)*tt + (vv-s)*tt) };
 }
 function renderPrBlocks(){
   const box = document.getElementById('prBlocks');
@@ -1110,6 +1239,77 @@ function saveData(){
   localStorage.setItem('mmJournal', JSON.stringify(JOURNAL));
   localStorage.setItem('mmHW', JSON.stringify(HW));
 }
+
+// ===== Клеточный журнал =====
+let GRID = { students: [], dates: [], cells: {} };
+try { const g = JSON.parse(localStorage.getItem('mmGrid') || 'null'); if (g && g.students) GRID = g; } catch(e){}
+function saveGrid(){ localStorage.setItem('mmGrid', JSON.stringify(GRID)); }
+function grAddStudent(){
+  const inp = document.getElementById('grStudent');
+  const n = inp.value.trim();
+  if (!n || GRID.students.includes(n)) return;
+  GRID.students.push(n);
+  saveGrid(); renderGrid();
+  inp.value = '';
+}
+function grAddDate(){
+  const inp = document.getElementById('grDate');
+  const d = inp.value.trim();
+  if (!d || GRID.dates.includes(d)) return;
+  GRID.dates.push(d);
+  saveGrid(); renderGrid();
+  inp.value = '';
+}
+function grDelStudent(i){
+  const name = GRID.students[i];
+  GRID.students.splice(i, 1);
+  Object.keys(GRID.cells).forEach(k => { if (k.split('::')[0] === name) delete GRID.cells[k]; });
+  saveGrid(); renderGrid();
+}
+function grDelDate(i){
+  const d = GRID.dates[i];
+  GRID.dates.splice(i, 1);
+  Object.keys(GRID.cells).forEach(k => { if (k.split('::')[1] === d) delete GRID.cells[k]; });
+  saveGrid(); renderGrid();
+}
+const GR_CYCLE = ['', '5', '4', '3', '2', 'н'];
+const GR_COLORS = { '5':'#1c6b34', '4':'#3d6b1c', '3':'#6b5b1c', '2':'#6b1c1c', 'н':'#444a66' };
+function grSet(si, di){
+  const key = GRID.students[si] + '::' + GRID.dates[di];
+  const now = GRID.cells[key] || '';
+  const idx = GR_CYCLE.indexOf(now);
+  const next = GR_CYCLE[(idx + 1) % GR_CYCLE.length];
+  if (next === '') delete GRID.cells[key]; else GRID.cells[key] = next;
+  saveGrid(); renderGrid();
+}
+function renderGrid(){
+  const box = document.getElementById('grTable');
+  if (!GRID.students.length || !GRID.dates.length){
+    box.innerHTML = '<p style="color:#9aa7c7;">Добавьте хотя бы одного ученика и один урок — появится таблица с клеточками.</p>';
+    return;
+  }
+  let h = '<div style="overflow-x:auto;"><table class="gr"><tr><th class="nm">Ученик</th>';
+  GRID.dates.forEach((d, di) => {
+    h += '<th>' + esc(d) + ' <button class="btn-mini" style="padding:2px 6px;" onclick="event.stopPropagation();grDelDate(' + di + ')">✖</button></th>';
+  });
+  h += '<th>Средний</th><th></th></tr>';
+  GRID.students.forEach((s, si) => {
+    h += '<tr><td class="nm">' + esc(s) + '</td>';
+    GRID.dates.forEach((d, di) => {
+      const v = GRID.cells[s + '::' + d] || '';
+      h += '<td class="cell" onclick="grSet(' + si + ',' + di + ')"' +
+        (v ? ' style="color:#fff;background:' + (GR_COLORS[v] || '#10173a') + ';"' : '') + '>' + v + '</td>';
+    });
+    const nums = GRID.dates.map(d => GRID.cells[s + '::' + d]).map(x => +x).filter(x => x >= 2 && x <= 5);
+    const avg = nums.length ? round2(nums.reduce((a,b)=>a+b,0)/nums.length) : '—';
+    h += '<td><b>' + avg + '</b></td>' +
+      '<td><button class="btn-mini" onclick="grDelStudent(' + si + ')">✖</button></td></tr>';
+  });
+  h += '</table></div>';
+  box.innerHTML = h;
+}
+
+// ===== Списочный журнал, домашки, статистика, отчёт =====
 function renderJournal(){
   const nums = JOURNAL.map(e => +e.g).filter(g => g >= 2 && g <= 5);
   const avg = nums.length ? round2(nums.reduce((a,b) => a+b, 0) / nums.length) : null;
@@ -1161,6 +1361,7 @@ function renderStats(){
     '<p>🔥 Серия занятий: <b>' + (REC.streak || 0) + '</b> дн. подряд</p>' +
     '<p>Рекорд тренажёра (' + ck.slice(1) + ' класс): <b>' + (b && b.best ? b.best : 'ещё нет') + '</b> подряд</p>' +
     '<p>Оценок в журнале: <b>' + JOURNAL.length + '</b>, из них пропусков «н»: <b>' + absecs + '</b></p>' +
+    '<p>Учеников в клеточном журнале: <b>' + GRID.students.length + '</b>, уроков: <b>' + GRID.dates.length + '</b></p>' +
     '<p>Домашних заданий: <b>' + HW.length + '</b></p>';
 }
 function cabTry(){
@@ -1170,7 +1371,7 @@ function cabTry(){
     document.getElementById('cabLogin').style.display = 'none';
     document.getElementById('cabPanel').style.display = 'block';
     fb.textContent = '';
-    renderJournal(); renderHW(); renderStats();
+    renderGrid(); renderJournal(); renderHW(); renderStats();
   } else {
     fb.className = 'feedback bad';
     fb.textContent = 'Неверный пароль';
@@ -1189,11 +1390,23 @@ function cabExit(){
     hs.appendChild(o);
   });
 })();
-renderJournal(); renderHW();
+renderJournal(); renderHW(); renderGrid();
 
 function downloadReport(){
   let t = 'Училка+ — отчёт учителя\n';
   t += 'Дата: ' + new Date().toLocaleDateString('ru-RU') + '\n';
+  t += '\n=== ЖУРНАЛ ПО КЛЕТОЧКАМ ===\n';
+  if (GRID.students.length && GRID.dates.length){
+    t += 'Ученик | ' + GRID.dates.join(' | ') + ' | Средний\n';
+    GRID.students.forEach(s => {
+      const row = GRID.dates.map(d => GRID.cells[s + '::' + d] || '·');
+      const nums = GRID.dates.map(d => GRID.cells[s + '::' + d]).map(x => +x).filter(x => x >= 2 && x <= 5);
+      const avg = nums.length ? round2(nums.reduce((a,b)=>a+b,0)/nums.length) : '—';
+      t += s + ' | ' + row.join(' | ') + ' | ' + avg + '\n';
+    });
+  } else {
+    t += 'Клеточный журнал пуст\n';
+  }
   t += '\n=== ЖУРНАЛ ОЦЕНОК ===\n';
   if (JOURNAL.length){
     JOURNAL.forEach(e => {
@@ -1254,26 +1467,4 @@ function downloadReport(){
     tech:['⚙','mm','cm','±','△'],
     pe:['●','▶','∞','s','m']
   };
-  const COLORS = { math:'#8fb4ff', rus:'#a8e6a1', lit:'#ff9ec4', eng:'#7ec8ff', hist:'#ffd76a', soc:'#9fb0ff', geo:'#7ef0d4', bio:'#a1e08a', phys:'#8fd4ff', chem:'#d4f06a', inf:'#00e5ff', life:'#ffb36a', art:'#ff9ee6', tech:'#e0c97e', pe:'#a1ff8a' };
-  const orig = setSubject;
-  setSubject = function(k){
-    orig(k);
-    const col = COLORS[k] || '#8fb4ff';
-    const syms = FX[k] || FX.math;
-    layer.innerHTML = '';
-    for (let i = 0; i < 36; i++){
-      const s = document.createElement('span');
-      s.textContent = syms[Math.floor(Math.random()*syms.length)];
-      s.style.left = (Math.random()*100) + '%';
-      s.style.fontSize = (14 + Math.random()*26) + 'px';
-      s.style.color = col;
-      s.style.animationDuration = (14 + Math.random()*22) + 's';
-      s.style.animationDelay = '-' + (Math.random()*20) + 's';
-      layer.appendChild(s);
-    }
-  };
-  setSubject('math');
-})();
-</script>
-</body>
-</html>
+  const COLORS = { math:'#8fb4ff', rus:'#a8e6a1', lit:'#ff9ec4', eng:'#7ec8ff', hist:'#ffd76a', soc:'#9fb0ff', geo:'#7ef0d4', bio:'#a1e08a', phys:'#8fd4ff', chem:'#d4f06a', inf:'#00e5ff', life:'#ffb
