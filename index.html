@@ -1144,7 +1144,6 @@ function egBatch(key, i){
   showBatch('egBatch' + i, arr);
 }
 
-// ===== ЧАСТЬ 4 ПРОДОЛЖАЕТСЯ С ЭТОЙ СТРОКИ (МЦКО: подготовка) =====
 // ===== МЦКО: подготовка (расширенная) =====
 const MCKO_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика'],['life','ОБЖ'],['art','Искусство'],['tech','Технология'],['pe','Физкультура']];
 const MCKO_NEW = {
@@ -1176,14 +1175,21 @@ let mckoCur = null;
   card.className = 'card';
   card.innerHTML = '<h2>🧭 Подготовка к МЦКО: выберите предмет диагностики</h2>' +
     '<div class="controls"><select id="mckoSubj"></select>' +
-    '<select id="mckoStep"><option value="45">4–5 классы (стартовая диагностика)</option><option value="69" selected>6–9 классы (основной этап)</option></select></div>' +
-    '<p style="color:#9aa7c7;font-size:14px;">Масштабные разборы типов заданий с лайфхаками, у русского языка — отдельные блоки по изложению и сочинению. Перечень диагностик на каждый год — на mcko.ru.</p>' +
+    '<select id="mckoClass"></select></div>' +
+    '<p style="color:#9aa7c7;font-size:14px;">Масштабные разборы типов заданий с лайфхаками, у русского языка — отдельные блоки по изложению и сочинению. Задания генерируются строго под выбранный класс. Перечень диагностик на каждый год — на mcko.ru.</p>' +
     '<div id="mckoTypes"></div>';
   sec.appendChild(card);
   const sel = card.querySelector('#mckoSubj');
   MCKO_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
+  const cls = card.querySelector('#mckoClass');
+  for (let cc = 4; cc <= 9; cc++){
+    const o = document.createElement('option');
+    o.value = cc; o.textContent = cc + ' класс';
+    cls.appendChild(o);
+  }
+  cls.value = '6';
+  cls.onchange = renderMckoTypes;
   sel.onchange = renderMckoTypes;
-  document.getElementById('mckoStep').onchange = renderMckoTypes;
   renderMckoTypes();
 })();
 function mckoTypesFor(key){
@@ -1206,9 +1212,8 @@ function renderMckoTypes(){
   document.getElementById('mckoTypes').innerHTML = html;
 }
 function mcTrain(i){
-  EXAM_CLASS = document.getElementById('mckoStep').value === '45' ? 4 : 7;
+  EXAM_CLASS = +document.getElementById('mckoClass').value;
   mckoCur = mckoTypesFor(document.getElementById('mckoSubj').value)[i].gen();
-  EXAM_CLASS = 9;
   document.getElementById('mcArea' + i).innerHTML =
     '<div class="task-box"><div class="task-text">' + esc(mckoCur.q) + '</div>' +
     '<input id="mcInp' + i + '" placeholder="Ответ" style="width:200px"> ' +
@@ -1228,9 +1233,8 @@ function mcCheck(i){
   }
 }
 function mcBatch(i){
-  EXAM_CLASS = document.getElementById('mckoStep').value === '45' ? 4 : 7;
+  EXAM_CLASS = +document.getElementById('mckoClass').value;
   const arr = Array.from({length: 10}, () => mckoTypesFor(document.getElementById('mckoSubj').value)[i].gen());
-  EXAM_CLASS = 9;
   showBatch('mcBatch' + i, arr);
 }
 
