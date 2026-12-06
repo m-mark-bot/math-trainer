@@ -112,7 +112,10 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
   <button onclick="showPage('ege',this)">🎓 ЕГЭ</button>
   <button onclick="showPage('mcko',this)">🏫 МЦКО</button>
   <button onclick="showPage('prints',this)">🖨 Варианты</button>
-  <button onclick="showPage('cab',this)">🔐 Кабинet</button>
+   <button onclick="showPage('gdz',this)">📖 ГДЗ</button>
+  <button onclick="showPage('cab',this)">🔐 Кабинет</button>
+
+ 
 </nav>
 <main>
 
@@ -310,6 +313,33 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
   </div>
 </section>
 
+<section id="gdz" class="page">
+  <div class="card">
+    <h2>📖 ГДЗ-помощник</h2>
+    <p style="color:#9aa7c7;font-size:14px;">Подробные решения типовых заданий с полным школьным оформлением — по действиям, с пояснениями и ответом. Сверяйте номер с вашим учебником: если ваш номер другого типа — выберите нужный тип задания в списке.</p>
+    <div id="gdzLogin">
+      <input id="gdzPass" type="password" placeholder="Пароль кабинета" style="width:240px">
+      <button class="btn-mini" onclick="gdzTogglePass()" title="Показать/скрыть пароль">👁</button>
+      <button class="btn-main" onclick="gdzTry()">Войти</button>
+      <div class="feedback" id="gdzFb"></div>
+    </div>
+    <div id="gdzPanel" style="display:none">
+      <div class="controls">
+        <select id="gdzClass"></select>
+        <select id="gdzSubj"></select>
+        <select id="gdzBook"></select>
+      </div>
+      <div class="controls">
+        <input id="gdzBookCustom" placeholder="Свой учебник: автор и название" style="width:280px">
+        <input id="gdzNum" placeholder="№ задания, например 354" style="width:180px">
+        <select id="gdzType"></select>
+        <button class="btn-main" onclick="gdzFind()">🔍 Найти решение</button>
+      </div>
+      <div id="gdzBookBox"></div>
+      <div id="gdzResult"></div>
+    </div>
+  </div>
+</section>
 </main>
 <footer>Училка+ — умный тренажёр для школьников и учителей</footer>
 
@@ -1718,6 +1748,369 @@ function printReport(){
   };
   setSubject('math');
 })();
+// ===== ГДЗ-помощник =====
+let gdzShown = false;
+function gdzTogglePass(){
+  gdzShown = !gdzShown;
+  document.getElementById('gdzPass').type = gdzShown ? 'text' : 'password';
+}
+function gdzTry(){
+  const fb = document.getElementById('gdzFb');
+  if (document.getElementById('gdzPass').value === CAB_PASSWORD){
+    document.getElementById('gdzLogin').style.display = 'none';
+    document.getElementById('gdzPanel').style.display = 'block';
+    fb.textContent = '';
+  } else {
+    fb.className = 'feedback bad';
+    fb.textContent = 'Неверный пароль';
+  }
+}
+const GDZ_BOOKS = {};
+(function(){
+  for (let c = 1; c <= 4; c++){
+    GDZ_BOOKS[c] = {
+      math: [['Моро, Волкова', 'Математика ' + c + ' класс', 'Просвещение']],
+      rus: [['Канакина, Горецкий', 'Русский язык ' + c + ' класс', 'Просвещение']],
+      lit: [['Климанова, Горецкий', 'Литературное чтение ' + c + ' класс', 'Просвещение']],
+      eng: [['Быкова, Дули', 'Английский язык (Spotlight) ' + c + ' класс', 'Просвещение']],
+      world: [['Плешаков', 'Окружающий мир ' + c + ' класс', 'Просвещение']],
+      tech: [['Роговцева', 'Технология ' + c + ' класс', 'Просвещение']]
+    };
+  }
+  GDZ_BOOKS[5] = {
+    math: [['Дорофеев, Шарыгин', 'Математика 5 класс', 'Просвещение'], ['Мерзляк, Полонский, Якир', 'Математика 5 класс', 'Вентана-Граф'], ['Виленкин, Жохов', 'Математика 5 класс', 'Мнемозина']],
+    rus: [['Ладыженская, Баранов', 'Русский язык 5 класс', 'Просвещение']],
+    lit: [['Коровина', 'Литература 5 класс', 'Просвещение']],
+    eng: [['Ваулина, Дули', 'Английский язык (Spotlight) 5 класс', 'Просвещение']],
+    bio: [['Пасечник', 'Биология 5 класс', 'Дрофа']],
+    geo: [['Лобжанидзе', 'География 5 класс', 'Дрофа']],
+    hist: [['Вигасин', 'История Древнего мира 5 класс', 'Просвещение']]
+  };
+  GDZ_BOOKS[6] = {
+    math: [['Дорофеев, Шарыгин', 'Математика 6 класс', 'Просвещение'], ['Мерзляк, Полонский, Якир', 'Математика 6 класс', 'Вентана-Граф'], ['Виленкин, Жохов', 'Математика 6 класс', 'Мнемозина']],
+    rus: [['Ладыженская, Баранов', 'Русский язык 6 класс', 'Просвещение']],
+    lit: [['Полухина', 'Литература 6 класс', 'Просвещение']],
+    eng: [['Ваулина, Дули', 'Английский язык (Spotlight) 6 класс', 'Просвещение']],
+    bio: [['Пасечник', 'Биология 6 класс', 'Дрофа']],
+    geo: [['Герасимова, Неклюкова', 'География 6 класс', 'Дрофа']],
+    hist: [['Агибалова, Донской', 'История Средних веков 6 класс', 'Просвещение']],
+    soc: [['Боголюбов', 'Обществознание 6 класс', 'Просвещение']]
+  };
+  for (let c = 7; c <= 9; c++){
+    GDZ_BOOKS[c] = {
+      alg: [['Макарычев, Миндюк', 'Алгебра ' + c + ' класс', 'Просвещение']],
+      geom: [['Атанасян', 'Геометрия ' + c + ' класс', 'Просвещение']],
+      math: [['Макарычев, Миндюк', 'Алгебра ' + c + ' класс', 'Просвещение'], ['Атанасян', 'Геометрия ' + c + ' класс', 'Просвещение']],
+      rus: [['Ладыженская, Баранов', 'Русский язык ' + c + ' класс', 'Просвещение']],
+      lit: [['Коровина', 'Литература ' + c + ' класс', 'Просвещение']],
+      eng: [['Ваулина, Дули', 'Английский язык (Spotlight) ' + c + ' класс', 'Просвещение']],
+      phys: [['Перышкин', 'Физика ' + c + ' класс', 'Дрофа']],
+      hist: [['Юдовская', 'Новая история ' + c + ' класс', 'Просвещение']],
+      soc: [['Боголюбов', 'Обществознание ' + c + ' класс', 'Просвещение']],
+      inf: [['Босова', 'Информатика ' + c + ' класс', 'БИНОМ']]
+    };
+  }
+  GDZ_BOOKS[8].chem = [['Габриелян', 'Химия 8 класс', 'Дрофа']];
+  GDZ_BOOKS[9].chem = [['Габриелян', 'Химия 9 класс', 'Дрофа']];
+  for (let c = 10; c <= 11; c++){
+    GDZ_BOOKS[c] = {
+      math: [['Колмогоров', 'Алгебра и начала анализа 10–11 класс', 'Просвещение'], ['Атанасян', 'Геометрия 10–11 класс', 'Просвещение']],
+      rus: [['Власенков, Рыбченкова', 'Русский язык ' + c + ' класс', 'Просвещение']],
+      lit: [['Коровин', 'Литература ' + c + ' класс', 'Просвещение']],
+      eng: [['Афанасьева, Дули', 'Английский язык ' + c + ' класс', 'Просвещение']],
+      phys: [['Мякишев', 'Физика ' + c + ' класс', 'Просвещение']],
+      chem: [['Габриелян', 'Химия ' + c + ' класс', 'Дрофа']],
+      bio: [['Каменский', 'Биология ' + c + ' класс', 'Дрофа']],
+      hist: [['Сахаров, Левандовский', 'История России ' + c + ' класс', 'Просвещение']],
+      soc: [['Боголюбов', 'Обществознание ' + c + ' класс', 'Просвещение']],
+      inf: [['Поляков, Еремин', 'Информатика ' + c + ' класс', 'БИНОМ']]
+    };
+  }
+})();
+const GDZ_TYPES = {
+  math: [['expr','Пример: порядок действий'],['eq','Уравнение'],['word','Текстовая задача'],['pct','Проценты'],['frac','Дроби и доли'],['quad','Квадратное уравнение']],
+  rus: [['phon','Фонетический разбор слова'],['sostav','Разбор слова по составу'],['morph','Морфологический разбор'],['syntax','Синтаксический разбор предложения']],
+  eng: [['translate','Перевод фразы'],['tense','Определение времени глагола']],
+  phys: [['formula','Задача с формулой']],
+  chem: [['molar','Молярная масса и моли'],['reaction','Уравнение реакции']],
+  lit: [['plan','Разбор произведения']],
+  hist: [['plan','Ответ по датам и фактам']],
+  soc: [['plan','Развёрнутый ответ по термину']],
+  geo: [['plan','Работа с картой и цифрами']],
+  bio: [['plan','Ответ по системам органов']],
+  inf: [['numsys','Перевод чисел в двоичную систему']],
+  life: [['plan','Ответ по правилам безопасности']],
+  art: [['plan','Разбор картины или произведения']],
+  tech: [['plan','Ответ по технологии']],
+  pe: [['plan','Ответ по физкультуре']]
+};
+(function gdzInit(){
+  const gc = document.getElementById('gdzClass');
+  for (let c = 1; c <= 11; c++){
+    const o = document.createElement('option');
+    o.value = c; o.textContent = c + ' класс';
+    gc.appendChild(o);
+  }
+  gc.value = '5';
+  gc.onchange = gdzFill;
+  document.getElementById('gdzSubj').onchange = gdzFill;
+  gdzFill();
+})();
+function gdzFill(){
+  const c = +document.getElementById('gdzClass').value;
+  const gs = document.getElementById('gdzSubj');
+  const books = GDZ_BOOKS[c] || {};
+  const cur = gs.value;
+  gs.innerHTML = '';
+  Object.keys(books).forEach(k => {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = SUBJ_LIST.find(x => x[0] === k) ? SUBJ_LIST.find(x => x[0] === k)[2] : k;
+    gs.appendChild(o);
+  });
+  if (!books[cur]) gs.selectedIndex = 0;
+  const key = gs.value;
+  const gt = document.getElementById('gdzType');
+  gt.innerHTML = '';
+  let types = GDZ_TYPES[key] || GDZ_TYPES.math;
+  types = types.filter(tp => {
+    if (tp[0] === 'pct' || tp[0] === 'frac') return c >= 3;
+    if (tp[0] === 'quad') return c >= 8;
+    if (key === 'phys') return c >= 7;
+    if (key === 'chem') return c >= 8;
+    return true;
+  });
+  types.forEach(tp => {
+    const o = document.createElement('option');
+    o.value = tp[0]; o.textContent = tp[1];
+    gt.appendChild(o);
+  });
+  gdzShowBook();
+}
+function gdzShowBook(){
+  const c = +document.getElementById('gdzClass').value;
+  const key = document.getElementById('gdzSubj').value;
+  const custom = document.getElementById('gdzBookCustom').value.trim();
+  const books = GDZ_BOOKS[c] || {};
+  const list = books[key] || [];
+  const gb = document.getElementById('gdzBook');
+  gb.innerHTML = '';
+  list.forEach((b, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = b[0] + ' — «' + b[1] + '»';
+    gb.appendChild(o);
+  });
+  const colr = SUBJ_LIST.find(x => x[0] === key);
+  const color = {math:'#2f4a8a',rus:'#2e7d4f',lit:'#a13a5e',eng:'#1d6fa5',hist:'#8a6a2f',soc:'#2f4a8a',geo:'#1f7a68',bio:'#3d7a2e',phys:'#1a6f9e',chem:'#6f8a2f',inf:'#3838b3',life:'#b35c1f',art:'#8a3aa1',tech:'#7a7a3f',pe:'#2e7d2e',world:'#2e7d4f'}[key] || '#2f4a8a';
+  let box = '';
+  if (custom || list.length){
+    const b = custom ? [custom, custom.split('—')[0].trim(), 'Своё издание'] : list[+gb.value || 0];
+    box = '<div style="display:flex;gap:14px;align-items:flex-start;margin:12px 0;">' +
+      '<div style="flex:0 0 130px;height:180px;border-radius:6px 12px 12px 6px;padding:12px 10px;background:linear-gradient(160deg,' + color + ',#101733);border:1px solid #3a4377;box-shadow:4px 4px 0 #0b0f26;display:flex;flex-direction:column;justify-content:space-between;">' +
+      '<div style="font-size:11px;color:#cdd6f4;">' + esc(b[2]) + '</div>' +
+      '<div><div style="font-size:13px;font-weight:700;color:#fff;">' + esc(b[1]) + '</div>' +
+      '<div style="font-size:11px;color:#cdd6f4;margin-top:4px;">' + esc(custom ? '' : b[0]) + '</div></div></div>' +
+      '<div style="flex:1;"><p style="color:#9aa7c7;font-size:14px;">Найден учебник по вашему запросу. Введите номер задания, выберите тип — и получите подробное решение с оформлением «как в тетради».</p></div></div>';
+  } else {
+    box = '<div class="tip">По этим классу и предмету учебника в списке нет. Впишите автора и название в поле «Свой учебник» — карточка и решения будут работать так же.</div>';
+  }
+  document.getElementById('gdzBookBox').innerHTML = box;
+}
+function gdzSteps(title, steps, ans, note){
+  let h = '<div class="task-box"><h3>' + title + '</h3><div class="task-text">' + steps[0] + '</div><p style="color:#9aa7c7;font-size:13px;margin:6px 0 2px;"><b>Решение:</b></p><ol style="margin-left:20px;line-height:1.6;">';
+  for (let i = 1; i < steps.length; i++) h += '<li>' + steps[i] + '</li>';
+  h += '</ol><div class="formula">Ответ: ' + ans + '</div>';
+  if (note) h += '<div class="tip">' + note + '</div>';
+  h += '</div>';
+  return h;
+}
+function gdzExpr(c){
+  const N = c <= 2 ? 20 : c <= 4 ? 100 : c <= 6 ? 500 : 2000;
+  const a = rnd(2, N), b = rnd(2, Math.max(5, Math.round(N/10))), c2 = rnd(2, Math.max(4, Math.round(N/20))), d = rnd(2, Math.max(5, Math.round(N/10)));
+  const steps = ['Вычислите: ' + a + ' + ' + b + ' × ' + c2 + ' − ' + d,
+    'Первым действием — умножение: ' + b + ' × ' + c2 + ' = ' + (b*c2) + '.',
+    'Вторым — сложение слева направо: ' + a + ' + ' + (b*c2) + ' = ' + (a + b*c2) + '.',
+    'Третьим — вычитание: ' + (a + b*c2) + ' − ' + d + ' = ' + (a + b*c2 - d) + '.'];
+  return gdzSteps('Пример на порядок действий', steps, String(a + b*c2 - d), 'Оформляйте по действиям столбиком: каждое действие — с новой строки, над знаками — промежуточные результаты.');
+}
+function gdzEq(c){
+  const a = rnd(2,9), x = rnd(2,15), b = rnd(1,30);
+  const steps = ['Решите уравнение: ' + a + 'x + ' + b + ' = ' + (a*x + b),
+    'Переносим число ' + b + ' в правую часть, меняя знак: ' + a + 'x = ' + (a*x + b) + ' − ' + b + ' = ' + (a*x) + '.',
+    'Делим обе части на ' + a + ': x = ' + (a*x) + ' ÷ ' + a + ' = ' + x + '.',
+    'Проверка: ' + a + ' × ' + x + ' + ' + b + ' = ' + (a*x + b) + ' — верно.'];
+  return gdzSteps('Уравнение', steps, 'x = ' + x, 'Проверка подстановкой — обязательный шаг, за него ставят плюс.');
+}
+function gdzQuad(){
+  const p = rnd(1,6), q = rnd(1,6);
+  const steps = ['Решите уравнение: x² − ' + (p+q) + 'x + ' + (p*q) + ' = 0',
+    'Коэффициенты: a = 1, b = −' + (p+q) + ', c = ' + (p*q) + '.',
+    'Дискриминант: D = b² − 4ac = ' + (p+q)*(p+q) + ' − 4 × 1 × ' + (p*q) + ' = ' + ((p+q)*(p+q) - 4*p*q) + '.',
+    'D > 0 — два корня. По теореме Виета: x₁ + x₂ = ' + (p+q) + ', x₁ × x₂ = ' + (p*q) + '.',
+    'Подбираем корни: подходят x₁ = ' + p + ', x₂ = ' + q + '.'];
+  return gdzSteps('Квадратное уравнение', steps, 'x₁ = ' + p + ', x₂ = ' + q, 'Если D — полный квадрат, корни всегда целые. Сверяйте своё уравнение с вашим номером.');
+}
+function gdzWord(c){
+  if (c <= 2){
+    const a = rnd(3,10), b = rnd(2,8), e = rnd(1,4);
+    const steps = ['У Пети было ' + a + ' конфет, а у Васи — ' + b + '. Вася съел ' + e + ' конфеты. Сколько конфет осталось у мальчиков вместе?',
+      'Сначала считаем, сколько было всего: ' + a + ' + ' + b + ' = ' + (a+b) + ' (конфет).',
+      'Теперь вычитаем съеденные: ' + (a+b) + ' − ' + e + ' = ' + (a+b-e) + ' (конфет).',
+      'Пишем ответ полным предложением.'];
+    return gdzSteps('Текстовая задача', steps, (a+b-e) + ' конфет осталось у мальчиков', 'Оформление: «Было… Стало… Ответ: …». Краткую запись делаем столбиком.');
+  }
+  if (c <= 4){
+    const k = rnd(3,7), m = rnd(4,9), r = rnd(10,40);
+    const steps = ['Купили ' + k + ' коробки карандашей по ' + m + ' штук в каждой и один альбом за ' + r + ' р. Сколько всего карандашей и сколько потрачено рублей, если карандаш стоит 5 р.?',
+      'Всего карандашей: ' + k + ' × ' + m + ' = ' + (k*m) + ' (штук).',
+      'Стоимость карандашей: ' + (k*m) + ' × 5 = ' + (k*m*5) + ' (р.).',
+      'Всего потрачено: ' + (k*m*5) + ' + ' + r + ' = ' + (k*m*5 + r) + ' (р.).'];
+    return gdzSteps('Текстовая задача', steps, 'Всего ' + (k*m) + ' карандашей; потрачено ' + (k*m*5 + r) + ' рублей', 'Каждое действие — с пояснением в скобках: (штук), (р.).');
+  }
+  const v = rnd(40,90), t = rnd(2,5), rest = rnd(10,60);
+  const steps = ['Мотоциклист ехал ' + t + ' ч со скоростью ' + v + ' км/ч, затем ещё ' + rest + ' км по грунтовой дороге. Какой путь он проехал всего?',
+    'Считаем путь по шоссе: s = v × t = ' + v + ' × ' + t + ' = ' + (v*t) + ' (км).',
+    'Прибавляем грунтовый участок: ' + (v*t) + ' + ' + rest + ' = ' + (v*t + rest) + ' (км).',
+    'Ответ записываем с единицами измерения.'];
+  return gdzSteps('Задача на движение', steps, (v*t + rest) + ' км — весь путь', 'Помните тройку: s = v×t, v = s÷t, t = s÷v.');
+}
+function gdzPct(){
+  const p = [10,15,20,25,40,50][rnd(0,5)], n = rnd(2,30)*10;
+  const steps = ['Найдите ' + p + '% от числа ' + n + '.',
+    'Один процент: ' + n + ' ÷ 100 = ' + (n/100) + '.',
+    p + '% — это ' + p + ' раз по одному проценту: ' + (n/100) + ' × ' + p + ' = ' + (n*p/100) + '.'];
+  return gdzSteps('Задача на проценты', steps, String(n*p/100), 'Три типа задач: часть от числа; число по его части; сколько процентов одно от другого.');
+}
+function gdzFrac(){
+  const a = rnd(1,7), b = rnd(2,9), c2 = rnd(1,7), d = rnd(2,9);
+  const nok = b*d;
+  const steps = ['Вычислите: ' + a + '/' + b + ' + ' + c2 + '/' + d,
+    'Находим общий знаменатель: ' + b + ' × ' + d + ' = ' + nok + '.',
+    'Приводим дроби: ' + (a*d) + '/' + nok + ' + ' + (c2*b) + '/' + nok + '.',
+    'Складываем числители: ' + (a*d + c2*b) + '/' + nok + '.',
+    'Переводим в десятичную дробь: ≈ ' + (Math.round((a*d + c2*b)/nok*100)/100) + '.'];
+  return gdzSteps('Сложение дробей', steps, (a*d + c2*b) + '/' + nok + ' ≈ ' + (Math.round((a*d + c2*b)/nok*100)/100), 'Если знаменатели сокращаются — используйте НОК, он меньше.');
+}
+function gdzNumSys(){
+  const n = rnd(5,40);
+  let x = n, bits = '';
+  const steps = ['Переведите число ' + n + ' в двоичную систему счисления.'];
+  while (x > 0){ bits = (x % 2) + bits; steps.push('Делим ' + x + ' на 2: частное ' + Math.floor(x/2) + ', остаток ' + (x % 2) + '.'); x = Math.floor(x/2); }
+  steps.push('Читаем остатки снизу вверх: ' + bits + '.');
+  return gdzSteps('Системы счисления', steps, n + '₁₀ = ' + bits + '₂', 'Проверка: разложите ' + bits + ' по разрядам 1, 2, 4, 8… и сложите.');
+}
+function gdzPhonetic(){
+  const words = [['яма',3,3],['ель',2,3],['юмор',4,4],['якорь',5,5],['ёж',2,3]];
+  const w = words[rnd(0, words.length-1)];
+  const steps = ['Сделайте фонетический разбор слова «' + w[0] + '».',
+    'Сколько гласных — столько слогов.',
+    'Характеристика букв: «я», «е», «ё», «ю» в начале слова или после гласной дают два звука [й] + гласный; «ь» и «ъ» звука не обозначают.',
+    'Считаем: букв — ' + w[1] + ', звуков — ' + w[2] + '.',
+    'Каждый гласный отмечаем ударением, согласные характеризуем: звонкий/глухой, твёрдый/мягкий.'];
+  return gdzSteps('Фонетический разбор', steps, 'Букв ' + w[1] + ', звуков ' + w[2], 'В тетради оформляйте столбиком: буква → звук → характеристика.');
+}
+function gdzSostav(){
+  const dict = [['пришкольный','при|школь|н|ый — приставка, корень, суффикс, окончание'],['подводный','под|вод|н|ый — приставка, корень, суффикс, окончание'],['лесник','лес|ник — корень, суффикс, окончание'],['выход','вы|ход — приставка, корень, окончание'],['зимний','зим|н|ий — корень, суффикс, окончание']];
+  const w = dict[rnd(0, dict.length-1)];
+  const steps = ['Разберите слово «' + w[0] + '» по составу.',
+    '1) Окончание и основа: изменяем слово — меняющаяся часть и есть окончание.',
+    '2) Приставка: часть слова перед корнем.',
+    '3) Корень: подбираем однокоренные слова — общая часть.',
+    '4) Суффикс: часть после корня до окончания. Разбор: ' + w[1] + '.'];
+  return gdzSteps('Разбор по составу', steps, 'Слово разобрано', 'План разбора работает для любого слова — подставляйте своё из учебника.');
+}
+function gdzMorph(){
+  const dict = [['кот','существительное: н.ф. — кот, постоянные: нарицательное, неодушевлённое, мужской род, 2-е склонение; непостоянные: падеж, число; роль в предложении.'],['синий','прилагательное: н.ф. — синий, качественное, полная форма; степень сравнения, род/число/падеж; в предложении — определение.'],['читать','глагол: н.ф. — читать, вид несовершенный, переходный, 1-е спряжение, изъявительное наклонение; лицо, число, время; в предложении — сказуемое.']];
+  const w = dict[rnd(0, dict.length-1)];
+  const steps = ['Сделайте морфологический разбор слова «' + w[0] + '».',
+    '1) Часть речи и начальная форма (н.ф.).',
+    '2) Постоянные признаки.',
+    '3) Непостоянные признаки.',
+    '4) Роль в предложении. Разбор: ' + w[1]];
+  return gdzSteps('Морфологический разбор', steps, 'Слово разобрано', 'Разбор пишется после полного анализа предложения: сначала основы, потом каждое слово по порядку.');
+}
+function gdzSyntax(){
+  const ex = [['Ранний дождь умыл усталую землю.', ['дождь','умыли']], ['Вечерняя звезда светила над рекой.', ['звезда','светила']]];
+  const e = ex[rnd(0,1)];
+  const steps = ['Сделайте синтаксический разбор предложения: «' + e[0] + '».',
+    '1) По смыслу и интонации — повествовательное, невосклицательное.',
+    '2) Грамматическая основа: подлежащее — «' + e[1][0] + '» (кто? что?), сказуемое — «' + e[1][1] + '» (что делает?).',
+    '3) Подлежащее подчёркиваем одной чертой, сказуемое — двумя.',
+    '4) Второстепенные члены: определения (волнистая линия), дополнения (пунктир), обстоятельства (пунктир с точкой). Даем характеристику: простое/сложное, распространённое.'];
+  return gdzSteps('Синтаксический разбор', steps, 'Схема: [ — ═ ].', 'Сначала найдите основу — от неё разбор идёт по порядку.');
+}
+function gdzFormula(){
+  const v = rnd(40,90), t = rnd(2,6);
+  const steps = ['Задача: тело движется со скоростью ' + v + ' км/ч в течение ' + t + ' ч. Найдите путь.',
+    'Дано: v = ' + v + ' км/ч; t = ' + t + ' ч. Найти: s.',
+    'СИ: единицы согласованы (км и ч — считаем путь в км).',
+    'Формула: s = v × t.',
+    'Вычисление: s = ' + v + ' × ' + t + ' = ' + (v*t) + ' км.'];
+  return gdzSteps('Задача с формулой', steps, (v*t) + ' км', 'Оформление «Дано → СИ → Решение → Ответ» — стандарт любой физической задачи.');
+}
+function gdzMolar(){
+  const subs = [['H₂O', [['H',1,1],['O',1,16]], 18], ['CO₂', [['C',1,12],['O',2,16]], 44], ['NaCl', [['Na',1,23],['Cl',1,35.5]], 58.5], ['H₂SO₄', [['H',2,1],['S',1,32],['O',4,16]], 98]];
+  const s = subs[rnd(0,3)];
+  let calc = s[1].map(x => x[0] + ' × ' + x[1] + ' = ' + (x[1]*x[2])).join(' + ');
+  const steps = ['Найдите молярную массу ' + s[0] + '.',
+    'Берём атомные массы из таблицы Менделеева: ' + s[1].map(x => x[0] + ' — ' + x[2]).join(', ') + '.',
+    'Учитываем индексы: ' + calc + '.',
+    'Складываем: M(' + s[0] + ') = ' + s[2] + ' г/моль.'];
+  return gdzSteps('Молярная масса', steps, 'M(' + s[0] + ') = ' + s[2] + ' г/моль', 'Молярная масса численно равна молекулярной — не теряйте индексы!');
+}
+function gdzReaction(){
+  const rs = [['Zn + HCl → ZnCl₂ + H₂', 'Zn + 2HCl = ZnCl₂ + H₂↑', 'Уравниваем хлор: справа 2 атома Cl — ставим 2 перед HCl. Затем водород — тоже 2. Проверяем цинк: по 1 атому.'], ['Mg + O₂ → MgO', '2Mg + O₂ = 2MgO', 'Слева 2 атома O — ставим 2 перед MgO, теперь справа 2 Mg — ставим 2 перед Mg.'], ['CH₄ + O₂ → CO₂ + H₂O', 'CH₄ + 2O₂ = CO₂ + 2H₂O', 'Углерод уравнен (1:1). Водорода слева 4 — ставим 2 перед H₂O. Теперь кислорода справа 2+2=4 — ставим 2 перед O₂.']];
+  const r = rs[rnd(0,2)];
+  const steps = ['Уравняйте реакцию: ' + r[0],
+    'Записываем скелетную схему.',
+    r[2],
+    'Проверяем каждый элемент: число атомов слева = справа. Итог: ' + r[1]];
+  return gdzSteps('Уравнение реакции', steps, r[1], 'Стрелка «↑» — газ, «↓» — осадок. Начинайте уравнивать с металлов, водород и кислород — в конце.');
+}
+function gdzTranslate(){
+  const pairs = [['She has already done her homework.', ['She','она'], ['has already done','уже сделала (Present Perfect)'], ['her homework','своё домашнее задание']], ['They went to the park yesterday.', ['They','они'], ['went','пошли (Past Simple: go → went)'], ['to the park','в парк'], ['yesterday','вчера']], ['I am reading an interesting book now.', ['I','я'], ['am reading','читаю (Present Continuous: сейчас)'], ['an interesting book','интересную книгу']]];
+  const p = pairs[rnd(0,2)];
+  let steps = ['Переведите предложение: «' + p[0] + '»'];
+  for (let i = 1; i < p.length; i++) steps.push('Фрагмент «' + p[i][0] + '» — ' + p[i][1] + '.');
+  steps.push('Собираем перевод целиком, соблюдая порядок слов.');
+  return gdzSteps('Перевод', steps, 'Перевод готов — соберите из фрагментов выше', 'Порядок слов в английском строгий: подлежащее → сказуемое → остальное.');
+}
+function gdzTense(){
+  const tenses = [['Present Simple','факты, привычки. Маркеры: always, usually, every day. He works.'],['Past Simple','завершённое действие. Маркеры: yesterday, last week. He worked.'],['Present Perfect','результат к настоящему моменту. Маркеры: already, just, never. He has worked.'],['Future Simple','план на будущее. Маркеры: tomorrow, next year. He will work.']];
+  const t = tenses[rnd(0,3)];
+  const steps = ['Определите время глагола в предложении с глаголом «work».',
+    '1) Ищем маркер времени в предложении.',
+    '2) ' + t[0] + ': ' + t[1],
+    '3) Форма: ' + t[2]];
+  return gdzSteps('Времена глагола', steps, t[0], 'Алгоритм: маркер → время → форма глагола.');
+}
+function gdzPlan(){
+  const key = document.getElementById('gdzSubj').value;
+  const g = subjQ(key === 'world' ? 'rus' : key);
+  const steps = ['Вопрос: ' + g.q,
+    '1) Даем определение термина или суть понятия — одним точным предложением.',
+    '2) Называем 2–3 признака или факта, которые раскрывают вопрос.',
+    '3) Приводим конкретный пример: дата, событие, учреждение, случай.',
+    '4) Делаем вывод, связывающий пример с вопросом.'];
+  return gdzSteps('Развёрнутый ответ', steps, 'Полный ответ собран из четырёх шагов', 'Правильный ответ на ваш номер ищите так же: определение → признаки → пример → вывод. Эталонный ответ: «' + esc(g.a) + '».');
+}
+function gdzFind(){
+  const c = +document.getElementById('gdzClass').value;
+  const key = document.getElementById('gdzSubj').value;
+  const num = document.getElementById('gdzNum').value.trim();
+  const type = document.getElementById('gdzType').value;
+  gdzShowBook();
+  const map = {
+    expr: gdzExpr, eq: gdzEq, quad: gdzQuad, word: gdzWord, pct: gdzPct, frac: gdzFrac,
+    phon: gdzPhonetic, sostav: gdzSostav, morph: gdzMorph, syntax: gdzSyntax,
+    formula: gdzFormula, molar: gdzMolar, reaction: gdzReaction,
+    translate: gdzTranslate, tense: gdzTense, plan: gdzPlan, numsys: gdzNumSys
+  };
+  const title = '№ ' + (num || '—') + '. ' + (document.getElementById('gdzType').selectedOptions[0] ? document.getElementById('gdzType').selectedOptions[0].textContent : 'Решение');
+  document.getElementById('gdzResult').innerHTML = (map[type] || gdzPlan)(c);
+}
+document.getElementById('gdzBookCustom').addEventListener('input', gdzShowBook);
+document.getElementById('gdzBook').addEventListener('change', gdzShowBook);
 </script>
 </body>
 </html>
