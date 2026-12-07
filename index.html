@@ -6,52 +6,82 @@
 <title>Училка+ — умный тренажёр для школьников и учителей</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1526;color:#e8eeff}
-header{padding:20px 24px;text-align:center}
-header h1{margin:0;font-size:34px}
-header p{margin:4px 0 0;color:#9aa7c7}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#e8eeff;
+ background:#0a1122;
+ background-image:
+  radial-gradient(ellipse 60% 40% at 15% 0%,rgba(47,93,208,.28),transparent 60%),
+  radial-gradient(ellipse 50% 45% at 85% 10%,rgba(122,60,208,.22),transparent 60%),
+  radial-gradient(ellipse 70% 50% at 50% 100%,rgba(20,120,140,.16),transparent 60%);
+ background-attachment:fixed}
+header{padding:26px 24px 14px;text-align:center}
+header h1{margin:0;font-size:40px;letter-spacing:1px;
+ background:linear-gradient(90deg,#8fd4ff,#a78bfa,#8ff0a4);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ text-shadow:0 0 40px rgba(122,162,255,.25)}
+header p{margin:6px 0 0;color:#9aa7c7;font-size:15px}
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px}
-nav button{background:#1a2440;color:#e8eeff;border:1px solid #3a4a6b;border-radius:12px;padding:10px 18px;font-size:15px;cursor:pointer}
-nav button:hover{border-color:#7aa2ff}
-nav button.on{background:#2f5dd0;border-color:#7aa2ff}
+nav button{background:rgba(26,36,64,.85);color:#e8eeff;border:1px solid #3a4a6b;border-radius:14px;padding:11px 20px;font-size:15px;cursor:pointer;transition:.2s;backdrop-filter:blur(4px)}
+nav button:hover{border-color:#7aa2ff;box-shadow:0 0 16px rgba(122,162,255,.25);transform:translateY(-1px)}
+nav button.on{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);border-color:#7aa2ff;box-shadow:0 0 18px rgba(122,162,255,.35)}
 main{max-width:960px;margin:0 auto;padding:16px;position:relative;z-index:1}
 .page{display:none}
 .page.show{display:block}
-.card{background:#141d33;border:1px solid #263352;border-radius:16px;padding:22px;margin-bottom:16px}
-h2{margin:0 0 8px;font-size:26px}
-h3{margin:14px 0 6px;font-size:20px}
-.tip{background:#1a2440;border:1px solid #3a4a6b;border-radius:12px;padding:10px 14px;color:#9aa7c7;font-size:14px;margin:10px 0}
+.card{background:rgba(20,29,51,.92);border:1px solid #2a3a5e;border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+h2{margin:0 0 8px;font-size:27px}
+h3{margin:14px 0 6px;font-size:20px;color:#cfe0ff}
+.tip{background:rgba(26,36,64,.85);border:1px solid #3a4a6b;border-radius:12px;padding:10px 14px;color:#9aa7c7;font-size:14px;margin:10px 0}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-select,input{background:#1a2440;color:#e8eeff;border:1px solid #3a4a6b;border-radius:10px;padding:9px 12px;font-size:15px}
-.btn-main{background:#2f5dd0;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;cursor:pointer}
-.btn-main:hover{background:#3d6ce0}
-.btn-mini{background:#1a2440;color:#e8eeff;border:1px solid #3a4a6b;border-radius:8px;padding:7px 12px;cursor:pointer}
+select,input{background:rgba(26,36,64,.9);color:#e8eeff;border:1px solid #3a4a6b;border-radius:10px;padding:9px 12px;font-size:15px}
+input:focus,select:focus{outline:none;border-color:#7aa2ff;box-shadow:0 0 10px rgba(122,162,255,.2)}
+.btn-main{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px;cursor:pointer;transition:.2s}
+.btn-main:hover{box-shadow:0 0 18px rgba(122,162,255,.4);transform:translateY(-1px)}
+.btn-mini{background:rgba(26,36,64,.9);color:#e8eeff;border:1px solid #3a4a6b;border-radius:8px;padding:7px 12px;cursor:pointer;transition:.15s}
+.btn-mini:hover{border-color:#7aa2ff}
 .feedback{margin-top:8px;min-height:20px;font-size:15px}
 .feedback.good{color:#8ff0a4}
 .feedback.bad{color:#ff8f8f}
 footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
-/* крупные вкладки классов */
 .classGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:14px 0}
-.classBtn{background:#1a2440;border:2px solid #3a4a6b;border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;transition:.15s}
-.classBtn:hover{border-color:#7aa2ff;transform:translateY(-2px)}
-.classBtn.on{background:#2f5dd0;border-color:#7aa2ff}
+.classBtn{background:rgba(26,36,64,.9);border:2px solid #3a4a6b;border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;transition:.2s}
+.classBtn:hover{border-color:#7aa2ff;transform:translateY(-3px);box-shadow:0 6px 20px rgba(47,93,208,.3)}
+.classBtn.on{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);border-color:#7aa2ff;box-shadow:0 0 20px rgba(122,162,255,.35)}
 .classBtn .cn{font-size:26px;font-weight:700}
 .classBtn .cd{color:#9aa7c7;font-size:13px;margin-top:6px}
-/* темы */
 .topics{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
-.chip{padding:16px 20px;border:2px solid #3a4a6b;border-radius:14px;cursor:pointer;font-size:16px;color:#e8eeff;background:#1a2440;transition:.15s;flex:1 1 240px;max-width:340px}
-.chip:hover{border-color:#7aa2ff;transform:translateY(-2px)}
-.chip.on{background:#2f5dd0;border-color:#7aa2ff}
+.chip{padding:16px 20px;border:2px solid #3a4a6b;border-radius:14px;cursor:pointer;font-size:16px;color:#e8eeff;background:rgba(26,36,64,.9);transition:.2s;flex:1 1 240px;max-width:340px}
+.chip:hover{border-color:#7aa2ff;transform:translateY(-2px);box-shadow:0 4px 14px rgba(47,93,208,.25)}
+.chip.on{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);border-color:#7aa2ff}
 .optRow{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
-.optBtn{padding:12px 20px;border:2px solid #3a4a6b;border-radius:12px;cursor:pointer;font-size:15px;color:#e8eeff;background:#1a2440;transition:.15s}
+.optBtn{padding:12px 20px;border:2px solid #3a4a6b;border-radius:12px;cursor:pointer;font-size:15px;color:#e8eeff;background:rgba(26,36,64,.9);transition:.15s}
 .optBtn:hover{border-color:#7aa2ff}
-.optBtn.on{background:#2f5dd0;border-color:#7aa2ff}
-#trQ{font-size:26px;margin:14px 0;padding:18px;border-radius:12px;background:#1a2440;min-height:56px;line-height:1.4}
+.optBtn.on{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);border-color:#7aa2ff}
+.memo{background:#2b2412;border:2px solid #d4b95e;color:#ffe9a8;border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.7;margin:14px 0}
+.memo b{color:#ffd76a}
+#trQ{font-size:26px;margin:14px 0;padding:18px;border-radius:12px;background:rgba(26,36,64,.9);min-height:56px;line-height:1.4}
 #trProg{color:#9aa7c7;font-size:14px;margin-bottom:8px}
 #trAns{width:280px;font-size:18px}
-.sol{display:none;background:#1a2440;border-left:3px solid #7aa2ff;padding:10px 14px;margin-top:8px;line-height:1.6;color:#cdd8f5;font-size:14px}
+.trItem{padding:12px 14px;border-left:3px solid #3a4a6b;margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:17px}
+.trItem input{width:170px;font-size:16px}
+.trRes{font-size:14px;min-width:120px}
+.trRes.good{color:#8ff0a4}
+.trRes.bad{color:#ff8f8f}
+.sol{display:none;background:rgba(26,36,64,.9);border-left:3px solid #7aa2ff;padding:10px 14px;margin-top:8px;line-height:1.6;color:#cdd8f5;font-size:14px}
 .mkTask{padding:14px 16px;border-left:4px solid #3a4a6b;margin:12px 0;line-height:1.5}
 .mkTask input{width:180px;font-size:16px}
+.lessonBox{background:rgba(16,26,48,.95);border:2px solid #2f5dd0;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 0 24px rgba(47,93,208,.2)}
+.stageNav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stageNav .st{padding:9px 14px;border:1px solid #3a4a6b;border-radius:10px;cursor:pointer;font-size:13px;background:rgba(26,36,64,.9);color:#9aa7c7;transition:.15s}
+.stageNav .st:hover{border-color:#7aa2ff;color:#e8eeff}
+.stageNav .st.on{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);border-color:#7aa2ff;color:#fff}
+.theoryBox{background:rgba(18,33,63,.9);border-left:5px solid #7aa2ff;border-radius:10px;padding:14px 18px;line-height:1.8;font-size:15px;margin:10px 0}
+.theoryBox b{color:#8fd4ff}
+.theoryBox .ex{display:block;background:#0d1526;border-radius:8px;padding:8px 12px;margin:8px 0;color:#ffd76a;font-size:16px}
+.quizQ{margin:14px 0;padding:12px 14px;background:rgba(26,36,64,.9);border-radius:12px}
+.qOpt{display:inline-block;margin:6px 8px 0 0;padding:10px 16px;border:2px solid #3a4a6b;border-radius:10px;cursor:pointer;font-size:15px;transition:.15s}
+.qOpt:hover{border-color:#7aa2ff}
+.qOpt.ok{background:#1d5c33;border-color:#8ff0a4;color:#8ff0a4}
+.qOpt.err{background:#5c1d1d;border-color:#ff8f8f;color:#ff8f8f}
+#lesBody{min-height:120px}
 #printArea{display:none}
 @media print{
  body{background:#fff}
@@ -66,7 +96,7 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
 
 <header>
   <h1>Училка+</h1>
-  <p>умный тренажёр для школьников и учителей</p>
+  <p>умный тренажёр для школьников и учителей · математика 1–7 класс</p>
 </header>
 
 <nav>
@@ -86,20 +116,51 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
     <div id="trTopics" class="topics"></div>
     <div id="trSetup" style="display:none">
       <h3 id="trTopicName"></h3>
-      <div style="color:#9aa7c7;font-size:14px;margin:10px 0 2px">Вид основания:</div>
+      <div class="memo" id="trMemo"></div>
+      <div style="color:#9aa7c7;font-size:14px;margin:10px 0 2px">Режим:</div>
+      <div class="optRow" id="trMode"></div>
+      <div style="color:#9aa7c7;font-size:14px;margin:12px 0 2px">Вид основания:</div>
       <div class="optRow" id="trBases"></div>
       <div style="color:#9aa7c7;font-size:14px;margin:12px 0 2px">Сложность:</div>
       <div class="optRow" id="trDiff"></div>
       <div style="color:#9aa7c7;font-size:14px;margin:12px 0 2px">Количество:</div>
       <div class="optRow" id="trCnt"></div>
-      <button class="btn-main" onclick="trStart()" style="margin-top:12px">▶ Начать</button>
+      <div class="controls" style="margin-top:16px">
+        <button class="btn-main" onclick="trStart()">▶ Решать тренажёр</button>
+        <button class="btn-main" onclick="lesOpen()" style="background:linear-gradient(135deg,#b0601e,#d08a2f)">🔥 Разминка (урок)</button>
+      </div>
     </div>
     <div id="trGame" style="display:none">
-      <div id="trProg"></div>
-      <div id="trQ"></div>
-      <input id="trAns" onkeydown="if(event.key==='Enter')trCheck()">
-      <button class="btn-main" onclick="trCheck()">Проверить</button>
-      <div class="feedback" id="trFb"></div>
+      <div id="trRun" style="display:none">
+        <div id="trProg"></div>
+        <div id="trQ"></div>
+        <input id="trAns" onkeydown="if(event.key==='Enter')trCheck()">
+        <button class="btn-main" onclick="trCheck()">Проверить</button>
+        <div class="feedback" id="trFb"></div>
+        <div id="trDone" style="display:none">
+          <h3>Готово! 🎉</h3>
+          <p id="trScore" style="font-size:17px"></p>
+          <button class="btn-main" onclick="trAgain()">↻ Пройти заново</button>
+        </div>
+      </div>
+      <div id="trTrain" style="display:none">
+        <div id="trTList"></div>
+        <div class="controls">
+          <button class="btn-main" onclick="trTrainCheck()">✔ Проверить</button>
+          <button class="btn-main" onclick="trAgain()">↻ Пройти заново</button>
+        </div>
+        <div class="feedback" id="trTFb"></div>
+      </div>
+    </div>
+    <div id="trLesson" class="lessonBox" style="display:none">
+      <h3 id="lesTitle" style="margin-top:0"></h3>
+      <div class="stageNav" id="lesStages"></div>
+      <div id="lesBody"></div>
+      <div class="controls">
+        <button class="btn-mini" onclick="lesNav(-1)">← Назад</button>
+        <button class="btn-main" onclick="lesNav(1)">Далее →</button>
+        <button class="btn-mini" onclick="lesClose()">✕ Закрыть урок</button>
+      </div>
     </div>
   </div>
 </section>
@@ -133,13 +194,22 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
   <div class="card">
     <h2>🖨 Конструктор работ</h2>
     <div class="controls">
+      <select id="prSubject">
+        <option>Математика</option>
+      </select>
       <select id="prTitle">
         <option>Домашняя работа</option>
         <option>Самостоятельная работа</option>
         <option>Контрольная работа</option>
+        <option>Проверочная работа</option>
+        <option>Математический диктант</option>
       </select>
       <input id="prVar" placeholder="Вариант" value="Вариант 1" style="width:120px">
       <select id="prClass">
+        <option value="1">1 класс</option>
+        <option value="2">2 класс</option>
+        <option value="3">3 класс</option>
+        <option value="4">4 класс</option>
         <option value="5">5 класс</option>
         <option value="6">6 класс</option>
         <option value="7">7 класс — алгебра</option>
@@ -148,6 +218,7 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
         <option value="5">5 заданий</option>
         <option value="10" selected>10 заданий</option>
         <option value="15">15 заданий</option>
+        <option value="20">20 заданий</option>
       </select>
       <button class="btn-main" onclick="prCreate()">Создать</button>
       <button class="btn-main" onclick="window.print()">🖨 Печать</button>
@@ -200,10 +271,10 @@ function showPage(id,btn){
   const layer=document.createElement('div');
   layer.id='fxLayer';
   document.body.appendChild(layer);
-  const FX={math:['7','9','+','×','÷','%','π','√','=','x²','3,14']};
+  const FX=['7','9','+','×','÷','%','π','√','=','x²','3,14'];
   for(let i=0;i<36;i++){
     const s=document.createElement('span');
-    s.textContent=FX.math[Math.floor(Math.random()*FX.math.length)];
+    s.textContent=FX[Math.floor(Math.random()*FX.length)];
     s.style.left=(Math.random()*100)+'%';
     s.style.fontSize=(14+Math.random()*26)+'px';
     s.style.color='#8fb4ff';
@@ -232,54 +303,54 @@ const TR_CLASSES=[
 ];
 const TR_TOPICS={
  '1':[
-  {id:'sum10',name:'Счёт в пределах 10',bases:['int']},
-  {id:'sum20',name:'Счёт в пределах 20',bases:['int']},
-  {id:'cmp',name:'Сравнение чисел',bases:['int']}
+  {id:'sum10',name:'Счёт в пределах 10',bases:['int'],memo:'Сложение и вычитание чисел от 0 до 10.'},
+  {id:'sum20',name:'Счёт в пределах 20',bases:['int'],memo:'Сложение и вычитание в пределах 20, в том числе с переходом через десяток.'},
+  {id:'cmp',name:'Сравнение чисел',bases:['int'],memo:'Сравнение двух чисел: какое больше, какое меньше.'}
  ],
  '2':[
-  {id:'addsub100',name:'Сложение и вычитание в пределах 100',bases:['int']},
-  {id:'multab',name:'Умножение (таблица умножения)',bases:['int']},
-  {id:'divtab',name:'Деление (таблица деления)',bases:['int']},
-  {id:'sum20',name:'Счёт в пределах 20',bases:['int']}
+  {id:'addsub100',name:'Сложение и вычитание в пределах 100',bases:['int'],memo:'Сложение и вычитание двузначных чисел — устно или столбиком.'},
+  {id:'multab',name:'Умножение (таблица умножения)',bases:['int'],memo:'Табличное умножение от 2 до 9.'},
+  {id:'divtab',name:'Деление (таблица деления)',bases:['int'],memo:'Табличное деление — обратное действие к умножению.'},
+  {id:'sum20',name:'Счёт в пределах 20',bases:['int'],memo:'Сложение и вычитание в пределах 20 с переходом через десяток.'}
  ],
  '3':[
-  {id:'multab',name:'Табличное умножение',bases:['int']},
-  {id:'divtab',name:'Табличное деление',bases:['int']},
-  {id:'mult2',name:'Внетабличное умножение и деление',bases:['int']},
-  {id:'doli',name:'Доли',bases:['int']},
-  {id:'order',name:'Порядок действий',bases:['int']}
+  {id:'multab',name:'Табличное умножение',bases:['int'],memo:'Таблица умножения от 2 до 9.'},
+  {id:'divtab',name:'Табличное деление',bases:['int'],memo:'Табличное деление — обратное действие к умножению.'},
+  {id:'mult2',name:'Внетабличное умножение и деление',bases:['int'],memo:'Умножение и деление за пределами таблицы: 23 × 4, 84 ÷ 6.'},
+  {id:'doli',name:'Доли',bases:['int'],memo:'Нахождение доли числа: 1/3 от 15 — это 15 ÷ 3.'},
+  {id:'order',name:'Порядок действий',bases:['int'],memo:'Порядок действий: сначала скобки, потом × и ÷, затем + и −.'}
  ],
  '4':[
-  {id:'bigadd',name:'Многозначные числа: сложение и вычитание',bases:['int']},
-  {id:'mult2',name:'Умножение многозначных чисел',bases:['int']},
-  {id:'div2',name:'Деление на однозначное число',bases:['int']},
-  {id:'order',name:'Порядок действий',bases:['int']},
-  {id:'doli',name:'Доли и дроби',bases:['int']}
+  {id:'bigadd',name:'Многозначные числа: сложение и вычитание',bases:['int'],memo:'Сложение и вычитание многозначных чисел столбиком.'},
+  {id:'mult2',name:'Умножение многозначных чисел',bases:['int'],memo:'Умножение многозначного числа на однозначное или двузначное.'},
+  {id:'div2',name:'Деление на однозначное число',bases:['int'],memo:'Деление в столбик на однозначное число.'},
+  {id:'order',name:'Порядок действий',bases:['int'],memo:'Порядок действий: сначала скобки, потом × и ÷, затем + и −.'},
+  {id:'doli',name:'Доли и дроби',bases:['int'],memo:'Нахождение доли числа: 1/4 от 80 — это 80 ÷ 4.'}
  ],
  '5':[
-  {id:'common',name:'Приведение дробей к общему знаменателю',bases:['frac']},
-  {id:'addsub',name:'Сложение и вычитание дробей с разными знаменателями',bases:['frac','dec']},
-  {id:'muldiv',name:'Деление и умножение обыкновенных дробей',bases:['frac']},
-  {id:'decact',name:'Действия с десятичными дробями',bases:['dec']},
-  {id:'dec10',name:'Умножение и деление на 10, 100, 0,1 и 0,01',bases:['dec']}
+  {id:'common',name:'Приведение дробей к общему знаменателю',bases:['frac'],memo:'Нахождение общего знаменателя двух дробей через НОК знаменателей.'},
+  {id:'addsub',name:'Сложение и вычитание дробей с разными знаменателями',bases:['frac','dec'],memo:'Приводим дроби к общему знаменателю, затем складываем или вычитаем числители. Для десятичных дробей — запятая под запятой.'},
+  {id:'muldiv',name:'Деление и умножение обыкновенных дробей',bases:['frac'],memo:'Умножение: числитель × числитель, знаменатель × знаменатель. Деление: умножение на перевёрнутую дробь.'},
+  {id:'decact',name:'Действия с десятичными дробями',bases:['dec'],memo:'Сложение, вычитание, умножение и деление десятичных дробей.'},
+  {id:'dec10',name:'Умножение и деление на 10, 100, 0,1 и 0,01',bases:['dec'],memo:'Сдвиг запятой: при умножении на 10 — вправо на один знак, при делении — влево.'}
  ],
  '6':[
-  {id:'gcd',name:'Тренажёр НОД',bases:['int']},
-  {id:'lcm',name:'Тренажёр НОК',bases:['int']},
-  {id:'pct',name:'Проценты',bases:['int','dec']},
-  {id:'prop',name:'Пропорция',bases:['int']},
-  {id:'propdep',name:'Прямая и обратная пропорциональности',bases:['int']},
-  {id:'posneg',name:'Положительные и отрицательные числа',bases:['int']}
+  {id:'gcd',name:'Тренажёр НОД',bases:['int'],memo:'Наибольший общий делитель двух чисел.'},
+  {id:'lcm',name:'Тренажёр НОК',bases:['int'],memo:'Наименьшее общее кратное двух чисел.'},
+  {id:'pct',name:'Проценты',bases:['int','dec'],memo:'Процент от числа и вопрос «сколько процентов одно число составляет от другого».'},
+  {id:'prop',name:'Пропорция',bases:['int'],memo:'Основное свойство пропорции: произведение крайних равно произведению средних.'},
+  {id:'propdep',name:'Прямая и обратная пропорциональности',bases:['int'],memo:'Прямая: больше одного — больше другого. Обратная: больше одного — меньше другого.'},
+  {id:'posneg',name:'Положительные и отрицательные числа',bases:['int'],memo:'Сложение, вычитание, умножение и деление чисел с разными знаками.'}
  ],
  '7':[
-  {id:'pow',name:'Степень числа с натуральным показателем',bases:['int']},
-  {id:'powprop',name:'Свойства степеней',bases:['int']},
-  {id:'brack',name:'Раскрытие скобок',bases:['int']},
-  {id:'like',name:'Приведение подобных',bases:['int']},
-  {id:'mono',name:'Одночлен и его стандартный вид',bases:['int']}
+  {id:'pow',name:'Степень числа с натуральным показателем',bases:['int'],memo:'Возведение в степень: перемножаем основание само на себя нужное число раз.'},
+  {id:'powprop',name:'Свойства степеней',bases:['int'],memo:'Умножение — показатели складываются; деление — вычитаются; степень в степени — перемножаются. Ответ вводите в виде a^7.'},
+  {id:'brack',name:'Раскрытие скобок',bases:['int'],memo:'Умножение каждого члена в скобках на множитель перед скобкой. Ответ вводите в виде 3x+6.'},
+  {id:'like',name:'Приведение подобных',bases:['int'],memo:'Складываем коэффициенты при одинаковых буквах и отдельно числа. Ответ вводите в виде 5x+12.'},
+  {id:'mono',name:'Одночлен и его стандартный вид',bases:['int'],memo:'Перемножаем коэффициенты и складываем показатели степеней. Ответ вводите в виде 6x^7.'}
  ]
 };
-let trTopic=null,trList=[],trIdx=0,trOk=0;
+let trTopic=null,trList=[],trIdx=0,trOk=0,trMode='train';
 
 function trBuildClasses(){
   const g=document.getElementById('trClassGrid');
@@ -291,7 +362,6 @@ function trBuildClasses(){
     d.onclick=()=>{
       document.querySelectorAll('.classBtn').forEach(x=>x.classList.remove('on'));
       d.classList.add('on');
-      document.getElementById('trClassGrid').dataset.cur=c.v;
       trPick(c.v);
     };
     g.appendChild(d);
@@ -301,6 +371,7 @@ function trPick(cl){
   const box=document.getElementById('trTopics');
   document.getElementById('trSetup').style.display='none';
   document.getElementById('trGame').style.display='none';
+  document.getElementById('trLesson').style.display='none';
   box.innerHTML='';
   TR_TOPICS[cl].forEach(t=>{
     const c=document.createElement('div');
@@ -314,7 +385,7 @@ function trPick(cl){
     box.appendChild(c);
   });
 }
-function optRow(el,items,onPick,cur){
+function optRow(el,items,cur){
   el.innerHTML='';
   items.forEach(it=>{
     const b=document.createElement('div');
@@ -323,38 +394,54 @@ function optRow(el,items,onPick,cur){
     b.onclick=()=>{
       el.querySelectorAll('.optBtn').forEach(x=>x.classList.remove('on'));
       b.classList.add('on');
-      if(onPick)onPick(it.v);
     };
     el.appendChild(b);
   });
 }
 function trSetupShow(){
-  document.getElementById('trTopicName').textContent=trTopic.name;
+  document.getElementById('trTopicName').textContent='Тема: '+trTopic.name;
+  document.getElementById('trMemo').innerHTML='<b>Что тренируем:</b> '+trTopic.memo+
+    '<br><b>Ответ вводите в одно поле:</b> целое число — например <b>−4</b>; десятичная дробь — через запятую, например <b>−2,5</b> (можно и с точкой: −2.5); обыкновенная дробь — через слэш, например <b>−3/4</b> (сокращать не обязательно).';
+  optRow(document.getElementById('trMode'),[{v:'train',name:'Тренировочный (списком)'},{v:'check',name:'Проверочный (по одному)'}],'train');
   const BN={int:'Целые числа',dec:'Десятичные дроби',frac:'Обыкновенные дроби'};
-  optRow(document.getElementById('trBases'),trTopic.bases.map((b,i)=>({v:b,name:BN[b]})),null,trTopic.bases[0]);
-  optRow(document.getElementById('trDiff'),[{v:'1',name:'Лёгкие'},{v:'2',name:'Средние'},{v:'3',name:'Сложные'}],null,'1');
-  optRow(document.getElementById('trCnt'),[{v:'10',name:'10 примеров'},{v:'20',name:'20 примеров'},{v:'30',name:'30 примеров'}],null,'20');
+  optRow(document.getElementById('trBases'),trTopic.bases.map(b=>({v:b,name:BN[b]})),trTopic.bases[0]);
+  optRow(document.getElementById('trDiff'),[{v:'1',name:'Лёгкие'},{v:'2',name:'Средние'},{v:'3',name:'Сложные'}],'1');
+  optRow(document.getElementById('trCnt'),[{v:'10',name:'10 примеров'},{v:'20',name:'20 примеров'},{v:'30',name:'30 примеров'}],'20');
   document.getElementById('trSetup').style.display='block';
   document.getElementById('trGame').style.display='none';
+  document.getElementById('trLesson').style.display='none';
 }
-function pickVal(elId){
-  const on=document.querySelector('#'+elId+' .optBtn.on');
-  return on?on.textContent:null;
-}
+const BN_MAP={int:'int',dec:'dec',frac:'frac'};
+const DN_MAP={'Лёгкие':1,'Средние':2,'Сложные':3};
+const CN_MAP={'10 примеров':10,'20 примеров':20,'30 примеров':30};
 function trStart(){
-  const baseBtn=document.querySelector('#trBases .optBtn.on');
-  const diffBtn=document.querySelector('#trDiff .optBtn.on');
-  const cntBtn=document.querySelector('#trCnt .optBtn.on');
-  const BN={int:'Целые числа',dec:'Десятичные дроби',frac:'Обыкновенные дроби'};
-  const DN={'Лёгкие':1,'Средние':2,'Сложные':3};
-  const CN={'10 примеров':10,'20 примеров':20,'30 примеров':30};
-  const base=BN[baseBtn.textContent],d=DN[diffBtn.textContent],n=CN[cntBtn.textContent];
+  const base=BN_MAP[document.querySelector('#trBases .optBtn.on').textContent];
+  const d=DN_MAP[document.querySelector('#trDiff .optBtn.on').textContent];
+  const n=CN_MAP[document.querySelector('#trCnt .optBtn.on').textContent];
+  trMode=document.querySelector('#trMode .optBtn.on').textContent.indexOf('Проверочный')===0?'check':'train';
   trList=[];trIdx=0;trOk=0;
   for(let i=0;i<n;i++)trList.push(gen(trTopic.id,base,d));
   document.getElementById('trSetup').style.display='none';
+  document.getElementById('trLesson').style.display='none';
   document.getElementById('trGame').style.display='block';
-  trShow();
+  if(trMode==='train'){
+    document.getElementById('trRun').style.display='none';
+    document.getElementById('trTrain').style.display='block';
+    document.getElementById('trTList').innerHTML=trList.map((t,i)=>
+      '<div class="trItem"><b>'+(i+1)+'.</b> <span>'+t.q+'</span><input id="ti'+i+'"><span class="trRes" id="ts'+i+'"></span></div>').join('');
+    document.getElementById('trTFb').textContent='';
+    document.getElementById('trTFb').className='feedback';
+    window.scrollTo(0,0);
+  }else{
+    document.getElementById('trTrain').style.display='none';
+    document.getElementById('trRun').style.display='block';
+    document.getElementById('trDone').style.display='none';
+    document.getElementById('trAns').style.display='';
+    document.querySelector('#trRun .btn-main').style.display='';
+    trShow();
+  }
 }
+function trAgain(){trStart()}
 function trShow(){
   document.getElementById('trProg').textContent='Пример '+(trIdx+1)+' из '+trList.length+' · верно: '+trOk;
   document.getElementById('trQ').innerHTML=trList[trIdx].q;
@@ -381,15 +468,31 @@ function trCheck(){
     fb.className='feedback bad';
     fb.textContent='❌ Неверно. Правильный ответ: '+(cur.aTxt||cur.a);
   }
-  setTimeout(()=>{fb.textContent='';fb.className='feedback';trNext();},1300);
+  setTimeout(()=>{
+    fb.textContent='';fb.className='feedback';
+    trIdx++;
+    if(trIdx>=trList.length){
+      document.getElementById('trQ').innerHTML='';document.getElementById('trProg').textContent='';
+      document.getElementById('trAns').style.display='none';
+      document.querySelector('#trRun .btn-main').style.display='none';
+      document.getElementById('trScore').textContent='Правильных ответов: '+trOk+' из '+trList.length+' ('+Math.round(trOk/trList.length*100)+'%)';
+      document.getElementById('trDone').style.display='block';
+      return;
+    }
+    trShow();
+  },1300);
 }
-function trNext(){
-  trIdx++;
-  if(trIdx>=trList.length){
-    document.getElementById('trGame').innerHTML='<h3>Готово! 🎉</h3><p>Правильных ответов: <b>'+trOk+'</b> из '+trList.length+' ('+Math.round(trOk/trList.length*100)+'%)</p><button class="btn-main" onclick="location.reload()">Ещё раз</button>';
-    return;
-  }
-  trShow();
+function trTrainCheck(){
+  let ok=0;
+  trList.forEach((t,i)=>{
+    const res=document.getElementById('ts'+i);
+    const inp=document.getElementById('ti'+i);
+    if(ansOk(inp.value,t.a)){ok++;res.className='trRes good';res.textContent='✅ Верно';}
+    else{res.className='trRes bad';res.textContent='❌ Правильно: '+(t.aTxt||t.a);}
+  });
+  const fb=document.getElementById('trTFb');
+  fb.className='feedback '+(ok===trList.length?'good':'bad');
+  fb.textContent='Результат: '+ok+' из '+trList.length+(ok===trList.length?' — отлично! 🎉':'. Исправьте ошибки и нажмите «Проверить» ещё раз или «Пройти заново».');
 }
 
 // ===== Генератор заданий с решениями =====
@@ -417,7 +520,7 @@ function gen(id,base,d){
       while(y===x)y=R(0,M);
       a=Math.max(x,y);
       q='Какое число больше: <b>'+x+'</b> или <b>'+y+'</b>? Напиши большее число.';
-      s=(x>y?x+' больше '+y:x+' меньше '+y)+', большее — '+a;break;
+      s=(x>y?x+' больше '+y:y+' больше '+x)+', большее — '+a;break;
     }
     case 'addsub100':{
       const op=['+','−'][R(0,1)];let x,y;
@@ -487,7 +590,7 @@ function gen(id,base,d){
       const n=op==='+'?a1*dd+c1*b:a1*dd-c1*b;
       a=n/(b*dd);aTxt=fstr(n,b*dd);
       q='Вычисли: <b>'+a1+'/'+b+' '+op+' '+c1+'/'+dd+'</b>';
-      s='Общий знаменатель: '+lcm(b,dd)+'. Приводим дроби, складываем/вычитаем числители: '+(op==='+'?(a1*dd)+' + '+(c1*b):(a1*dd)+' − '+(c1*b))+' = '+n+'. Ответ: '+fstr(n,b*dd);break;
+      s='Общий знаменатель: '+lcm(b,dd)+'. Приводим дроби: '+(op==='+'?(a1*dd)+' + '+(c1*b):(a1*dd)+' − '+(c1*b))+' = '+n+'. Ответ: '+fstr(n,b*dd);break;
     }
     case 'muldiv':{
       const op=['×','÷'][R(0,1)],b=R(2,9),dd=R(2,9),a1=R(1,b-1),c1=R(1,dd-1);
@@ -516,14 +619,14 @@ function gen(id,base,d){
       const x=R(4,M),y=R(4,M),g=gcd(x,y);
       a=g;
       q='Найди НОД('+x+', '+y+')';
-      s=x+' = '+g+'·'+(x/g)+', '+y+' = '+g+'·'+(y/g)+'; наибольший общий делитель — '+g;break;
+      s=x+' = '+g+' · '+(x/g)+', '+y+' = '+g+' · '+(y/g)+'; наибольший общий делитель — '+g;break;
     }
     case 'lcm':{
       const M=d===1?12:d===2?30:60;
       const x=R(2,M),y=R(2,M),L=lcm(x,y);
       a=L;
       q='Найди НОК('+x+', '+y+')';
-      s='НОК = x·y : НОД = '+x+'·'+y+' : '+gcd(x,y)+' = '+L;break;
+      s='НОК = произведение, делённое на НОД: '+x+' · '+y+' : '+gcd(x,y)+' = '+L;break;
     }
     case 'pct':{
       if(R(0,1)){
@@ -545,16 +648,14 @@ function gen(id,base,d){
       if(!Number.isInteger(x)){c=dd;x=b;}
       a=x;
       q='Найди x: <b>x/'+b+' = '+c+'/'+dd+'</b>';
-      s='Основное свойство пропорции: x·'+dd+' = '+b+'·'+c+'. x = '+b+'·'+c+' : '+dd+' = '+x;break;
+      s='Основное свойство пропорции: x · '+dd+' = '+b+' · '+c+'. x = '+b+' · '+c+' : '+dd+' = '+x;break;
     }
     case 'propdep':{
       if(R(0,1)){
         const k=R(2,4),w2=R(2,8),t2=R(2,8);
-        a=t2;
+        a=k*t2;
         q=(w2*k)+' маляров покрасят стену за '+t2+' дней. За сколько дней ту же стену покрасят '+w2+' маляров при той же производительности?';
-        s='Маляров стало в '+k+' раз меньше — работа та же, значит времени в '+k+' раз больше: '+t2+'·'+k+' = '+(t2*k)+'... проверим: наоборот, было '+(w2*k)+' маляров и '+t2+'·'+k+' дней? Нет: у '+ (w2*k)+' маляров было бы '+t2+' дней? Считаем честно: объём работы = '+ (w2*k)+'·'+t2+'. Для '+w2+' маляров: '+((w2*k)*t2)+' : '+w2+' = '+(t2*k)+' дней.';
-        a=t2*k;
-        s='Обратная пропорциональность: во сколько раз меньше маляров, во столько раз больше дней. Было '+(w2*k)+' маляров и '+t2+' дней... Объём работы: '+(w2*k)+'·'+t2+'. Для '+w2+' маляров: '+(t2*k)+' дней.';
+        s='Обратная пропорциональность: объём работы '+(w2*k)+' · '+t2+' маляро-дней. Для '+w2+' маляров: '+((w2*k)*t2)+' : '+w2+' = '+(k*t2)+' дней.';
       }else{
         const n1=R(2,6),k=R(2,4),p=R(3,15);
         a=p*n1*k;
@@ -583,7 +684,7 @@ function gen(id,base,d){
     }
     case 'powprop':{
       const m=R(2,5),n=R(2,5),t=R(0,2);
-      if(t===0){aTxt='a^'+(m+n);a=[aTxt];q='Представь в виде степени: <b>a<sup>'+m+'</sup> · a<sup>'+n+'</sup></b>';s='При умножении показатели складываются: a<sup>'+m+'</sup>·a<sup>'+n+'</sup> = a<sup>'+(m+n)+'</sup>.';}
+      if(t===0){aTxt='a^'+(m+n);a=[aTxt];q='Представь в виде степени: <b>a<sup>'+m+'</sup> · a<sup>'+n+'</sup></b>';s='При умножении показатели складываются: a<sup>'+(m+n)+'</sup>.';}
       if(t===1){aTxt='a^'+(m*n);a=[aTxt];q='Представь в виде степени: <b>(a<sup>'+m+'</sup>)<sup>'+n+'</sup></b>';s='При возведении степени в степень показатели перемножаются: a<sup>'+(m*n)+'</sup>.';}
       if(t===2){const Mx=Math.max(m,n),Nn=Math.min(m,n);aTxt='a^'+(Mx-Nn);a=[aTxt];q='Представь в виде степени: <b>a<sup>'+Mx+'</sup> : a<sup>'+Nn+'</sup></b>';s='При делении показатели вычитаются: a<sup>'+(Mx-Nn)+'</sup>.';}
       break;
@@ -595,7 +696,7 @@ function gen(id,base,d){
       q='Раскрой скобки: <b>'+k+'('+xs+' '+sgn+' '+b+')</b>';
       aTxt=(coef===1?'x':coef===-1?'-x':coef+'x')+(konst<0?'−'+(-konst):'+'+konst);
       a=[aTxt];
-      s='Умножаем каждый член в скобках на '+k+': '+k+'·'+a1+'x = '+coef+'x, '+k+'·'+b+' = '+konst+'. Итог: '+aTxt;break;
+      s='Умножаем каждый член в скобках на '+k+': '+k+' · '+a1+'x = '+coef+'x, '+k+' · '+b+' = '+konst+'. Итог: '+aTxt;break;
     }
     case 'like':{
       if(R(0,1)){
@@ -618,7 +719,7 @@ function gen(id,base,d){
       aTxt=(c===1?'':c===-1?'-':'')+c+'x^'+(p+q2);
       a=[aTxt];
       q='Запиши одночлен в стандартном виде: <b>'+(A<0?'('+A+')':A)+'x<sup>'+p+'</sup> · '+B+'x<sup>'+q2+'</sup></b>';
-      s='Коэффициенты: '+A+'·'+B+' = '+c+'. Показатели: '+p+'+'+q2+' = '+(p+q2)+'. Итог: '+aTxt;break;
+      s='Коэффициенты: '+A+' · '+B+' = '+c+'. Показатели: '+p+' + '+q2+' = '+(p+q2)+'. Итог: '+aTxt;break;
     }
     case 'eq':{
       const k=R(2,9),x=R(-9,9),b=R(-20,20),c=k*x+b;
@@ -632,8 +733,272 @@ function gen(id,base,d){
   return {q,a,aTxt,s};
 }
 
-// ===== МЦКО: сборный вариант с проверкой и решениями =====
+// ===== ТЕОРИЯ для электронных уроков =====
+const LESSON={
+ 'sum10':{theory:'<b>Сложение</b> — когда числа объединяем: 3 конфеты и 2 конфеты — это 5 конфет.<span class="ex">3 + 2 = 5</span><b>Вычитание</b> — когда убираем часть: было 7, забрали 2, осталось 5.<span class="ex">7 − 2 = 5</span>От перестановки слагаемых сумма не меняется: 3 + 2 = 2 + 3.',
+  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5. Считать можно на пальцах, по линейке или в уме.',
+  quiz:[{q:'Сколько будет 4 + 3?',o:['6','7','8'],a:1},{q:'Сколько будет 9 − 4?',o:['4','5','6'],a:1},{q:'Что больше: 6 или 9?',o:['6','9'],a:1}],
+  summary:'Складываем — объединяем. Вычитаем — забираем часть. 3+2=5, 7−2=5.'},
+ 'sum20':{theory:'Переход через десяток: сначала дополняем до 10, потом добавляем остаток.<span class="ex">8 + 5 = 8 + 2 + 3 = 10 + 3 = 13</span>При вычитании тоже удобно отнимать по частям: сначала до 10, потом остаток.<span class="ex">13 − 5 = 13 − 3 − 2 = 8</span>',
+  concept:'В пределах 20: 9 + 4 — сначала 9 + 1 = 10, потом 10 + 3 = 13. Вычитание: 14 − 6 = 14 − 4 − 2 = 8.',
+  quiz:[{q:'Сколько будет 8 + 5?',o:['12','13','14'],a:1},{q:'Сколько будет 14 − 6?',o:['7','8','9'],a:1},{q:'Сколько будет 10 + 6?',o:['15','16','17'],a:1}],
+  summary:'Дополняем до 10, потом добавляем остаток. 8+5=13, 14−6=8.'},
+ 'cmp':{theory:'Больше то число, которое при счёте идёт позже: 9 больше 4. На линейке чем правее число — тем оно больше.<span class="ex">9 > 4, 3 < 8, 5 = 5</span>Знаки: <b>&gt;</b> — больше, <b>&lt;</b> — меньше, <b>=</b> — равно.',
+  concept:'Сравниваем по количеству предметов или по линейке. Если количество одинаковое — числа равны.',
+  quiz:[{q:'Что больше: 8 или 3?',o:['8','3'],a:0},{q:'Какой знак нужно поставить между 5 и 5?',o:['=','>','<'],a:0},{q:'Что меньше: 2 или 7?',o:['2','7'],a:0}],
+  summary:'Больше — то, что правее на линейке. 9 > 4, 3 < 8.'},
+ 'addsub100':{theory:'Двузначное число = десятки + единицы: 47 = 40 + 7.<span class="ex">34 + 25 = (30 + 20) + (4 + 5) = 59</span>При вычитании: 58 − 23 = (50 − 20) + (8 − 3) = 35. Можно считать и столбиком.',
+  concept:'Складываем десятки с десятками, единицы с единицами. Если единиц не хватает — занимаем десяток.',
+  quiz:[{q:'Сколько будет 34 + 25?',o:['54','59','69'],a:1},{q:'Сколько будет 58 − 23?',o:['35','36','45'],a:0},{q:'Сколько десятков в числе 70?',o:['7','70','0'],a:0}],
+  summary:'Десятки к десяткам, единицы к единицам. 47 = 40 + 7.'},
+ 'multab':{theory:'Умножение — короткая запись суммы одинаковых слагаемых.<span class="ex">3 × 4 = 3 + 3 + 3 + 3 = 12</span>От перестановки множителей результат не меняется: 3 × 4 = 4 × 3.',
+  concept:'Таблица умножения учим наизусть. 6 × 7 — шесть раз по семь: 7, 14, 21, 28, 35, 42.',
+  quiz:[{q:'Сколько будет 3 × 4?',o:['7','12','14'],a:1},{q:'Сколько будет 6 × 7?',o:['36','42','49'],a:1},{q:'Сколько будет 5 × 5?',o:['10','25','55'],a:1}],
+  summary:'Умножение — сумма одинаковых слагаемых. 3 × 4 = 12.'},
+ 'divtab':{theory:'Деление — обратное умножению: 12 ÷ 3 = 4, потому что 3 × 4 = 12.<span class="ex">45 ÷ 5 = 9, так как 5 × 9 = 45</span>Разделить на 3 — значит разложить на 3 равные части.',
+  concept:'Проверяй деление умножением: сомневаешься в 45 ÷ 5 — вспомни, 5 × ? = 45.',
+  quiz:[{q:'Сколько будет 12 ÷ 3?',o:['3','4','5'],a:1},{q:'Сколько будет 45 ÷ 5?',o:['8','9','10'],a:1},{q:'3 × ? = 12. Что вместо вопроса?',o:['2','3','4'],a:2}],
+  summary:'Деление обратно умножению: 12 ÷ 3 = 4, так как 3 × 4 = 12.'},
+ 'mult2':{theory:'Внетабличное умножение раскладываем по частям: сначала десятки, потом единицы.<span class="ex">23 × 4 = 20 × 4 + 3 × 4 = 80 + 12 = 92</span>Деление тоже по частям: 84 ÷ 6 = 60 ÷ 6 + 24 ÷ 6 = 10 + 4 = 14.',
+  concept:'Раскладываем число на удобные части (десятки и единицы) и умножаем или делим каждую часть.',
+  quiz:[{q:'Сколько будет 23 × 4?',o:['82','92','112'],a:1},{q:'Сколько будет 84 ÷ 6?',o:['12','14','16'],a:1},{q:'Сколько будет 15 × 3?',o:['35','45','55'],a:1}],
+  summary:'Раскладываем на части: 23 × 4 = 92, 84 ÷ 6 = 14.'},
+ 'doli':{theory:'Доля — равная часть целого. Чтобы найти 1/n числа, делим его на n.<span class="ex">1/4 от 20 = 20 ÷ 4 = 5</span>Половина — 1/2, треть — 1/3, четверть — 1/4.',
+  concept:'Если торт разрезали на 8 равных кусков, один кусок — 1/8 торта. Половина арбуза — 1/2.',
+  quiz:[{q:'Чему равна 1/3 от 15?',o:['3','5','15'],a:1},{q:'Чему равна 1/4 от 20?',o:['4','5','10'],a:1},{q:'Чему равна половина от 18?',o:['6','9','36'],a:1}],
+  summary:'1/n от числа = число ÷ n. 1/4 от 20 = 5.'},
+ 'order':{theory:'Порядок действий: <b>1)</b> скобки, <b>2)</b> × и ÷ слева направо, <b>3)</b> + и − слева направо.<span class="ex">2 + 3 × 4 = 2 + 12 = 14</span><span class="ex">(2 + 3) × 4 = 5 × 4 = 20</span>Скобки меняют порядок!',
+  concept:'Без скобок сначала умножение и деление, потом сложение и вычитание. Скобки всегда считаем первыми.',
+  quiz:[{q:'Чему равно 2 + 3 × 4?',o:['14','20','24'],a:0},{q:'Чему равно (2 + 3) × 4?',o:['14','20','24'],a:1},{q:'Чему равно 10 − 4 ÷ 2?',o:['3','6','8'],a:2}],
+  summary:'Скобки → × ÷ → + −. 2 + 3 × 4 = 14, (2 + 3) × 4 = 20.'},
+ 'bigadd':{theory:'Многозначные числа складываем и вычитаем столбиком: разряд под разрядом — единицы под единицами, десятки под десятками, сотни под сотнями.<span class="ex">1200 + 3400 = 4600</span>',
+  concept:'При вычитании, если в разряде не хватает единиц — занимаем десяток у старшего разряда. Проверяй ответ обратным действием.',
+  quiz:[{q:'Чему равно 1200 + 3400?',o:['4400','4600','5400'],a:1},{q:'Чему равно 5000 − 2300?',o:['2700','3700','3300'],a:0},{q:'Сколько сотен в числе 4500?',o:['4','45','450'],a:1}],
+  summary:'Столбиком, разряд под разрядом. Занимаем десяток, если не хватает.'},
+ 'div2':{theory:'Деление столбиком на однозначное число: делим разряд за разрядом, остаток переносим дальше.<span class="ex">856 ÷ 4 = 214</span>',
+  concept:'Делим сотни, затем десятки (с учётом остатка), затем единицы. Проверка: 214 × 4 = 856.',
+  quiz:[{q:'Чему равно 856 ÷ 4?',o:['214','224','204'],a:0},{q:'Чему равно 96 ÷ 8?',o:['11','12','13'],a:1},{q:'Чему равно 72 ÷ 6?',o:['11','12','14'],a:1}],
+  summary:'Делим по разрядам, проверяем умножением.'},
+ 'common':{theory:'Общий знаменатель — общее кратное знаменателей, удобнее всего наименьшее (НОК).<span class="ex">Для 4 и 6: НОК = 12. Тогда 3/4 = 9/12, а 5/6 = 10/12</span>Дробь не меняется, если числитель и знаменатель умножить на одно и то же число.',
+  concept:'Дополнительный множитель = общий знаменатель ÷ старый знаменатель. Для 4: 12 ÷ 4 = 3.',
+  quiz:[{q:'Чему равен НОК(4, 6)?',o:['8','12','24'],a:1},{q:'1/2 — это сколько шестых?',o:['2/6','3/6','4/6'],a:1},{q:'Чему равен НОК(3, 5)?',o:['9','10','15'],a:2}],
+  summary:'Общий знаменатель = НОК знаменателей. 3/4 = 9/12.'},
+ 'addsub':{theory:'Приводим к общему знаменателю, затем складываем или вычитаем числители.<span class="ex">1/4 + 1/6 = 3/12 + 2/12 = 5/12</span>Десятичные дроби: запятая под запятой.<span class="ex">0,3 + 0,4 = 0,7</span>',
+  concept:'Знаменатель — на сколько частей разделили, числитель — сколько частей взяли. Складывать можно только одинаковые части.',
+  quiz:[{q:'Чему равно 1/4 + 1/4?',o:['1/8','1/2','1/4'],a:1},{q:'Чему равно 0,3 + 0,4?',o:['0,7','0,12','0,34'],a:0},{q:'Чему равно 2/3 − 1/3?',o:['1/3','1/6','1'],a:0}],
+  summary:'Общий знаменатель → числители. 1/4 + 1/6 = 5/12. 0,3 + 0,4 = 0,7.'},
+ 'muldiv':{theory:'Умножение дробей: числитель × числитель, знаменатель × знаменатель, потом сокращаем.<span class="ex">2/3 × 3/4 = 6/12 = 1/2</span>Деление: умножаем на перевёрнутую дробь.<span class="ex">2/3 ÷ 1/2 = 2/3 × 2/1 = 4/3</span>',
+  concept:'Сокращать удобно до умножения: 2/4 × 3/5 = 1/2 × 3/5 = 3/10.',
+  quiz:[{q:'Чему равно 1/2 × 1/3?',o:['1/6','2/3','1/5'],a:0},{q:'Чему равно 2/3 ÷ 1/3?',o:['2/9','2','1'],a:1},{q:'Чему равно 3/4 × 2/3?',o:['1/2','6/7','3/4'],a:0}],
+  summary:'Числитель × числитель, знаменатель × знаменатель. Деление — перевёрнутая дробь.'},
+ 'decact':{theory:'Сложение и вычитание: запятая под запятой.<span class="ex">0,25 + 0,50 = 0,75</span>Умножение: перемножаем как натуральные числа, потом отделяем запятой столько знаков, сколько у обоих вместе.<span class="ex">0,2 × 0,3 = 0,06 (два знака)</span>Деление: сдвигаем запятую, чтобы делитель стал целым.<span class="ex">0,6 ÷ 0,2 = 6 ÷ 2 = 3</span>',
+  concept:'Запятая — граница целой и дробной части. Умножили на 10 — запятая сдвинулась вправо.',
+  quiz:[{q:'Чему равно 0,25 + 0,5?',o:['0,75','0,30','0,3'],a:0},{q:'Чему равно 0,2 × 0,3?',o:['0,6','0,06','6'],a:1},{q:'Чему равно 0,6 ÷ 0,2?',o:['0,3','3','30'],a:1}],
+  summary:'Запятая под запятой; в произведении — общее число знаков после запятой.'},
+ 'dec10':{theory:'Умножаем на 10 — запятая вправо на 1 знак, на 100 — на 2 знака. Делим — влево. На 0,1 — влево на 1 знак, на 0,01 — влево на 2 знака.<span class="ex">3,14 × 10 = 31,4;  3,14 ÷ 100 = 0,0314</span>',
+  concept:'Запятая «гуляет»: множитель 10 или 0,1 решает, куда и на сколько знаков.',
+  quiz:[{q:'Чему равно 3,14 × 10?',o:['31,4','0,314','314'],a:0},{q:'Чему равно 5,6 ÷ 10?',o:['56','0,56','560'],a:1},{q:'Чему равно 7 × 0,1?',o:['0,7','7,1','70'],a:0}],
+  summary:'× 10 — вправо, ÷ 10 — влево, × 0,1 — влево.'},
+ 'gcd':{theory:'НОД — наибольшее число, на которое делятся оба числа без остатка. Способ: раскладываем на простые множители и берём общие.<span class="ex">12 = 2·2·3, 18 = 2·3·3 → общие 2 и 3 → НОД = 6</span>',
+  concept:'Есть и быстрый способ — алгоритм Евклида: делим большее на меньшее с остатком, пока не получим 0; последний делитель и есть НОД.',
+  quiz:[{q:'Чему равен НОД(12, 18)?',o:['4','6','9'],a:1},{q:'Чему равен НОД(8, 15)?',o:['1','3','5'],a:0},{q:'Чему равен НОД(20, 30)?',o:['5','10','15'],a:1}],
+  summary:'НОД — общие множители. НОД(12, 18) = 6.'},
+ 'lcm':{theory:'НОК — наименьшее число, которое делится на оба числа. Формула: НОК(a, b) = a · b : НОД(a, b).<span class="ex">НОК(4, 6) = 4·6 : 2 = 12</span>',
+  concept:'НОК нужен при сложении дробей — общий знаменатель равен НОК знаменателей.',
+  quiz:[{q:'Чему равен НОК(4, 6)?',o:['12','24','6'],a:0},{q:'Чему равен НОК(3, 5)?',o:['15','8','30'],a:0},{q:'Чему равен НОК(6, 8)?',o:['24','48','12'],a:0}],
+  summary:'НОК = произведение ÷ НОД. НОК(4, 6) = 12.'},
+ 'pct':{theory:'1% — сотая часть числа. Чтобы найти p% от N, умножаем N на p и делим на 100.<span class="ex">25% от 80 = 80 · 25 : 100 = 20</span>Чтобы узнать, сколько процентов одно число составляет от другого: часть ÷ целое × 100.<span class="ex">5 от 20 = 5 : 20 · 100 = 25%</span>',
+  concept:'Полезно запомнить: 50% — половина, 25% — четверть, 10% — десятая часть, 75% — три четверти.',
+  quiz:[{q:'Чему равно 25% от 80?',o:['16','20','25'],a:1},{q:'Чему равно 50% от 90?',o:['40','45','50'],a:1},{q:'Сколько процентов составляет 5 от 20?',o:['20%','25%','40%'],a:1}],
+  summary:'% — сотая часть. 25% от 80 = 20, 5 от 20 = 25%.'},
+ 'prop':{theory:'Пропорция: a/b = c/d. Основное свойство: произведение крайних равно произведению средних: a·d = b·c.<span class="ex">x/6 = 2/3 → x·3 = 6·2 → x = 4</span>',
+  concept:'Находим неизвестный член «крест-накрест»: перемножаем по диагонали и делим на известное.',
+  quiz:[{q:'x/6 = 2/3. Чему равен x?',o:['2','4','9'],a:1},{q:'3/5 = x/10. Чему равен x?',o:['5','6','15'],a:1},{q:'Какая пропорция верна?',o:['2/3 = 4/6','2/3 = 3/2','1/2 = 3/4'],a:0}],
+  summary:'Крайние × средние. x/6 = 2/3 → x = 4.'},
+ 'propdep':{theory:'<b>Прямая пропорциональность:</b> больше одного — больше другого (цена выросла — стоимость выросла).<span class="ex">3 тетради — 45 руб., 6 тетрадей — 90 руб.</span><b>Обратная:</b> больше одного — меньше другого.<span class="ex">8 маляров справятся быстрее, чем 4</span>',
+  concept:'Скорость и время — обратная зависимость: быстрее едешь — меньше времени нужно.',
+  quiz:[{q:'3 тетради стоят 45 руб. Сколько стоят 6 тетрадей?',o:['60','90','135'],a:1},{q:'4 маляра покрасят за 6 дней. За сколько дней 8 маляров?',o:['3','12','6'],a:0},{q:'Какая пара связана обратной зависимостью?',o:['скорость и время','цена и стоимость','рост и вес'],a:0}],
+  summary:'Прямая — «вместе растут», обратная — «один растёт, другой падает».'},
+ 'posneg':{theory:'Правила знаков при умножении и делении: (−)·(−) = (+), (+)·(−) = (−). Минус на минус даёт плюс!<span class="ex">(−2) × (−3) = 6;  (−2) × 3 = −6</span>Сложение: из большего модуля вычитаем меньший, ставим знак большего.<span class="ex">−5 + 8 = 3;  −7 − 2 = −9</span>',
+  concept:'Числовая ось: минус — слева от нуля. Чем левее число, тем оно меньше: −3 < −1.',
+  quiz:[{q:'Чему равно −5 + 8?',o:['3','−3','13'],a:0},{q:'Чему равно (−2) × (−3)?',o:['6','−6','5'],a:0},{q:'Чему равно −7 − 2?',o:['−9','−5','9'],a:0}],
+  summary:'Минус на минус — плюс. −5 + 8 = 3, (−2)·(−3) = 6, −7 − 2 = −9.'},
+ 'pow':{theory:'Степень aⁿ — произведение n одинаковых множителей.<span class="ex">2⁴ = 2·2·2·2 = 16</span><b>a</b> — основание, <b>n</b> — показатель.',
+  concept:'Любое число в первой степени — само число: 5¹ = 5. Квадрат числа — x², куб — x³.',
+  quiz:[{q:'Чему равно 2⁴?',o:['8','16','6'],a:1},{q:'Чему равно 3³?',o:['6','9','27'],a:2},{q:'Чему равно 5²?',o:['10','25','52'],a:1}],
+  summary:'aⁿ = a·a·… (n раз). 2⁴ = 16, 3³ = 27.'},
+ 'powprop':{theory:'Свойства степеней:<span class="ex">aᵐ · aⁿ = aᵐ⁺ⁿ  (показатели складываются)</span><span class="ex">aᵐ : aⁿ = aᵐ⁻ⁿ  (показатели вычитаются)</span><span class="ex">(aᵐ)ⁿ = aᵐ·ⁿ  (показатели перемножаются)</span>Примеры: a³·a² = a⁵, (a²)³ = a⁶.',
+  concept:'Свойства работают при одинаковых основаниях: складывать a² и a³ нельзя — это разные слагаемые!',
+  quiz:[{q:'a³ · a² = ?',o:['a⁵','a⁶','a¹'],a:0},{q:'(a²)³ = ?',o:['a⁶','a⁵','a²'],a:0},{q:'a⁷ : a⁴ = ?',o:['a³','a¹¹','a²⁸'],a:0}],
+  summary:'Умножение — складываем, деление — вычитаем, степень в степени — перемножаем.'},
+ 'brack':{theory:'Множитель перед скобкой умножаем на каждый член внутри:<span class="ex">3(x + 2) = 3x + 6</span>Если перед скобкой минус — знаки внутри меняются:<span class="ex">−(x − 4) = −x + 4</span>',
+  concept:'Это распределительное свойство: a(b + c) = ab + ac. «Проскакивать» через скобку нельзя — умножаем каждый член.',
+  quiz:[{q:'3(x + 2) = ?',o:['3x + 6','3x + 2','x + 6'],a:0},{q:'−(x − 4) = ?',o:['−x + 4','−x − 4','x − 4'],a:0},{q:'5(2x − 1) = ?',o:['10x − 5','10x − 1','7x − 5'],a:0}],
+  summary:'Каждый член умножаем на множитель; минус перед скобкой меняет знаки.'},
+ 'like':{theory:'Подобные — слагаемые с одинаковой буквенной частью. Складываем только коэффициенты:<span class="ex">5x + 3x = 8x</span>Числа с числами складываем отдельно:<span class="ex">7x + 2 − 4x + 5 = 3x + 7</span>',
+  concept:'x и x² — не подобные! Складывать можно только одинаковые буквы в одинаковых степенях.',
+  quiz:[{q:'5x + 3x = ?',o:['8x','8x²','15x'],a:0},{q:'7 + 2 − 4 = ?',o:['5','9','13'],a:0},{q:'2x + x² = ?',o:['3x³','2x + x²','3x'],a:1}],
+  summary:'Подобные складываем коэффициентами: 5x + 3x = 8x.'},
+ 'mono':{theory:'Стандартный вид одночлена: числовой множитель (коэффициент) на первом месте, буквы — в степенях.<span class="ex">3x · 2x² = 6x³</span>Коэффициенты перемножаем, показатели одинаковых букв складываем.',
+  concept:'Коэффициент — числовой множитель одночлена. В 6x³ коэффициент равен 6.',
+  quiz:[{q:'Чему равен коэффициент в одночлене 6x³?',o:['6','3','x'],a:0},{q:'3x · 2x² = ?',o:['6x³','6x⁶','5x³'],a:0},{q:'Что записано в стандартном виде?',o:['6x³','3·2x²','x³·6'],a:0}],
+  summary:'Коэффициент впереди, степени складываем: 3x · 2x² = 6x³.'}
+};
+const ALGEBRA_IDS=['pow','powprop','brack','like','mono'];
+const FRACTION_IDS=['common','addsub','muldiv'];
+const LES_STAGES=['1. Разминка','2. Понятие','3. Распознавание','4. Стандартный вид','5. Коэффициент','6. Степень','7. Штурм','8. Итоговая памятка'];
+let les=null,lesTasks=[],lesStorm=[];
+
+function lesOpen(){
+  les={topic:trTopic,stage:0};
+  document.getElementById('trSetup').style.display='none';
+  document.getElementById('trGame').style.display='none';
+  document.getElementById('trLesson').style.display='block';
+  document.getElementById('lesTitle').textContent='🔥 Урок по теме: '+trTopic.name;
+  lesBuildStages();
+  lesShow(0);
+}
+function lesClose(){
+  document.getElementById('trLesson').style.display='none';
+  document.getElementById('trSetup').style.display='block';
+}
+function lesNav(dir){
+  let n=les.stage+dir;
+  if(n<0)n=0;
+  if(n>7)n=7;
+  lesShow(n);
+}
+function lesShow(n){
+  les.stage=n;
+  document.querySelectorAll('#lesStages .st').forEach((el,i)=>el.classList.toggle('on',i===n));
+  const T=les.topic,L=LESSON[T.id]||{};
+  let h='';
+  if(n===0){
+    h='<div class="theoryBox">'+(L.theory||'Теория по этой теме появится позже.')+'</div>';
+    h+='<div class="tip">✍️ Запиши правила в тетрадь — красиво, с заголовком «'+T.name+'». Это и есть разминка.</div>';
+    h+='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 4px">Практика — 3 лёгких примера:</div>';
+    lesTasks=[];for(let i=0;i<3;i++)lesTasks.push(gen(T.id,'int',1));
+    h+=renderTaskList(lesTasks,'lp');
+    h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'lp\')">Проверить практику</button><div class="feedback" id="lesFb"></div>';
+  }
+  if(n===1){
+    h='<div class="theoryBox"><b>Понятие темы</b><br>'+(L.concept||'Понятие по этой теме появится позже.')+'</div>';
+  }
+  if(n===2){
+    h='<div class="tip">Выбери ответ под каждым вопросом. Если ошибся — кнопка станет красной, верный — зелёным.</div>';
+    h+=renderQuiz(L.quiz||[]);
+  }
+  if(n===3){
+    if(ALGEBRA_IDS.includes(T.id)){
+      h='<div class="theoryBox"><b>Стандартный вид</b><br>Одночлен записан в стандартном виде, если: коэффициент на первом месте, буквы не повторяются, каждая буква в одной степени.<span class="ex">3x · 2x² = 6x³ — стандартный вид: 6 (коэффициент) и x³</span>Приведи примеры ниже к стандартному виду:</div>';
+      lesTasks=[];for(let i=0;i<2;i++)lesTasks.push(gen('mono','int',1));
+      h+=renderTaskList(lesTasks,'ls');
+      h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'ls\')">Проверить</button><div class="feedback" id="lesFb"></div>';
+    }else if(FRACTION_IDS.includes(T.id)){
+      h='<div class="theoryBox"><b>Стандартный вид</b><br>Дробь в аккуратном (стандартном) виде — когда она сокращена: числитель и знаменатель не имеют общих множителей.<span class="ex">6/8 — не стандартно; сокращаем на 2 → 3/4 — стандартный вид</span></div>';
+      h+='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 4px">Сократи дроби (ответ — сокращённая дробь, например 3/4):</div>';
+      lesTasks=[];for(let i=0;i<3;i++){const d2=R(2,9)*2,n1=R(1,d2-1)*2;lesTasks.push({q:'Сократи: <b>'+n1+'/'+d2+'</b>',a:n1/gcd(n1,d2),aTxt:fstr(n1/gcd(n1,d2),d2/gcd(n1,d2)),s:'Делим числитель и знаменатель на '+gcd(n1,d2)+'. Ответ: '+fstr(n1/gcd(n1,d2),d2/gcd(n1,d2))});}
+      h+=renderTaskList(lesTasks,'ls');
+      h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'ls\')">Проверить</button><div class="feedback" id="lesFb"></div>';
+    }else{
+      h='<div class="theoryBox"><b>Стандартный вид</b><br>В этой теме «стандартный вид» — аккуратная запись примера и ответа: без лишних знаков, в правильном порядке действий.<span class="ex">Пример: 12 − 4 + 3 = 11 — записано аккуратно и решено по порядку</span></div>';
+      h+='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 4px">Небольшая тренировка:</div>';
+      lesTasks=[];for(let i=0;i<2;i++)lesTasks.push(gen(T.id,'int',1));
+      h+=renderTaskList(lesTasks,'ls');
+      h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'ls\')">Проверить</button><div class="feedback" id="lesFb"></div>';
+    }
+  }
+  if(n===4){
+    if(ALGEBRA_IDS.includes(T.id)){
+      h='<div class="theoryBox"><b>Коэффициент</b><br>Коэффициент — числовой множитель одночлена.<span class="ex">в 7x³ коэффициент 7;  в −4a коэффициент −4;  в x коэффициент 1</span></div>';
+      h+='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 4px">Найди коэффициент:</div>';
+      lesTasks=[];for(let i=0;i<3;i++){const A=R(1,9)*(R(0,1)?-1:1),p=R(1,4),lt=['x','a','b'][R(0,2)];lesTasks.push({q:'Коэффициент в одночлене <b>'+(A===1?'':A)+'<i>'+lt+'</i><sup>'+p+'</sup></b>?',a:A,s:'Коэффициент — число перед буквой: '+A});}
+      h+=renderTaskList(lesTasks,'lc');
+      h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'lc\')">Проверить</button><div class="feedback" id="lesFb"></div>';
+    }else if(FRACTION_IDS.includes(T.id)){
+      h='<div class="theoryBox"><b>Коэффициент</b><br>В дробях роль числовых частей играют числитель и знаменатель.<span class="ex">в дроби 3/7: числитель 3, знаменатель 7</span></div>';
+      h+='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 4px">Найди часть дроби:</div>';
+      lesTasks=[];for(let i=0;i<2;i++){const d2=R(2,9),n1=R(1,d2-1);const what=R(0,1)?['числитель',n1]:['знаменатель',d2];lesTasks.push({q:'В дроби <b>'+n1+'/'+d2+'</b> найди '+what[0],a:what[1],s:'В дроби '+n1+'/'+d2+': числитель '+n1+', знаменатель '+d2});}
+      h+=renderTaskList(lesTasks,'lc');
+      h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'lc\')">Проверить</button><div class="feedback" id="lesFb"></div>';
+    }else{
+      h='<div class="theoryBox"><b>Коэффициент</b><br>Коэффициент — числовой множитель, число перед примером. В этой теме тренируйся замечать числа в записи и не путать их с буквами. Основная тренировка коэффициентов ждёт тебя в темах 7 класса: «Одночлен и его стандартный вид».</div>';
+    }
+  }
+  if(n===5){
+    if(ALGEBRA_IDS.includes(T.id)){
+      h='<div class="theoryBox"><b>Степень</b><br>Степень — сколько раз множитель повторяется: b<sup>p</sup> = b·b·…·b (p раз).<span class="ex">2⁴ = 2·2·2·2 = 16;  10³ = 1000</span></div>';
+      h+='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 4px">Возведи в степень:</div>';
+      lesTasks=[];for(let i=0;i<3;i++)lesTasks.push(gen('pow','int',1));
+      h+=renderTaskList(lesTasks,'lw');
+      h+='<button class="btn-mini" style="margin-top:6px" onclick="lesCheck(lesTasks,\'lw\')">Проверить</button><div class="feedback" id="lesFb"></div>';
+    }else{
+      h='<div class="theoryBox"><b>Степень</b><br>Степень — короткая запись умножения числа самого на себя: x² = x·x, x³ = x·x·x.<span class="ex">10² = 100,  2³ = 8</span>В этой теме степени почти не встречаются — но запомнить эту запись полезно: она появится в 7 классе.</div>';
+    }
+  }
+  if(n===6){
+    lesStorm=[];for(let i=0;i<10;i++)lesStorm.push(gen(T.id,'int',2));
+    h='<div class="tip">⚡ Штурм: 10 заданий подряд. Списком — решил все, нажми «Проверить штурм» и получи результат. Это финальное испытание перед памяткой!</div>';
+    h+=renderTaskList(lesStorm,'st');
+    h+='<button class="btn-main" style="margin-top:8px" onclick="lesCheck(lesStorm,\'st\')">Проверить штурм</button><div class="feedback" id="lesFb"></div>';
+  }
+  if(n===7){
+    h='<div class="theoryBox"><b>📜 Итоговая памятка по теме «'+T.name+'»</b><br>'+(L.summary||'Памятка появится позже.')+'</div>';
+    h+='<div class="theoryBox" style="border-left-color:#8ff0a4"><b>Формат ответа</b><br>Целое — например <b>−4</b>. Десятичная дробь — <b>−2,5</b> (или −2.5). Обыкновенная дробь — через слэш: <b>−3/4</b>.</div>';
+    h+='<p style="color:#8ff0a4;font-size:16px">Урок пройден! 🎉 Теперь закрепи знания в тренажёре.</p>';
+  }
+  document.getElementById('lesBody').innerHTML=h;
+  window.scrollTo(0,0);
+}
+function renderTaskList(tasks,pref){
+  return tasks.map((t,i)=>'<div class="trItem"><b>'+(i+1)+'.</b> <span>'+t.q+'</span><input id="'+pref+i+'" onkeydown="if(event.key===\'Enter\')lesCheck(tasks_cur(\''+pref+'\'),\''+pref+'\')"><span class="trRes" id="'+pref+'r'+i+'"></span></div>').join('');
+}
+function tasks_cur(pref){return pref==='st'?lesStorm:lesTasks}
+function lesCheck(tasks,pref){
+  let ok=0;
+  tasks.forEach((t,i)=>{
+    const inp=document.getElementById(pref+i);
+    const res=document.getElementById(pref+'r'+i);
+    if(!inp||!res)return;
+    if(ansOk(inp.value,t.a)){ok++;res.className='trRes good';res.textContent='✅ Верно';}
+    else{res.className='trRes bad';res.textContent='❌ Правильно: '+(t.aTxt||t.a);}
+  });
+  const fb=document.getElementById('lesFb');
+  if(fb){
+    fb.className='feedback '+(ok===tasks.length?'good':'bad');
+    fb.textContent='Результат: '+ok+' из '+tasks.length+(ok===tasks.length?' — отлично! 🎉':'. Исправь ошибки и проверь ещё раз.');
+  }
+}
+function renderQuiz(quiz){
+  if(!quiz.length)return '<div class="tip">Вопросы для этой темы готовятся.</div>';
+  return quiz.map((item,qi)=>'<div class="quizQ"><b>'+item.q+'</b><br>'+
+    item.o.map((opt,oi)=>'<span class="qOpt" onclick="quizPick('+qi+','+oi+','+item.a+')">'+opt+'</span>').join('')+
+    '<div class="feedback" id="qf'+qi+'"></div></div>').join('');
+}
+function quizPick(qi,oi,correct){
+  const opts=document.querySelectorAll('.quizQ')[qi].querySelectorAll('.qOpt');
+  opts.forEach(o=>{o.classList.remove('ok');o.classList.remove('err')});
+  if(oi===correct){opts[oi].classList.add('ok');document.getElementById('qf'+qi).textContent='✅ Верно!';document.getElementById('qf'+qi).className='feedback good';}
+  else{opts[oi].classList.add('err');opts[correct].classList.add('ok');document.getElementById('qf'+qi).textContent='❌ Верный ответ выделен зелёным.';document.getElementById('qf'+qi).className='feedback bad';}
+}
+function lesBuildStages(){
+  const box=document.getElementById('lesStages');
+  box.innerHTML='';
+  LES_STAGES.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='st';
+    d.textContent=s;
+    d.onclick=()=>lesShow(i);
+    box.appendChild(d);
+  });
+}
+
+// ===== Пулы заданий для МЦКО и конструктора =====
 const MK_POOLS={
+ '1':[['sum10','int'],['sum20','int'],['cmp','int']],
+ '2':[['addsub100','int'],['multab','int'],['divtab','int'],['sum20','int']],
+ '3':[['multab','int'],['divtab','int'],['mult2','int'],['doli','int'],['order','int']],
+ '4':[['bigadd','int'],['mult2','int'],['div2','int'],['order','int'],['doli','int']],
  '5':[['addsub','dec'],['pct','dec'],['gcd','int'],['muldiv','frac'],['dec10','dec'],['common','frac'],['decact','dec'],['propdep','int'],['pct','int'],['addsub','frac']],
  '6':[['posneg','int'],['prop','int'],['pct','dec'],['lcm','int'],['gcd','int'],['addsub','frac'],['posneg','int'],['prop','int'],['pct','int'],['muldiv','frac']],
  '7':[['pow','int'],['powprop','int'],['brack','int'],['like','int'],['mono','int'],['eq','int'],['posneg','int'],['powprop','int'],['brack','int'],['like','int']]
@@ -649,7 +1014,7 @@ function mkMake(){
     html+='<div class="mkTask"><b>Задание '+(i+1)+'.</b> '+t.q+
       '<div style="margin-top:8px"><input id="mkA'+i+'" placeholder="Ответ">'+
       ' <button class="btn-mini" onclick="mkCheck('+i+')">Проверить</button>'+
-      ' <button class="btn-mini" onclick="mkSol('+i+',this)">Показать решение</button>'+
+      ' <button class="btn-mini" onclick="mkSol('+i+')">Показать решение</button>'+
       '<div class="feedback" id="mkF'+i+'"></div>'+
       '<div class="sol" id="mkS'+i+'">'+t.s+'</div></div></div>';
   });
@@ -664,10 +1029,9 @@ function mkCheck(i){
     fb.className='feedback bad';fb.textContent='❌ Пока неверно — посмотрите решение.';
   }
 }
-function mkSol(i,b){
+function mkSol(i){
   const el=document.getElementById('mkS'+i);
   el.style.display=el.style.display==='block'?'none':'block';
-  b.textContent=el.style.display==='block'?'Скрыть решение':'Показать решение';
 }
 function mkFinish(){
   let ok=0;
@@ -676,26 +1040,23 @@ function mkFinish(){
     if(inp.value&&ansOk(inp.value,t.a))ok++;
   });
   document.getElementById('mkScore').textContent='Правильных ответов: '+ok+' из '+MK_TASKS.length+(ok===MK_TASKS.length?' — отлично! 🎉':'');
-  MK_TASKS.forEach((t,i)=>{
-    const fb=document.getElementById('mkF'+i);
-    if(fb.textContent===''){fb.className='feedback '+(ansOk(document.getElementById('mkA'+i).value,t.a)?'good':'bad');fb.textContent=ansOk(document.getElementById('mkA'+i).value,t.a)?'✅ Верно!':'❌ Правильный ответ: '+(t.aTxt||t.a);}
-  });
 }
 
 // ===== Конструктор работ =====
 function prCreate(){
   const title=document.getElementById('prTitle').value;
+  const subj=document.getElementById('prSubject').value;
   const vr=document.getElementById('prVar').value||'Вариант 1';
   const cl=document.getElementById('prClass').value;
   const n=+document.getElementById('prCount').value;
   const pool=MK_POOLS[cl];
   const tasks=[];
   for(let i=0;i<n;i++){const p=pool[i%pool.length];tasks.push(gen(p[0],p[1],2));}
-  let h='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. Математика. '+vr+'</div>';
+  let h='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   h+='<div style="color:#9aa7c7;font-size:13px;margin:6px 0 12px">Класс '+cl+' · Фамилия, имя: ______________________ · Дата: ____________</div>';
   h+=tasks.map((t,i)=>'<div class="mkTask"><b>Задание '+(i+1)+'.</b> '+t.q+'</div>').join('');
   document.getElementById('prOut').innerHTML='<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» — на второй странице лист ответов для учителя.</div>'+h;
-  let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. Математика. '+vr+'</div>';
+  let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   p+='<div style="margin:8px 0 16px">Класс ______ Фамилия, имя ______________________________ Дата ____________</div>';
   p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+t.q.replace(/<[^>]+>/g,'')+'</div><div class="pline"></div>').join('');
   p+='<div class="pbreak"></div><div style="text-align:center;font-weight:700;font-size:16px;margin-bottom:12px">Лист ответов — '+title+', '+vr+'</div>';
