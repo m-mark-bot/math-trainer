@@ -2,203 +2,128 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Училка+: умный тренажёр для школьников и учителей — тренировки, задачи, конспекты, ОГЭ, ЕГЭ, МЦКО, журнал</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Училка+ — умный тренажёр для школьников и учителей</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;color:#eef1ff;min-height:100vh;background:linear-gradient(160deg,#0b1030 0%,#1c2557 45%,#0b1030 100%);transition:background .6s}
-header{padding:28px 12px 6px;text-align:center}
-header h1{font-size:clamp(28px,5vw,44px);background:linear-gradient(90deg,#7ec8ff,#b47cff,#7ec8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#vibe{color:#9aa7c7;font-size:14px;margin-top:6px;min-height:18px}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 8px}
-nav button{background:#1b2350;border:2px solid #2e3a7a;color:#dfe6ff;padding:10px 16px;border-radius:12px;font-size:15px;cursor:pointer;transition:.25s}
-nav button:hover{border-color:#7ec8ff;transform:translateY(-2px)}
-nav button.active{background:linear-gradient(90deg,#2f4a8a,#4a6fc9);border-color:#7ec8ff}
-main{max-width:900px;margin:0 auto;padding:10px 14px 40px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1526;color:#e8eeff}
+header{padding:18px 24px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:4px 0 0;color:#9aa7c7}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px}
+nav button{background:#1a2440;color:#e8eeff;border:1px solid #3a4a6b;border-radius:12px;padding:8px 14px;font-size:14px;cursor:pointer}
+nav button:hover{border-color:#7aa2ff}
+nav button.on{background:#2f5dd0;border-color:#7aa2ff}
+main{max-width:900px;margin:0 auto;padding:16px;position:relative;z-index:1}
 .page{display:none}
-.page.show{display:block;animation:fade .4s}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:rgba(20,26,58,.85);border:1px solid #2e3a7a;border-radius:18px;padding:22px;margin:14px 0}
-h2{margin-bottom:12px;font-size:22px}
-h3{margin:14px 0 8px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
-select,input,textarea{background:#151a3a;border:2px solid #3a4377;color:#fff;padding:9px 12px;border-radius:10px;font-size:15px}
-.btn-center{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.btn-main{background:linear-gradient(90deg,#4a6fc9,#7c5cff);border:none;color:#fff;padding:11px 20px;border-radius:12px;font-size:15px;cursor:pointer;transition:.25s}
-.btn-main:hover{filter:brightness(1.15);transform:translateY(-2px)}
-.btn-mini{background:#1b2350;border:2px solid #2e3a7a;color:#dfe6ff;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px}
-.btn-mini:hover{border-color:#7ec8ff}
-.task-box{background:#10173a;border:1px solid #2e3a7a;border-radius:14px;padding:16px;margin:10px 0}
-.task-text{font-size:18px;margin-bottom:10px}
-.ok{color:#7dff9b}
-.bad{color:#ff8f8f}
-.feedback{margin-top:8px;min-height:22px;font-size:15px}
-.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
-.subj-grid button{padding:16px 8px;font-size:15px;background:#1b2350;border:2px solid #2e3a7a;color:#dfe6ff;border-radius:14px;cursor:pointer;transition:.25s}
-.subj-grid button:hover{border-color:#7ec8ff;transform:translateY(-3px)}
-.acc-wrap{border:1px solid #2e3a7a;border-radius:12px;margin:8px 0;overflow:hidden}
-.acc-head{padding:12px 14px;background:#1b2350;cursor:pointer;font-weight:600}
-.acc-body{display:none;padding:12px 14px;border-top:1px solid #2e3a7a}
-.acc-body.open{display:block}
-.tip{background:#1b2350;border-left:4px solid #7ec8ff;padding:10px;border-radius:8px;margin:8px 0}
-.formula{background:#10173a;padding:8px 12px;border-radius:8px;margin:8px 0;color:#ffd76a}
-table.ex{width:100%;border-collapse:collapse;margin-top:10px}
-table.ex th,table.ex td{border:1px solid #2e3a7a;padding:8px;text-align:left}
-table.gr{width:100%;border-collapse:collapse;margin-top:10px}
-table.gr th,table.gr td{border:1px solid #2e3a7a;padding:4px;text-align:center;font-size:14px}
-table.gr td.cell{cursor:pointer;min-width:44px;height:32px;background:#10173a;user-select:none}
-table.gr td.cell:hover{border-color:#7ec8ff}
-table.gr th.nm,table.gr td.nm{text-align:left;padding-left:8px}
-#journal,#hwList{list-style:none;margin-top:10px}
-#journal li,#hwList li{background:#10173a;border:1px solid #2e3a7a;border-radius:10px;padding:8px 12px;margin:6px 0}
-.lessons{line-height:1.55;font-size:15px}
-footer{text-align:center;color:#6f7ba3;padding:18px;font-size:13px}
-body[data-theme="rus"]{background:linear-gradient(160deg,#0e2018 0%,#1d4d33 45%,#0e2018 100%)}
-body[data-theme="rus"] header h1{background:linear-gradient(90deg,#a8e6a1,#ffd76a,#7ec8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="rus"] nav button.active{background:linear-gradient(90deg,#2e7d4f,#54b36f)}
-body[data-theme="lit"]{background:linear-gradient(160deg,#2a0e1a 0%,#5a1f38 45%,#2a0e1a 100%)}
-body[data-theme="lit"] header h1{background:linear-gradient(90deg,#ffb3c6,#ff7eb6,#ffd76a);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="lit"] nav button.active{background:linear-gradient(90deg,#a13a5e,#d9668a)}
-body[data-theme="eng"]{background:linear-gradient(160deg,#0a2233 0%,#14486b 45%,#0a2233 100%)}
-body[data-theme="eng"] header h1{background:linear-gradient(90deg,#7ec8ff,#e0f7ff,#7ec8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="eng"] nav button.active{background:linear-gradient(90deg,#1d6fa5,#3fa9d9)}
-body[data-theme="hist"]{background:linear-gradient(160deg,#2b1d0e 0%,#5c3d17 45%,#2b1d0e 100%)}
-body[data-theme="hist"] header h1{background:linear-gradient(90deg,#ffd76a,#d4a017,#ffe9b3);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="hist"] nav button.active{background:linear-gradient(90deg,#8a6a2f,#b8913f)}
-body[data-theme="soc"]{background:linear-gradient(160deg,#101a33 0%,#23386b 45%,#101a33 100%)}
-body[data-theme="soc"] header h1{background:linear-gradient(90deg,#ffd76a,#7ec8ff,#cdd6f4);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="soc"] nav button.active{background:linear-gradient(90deg,#2f4a8a,#4a6fc9)}
-body[data-theme="geo"]{background:linear-gradient(160deg,#0e2a26 0%,#1d5a4f 45%,#0e2a26 100%)}
-body[data-theme="geo"] header h1{background:linear-gradient(90deg,#7ef0d4,#4ecb71,#7ec8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="geo"] nav button.active{background:linear-gradient(90deg,#1f7a68,#35b397)}
-body[data-theme="bio"]{background:linear-gradient(160deg,#12260f 0%,#2f5c1f 45%,#12260f 100%)}
-body[data-theme="bio"] header h1{background:linear-gradient(90deg,#b3f0a1,#4ecb71,#e6ffcc);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="bio"] nav button.active{background:linear-gradient(90deg,#3d7a2e,#63b34a)}
-body[data-theme="phys"]{background:linear-gradient(160deg,#0a1e2e 0%,#123a5c 45%,#0a1e2e 100%)}
-body[data-theme="phys"] header h1{background:linear-gradient(90deg,#7ec8ff,#a6f0ff,#4f8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="phys"] nav button.active{background:linear-gradient(90deg,#1a6f9e,#2fa3d9)}
-body[data-theme="chem"]{background:linear-gradient(160deg,#1a2a0e 0%,#4a5c17 45%,#1a2a0e 100%)}
-body[data-theme="chem"] header h1{background:linear-gradient(90deg,#d4f06a,#a8e63a,#ffd76a);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="chem"] nav button.active{background:linear-gradient(90deg,#6f8a2f,#a3b34a)}
-body[data-theme="inf"]{background:linear-gradient(160deg,#0e0e2e 0%,#1f1f66 45%,#0e0e2e 100%)}
-body[data-theme="inf"] header h1{background:linear-gradient(90deg,#00e5ff,#7c5cff,#7ec8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="inf"] nav button.active{background:linear-gradient(90deg,#3838b3,#5c5cff)}
-body[data-theme="life"]{background:linear-gradient(160deg,#2e1508 0%,#6b3210 45%,#2e1508 100%)}
-body[data-theme="life"] header h1{background:linear-gradient(90deg,#ffb36a,#ff7e4f,#ffd76a);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="life"] nav button.active{background:linear-gradient(90deg,#b35c1f,#d97f3a)}
-body[data-theme="art"]{background:linear-gradient(160deg,#2a0e2e 0%,#5c175f 45%,#2a0e2e 100%)}
-body[data-theme="art"] header h1{background:linear-gradient(90deg,#ff9ee6,#ffd76a,#b47cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="art"] nav button.active{background:linear-gradient(90deg,#8a3aa1,#b866d9)}
-body[data-theme="tech"]{background:linear-gradient(160deg,#26261a 0%,#4f4f2e 45%,#26261a 100%)}
-body[data-theme="tech"] header h1{background:linear-gradient(90deg,#e0c97e,#b8a35a,#ffe9b3);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="tech"] nav button.active{background:linear-gradient(90deg,#7a7a3f,#a3a35c)}
-body[data-theme="pe"]{background:linear-gradient(160deg,#0e2e12 0%,#1f5c26 45%,#0e2e12 100%)}
-body[data-theme="pe"] header h1{background:linear-gradient(90deg,#a1ff8a,#ffd76a,#4ecb71);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e,#54a34a)}
+.page.show{display:block}
+.card{background:#141d33;border:1px solid #263352;border-radius:16px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 8px}
+.tip{background:#1a2440;border:1px solid #3a4a6b;border-radius:12px;padding:10px 14px;color:#9aa7c7;font-size:14px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select,input{background:#1a2440;color:#e8eeff;border:1px solid #3a4a6b;border-radius:10px;padding:8px 10px;font-size:14px}
+.btn-main{background:#2f5dd0;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer}
+.btn-main:hover{background:#3d6ce0}
+.btn-mini{background:#1a2440;color:#e8eeff;border:1px solid #3a4a6b;border-radius:8px;padding:6px 10px;cursor:pointer}
+.feedback{margin-top:8px;min-height:20px;font-size:14px}
+.feedback.good{color:#8ff0a4}
+.feedback.bad{color:#ff8f8f}
+footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chip{padding:10px 14px;border:1px solid #3a4a6b;border-radius:12px;cursor:pointer;font-size:14px;color:#e8eeff;background:#1a2440;transition:.15s}
+.chip:hover{border-color:#7aa2ff}
+.chip.on{background:#2f5dd0;border-color:#7aa2ff}
+#trQ{font-size:22px;margin:12px 0;padding:14px;border-radius:12px;background:#1a2440;min-height:48px;line-height:1.4}
+#trProg{color:#9aa7c7;font-size:13px;margin-bottom:6px}
+.vpTask{padding:10px 14px;border-left:3px solid #3a4a6b;margin:10px 0;line-height:1.5}
+.vpAns{display:none;color:#8ff0a4;margin-top:6px}
+#printArea{display:none}
+@media print{
+ body{background:#fff}
+ header,nav,footer,main{display:none!important}
+ #printArea{display:block!important;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;font-family:Arial,sans-serif}
+ #printArea .pline{border-bottom:1px dotted #000;height:24px;margin:6px 0}
+ #printArea .pbreak{page-break-before:always}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>🎓 Училка+</h1>
-  <p style="color:#9aa7c7;font-size:14px;max-width:640px;margin:4px auto 0;">Училка+ — умный тренажёр для школьников и учителей: тренировки по 15 предметам, сюжетные задачи по классам и темам, конспекты-уроки на 40 минут, подготовка к ОГЭ, ЕГЭ и МЦКО, конструктор печатных работ и электронный журнал учителя.</p>
-  <div id="vibe"></div>
+  <h1>Училка+</h1>
+  <p>умный тренажёр для школьников и учителей</p>
 </header>
+
 <nav>
-  <button class="active" onclick="showPage('train',this)">🏋️ Тренажёр</button>
-  <button onclick="showPage('subjects',this)">🎒 Предметы</button>
-  <button onclick="showPage('tasks',this)">📝 Задачи</button>
-  <button onclick="showPage('conspekt',this)">📚 Конспект</button>
-  <button onclick="showPage('oge',this)">🎯 ОГЭ</button>
-  <button onclick="showPage('ege',this)">🎓 ЕГЭ</button>
+  <button class="on" onclick="showPage('train',this)">🏋️ Тренажёр</button>
+  <button onclick="showPage('vpr',this)">📝 Подготовка к ВПР</button>
   <button onclick="showPage('mcko',this)">🏫 МЦКО</button>
   <button onclick="showPage('prints',this)">🖨 Варианты</button>
-   <button onclick="showPage('gdz',this)">📖 ГДЗ</button>
   <button onclick="showPage('cab',this)">🔐 Кабинет</button>
-
- 
 </nav>
+
 <main>
 
 <section id="train" class="page show">
   <div class="card">
-    <h2>🏋️ Тренажёр примеров</h2>
-    <p style="color:#9aa7c7;">Только вычислительные примеры. Тип действий жёстко подобран под класс: в 1–2 классах — только сложение и вычитание до 20, умножение появляется в 3-м.</p>
+    <h2>🏋️ Тренажёр</h2>
+    <p style="color:#9aa7c7;">Выберите класс, затем тему — и настройте примеры под себя.</p>
     <div class="controls">
-      <select id="classSel"></select>
-      <select id="opType"></select>
-      <select id="diff">
-        <option value="1">Легко</option>
-        <option value="2" selected>Средне</option>
-        <option value="3">Сложно</option>
+      <select id="trClass" onchange="trPick()">
+        <option value="1">1 класс</option>
+        <option value="2">2 класс</option>
+        <option value="3">3 класс</option>
+        <option value="4">4 класс</option>
+        <option value="5">5 класс</option>
+        <option value="6">6 класс</option>
+        <option value="7">7 класс — Алгебра</option>
       </select>
     </div>
-    <div class="task-box">
-      <div class="task-text" id="taskText">Выберите настройки и нажмите «Новая задача»!</div>
-      <input id="answer" placeholder="Ваш ответ" style="width:200px">
-      <div class="btn-center">
-        <button class="btn-main" id="genBtn">🎲 Новая задача</button>
-        <button class="btn-mini" id="checkBtn">✅ Проверить</button>
-        <select id="batchCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
-        <button class="btn-main" onclick="genBatchBtn()">📚 Пачка заданий</button>
+    <div id="trTopics" class="topics"></div>
+    <div id="trSetup" style="display:none">
+      <h3 id="trTopicName"></h3>
+      <div style="color:#9aa7c7;font-size:13px;margin:6px 0 2px">Вид основания:</div>
+      <div class="controls" id="trBases"></div>
+      <div style="color:#9aa7c7;font-size:13px;margin:6px 0 2px">Сложность:</div>
+      <div class="controls">
+        <label style="margin-right:14px"><input type="radio" name="trDiff" value="1" checked> Лёгкие</label>
+        <label style="margin-right:14px"><input type="radio" name="trDiff" value="2"> Средние</label>
+        <label style="margin-right:14px"><input type="radio" name="trDiff" value="3"> Сложные</label>
+        <select id="trCount">
+          <option value="10">10 примеров</option>
+          <option value="20" selected>20 примеров</option>
+          <option value="30">30 примеров</option>
+        </select>
+        <button class="btn-main" onclick="trStart()">▶ Начать</button>
       </div>
-      <div class="feedback" id="fb"></div>
-      <p id="scoreLine" style="color:#9aa7c7;font-size:14px;margin-top:8px;"></p>
-      <div id="batchBox"></div>
+    </div>
+    <div id="trGame" style="display:none">
+      <div id="trProg"></div>
+      <div id="trQ"></div>
+      <input id="trAns" style="width:260px" onkeydown="if(event.key==='Enter')trCheck()">
+      <button class="btn-main" onclick="trCheck()">Проверить</button>
+      <div class="feedback" id="trFb"></div>
     </div>
   </div>
 </section>
 
-<section id="subjects" class="page">
+<section id="vpr" class="page">
   <div class="card">
-    <h2>🎒 Выберите предмет</h2>
-    <p style="color:#9aa7c7;">Меняйте предмет — цвет и живой фон сайта меняются вместе с вами!</p>
-    <div class="subj-grid" id="subjGrid"></div>
-  </div>
-</section>
-
-<section id="tasks" class="page">
-  <div class="card">
-    <h2>📝 Задачи</h2>
-    <p style="color:#9aa7c7;">Сюжетные текстовые задачи строго под выбранный класс: в 1–2 классах — только сложение и вычитание в пределах 20 (конфеты, яблоки, машинки), умножение — с 3-го, проценты и дроби — с 5-го, уравнения — с 8-го.</p>
+    <h2>📝 Подготовка к ВПР</h2>
     <div class="controls">
-      <select id="taskClass"></select>
-      <select id="taskTopic"></select>
-      <select id="taskCount"><option>5</option><option selected>10</option></select>
-      <button class="btn-main" onclick="newTasksBatch()">📚 Пачка задач</button>
+      <select id="vpClass">
+        <option value="5">5 класс</option>
+        <option value="6">6 класс</option>
+        <option value="7">7 класс</option>
+      </select>
+      <select id="vpYear">
+        <option value="2026">2026/27 учебный год</option>
+        <option value="2027">2027/28 учебный год</option>
+        <option value="2028">2028/29 учебный год</option>
+      </select>
+      <button class="btn-main" onclick="vpMake()">Собрать вариант</button>
     </div>
-    <div class="task-box">
-      <div class="task-text" id="taskQ">Выберите класс и тему, затем нажмите «Новая задача» или «Пачка задач»!</div>
-      <div class="btn-center">
-        <button class="btn-main" onclick="newTask()">🔄 Новая задача</button>
-        <button class="btn-mini" onclick="showTaskAns()">✅ Показать ответ</button>
-      </div>
-      <div class="feedback" id="taskA"></div>
-      <div id="taskList"></div>
-    </div>
-  </div>
-</section>
-
-<section id="conspekt" class="page">
-  <div class="card">
-    <h2>📚 Конспект</h2>
-    <p style="color:#9aa7c7;">В каждой теме — полный урок на 40 минут: цель, план по этапам с хронометражем, объяснение с примерами, практика и итог.</p>
-    <div id="conspektBox"></div>
-  </div>
-</section>
-
-<section id="oge" class="page">
-  <div class="card">
-    <h2>🎯 ОГЭ — 9 класс</h2>
-    <div class="tip">Экзамен после 9 класса. Пересдачи: резервные дни в июне и сентябре. Справочная информация (формулы) выдаётся вместе с КИМ по математике.</div>
-    <p style="color:#9aa7c7;margin-top:8px;">Точную структуру КИМ на ваш год сверяйте по демоверсии на fipi.ru.</p>
-  </div>
-</section>
-
-<section id="ege" class="page">
-  <div class="card">
-    <h2>🎓 ЕГЭ — 11 класс</h2>
-    <div class="tip">Для аттестата обязательны русский язык и базовая математика. Вузы принимают результаты 4 года. Досрочный период — март–апрель, основной — май–июнь.</div>
-    <p style="color:#9aa7c7;margin-top:8px;">Точную структуру КИМ на ваш год сверяйте по демоверсии на fipi.ru.</p>
+    <div id="vpOut"></div>
   </div>
 </section>
 
@@ -216,34 +141,23 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
       <select id="prTitle">
         <option>Домашняя работа</option>
         <option>Самостоятельная работа</option>
-        <option>Проверочная работа</option>
         <option>Контрольная работа</option>
-        <option>Математический диктант</option>
       </select>
-      <select id="prClass"></select>
-      <select id="prNum">
-        <option value="Задание">Задание 1, 2, 3…</option>
-        <option value="Номер">Номер 1, 2, 3…</option>
-        <option value="№">№ 1, 2, 3…</option>
+      <input id="prVar" placeholder="Вариант" value="Вариант 1" style="width:120px">
+      <select id="prClass">
+        <option value="5">5 класс</option>
+        <option value="6">6 класс</option>
+        <option value="7">7 класс — алгебра</option>
       </select>
-      <label style="font-size:14px;color:#9aa7c7;">Начать с номера
-        <input id="prStart" type="number" value="1" min="1" style="width:70px">
-      </label>
+      <select id="prCount">
+        <option value="5">5 заданий</option>
+        <option value="10" selected>10 заданий</option>
+        <option value="15">15 заданий</option>
+      </select>
+      <button class="btn-main" onclick="prCreate()">Создать</button>
+      <button class="btn-main" onclick="window.print()">🖨 Печать</button>
     </div>
-    <p style="color:#9aa7c7;font-size:14px;">Собирайте работу из блоков. Кроме примеров и задач есть блоки «Пропущенное число» и «Сравнение» — идеальны для 1–4 классов. На печать идут только задания; ответы остаются на компьютере.</p>
-    <div id="prBlocks"></div>
-    <div class="btn-center">
-      <button class="btn-mini" onclick="prAdd('examples')">➕ Примеры</button>
-      <button class="btn-mini" onclick="prAdd('word')">➕ Текстовая задача</button>
-      <button class="btn-mini" onclick="prAdd('missing')">➕ Пропущенное число</button>
-      <button class="btn-mini" onclick="prAdd('compare')">➕ Сравнение</button>
-      <button class="btn-mini" onclick="prAdd('subj')">➕ Вопрос по предмету</button>
-      <button class="btn-mini" onclick="prAdd('custom')">➕ Свой текст</button>
-      <button class="btn-main" onclick="makeWork()">🔄 Сформировать</button>
-      <button class="btn-main" onclick="printWork()">🖨 Печать / PDF</button>
-      <button class="btn-mini" onclick="showPrAns()">💡 Ответы на экране</button>
-    </div>
-    <div id="prPreview"></div>
+    <div id="prOut"></div>
   </div>
 </section>
 
@@ -251,1463 +165,47 @@ body[data-theme="pe"] nav button.active{background:linear-gradient(90deg,#2e7d2e
   <div class="card">
     <h2>🔐 Кабинет учителя</h2>
     <div id="cabLogin">
-      <input id="cabPass" type="password" placeholder="Пароль кабинета" style="width:240px">
-      <button class="btn-mini" onclick="togglePass()" title="Показать/скрыть пароль">👁</button>
+      <input id="cabPass" type="password" placeholder="Пароль" style="width:200px">
+      <button class="btn-mini" onclick="cabTogglePass()">👁</button>
       <button class="btn-main" onclick="cabTry()">Войти</button>
       <div class="feedback" id="cabFb"></div>
     </div>
     <div id="cabPanel" style="display:none">
-      <div class="acc-wrap">
-        <div class="acc-head" onclick="acc(this)">🗓 Журнал по клеточкам (электронный)</div>
-        <div class="acc-body">
-          <div class="controls">
-            <input id="grStudent" placeholder="Имя ученика" style="width:180px">
-            <button class="btn-mini" onclick="grAddStudent()">➕ Ученик</button>
-            <input id="grDate" placeholder="Дата урока, например 05.12" style="width:170px">
-            <button class="btn-mini" onclick="grAddDate()">➕ Урок</button>
-          </div>
-          <p style="color:#9aa7c7;font-size:13px;">Клик по клетке меняет оценку по кругу: пусто → 5 → 4 → 3 → 2 → н → пусто. Средний балл считается по каждой строке.</p>
-          <div id="grTable"></div>
-        </div>
-      </div>
-      <div class="acc-wrap">
-        <div class="acc-head" onclick="acc(this)">📒 Журнал оценок и комментариев</div>
-        <div class="acc-body">
-          <div class="controls">
-            <input id="stName" placeholder="Имя ученика" style="width:200px">
-            <select id="stGrade">
-              <option value="2">2</option><option value="3">3</option>
-              <option value="4">4</option><option value="5" selected>5</option>
-              <option value="н">н (пропуск)</option>
-            </select>
-            <input id="stComm" placeholder="Комментарий (необязательно)" style="width:240px">
-          </div>
-          <button class="btn-main" onclick="stAdd()">Добавить</button>
-          <ul id="journal"></ul>
-        </div>
-      </div>
-      <div class="acc-wrap">
-        <div class="acc-head" onclick="acc(this)">📋 Домашние задания</div>
-        <div class="acc-body">
-          <div class="controls">
-            <select id="hwSubj"></select>
-            <input id="hwText" placeholder="Что задано" style="width:260px">
-          </div>
-          <div class="controls">
-            <input type="file" id="hwFile">
-            <button class="btn-main" onclick="hwAdd()">Добавить задание</button>
-          </div>
-          <ul id="hwList"></ul>
-        </div>
-      </div>
-      <div class="acc-wrap">
-        <div class="acc-head" onclick="acc(this)">📊 Статистика</div>
-        <div class="acc-body" id="statsBody"></div>
-      </div>
-      <div class="btn-center">
-        <button class="btn-main" onclick="downloadReport()">📥 Скачать отчёт</button>
-        <button class="btn-mini" onclick="printReport()">🖨 Печать отчёта</button>
-        <button class="btn-mini" onclick="cabExit()">Выйти</button>
-      </div>
+      <h3>Добро пожаловать!</h3>
+      <p style="color:#9aa7c7">Здесь можно собирать варианты в разделе «🖨 Варианты» и распечатывать их. Конструктор сам подбирает задания по программе выбранного класса, а лист ответов печатается на второй странице.</p>
+      <button class="btn-mini" onclick="cabExit()">Выйти</button>
     </div>
   </div>
 </section>
 
-<section id="gdz" class="page">
-  <div class="card">
-    <h2>📖 ГДЗ-помощник</h2>
-    <p style="color:#9aa7c7;font-size:14px;">Подробные решения типовых заданий с полным школьным оформлением — по действиям, с пояснениями и ответом. Сверяйте номер с вашим учебником: если ваш номер другого типа — выберите нужный тип задания в списке.</p>
-    <div id="gdzLogin">
-      <input id="gdzPass" type="password" placeholder="Пароль кабинета" style="width:240px">
-      <button class="btn-mini" onclick="gdzTogglePass()" title="Показать/скрыть пароль">👁</button>
-      <button class="btn-main" onclick="gdzTry()">Войти</button>
-      <div class="feedback" id="gdzFb"></div>
-    </div>
-    <div id="gdzPanel" style="display:none">
-      <div class="controls">
-        <select id="gdzClass"></select>
-        <select id="gdzSubj"></select>
-        <select id="gdzBook"></select>
-      </div>
-      <div class="controls">
-        <input id="gdzBookCustom" placeholder="Свой учебник: автор и название" style="width:280px">
-        <input id="gdzNum" placeholder="№ задания, например 354" style="width:180px">
-        <select id="gdzType"></select>
-        <button class="btn-main" onclick="gdzFind()">🔍 Найти решение</button>
-      </div>
-      <div id="gdzBookBox"></div>
-      <div id="gdzResult"></div>
-    </div>
-  </div>
-</section>
 </main>
 <footer>Училка+ — умный тренажёр для школьников и учителей</footer>
 
+<div id="printArea"></div>
+
 <script>
-// ПАРОЛЬ КАБИНЕТА — впишите здесь СВОЙ пароль между кавычками!
-const CAB_PASSWORD = 'ММ-2026-УЧИТЕЛЬ';
+const CAB_PASSWORD='1234'; // ← впишите свой пароль кабинета
 
-// ===== Утилиты =====
-const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
-const round2 = n => Math.round(n*100)/100;
-function sameAns(a,b){
-  const f = v => String(v).trim().replace(',','.').replace(/\s+/g,'');
-  return f(a) === f(b);
-}
-function esc(s){
-  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-}
-function showPage(id, btn){
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+// ===== Переключение страниц =====
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   document.getElementById(id).classList.add('show');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-}
-function acc(head){ head.nextElementSibling.classList.toggle('open'); }
-let passShown = false;
-function togglePass(){
-  passShown = !passShown;
-  document.getElementById('cabPass').type = passShown ? 'text' : 'password';
-}
-function showBatch(boxId, arr){
-  let h = '<table class="ex"><tr><th>№</th><th>Задание</th><th>Ответ</th></tr>';
-  arr.forEach((it, i) => {
-    h += '<tr><td>' + (i+1) + '</td><td>' + esc(it.q) + (it.tx ? '' : ' =') + '</td>' +
-      '<td class="bans" id="ba_' + boxId + '_' + i + '">•••</td></tr>';
-  });
-  h += '</table><button class="btn-mini" style="margin-top:8px;" onclick="toggleBatch(\'' + boxId + '\')">👀 Показать / скрыть ответы</button>';
-  document.getElementById(boxId).innerHTML = h;
-  window['ARR_' + boxId] = arr;
-}
-function toggleBatch(boxId){
-  const arr = window['ARR_' + boxId];
-  if (!arr) return;
-  arr.forEach((it, i) => {
-    const el = document.getElementById('ba_' + boxId + '_' + i);
-    if (el) el.textContent = el.textContent === '•••' ? it.a : '•••';
-  });
-}
-
-// ===== Предметы и вайбы =====
-const SUBJ_LIST = [
-  ['math','🧮','Математика'],['rus','📖','Русский язык'],['lit','📚','Литература'],
-  ['eng','🇬🇧','Английский язык'],['hist','🏛️','История'],['soc','⚖️','Обществознание'],
-  ['geo','🌍','География'],['bio','🌱','Биология'],['phys','⚛️','Физика'],
-  ['chem','🧪','Химия'],['inf','💻','Информатика'],['life','🛡️','ОБЖ'],
-  ['art','🎨','Искусство'],['tech','🔧','Технология'],['pe','⚽','Физкультура']
-];
-const THEME_NAMES = {
-  math:'математический вайб: формулы и цифры плывут в космосе', rus:'зелёный вайб: буквы плывут, как чернила в воде',
-  lit:'бархатный вайб: буквы и строки, как в романе', eng:'океанский вайб: английские слова плывут по течению',
-  hist:'античный вайб: даты и эпохи дрейфуют по картам', soc:'вайб законов: параграфы и символы общества',
-  geo:'изумрудный вайб: румбы и градусы над океаном', bio:'природный вайб: спирали ДНК и буквы генов',
-  phys:'глубокий синий вайб: формулы физики дрейфуют в пространстве', chem:'кислотный вайб: элементы вступают в реакцию',
-  inf:'неоновый вайб: нули и единицы в киберпространстве', life:'сигнальный вайб: дозоры и уставы',
-  art:'вайб палитры: краски и ноты плывут по холсту', tech:'вайб мастерской: чертежи и размеры', pe:'полевой вайб: стадион и финиш'
-};
-let SUBJ = 'math';
-function setSubject(k){
-  SUBJ = k;
-  document.body.dataset.theme = k;
-  document.getElementById('vibe').textContent = THEME_NAMES[k] || '';
-}
-(function buildSubjects(){
-  const grid = document.getElementById('subjGrid');
-  SUBJ_LIST.forEach(p => {
-    const b = document.createElement('button');
-    b.textContent = p[1] + ' ' + p[2];
-    b.onclick = function(){ setSubject(p[0]); };
-    grid.appendChild(b);
-  });
-  setSubject('math');
-})();
-
-// ===== Рекорды, серия дней и общий счёт =====
-let REC = {};
-try { REC = JSON.parse(localStorage.getItem('mmRecords') || '{}'); } catch(e){ REC = {}; }
-function saveRec(){ localStorage.setItem('mmRecords', JSON.stringify(REC)); }
-function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
-function yesterdayStr(){ const d = new Date(Date.now() - 86400000); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
-function bumpStreak(){
-  const t = todayStr();
-  if (REC.lastDay !== t){
-    REC.streak = (REC.lastDay === yesterdayStr()) ? (REC.streak || 0) + 1 : 1;
-    REC.lastDay = t;
-  }
-  saveRec();
-}
-function updScoreLine(){
-  const ck = 'c' + document.getElementById('classSel').value;
-  const b = REC[ck];
-  let s = 'Результат: ' + score + ' из ' + total;
-  if (REC.streak) s += ' • 🔥 серия: ' + REC.streak + ' дн. подряд';
-  if (b && b.best) s += ' • Рекорд для ' + ck.slice(1) + ' класса: ' + b.best + ' подряд';
-  if (REC.solved) s += ' • Всего решено: ' + REC.solved;
-  document.getElementById('scoreLine').textContent = s;
-}
-
-// ===== Генератор примеров (жёстко по классам) =====
-const OP_NAMES = {
-  add:'Сложение', sub:'Вычитание', mul:'Умножение', div:'Деление',
-  expr:'Порядок действий', pct:'Проценты', eq:'Уравнения', frac:'Дроби', mix:'Всё вперемешку'
-};
-function opsForClass(c){
-  if (c <= 2) return ['add','sub','mix'];
-  if (c <= 4) return ['add','sub','mul','div','pct','mix'];
-  if (c <= 6) return ['add','sub','mul','div','pct','frac','expr','mix'];
-  return ['add','sub','mul','div','pct','frac','expr','eq','mix'];
-}
-function genMath(opOpt, classOpt, diffOpt){
-  const c = classOpt != null ? classOpt : +document.getElementById('classSel').value;
-  let op = opOpt || document.getElementById('opType').value;
-  const d = diffOpt != null ? diffOpt : +document.getElementById('diff').value;
-  if (op === 'mix'){
-    const pool = opsForClass(c).filter(x => x !== 'mix');
-    op = pool[rnd(0, pool.length-1)];
-  }
-  const N = c <= 2 ? 20 : c <= 4 ? 100 : c <= 6 ? 500 : c <= 9 ? 2000 : 10000;
-  const base = Math.max(3, Math.round(N * (0.3 + 0.35 * d)));
-  const pick = () => rnd(2, base);
-  if (op === 'add'){ const a = pick(), b = pick(); return { q: a + ' + ' + b, a: String(a+b) }; }
-  if (op === 'sub'){ const a = pick(), b = rnd(2, a); return { q: a + ' − ' + b, a: String(a-b) }; }
-  if (op === 'mul'){
-    const m = Math.max(3, Math.round(base / (c <= 4 ? 12 : 25)));
-    const a = rnd(2, m), b = rnd(2, m);
-    return { q: a + ' × ' + b, a: String(a*b) };
-  }
-  if (op === 'div'){ const a = rnd(2,12), b = rnd(2,12); return { q: (a*b) + ' ÷ ' + a, a: String(b) }; }
-  if (op === 'pct'){
-    const p = [10,15,20,25,50,75][rnd(0,5)];
-    const n = rnd(2,20) * 10;
-    return { q: p + '% от ' + n, a: String(n*p/100) };
-  }
-  if (op === 'eq'){
-    const a = rnd(2,9), x = rnd(2,12), b = rnd(1,20);
-    if (rnd(0,1)) return { q: 'x + ' + b + ' = ' + (a*x+b) + '. Найдите x', a: String(x) };
-    return { q: a + 'x = ' + (a*x) + '. Найдите x', a: String(x) };
-  }
-  if (op === 'expr'){
-    const a = pick(), b = pick(), c2 = pick();
-    return { q: a + ' + ' + b + ' × ' + c2, a: String(a + b*c2) };
-  }
-  if (op === 'frac'){
-    const a = rnd(1,9), b = rnd(2,9), c2 = rnd(1,9), dd = rnd(2,9);
-    return { q: a + '/' + b + ' + ' + c2 + '/' + dd + ' (десятичной дробью)',
-             a: String(round2((a*dd + c2*b) / (b*dd))) };
-  }
-  return { q: 'Ошибка настроек', a: '' };
-}
-function genBatchBtn(){
-  const n = +document.getElementById('batchCount').value;
-  const arr = Array.from({length: n}, () => genMath());
-  showBatch('batchBox', arr);
-}
-
-// ===== Банк вопросов по предметам =====
-const SUBJQA = {
-  rus: [
-    ['Безударная гласная в слове «вода» проверяется словом…','воды'],
-    ['Члены предложения, отвечающие на вопрос «какой?» — это…','определение'],
-    ['Причастный оборот выделяется запятыми, если стоит…','после определяемого слова'],
-    ['Сколько букв и звуков в слове «яма»?','3 буквы, 3 звука'],
-    ['Падеж, отвечающий на вопрос «кому?»','дательный']
-  ],
-  eng: [
-    ['Переведите: «She has already done it»','Она уже сделала это'],
-    ['Вторая форма глагола go — это…','went'],
-    ['Выберите: I ___ a student (am/is/are)','am'],
-    ['Множественное число от «child»','children'],
-    ['Слово-подсказка для Present Perfect','already']
-  ],
-  phys: [
-    ['Единица силы','ньютон'],
-    ['Формула пути','s = v · t'],
-    ['72 км/ч — это сколько м/с?','20 м/с'],
-    ['Прибор для измерения силы','динамометр'],
-    ['Единица мощности','ватт']
-  ],
-  chem: [
-    ['M(H2O) — молярная масса воды (г/моль)','18'],
-    ['NaOH — это кислота, основание или соль?','основание'],
-    ['Число протонов в атоме натрия (Na, №11)','11'],
-    ['Уравняйте: 2H2 + O2 → ?','2H2O'],
-    ['Формула оксида углерода (IV)','CO2']
-  ],
-  bio: [
-    ['Орган, фильтрующий кровь','почки'],
-    ['Газообмен в лёгких происходит в…','альвеолах'],
-    ['Цепь питания: трава → заяц → ?','лиса (хищник)'],
-    ['Клеточное дыхание происходит в…','митохондриях'],
-    ['Носитель наследственности','ДНК']
-  ],
-  geo: [
-    ['Масштаб 1:100000: сколько км в 1 см?','1 км'],
-    ['Самое глубокое озеро мира','Байкал'],
-    ['Природная зона тайги — какие леса?','хвойные'],
-    ['Волга впадает в…','Каспийское море'],
-    ['Пустыни лежат ближе к…','экватору (тропикам)']
-  ],
-  hist: [
-    ['В каком году произошло Крещение Руси?','988'],
-    ['Ледовое побоище — год','1242'],
-    ['Отмена крепостного права — год','1861'],
-    ['Отечественная война 1812 года — с кем?','с Наполеоном (Франция)'],
-    ['Первый русский царь','Иван IV Грозный']
-  ],
-  soc: [
-    ['Термин: обязательные платежи в бюджет','налоги'],
-    ['Основной закон РФ','Конституция'],
-    ['Возраст полной дееспособности в РФ','18 лет'],
-    ['Социальная группа из родителей и детей','семья'],
-    ['Сфера: производство и обмен товаров','экономика']
-  ],
-  inf: [
-    ['Число 13 в двоичной системе','1101'],
-    ['Сколько бит в байте?','8'],
-    ['Устройство для вывода информации на экран','монитор'],
-    ['1024 байта — это…','1 Кбайт'],
-    ['Логическое И в схемах','конъюнкция (and)']
-  ],
-  lit: [
-    ['Кто написал «Муму»?','И. С. Тургенев'],
-    ['Главный герой «Капитанской дочки»','Пётр Гринёв'],
-    ['«Евгений Онегин» — кто автор?','А. С. Пушкин'],
-    ['Сравнение с союзом «как» — это…','сравнение (троп)'],
-    ['Автор пьесы «Гроза»','А. Н. Островский']
-  ],
-  life: [
-    ['Номер вызова экстренных служб с мобильного','112'],
-    ['Что сделать ПЕРВЫМ при запахе газа?','перекрыть газ и открыть окна, не включать свет']
-  ],
-  art: [
-    ['Кто написал «Чёрный квадрат»?','Казимир Малевич'],
-    ['Назовите три основных цвета в живописи','красный, жёлтый, синий'],
-    ['Автор «Девочки с персиками»','В. А. Серов']
-  ],
-  tech: [
-    ['Инструмент для распила дерева','пила (ножовка)'],
-    ['Что измеряет штангенциркуль?','точные размеры деталей']
-  ],
-  pe: [
-    ['Сколько игроков в футбольной команде на поле?','11'],
-    ['Бег на 100 метров — это дистанция на…','короткую дистанцию (спринт)']
-  ]
-};
-function genSubjectOne(key, mode, classLevel){
-  if (key === 'math') return genWordStory(classLevel);
-  const pool = SUBJQA[key];
-  if (pool && pool.length){
-    const p = pool[rnd(0, pool.length-1)];
-    return { q: p[0], a: p[1] };
-  }
-  return { q: 'Напишите 3 факта, которые вы узнали на последнем уроке предмета «' + SUBJ_LIST.find(x => x[0] === key)[2] + '».',
-           a: 'Сверьте с учебником или конспектом' };
-}
-
-// ===== Тренажёр =====
-let cur = null, score = 0, total = 0;
-(function buildTrainer(){
-  const cs = document.getElementById('classSel');
-  for (let i = 1; i <= 11; i++){
-    const o = document.createElement('option');
-    o.value = i; o.textContent = i + ' класс';
-    cs.appendChild(o);
-  }
-  cs.value = '5';
-  function fillOps(){
-    const ot = document.getElementById('opType');
-    ot.innerHTML = '';
-    opsForClass(+cs.value).forEach(op => {
-      const o = document.createElement('option');
-      o.value = op; o.textContent = OP_NAMES[op];
-      ot.appendChild(o);
-    });
-    ot.value = 'mix';
-  }
-  cs.onchange = fillOps;
-  fillOps();
-  document.getElementById('genBtn').onclick = function(){
-    cur = genMath();
-    document.getElementById('taskText').textContent = cur.q;
-    document.getElementById('answer').value = '';
-    document.getElementById('fb').textContent = '';
-    document.getElementById('answer').focus();
-  };
-  document.getElementById('checkBtn').onclick = function(){
-    if (!cur) return;
-    const fb = document.getElementById('fb');
-    total++;
-    if (sameAns(document.getElementById('answer').value, cur.a)){
-      score++;
-      REC.solved = (REC.solved || 0) + 1;
-      bumpStreak();
-      const ck = 'c' + document.getElementById('classSel').value;
-      if (!REC[ck]) REC[ck] = { best: 0 };
-      if (score > REC[ck].best){ REC[ck].best = score; fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉 Новый рекорд!'; }
-      else { fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉'; }
-      saveRec();
-    } else {
-      score = 0;
-      fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + cur.a;
-    }
-    updScoreLine();
-  };
-  updScoreLine();
-})();
-
-// ===== Задачи: сюжетные, строго по классам =====
-const TASK_TOPICS = [
-  ['all','Все темы'],
-  ['move','Движение'],
-  ['pct','Проценты'],
-  ['shop','Покупки и цены'],
-  ['frac','Доли и дроби'],
-  ['work','Работа и время']
-];
-function genWordStory(c){
-  if (c <= 2){
-    const t = rnd(0,3);
-    if (t === 0){
-      const a = rnd(2,10), b = rnd(2,9);
-      return { q:'У Пети было ' + a + ' конфет, а у Васи — ' + b + ' конфет. Сколько всего конфет у мальчиков?', a:String(a+b) };
-    }
-    if (t === 1){
-      const a = rnd(5,19), b = rnd(1,a-1);
-      return { q:'У Маши было ' + a + ' наклеек. ' + b + ' наклейки она отдала подруге. Сколько наклеек осталось у Маши?', a:String(a-b) };
-    }
-    if (t === 2){
-      const a = rnd(3,10), b = rnd(2,9);
-      return { q:'В вазе лежало ' + a + ' яблок. Мама положила ещё ' + b + ' яблока. Сколько яблок стало в вазе?', a:String(a+b) };
-    }
-    const a = rnd(4,12), b = rnd(1,a-2);
-    return { q:'У Коли было ' + a + ' машинок. Он подарил другу ' + b + ' машинки на день рождения. Сколько машинок осталось у Коли?', a:String(a-b) };
-  }
-  if (c <= 4){
-    const t = rnd(0,3);
-    if (t === 0){
-      const k = rnd(2,6), m = rnd(2,9);
-      return { q:'В ' + k + ' коробках лежит по ' + m + ' карандашей. Сколько всего карандашей?', a:String(k*m) };
-    }
-    if (t === 1){
-      const k = rnd(2,6), m = rnd(2,9), n = k*m;
-      return { q:n + ' конфет разложили поровну в ' + k + ' тарелки. Сколько конфет на каждой тарелке?', a:String(m) };
-    }
-    if (t === 2){
-      const p = rnd(3,15), k = rnd(2,6), s = p*k + rnd(10,50);
-      return { q:'Купили ' + k + ' тетрадей по ' + p + ' р. каждая. Сколько сдачи получили с ' + s + ' р.?', a:String(s - p*k) };
-    }
-    const k = rnd(2,5), m = rnd(3,9), brk = rnd(1,4);
-    return { q:'Привезли ' + k + ' пачки по ' + m + ' ручек. ' + brk + ' ручки оказались сломанными. Сколько исправных ручек?', a:String(k*m - brk) };
-  }
-  if (c <= 7){
-    const t = rnd(0,3);
-    if (t === 0){
-      const n = [200,300,400,500,600][rnd(0,4)], p = [10,20,25,50][rnd(0,3)];
-      return { q:'В библиотеке ' + n + ' книг. ' + p + '% из них — сказки. Сколько книг-сказок?', a:String(n*p/100) };
-    }
-    if (t === 1){
-      const v = rnd(40,90), tt = rnd(2,6);
-      return { q:'Мотоциклист ехал ' + tt + ' ч со скоростью ' + v + ' км/ч. Какой путь он проехал (км)?', a:String(v*tt) };
-    }
-    if (t === 2){
-      const price = rnd(30,120), q = rnd(2,8), paid = price*q + rnd(20,200);
-      return { q:'Купили ' + q + ' билета в кино по ' + price + ' р. Заплатили ' + paid + ' р. Сколько рублей сдачи?', a:String(paid - price*q) };
-    }
-    const n = rnd(4,12)*6, a = rnd(1,3), b = a + rnd(1,3);
-    return { q:'В классе ' + n + ' учебников. ' + a + '/' + b + ' из них — по математике. Сколько учебников математики?', a:String(n*a/b) };
-  }
-  const t = rnd(0,3);
-  if (t === 0){
-    const x = rnd(2,15), a = rnd(2,9), b = rnd(1,30);
-    return { q:'Задумали число x. Если его умножить на ' + a + ' и прибавить ' + b + ', получится ' + (a*x+b) + '. Найдите x.', a:String(x) };
-  }
-  if (t === 1){
-    const s = rnd(2,8), d = rnd(2,7), tt = rnd(2,5), v = rnd(20,35);
-    return { q:'Катер прошёл по течению ' + tt + ' ч со скоростью ' + (v+s) + ' км/ч, а против течения — ' + (tt-1) + ' ч со скоростью ' + (v-s) + ' км/ч. Найдите весь путь (км).', a:String((v+s)*tt + (v-s)*(tt-1)) };
-  }
-  if (t === 2){
-    const a = rnd(2,6), b = rnd(2,6);
-    return { q:'Первая труба наполняет бассейн за ' + a + ' ч, вторая — за ' + b + ' ч. За сколько часов наполнят бассейн обе трубы вместе (десятичной дробью)?', a:String(round2(a*b/(a+b))) };
-  }
-  const p = [5,10,15][rnd(0,2)], a2 = rnd(20,60)*100;
-  return { q:'Вклад ' + a2 + ' р. положили в банк под ' + p + '% годовых. Какая сумма будет через год (в рублях)?', a:String(a2*(100+p)/100) };
-}
-function genMove(c){ return genWordStory(c); }
-function genPct(c){
-  if (c <= 4) return genWordStory(c);
-  const p = [10,15,20,25,50][rnd(0,4)], n = rnd(2,20)*10;
-  if (c <= 6) return { q:'Найдите ' + p + '% от числа ' + n + '.', a:String(round2(n*p/100)) };
-  return { q:'Цена товара — ' + n + ' р. Она выросла на ' + p + '%. Какова новая цена (в рублях)?', a:String(round2(n*(100+p)/100)) };
-}
-function genShop(c){
-  if (c <= 4){
-    const p = rnd(3,15), k = rnd(2,6), s = p*k + rnd(10,40);
-    return { q:'Купили ' + k + ' блокнота по ' + p + ' р. Сколько сдачи получили с ' + s + ' р.?', a:String(s - p*k) };
-  }
-  const p1 = rnd(2,30), k1 = rnd(2,6), p2 = rnd(2,30), k2 = rnd(2,5);
-  if (c <= 7) return { q:'Купили ' + k1 + ' ручки по ' + p1 + ' р. и ' + k2 + ' тетради по ' + p2 + ' р. Сколько рублей заплатили?', a:String(p1*k1 + p2*k2) };
-  const n = rnd(2,20)*10, p = [10,20,25][rnd(0,2)];
-  return { q:'На товар сделали скидку ' + p + '%. Новая цена — ' + n + ' р. Какой была цена до скидки (в рублях)?', a:String(round2(n*100/(100-p))) };
-}
-function genFrac(c){
-  if (c <= 4){
-    const n = [20,40,60,80,100][rnd(0,4)], d = [2,4,5][rnd(0,2)];
-    return { q:'Найдите 1/' + d + ' от числа ' + n + '.', a:String(n/d) };
-  }
-  if (c <= 7){
-    const n = rnd(3,12)*6, a = rnd(1,4), b = a + rnd(1,4);
-    return { q:'В классе ' + n + ' учебников. ' + a + '/' + b + ' из них — математика. Сколько учебников математики?', a:String(n*a/b) };
-  }
-  const a = rnd(1,9), b = rnd(2,9), c2 = rnd(1,9), d = rnd(2,9);
-  return { q:'Вычислите: ' + a + '/' + b + ' + ' + c2 + '/' + d + ' (десятичной дробью).', a:String(round2((a*d + c2*b)/(b*d))) };
-}
-function genWork(c){
-  if (c <= 4){
-    const p = rnd(5,20), t = rnd(2,9);
-    return { q:'Машина выпускает ' + p + ' деталей в час. Сколько деталей она выпустит за ' + t + ' часов?', a:String(p*t) };
-  }
-  if (c <= 7){
-    const p = rnd(10,30), n = p*rnd(3,8);
-    return { q:'Рабочий делает ' + p + ' деталей в час. За сколько часов он сделает ' + n + ' деталей?', a:String(n/p) };
-  }
-  const a = rnd(2,6), b = rnd(2,6);
-  return { q:'Первая труба наполняет бассейн за ' + a + ' ч, вторая — за ' + b + ' ч. За сколько часов наполнят бассейн обе трубы вместе (десятичной дробью)?', a:String(round2(a*b/(a+b))) };
-}
-function genWordTopic(c, topic){
-  const pool = [];
-  if (!topic || topic === 'move') pool.push(()=>genMove(c));
-  if (!topic || topic === 'pct')  pool.push(()=>genPct(c));
-  if (!topic || topic === 'shop') pool.push(()=>genShop(c));
-  if (!topic || topic === 'frac') pool.push(()=>genFrac(c));
-  if (!topic || topic === 'work') pool.push(()=>genWork(c));
-  return pool[rnd(0, pool.length-1)]();
-}
-function genWord(c){ return genWordTopic(c, null); }
-(function buildTasks(){
-  const tc = document.getElementById('taskClass');
-  for (let i = 1; i <= 11; i++){
-    const o = document.createElement('option');
-    o.value = i; o.textContent = i + ' класс';
-    tc.appendChild(o);
-  }
-  tc.value = '5';
-  const tt = document.getElementById('taskTopic');
-  TASK_TOPICS.forEach(p => {
-    const o = document.createElement('option');
-    o.value = p[0]; o.textContent = p[1];
-    tt.appendChild(o);
-  });
-})();
-function newTask(){
-  const c = +document.getElementById('taskClass').value;
-  const tp = document.getElementById('taskTopic').value;
-  cur = genWordTopic(c, tp === 'all' ? null : tp);
-  document.getElementById('taskQ').textContent = cur.q;
-  document.getElementById('taskA').textContent = '';
-}
-function newTasksBatch(){
-  const c = +document.getElementById('taskClass').value;
-  const tp = document.getElementById('taskTopic').value;
-  const n = +document.getElementById('taskCount').value;
-  const topic = tp === 'all' ? null : tp;
-  const arr = Array.from({length: n}, () => genWordTopic(c, topic));
-  showBatch('taskList', arr);
-}
-function showTaskAns(){
-  if (cur) document.getElementById('taskA').textContent = 'Ответ: ' + cur.a;
-}
-
-// ===== Конспект: полные уроки на 40 минут =====
-const CONSPEKT = {
-  1: [
-    { t:'Числа от 1 до 20 и счёт десятками', c:'Цель урока: научиться читать, записывать и сравнивать числа до 20, считать десятками. Ход урока: 1) Разминка (5 мин) — устный счёт: назови число между 7 и 9; какое число на 1 больше 14? 2) Новый материал (15 мин) — числа до 20 состоят из десятков и единиц: 17 = 10 + 7, один десяток и 7 единиц. Счёт десятками: 10, 20. 3) Практика (15 мин) — запиши число, в котором 1 десяток и 4 единицы (14); сравни 15 и 17; реши: 10 + 5, 18 − 8. 4) Итог (5 мин) — десяток — это 10 единиц, сравниваем числа по десяткам, потом по единицам.' },
-    { t:'Сложение и вычитание в пределах 10 и 20', c:'Цель урока: закрепить состав чисел 10 и 20, освоить приём «дополни до 10». Ход урока: 1) Разминка (5 мин) — «Молчанка»: учитель показывает 6+4, дети показывают ответ. 2) Новый материал (15 мин) — состав 10: 9+1, 8+2, 7+3, 6+4, 5+5. Приём по частям: 8+5 = 8+2+3 = 13. Вычитание через десяток: 13−5 = 13−3−2 = 8. 3) Практика (15 мин) — 7+4, 9+6, 15−7, 12−4; задача: «У Пети 5 конфет, у Васи 3. Вася взял у Пети 3 конфеты. Сколько конфет у каждого? (У Пети 2, у Васи 6)». 4) Итог (5 мин) — разбор трудных мест.' },
-    { t:'Сравнение чисел и простые задачи', c:'Цель урока: научиться сравнивать числа и решать простые задачи. Ход урока: 1) Разминка (5 мин) — сравните: 9 и 11, 20 и 19. 2) Новый материал (15 мин) — знаки «больше», «меньше», «равно». Правило: число правее на линейке — больше. Типы задач: «сколько всего» (+), «сколько осталось» (−), «на сколько больше/меньше» (−). 3) Практика (15 мин) — «В коробке 5 карандашей, Маша положила ещё 2. Сколько стало? (7)»; «Было 9 яблок, 4 съели. Сколько осталось? (5)»; «У Оли 7 наклеек, у Кати 4. На сколько у Оли больше? (на 3)». 4) Итог (5 мин) — алгоритм: прочитай, найди вопрос, выбери действие, реши, ответь.' }
-  ],
-  2: [
-    { t:'Табличное умножение и деление', c:'Цель урока: познакомить с умножением как суммой одинаковых слагаемых, выучить таблицу на 2, 3, 4. Ход урока: 1) Разминка (5 мин) — счёт двойками и тройками вслух. 2) Новый материал (15 мин) — 4×3 = 4+4+4 = 12. Деление — обратное: 12÷4 = 3. Связь: 4×3 = 12 → 12÷3 = 4. 3) Практика (15 мин) — замени сумму умножением: 5+5+5 = 5×3; задача: «В 4 коробках по 3 машинки. Сколько всего? (12)». 4) Итог (5 мин) — учим таблицу понемногу каждый день.' },
-    { t:'Порядок действий в выражениях', c:'Цель урока: усвоить порядок действий. Ход урока: 1) Разминка (5 мин) — чем отличаются 2+3×4 и (2+3)×4? 2) Новый материал (15 мин) — порядок: скобки → умножение и деление → сложение и вычитание (слева направо). 2+3×4 = 2+12 = 14; (2+3)×4 = 20. 3) Практика (15 мин) — 18:3+6, (18:3)+6, 20−2×5, (20−2)×5; найди ошибку в решении соседа. 4) Итог (5 мин) — скобки — главные, умножение сильнее сложения.' },
-    { t:'Единицы длины и времени', c:'Цель урока: выучить соотношения единиц. Ход урока: 1) Разминка (5 мин) — что длиннее: 1 м или 90 см? Что дольше: 1 ч или 50 мин? 2) Новый материал (15 мин) — 1 м = 10 дм = 100 см; 1 ч = 60 мин; 1 мин = 60 с; сутки = 24 ч. Перевод: 2 м 30 см = 230 см. 3) Практика (15 мин) — сравни 1 м и 99 см; вырази 3 дм в см; «Урок начался в 9:00, длится 40 мин. Когда закончится? (9:40)». 4) Итог (5 мин) — запоминалка: в метре 100 см, в часе 60 мин.' }
-  ],
-  3: [
-    { t:'Умножение и деление в столбик', c:'Цель урока: освоить письменные приёмы. Ход урока: 1) Разминка (5 мин) — таблица «снежным комом»: 6×2, 6×3, 6×4… 2) Новый материал (15 мин) — разряд под разрядом; при сложении переносим десяток «в уме»; при умножении — сначала на единицы, потом на десятки: 23×4: 3×4=12 (пишем 2, 1 в уме), 2×4=8+1=9 → 92. 3) Практика (15 мин) — 34×3, 56×2, 84:4, 96:8. 4) Итог (5 мин) — проверка умножением делением.' },
-    { t:'Доли и единицы площади', c:'Цель урока: познакомить с долями и площадью. Ход урока: 1) Разминка (5 мин) — раздели яблоко на 4 равные части — сколько это? 2) Новый материал (15 мин) — доля — равная часть целого; числитель — сколько взяли, знаменатель — на сколько частей. S прямоугольника = a×b, квадрата = a×a. Пример: 5×3 = 15 см². 3) Практика (15 мин) — 1/4 от 20 (5); площадь 6×4; начерти прямоугольник 4 на 3 см и посчитай площадь. 4) Итог (5 мин) — доля — часть, площадь — «сколько места занимает».' },
-    { t:'Время: сутки, месяц, год', c:'Цель урока: закрепить единицы времени. Ход урока: 1) Разминка (5 мин) — сколько часов в 2 сутках? Сколько дней в 3 неделях? 2) Новый материал (15 мин) — 1 год = 12 месяцев = 365 суток (високосный 366); 1 сутки = 24 ч. Время конца = начало + длительность. 3) Практика (15 мин) — «Мультфильм начался в 16:30 и шёл 45 мин. Когда закончился? (17:15)»; «Поезд вышел в 22:00 и прибыл в 6:00. Сколько часов в пути? (8)». 4) Итог (5 мин) — цепочка «начало → длительность → конец».' }
-  ],
-  4: [
-    { t:'Многозначные числа: умножение и деление', c:'Цель урока: действия с многозначными числами. Ход урока: 1) Разминка (5 мин) — прочитай: 4 530, 12 007, 100 000. 2) Новый материал (15 мин) — классы по три: единицы, тысячи, миллионы. ×10, ×100 — дописываем нули: 45×100 = 4500. Деление на 10, 100 — убираем нули. 3) Практика (15 мин) — 345×23, 1200:40; задача: «В 12 ящиках по 24 бутылки. Сколько всего? (288)». 4) Итог (5 мин) — проверяем умножение делением.' },
-    { t:'Дроби: доли и части величин', c:'Цель урока: закрепить доли. Ход урока: 1) Разминка (5 мин) — сколько минут в 1/2 часа? (30). 2) Новый материал (15 мин) — правильная дробь: числитель < знаменателя; 7/5 = 1 2/5. Нахождение части: чтобы найти 3/4 от 60, делим на 4 и умножаем на 3: 60:4×3 = 45. 3) Практика (15 мин) — 2/5 от 50 (20), 3/8 от 64 (24); задача: «Из 24 конфет 1/3 — шоколадные. Сколько? (8)». 4) Итог (5 мин) — «дели на знаменатель, умножай на числитель».' },
-    { t:'Скорость движения и диаграммы', c:'Цель урока: ввести скорость и диаграммы. Ход урока: 1) Разминка (5 мин) — кто быстрее: прошёл 5 км за час или 8 км за час? 2) Новый материал (15 мин) — v = s:t. Единицы: км/ч, м/с. Встречное движение: скорости складываются. Столбчатая диаграмма сравнивает, круговая показывает доли. 3) Практика (15 мин) — «Автобус прошёл 240 км за 4 ч. Скорость? (60 км/ч)»; «Поезда идут навстречу: 60 и 80 км/ч. Скорость сближения? (140)». 4) Итог (5 мин) — тройка: s = v×t, v = s:t, t = s:v.' }
-  ],
-  5: [
-    { t:'Натуральные числа и координатный луч', c:'Цель урока: систематизировать знания о натуральных числах. Ход урока: 1) Разминка (5 мин) — наименьшее натуральное число? (1). 2) Новый материал (15 мин) — нуль — не натуральный. Координатный луч: точка 0, единичный отрезок. Законы: a+b = b+a; (a+b)+c = a+(b+c); a×(b+c) = a×b + a×c. Пример: 25×4 = (20+5)×4 = 100. 3) Практика (15 мин) — отметьте A(3), B(7) на луче; вычислите удобным способом: 98+47+2+3. 4) Итог (5 мин) — законы упрощают счёт.' },
-    { t:'Обыкновенные и десятичные дроби', c:'Цель урока: переход между дробями. Ход урока: 1) Разминка (5 мин) — 1/2 = ? (0,5). 2) Новый материал (15 мин) — сложение с разными знаменателями: 1/2+1/3 = 3/6+2/6 = 5/6. Десятичная запись: 3/10 = 0,3. Сравнение: дописываем нули: 0,7 = 0,70 > 0,65. 3) Практика (15 мин) — сравни 0,8 и 0,75; вычисли 0,4+0,25; задача: «1,5 кг яблок по 80 р. — сколько заплатили? (120 р.)». 4) Итог (5 мин) — дробь — это деление: 3/4 = 0,75.' },
-    { t:'Проценты и задачи на движение', c:'Цель урока: три типа задач на проценты. Ход урока: 1) Разминка (5 мин) — 50% от 60? (30). 2) Новый материал (15 мин) — 1% = 1/100. Три типа: p% от A = A×p/100; число по p%: часть:p×100; сколько процентов одно от другого. Движение: s = v×t; по течению v+течение. 3) Практика (15 мин) — 15% от 400 (60); «25% числа равны 50 — найдите число» (200); «Катер по течению 15 км/ч, течение 3 км/ч — против?» (9). 4) Итог (5 мин) — проценты — умножение на долю.' }
-  ],
-  6: [
-    { t:'Делимость чисел и признаки делимости', c:'Цель урока: признаки делимости, НОД и НОК. Ход урока: 1) Разминка (5 мин) — делится ли 342 на 3? (3+4+2=9 — да). 2) Новый материал (15 мин) — на 2: чётная последняя цифра; на 3 и 9: сумма цифр; на 5: 0 или 5. НОД(12,18) = 6; НОК(4,6) = 12. 3) Практика (15 мин) — делится ли 720 на 5, 123 на 3; найдите НОД(16,24), НОК(6,8). 4) Итог (5 мин) — признаки экономят время в дробях.' },
-    { t:'Отношения, пропорции, масштаб', c:'Цель урока: пропорции и масштаб. Ход урока: 1) Разминка (5 мин) — во сколько раз 12 больше 4? (в 3). 2) Новый материал (15 мин) — пропорция a/b = c/d: a×d = b×c («крест накрест»). Масштаб 1:1000 — в 1 см на карте 10 м в реальности. 3) Практика (15 мин) — 3/4 = x/12 (x=9); «На карте 5 см при 1:20000 — какое расстояние? (1 км)»; «6 ручек стоят 90 р., сколько стоят 10? (150)». 4) Итог (5 мин) — пропорция решается крестом.' },
-    { t:'Рациональные числа и координаты', c:'Цель урока: отрицательные числа и координаты. Ход урока: 1) Разминка (5 мин) — что холоднее: −5° или −8°? 2) Новый материал (15 мин) — модуль — расстояние до нуля: |−5| = 5. Сложение: −7+3 = −4. Минус на минус — плюс: (−3)×(−4) = 12. Координатная плоскость: точка (x; y). 3) Практика (15 мин) — −12+8, −5×(−6), −20:4; отметьте A(2;3), B(−1;4). 4) Итог (5 мин) — числовая прямая, минус на минус — плюс.' }
-  ],
-  7: [
-    { t:'Тождественные преобразования и формулы', c:'Цель урока: упрощение выражений и формулы сокращённого умножения. Ход урока: 1) Разминка (5 мин) — упростите 3x+5x (8x). 2) Новый материал (15 мин) — (a+b)² = a²+2ab+b²; (a−b)² = a²−2ab+b²; a²−b² = (a−b)(a+b). Лайфхак: (a+b)² — это НЕ сумма квадратов! 3) Практика (15 мин) — упростите 4(x−2)+3x; раскройте (y−5)²; разложите x²−25. 4) Итог (5 мин) — формулы — шаблоны, экономящие время.' },
-    { t:'Уравнения и решение задач алгеброй', c:'Цель урока: линейные уравнения и задачи. Ход урока: 1) Разминка (5 мин) — 2x = 10, x−3 = 7. 2) Новый материал (15 мин) — переносим слагаемое через «равно» с переменой знака; делим обе части на число. 3x−5 = 10 → x = 5. Схема задачи: пусть x… → уравнение → решение → проверка. 3) Практика (15 мин) — 5x+2 = 22, 4(x−1) = 12; «В двух корзинах 27 яблок, в первой в 2 раза больше» (9 и 18). 4) Итог (5 мин) — проверка обязательна.' },
-    { t:'Треугольники и признаки равенства', c:'Цель урока: признаки равенства треугольников. Ход урока: 1) Разминка (5 мин) — сумма углов треугольника? (180°). 2) Новый материал (15 мин) — признаки: по двум сторонам и углу между ними; по стороне и двум углам; по трём сторонам. Медиана, биссектриса, высота. Гипотенуза — против прямого угла. 3) Практика (15 мин) — третий угол при 60° и 70° (50°); периметр равностороннего со стороной 6 (18). 4) Итог (5 мин) — признаки равенства — скелет доказательств.' }
-  ],
-  8: [
-    { t:'Квадратные корни', c:'Цель урока: свойства корней. Ход урока: 1) Разминка (5 мин) — √9? √25? √100? 2) Новый материал (15 мин) — √(a×b) = √a×√b. Пример: √72 = √36×√2 = 6√2. Иррациональные числа — бесконечные непериодические. Лайфхак: выносите наибольший полный квадрат. 3) Практика (15 мин) — √81, √50 (5√2), 3√5+2√5. 4) Итог (5 мин) — корень разбирает число на множители.' },
-    { t:'Квадратные уравнения', c:'Цель урока: дискриминант и Виет. Ход урока: 1) Разминка (5 мин) — x²−9 = 0 (x = ±3). 2) Новый материал (15 мин) — D = b²−4ac: больше 0 — два корня, 0 — один, меньше 0 — нет. Виет: x₁+x₂ = −b/a, x₁×x₂ = c/a. 3) Практика (15 мин) — x²−5x+6 = 0 (2 и 3); 2x²+7x+3 = 0 (−0,5 и −3). 4) Итог (5 мин) — D — диагностика уравнения.' },
-    { t:'Четырёхугольники и площади', c:'Цель урока: площади фигур. Ход урока: 1) Разминка (5 мин) — сумма углов четырёхугольника? (360°). 2) Новый материал (15 мин) — S прямоугольника = a×b; параллелограмма = a×h; ромба = ½×d₁×d₂; трапеции = (a+b)/2×h. 3) Практика (15 мин) — параллелограмм 8 и 5 (40); трапеция 3, 7 при высоте 4 (20); ромб с диагоналями 6 и 8 (24). 4) Итог (5 мин) — любую фигуру разбиваем на треугольники.' }
-  ],
-  9: [
-    { t:'Неравенства и метод интервалов', c:'Цель урока: неравенства. Ход урока: 1) Разминка (5 мин) — x+3 > 7 (x > 4). 2) Новый материал (15 мин) — при делении на отрицательное знак меняется: −2x > 6 → x < −3. Метод интервалов: нули → знаки → выбор промежутков. 3) Практика (15 мин) — 3x−6 ≤ 0; (x−1)(x−3) > 0 (x<1 или x>3). 4) Итог (5 мин) — ответ неравенства — промежуток.' },
-    { t:'Прогрессии и проценты', c:'Цель урока: арифметическая и геометрическая прогрессии. Ход урока: 1) Разминка (5 мин) — продолжите: 2, 5, 8, 11… (+3). 2) Новый материал (15 мин) — aₙ = a₁+(n−1)d; Sₙ = (a₁+aₙ)n/2; bₙ = b₁×qⁿ⁻¹. Сложный процент: A×(1+p/100)ⁿ. Лайфхак: «растёт на» — арифметическая, «растёт в» — геометрическая. 3) Практика (15 мин) — 10-й член 2,5,8… (29); вклад 10000 под 10% на 2 года (12100). 4) Итог (5 мин) — проценты — частный случай прогрессии.' },
-    { t:'Векторы и координаты', c:'Цель урока: векторы и метод координат. Ход урока: 1) Разминка (5 мин) — что задает вектор: длина и направление. 2) Новый материал (15 мин) — длина |v| = √(x²+y²); расстояние между точками; уравнение окружности (x−a)²+(y−b)² = R²; середина отрезка. 3) Практика (15 мин) — длина вектора (3;4) (5); расстояние A(1;2)–B(4;6) (5). 4) Итог (5 мин) — координаты переводят геометрию в арифметику.' }
-  ],
-  10: [
-    { t:'Тригонометрия: окружность и формулы', c:'Цель урока: единичная окружность. Ход урока: 1) Разминка (5 мин) — sin 30°? cos 60°? 2) Новый материал (15 мин) — sin — координата y, cos — x. Тождество sin²+cos² = 1. Ключевые значения: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2. Знаки по четвертям. 3) Практика (15 мин) — sin 90°, cos 0°, tg 45°; найдите sin α при cos α = 0,6 (0,8). 4) Итог (5 мин) — окружность — калькулятор без калькулятора.' },
-    { t:'Производная и её смысл', c:'Цель урока: производная. Ход урока: 1) Разминка (5 мин) — как найти мгновенную скорость? 2) Новый материал (15 мин) — f′ — скорость изменения; (xⁿ)′ = n×xⁿ⁻¹; (sin)′ = cos; (eˣ)′ = eˣ; (ln x)′ = 1/x. Экстремумы: f′ = 0 и смена знака. 3) Практика (15 мин) — производная x³ (3x²); экстремумы x³−3x. 4) Итог (5 мин) — производная — спидометр функции.' },
-    { t:'Параллельность в пространстве', c:'Цель урока: взаимное расположение в пространстве. Ход урока: 1) Разминка (5 мин) — могут ли прямые не пересекаться и не быть параллельными? (Да — скрещивающиеся.) 2) Новый материал (15 мин) — признаки параллельности; скрещивающиеся прямые; расстояние от точки до плоскости. 3) Практика (15 мин) — определите по рисунку; постройте сечение куба. 4) Итог (5 мин) — три варианта: пересекаются, параллельны, скрещиваются.' }
-  ],
-  11: [
-    { t:'Первообразная и интеграл', c:'Цель урока: первообразная и интеграл. Ход урока: 1) Разминка (5 мин) — производная x²? (2x) — значит, первообразная 2x — это x². 2) Новый материал (15 мин) — F′ = f; таблица первообразных; Ньютон — Лейбниц: ∫ = F(b) − F(a). 3) Практика (15 мин) — первообразная 3x²; ∫ от 0 до 2 x²dx (8/3). 4) Итог (5 мин) — интеграл — «сколько всего накопилось».' },
-    { t:'Логарифмы и показательные уравнения', c:'Цель урока: логарифмы. Ход урока: 1) Разминка (5 мин) — 2 в какой степени даёт 8? (log₂8 = 3). 2) Новый материал (15 мин) — log(ab) = log a + log b; log aⁿ = n×log a. Показательные: сводим к одному основанию: 4ˣ = 32 → 2²ˣ = 2⁵ → x = 2,5. 3) Практика (15 мин) — log₂16, log₃27, log₅1; решите 3ˣ = 81. 4) Итог (5 мин) — логарифм — «вопрос: в какой степени?».' },
-    { t:'Объёмы тел и задачи с параметром', c:'Цель урока: объёмы и параметр. Ход урока: 1) Разминка (5 мин) — объём куба с ребром 2? (8). 2) Новый материал (15 мин) — призма V = S×h; пирамида V = S×h/3; цилиндр πr²h; шар 4/3πr³. Параметр: перебор случаев или график. 3) Практика (15 мин) — цилиндр r = 2, h = 5 (20π); шар r = 3 (36π). 4) Итог (5 мин) — параметр — «настраиваемая ручка» графика.' }
-  ]
-};
-(function buildConspekt(){
-  const box = document.getElementById('conspektBox');
-  let html = '';
-  for (let c = 1; c <= 11; c++){
-    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">📘 Класс ' + c + ' — ' + CONSPEKT[c].length + ' полных урока</div><div class="acc-body"><div class="lessons">';
-    CONSPEKT[c].forEach(tp => {
-      html += '<div class="acc-wrap" style="margin:6px 0;"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body lessons">' + tp.c + '</div></div>';
-    });
-    html += '</div></div></div>';
-  }
-  box.innerHTML = html;
-})();
-
-// ===== ЧАСТЬ 2 ПРОДОЛЖАЕТСЯ С ЭТОЙ СТРОКИ (ОГЭ: данные) =====
-// ===== ОГЭ: данные (с лайфхаками) =====
-const OGE_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
-let EXAM_CLASS = 9;
-function examGen(op){ return genMath(op, EXAM_CLASS, 2); }
-function subjQ(key){
-  const pool = SUBJQA[key];
-  if (pool && pool.length){
-    const p = pool[rnd(0, pool.length-1)];
-    return { q: p[0], a: p[1] };
-  }
-  return genMath('mix', 9, 2);
-}
-function geomQ(){
-  const T = [[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]];
-  const t = T[rnd(0,4)];
-  return rnd(0,1)
-    ? { q: 'Катеты прямоугольного треугольника — ' + t[0] + ' и ' + t[1] + '. Найдите гипотенузу.', a: String(t[2]) }
-    : { q: 'Гипотенуза равна ' + t[2] + ', один катет — ' + t[0] + '. Найдите второй катет.', a: String(t[1]) };
-}
-function probQ(){
-  const tot = [10,12,20,25][rnd(0,3)], good = rnd(1, tot-1);
-  return { q: 'В ящике ' + tot + ' шаров, из них ' + good + ' красные. Вероятность вытащить красный шар (десятичной дробью)?',
-           a: String(Math.round(good/tot*100)/100) };
-}
-function practicalQ(){
-  const rate = rnd(2,9)/10, min = rnd(100,400);
-  return { q: 'Тариф: ' + rate.toFixed(1).replace('.', ',') + ' ₽ за минуту. Израсходовано ' + min + ' минут. Итоговая сумма в рублях?',
-           a: String(Math.round(rate*min*100)/100) };
-}
-const OGE_DATA = {
-  math: { types: [
-    { t:'1️⃣ Числа и вычисления', h:'Порядок действий: скобки → степени → умножение и деление → сложение и вычитание. ЛАЙФХАКИ: дробь со знаменателем 2, 4, 5, 8, 10 сразу переводите в десятичную (3/5 = 0,6); проверяйте ответ прикидкой (примерно 300 × 20 ≈ 6000); следите за минусами: (−3)² = 9, а −3² = −9. ПЛАН: выпишите выражение целиком, не перепрыгивайте шаги; дроби приводите к одному виду. ТИПИЧНАЯ ОШИБКА: считать «по порядку слева» без приоритета умножения.', ex:'23 + 5 × 4 = 23 + 20 = 43 | 0,2 + 3/5 = 0,2 + 0,6 = 0,8 | (−3)² − 4 = 9 − 4 = 5', gen:()=>examGen('expr') },
-    { t:'2️⃣ Дроби и проценты', h:'p% от числа = число × p/100. Скидка: старая цена × (100−p)/100. Повышение: × (100+p)/100. ЛАЙФХАКИ: 50% — половина, 25% — четверть, 10% — десятая часть; чтобы найти число по его 20%, делите часть на 0,2 (умножаете на 5). ПЛАН: определите, что спрашивают — часть, целое или процент; проверьте здравым смыслом: скидка не делает цену больше. ТИПИЧНАЯ ОШИБКА: путать «скидка 20%» с «новая цена — 20% от старой».', ex:'15% от 400 = 60 | Товар 800 р., скидка 25% → 600 р. | 20% числа = 30 → число = 150', gen:()=>examGen('pct') },
-    { t:'3️⃣ Уравнения', h:'Переносите слагаемые через «равно», меняя знак. Квадратные — через D = b² − 4ac. ЛАЙФХАКИ: всегда проверяйте корни подстановкой; если D — полный квадрат, корни «красивые»; в системе удобно складывать/вычитать уравнения, чтобы исключить переменную. ПЛАН: перенесите все x в одну сторону, числа — в другую; приведите подобные; разделите на коэффициент. ТИПИЧНАЯ ОШИБКА: не поменять знак при переносе через «равно».', ex:'2x + 7 = 15 → x = 4 | x² − 5x + 6 = 0 → x = 2, x = 3 | Система: x+y = 10, x−y = 4 → x = 7, y = 3', gen:()=>examGen('eq') },
-    { t:'4️⃣ Геометрия', h:'Пифагор: c² = a² + b². Площади: прямоугольник a×b, треугольник ½×a×h, круг πr², трапеция (a+b)/2×h. Сумма углов треугольника 180°, четырёхугольника 360°. ЛАЙФХАКИ: пифагоровы тройки (3-4-5, 6-8-10, 5-12-13) узнавайте мгновенно; углы при основании равнобедренного треугольника равны. ПЛАН: выпишите формулу, подставьте, проверьте реализм. ТИПИЧНАЯ ОШИБКА: перепутать катет и гипотенузу — гипотенуза всегда самая длинная, против прямого угла.', ex:'Катеты 3 и 4 → гипотенуза 5 | Прямоугольник 6×8 → S = 48 | Углы 50° и 60° → третий 70°', gen:geomQ },
-    { t:'5️⃣ Практические задачи (тарифы, таблицы)', h:'Здесь теряют больше всего баллов! Читайте таблицу до конца, считайте по шагам, следите за единицами. ЛАЙФХАКИ: выписывайте данные в столбик; несколько тарифов — считайте каждый и сравнивайте; округляйте в большую сторону, если условие говорит «хватит ли». ПЛАН: 1) выпишите все данные; 2) посчитайте по каждому тарифу отдельно; 3) ответьте ровно на вопрос. ТИПИЧНАЯ ОШИБКА: не заметить лимит минут в тарифе, сверх которого цена другая.', ex:'200 мин × 0,9 ₽/мин = 180 ₽ | 1,5 ч = 90 мин | Тариф А: 300 + 0,5×150 = 375; Тариф Б: 250 + 0,8×150 = 370 → Б дешевле', gen:practicalQ },
-    { t:'6️⃣ Вероятность и статистика', h:'P = благоприятные / все исходы. Среднее: сумма ÷ количество. Мода — самое частое, медиана — середина ряда. ЛАЙФХАКИ: вероятность всегда от 0 до 1; «хотя бы один» считайте через противоположное событие; «вынули и НЕ вернули» меняет общее число исходов во втором шаге. ПЛАН: посчитайте все исходы, потом благоприятные, разделите. ТИПИЧНАЯ ОШИБКА: делить на число благоприятных вместо общего числа исходов.', ex:'3 зелёных из 12 → P = 0,25 | Среднее: (4+5+3+5)/4 = 4,25 | P(чётное на кубике) = 0,5', gen:probQ },
-    { t:'7️⃣ Вторая часть (полное решение)', h:'За «голый ответ» — 0 баллов! Пишите каждый шаг: «Пусть x…, тогда…, уравнение…, ответ…». Проверяйте ОДЗ в дробях и корнях. ЛАЙФХАКИ: в геометрии обосновывайте каждый переход («равны по двум сторонам и углу»); в текстовых задачах обязательно поясняйте, что приняли за x. ПЛАН: назовите x → уравнение → решение с пояснением каждого перехода → проверка корней по смыслу. ТИПИЧНАЯ ОШИБКА: голый ответ без решения — 0 баллов, даже если ответ верный.', ex:'x²−5x+6 = (x−2)(x−3) = 0 → x = 2; x = 3 | Дробь: (x+1)/(x−2) = 3, x ≠ 2 → x = 3,5 | Подобие по двум углам → k = 2', gen:()=>examGen('eq') }
-  ]},
-  rus: { types: [
-    { t:'1️⃣ Орфография', h:'Безударные гласные проверяйте ударением (вода — вóды). Н/НН — по части речи и приставкам. ЛАЙФХАКИ: суффиксы -ова-/-ева- пишите, если в 1-м лице глагол на -ую/-юю (рисовать — рисую); НЕ/НИ различайте по смыслу: отрицание — НЕ, усиление — НИ; словарные слова учите блоками по 10 и повторяйте через день. ПЛАН: определите часть речи → выберите правило → подберите проверочное слово или вспомните исключение. ТИПИЧНАЯ ОШИБКА: проверять гласную однокоренным словом с другой приставкой.', ex:'к_рандаш — словарное: кАрандаш | Ковр__ый — коврОВый | «не было» — НЕ (отрицание)', gen:()=>subjQ('rus') },
-    { t:'2️⃣ Пунктуация', h:'Причастный оборот после определяемого слова выделяется запятыми. В СПП запятая перед «который, потому что, когда». ЛАЙФХАКИ: сначала найдите грамматические основы — если их две и больше, предложение сложное; однородные члены проверяйте вставкой «и»: если звучит — они однородные. ПЛАН: основы → простое или сложное → знаки по правилу. ТИПИЧНАЯ ОШИБКА: запятая перед одиночным «и» между однородными.', ex:'Дом, который построил Джек, был высоким. | «Я пришёл, потому что скучал» | «Купили хлеб, молоко и сыр»', gen:()=>subjQ('rus') },
-    { t:'3️⃣ Изложение и сочинение (кратко)', h:'Три приёма сжатия: исключение подробностей, обобщение, замена. В сочинении: тезис → пример из текста → вывод. ПЛАН изложения: первый слушок — без записей, на смысл; второй — опорные слова каждого абзаца; пишите по микротемам. ТИПИЧНАЯ ОШИБКА: пересказ вместо сжатия — используйте приёмы замены и обобщения. Подробные блоки по изложению и сочинению — ниже, задания 4️⃣ и 5️⃣.', ex:'Главная мысль каждого абзаца | Тезис: «Дружба проверяется трудностями» | Вывод возвращает к тезису другими словами', gen:()=>subjQ('rus') }
-  ]},
-  eng: { types: [
-    { t:'1️⃣ Аудирование и чтение', h:'Читайте вопросы ДО текста. Незнакомые слова угадывайте по контексту. ЛАЙФХАКИ: в аудировании первый «подходящий» вариант часто ловушка — дослушивайте до конца абзаца; в чтении ищите синонимы слов вопроса (вопрос «Why» → в тексте «because»); не тратьте больше 20 секунд на одно задание. ПЛАН: прочитайте вопросы, подчеркните ключевые слова, отмечайте места с ответами. ТИПИЧНАЯ ОШИБКА: ответ по первому совпадению.', ex:'«Where» → ищите место | «cheap» = «inexpensive» | Первый услышанный вариант — не всегда ответ', gen:()=>subjQ('eng') },
-    { t:'2️⃣ Грамматика', h:'После have/has/had — третья форма. После to — первая. Подсказки: yesterday → Past, already → Perfect, tomorrow → Future. ЛАЙФХАКИ: в пропуске сначала определите время, потом форму глагола; в словообразовании часть речи видна по окончанию: -tion, -ness — существительные, -able, -ful — прилагательные. ПЛАН: время по маркерам → форма глагола → согласование с подлежащим. ТИПИЧНАЯ ОШИБКА: третья форма после did — не нужна.', ex:'She has already done it. (Perfect) | Tomorrow they will go | happy → happiness (сущ.)', gen:()=>subjQ('eng') },
-    { t:'3️⃣ Письмо', h:'Шаблон: Dear… → благодарность → ответы на 3 вопроса → прощание. Объём 100–140 слов. ЛАЙФХАКИ: каждый вопрос — отдельный абзац; подпись на отдельной строке; считайте слова заранее — за превышение лимита снижают балл. ПЛАН: Dear + имя + запятая → Thanks for your letter → три абзаца по 20–40 слов → Best wishes + имя. ТИПИЧНАЯ ОШИБКА: ответить на все вопросы «в две строки» разом.', ex:'Dear Tom, Thanks for your letter… | Best wishes, Anna | Один вопрос — один абзац', gen:()=>subjQ('eng') }
-  ]},
-  phys: { types: [
-    { t:'1️⃣ Единицы измерения', h:'Сила — ньютон, давление — паскаль, энергия — джоуль. ЛАЙФХАКИ: приставки: кило = ×1000, милли = ÷1000; проверяйте размерность ответа — если вышли «кг/с», где-то ошибка; учите таблицу единиц наизусть — это бесплатные баллы. ПЛАН: вспомните, что измеряет величина → назовите единицу → переведите при необходимости. ТИПИЧНАЯ ОШИБКА: перепутать ньютон (сила) и джоуль (энергия).', ex:'Скорость → м/с, мощность → ватт | 5 кН = 5000 Н | 250 мл = 0,25 л', gen:()=>subjQ('phys') },
-    { t:'2️⃣ Задачи на формулы', h:'Дано → формула → подстановка. км/ч → м/с делением на 3,6. ЛАЙФХАКИ: рисуйте чертёж до решения; проверяйте ответ «на здравый смысл» — автомобиль не едет 500 км/ч в городе. ПЛАН: «Дано… Найти…» → формула → выразите нужную величину → переведите в СИ → посчитайте → ответ с единицами. ТИПИЧНАЯ ОШИБКА: подставлять смешанные единицы.', ex:'s = v·t: 60 × 2 = 120 км | 72 км/ч = 20 м/с | F = ma: 2 × 3 = 6 Н', gen:()=>subjQ('phys') },
-    { t:'3️⃣ Эксперименты и графики', h:'Цена деления = разность соседних больших делений ÷ число маленьких между ними. ЛАЙФХАКИ: всегда читайте подписи осей; горизонтальная линия графика пути — объект стоит; учитывайте предел измерения прибора. ПЛАН: цена деления → показания с точностью до половины деления → график: наклон — скорость. ТИПИЧНАЯ ОШИБКА: не учесть ненулевое начало шкалы.', ex:'Между 1 и 2 В пять делений → цена деления 0,2 В | Наклон графика = скорость | Предел прибора — не выходить за него', gen:()=>subjQ('phys') }
-  ]},
-  chem: { types: [
-    { t:'1️⃣ Задачи на массу и количество', h:'n = m/M; объём газа при н.у. — 22,4 л/моль. ЛАЙФХАКИ: считайте M по формуле вещества (сумма атомных масс с индексами); в задачах с двумя реагентами считайте по тому, которого меньше (по недостатку). ПЛАН: формула вещества → молярная масса → n = m/M или n = V/22,4 → проверьте единицы. ТИПИЧНАЯ ОШИБКА: забыть умножить атомную массу на индекс (в CO₂ кислород ×2).', ex:'M(H₂O) = 18 г/моль | 36 г воды = 2 моль | V = n × 22,4 л', gen:()=>subjQ('chem') },
-    { t:'2️⃣ Классы веществ', h:'Кислота начинается с H, основание содержит OH, соль — металл + кислотный остаток. ЛАЙФХАКИ: таблица растворимости — ваш главный инструмент; кислоты узнавайте по H в начале формулы, щёлочи — по OH в конце. ПЛАН: определите класс по признаку → проверьте по таблице растворимости. ТИПИЧНАЯ ОШИБКА: называть все оксиды кислотными.', ex:'NaOH — основание, HCl — кислота | CO₂ — кислотный оксид | NaCl — соль', gen:()=>subjQ('chem') },
-    { t:'3️⃣ Уравнение реакций', h:'Уравнивайте по числу атомов каждого элемента. ЛАЙФХАКИ: начинайте с металлов и кислотных остатков, водород и кислород — в конце; проверяйте: сумма атомов слева = справа; типы реакций: соединение, разложение, замещение, обмен. ПЛАН: скелетная схема → уравнивание → стрелки для газа и осадка. ТИПИЧНАЯ ОШИБКА: забыть коэффициент 2 у воды в реакциях нейтрализации.', ex:'2H₂ + O₂ = 2H₂O | Zn + 2HCl = ZnCl₂ + H₂↑ | Проверка атомов слева и справа', gen:()=>subjQ('chem') }
-  ]},
-  bio: { types: [
-    { t:'1️⃣ Цепи питания', h:'Порядок: растение → травоядное → хищник. ЛАЙФХАКИ: цепь всегда начинается с производителя (растения); на следующее звено переходит лишь ~10% энергии; стрелка означает «кто кого съел». ПЛАН: первое звено — растение → выстройте «кто кого ест» → если убирают звено, подумайте о соседних. ТИПИЧНАЯ ОШИБКА: начинать цепь с хищника.', ex:'трава → заяц → лиса | Производитель — растение | Правило 10%', gen:()=>subjQ('bio') },
-    { t:'2️⃣ Человек: системы органов', h:'Кровообращение — сердце, дыхание — лёгкие, фильтрация — почки, защита — кожа. ЛАЙФХАКИ: запоминайте триаду «функция → орган → процесс»; артерии несут кровь ОТ сердца, вены — К сердцу. ПЛАН: функция из вопроса → орган-исполнитель → процесс. ТИПИЧНАЯ ОШИБКА: путать артерии и вены по «богатству» крови — важнее направление от сердца.', ex:'Очищает кровь — почки | Газообмен — альвеолы | Артерии — от сердца', gen:()=>subjQ('bio') },
-    { t:'3️⃣ Генетика', h:'Доминантный — заглавная буква (A), рецессивный — маленькая (a). ЛАЙФХАКИ: Aa×Aa даёт расщепление 3:1 по фенотипу; Aa×aa даёт 1:1; при решении всегда рисуйте схему скрещивания. ПЛАН: генотипы родителей → гаметы → решётка Пеннета → посчитайте фенотипы. ТИПИЧНАЯ ОШИБКА: считать гетерозиготу «промежуточной» — обычно она выглядит как доминантная.', ex:'Aa × Aa → 3:1 | Aa × aa → 1:1 | Схема: P → G → F₁', gen:()=>subjQ('bio') }
-  ]},
-  geo: { types: [
-    { t:'1️⃣ Карты и масштаб', h:'Масштаб 1:100 000 — в 1 см 1 км. ЛАЙФХАКИ: чтобы перевести сантиметры карты в километры, уберите 5 нулей у второго числа масштаба; направление определяйте по сторонам света; расстояние измеряйте линейкой и умножайте. ПЛАН: переведите масштаб → измерьте линию → умножьте → переведите единицы. ТИПИЧНАЯ ОШИБКА: делить вместо умножать — реальность всегда больше карты.', ex:'5 см × 100 000 = 5 км | 1:50 000 → в 1 см 500 м | 3 см при 1:200 000 = 6 км', gen:()=>subjQ('geo') },
-    { t:'2️⃣ Природные зоны и климаты', h:'Ближе к экватору — жарче. Порядок зон с юга на север: экваториальные леса → саванны → пустыни → степи → тайга → тундра. ЛАЙФХАКИ: заучите цепочку зон наизусть; тайга — хвойные леса, тундра — безлесье. ПЛАН: определите широту → цепочка зон от экватора → сопоставьте с растительностью. ТИПИЧНАЯ ОШИБКА: ставить тундру между тайгой и степью.', ex:'Тайга — хвойные леса | Пустыни у тропиков | Тундра севернее тайги', gen:()=>subjQ('geo') },
-    { t:'3️⃣ Статистика и диаграммы', h:'Читайте подписи осей и единицы. ЛАЙФХАКИ: находите максимум и минимум по графику; изменения считайте как «было → стало»; не путайте тысячи и миллионы в подписях. ПЛАН: подписи осей → максимум и минимум → изменение → ответьте именно на вопрос («на сколько», «во сколько раз»). ТИПИЧНАЯ ОШИБКА: игнорировать множитель в подписи.', ex:'90 млн → 95 млн = +5 млн | Максимум — на пике графика | Смотрите единицы осей', gen:()=>subjQ('geo') }
-  ]},
-  hist: { types: [
-    { t:'1️⃣ Даты', h:'Опорные даты: 988 — Крещение Руси, 1242 — Ледовое побоище, 1812 — Отечественная война, 1861 — отмена крепостного права, 1941–1945 — ВОВ. ЛАЙФХАКИ: учите даты связками «событие → событие» на ленте времени; реформы XIX века группируйте вокруг 1861 года. ПЛАН: век по дате (число сотен + 1: 1242 год — XIII век) → «соседи» события. ТИПИЧНАЯ ОШИБКА: путать века (XIII — это 1200-е, а не 1300-е).', ex:'988 → Крещение Руси | 1861 → 1864 (судебная реформа) | 1941 → 1945', gen:()=>subjQ('hist') },
-    { t:'2️⃣ Термины и личности', h:'Каждому термину — одно предложение-определение. К правителю — 1–2 главных дела. ЛАЙФХАКИ: в тексте ищите подсказки эпохи: имена, города, названия документов; «Боярская дума» — до XVIII века; опричнина — Ивана IV. ПЛАН: термин → определение одним предложением → 1–2 признака → пример с правителем или годом. ТИПИЧНАЯ ОШИБКА: определения «по кругу».', ex:'Иван IV — первый царь, опричнина | Дума — до XVIII века | Термин + определение + пример', gen:()=>subjQ('hist') },
-    { t:'3️⃣ Текст и карта', h:'Сначала прочитайте вопрос, потом текст. ЛАЙФХАКИ: ключевые слова вопроса укажут нужный абзац; на карте опирайтесь на контуры, реки и города-ориентиры; дата в тексте сразу сужает эпоху. ПЛАН: вопрос → найдите прямые слова ответа или синонимы → карта: контуры и ориентиры. ТИПИЧНАЯ ОШИБКА: отвечать по общим знаниям, когда вопрос «по тексту».', ex:'«Оброк» → эпоха крепостного права | Ключевое слово вопроса → нужный абзац | Карта: город-ориентир', gen:()=>subjQ('hist') }
-  ]},
-  soc: { types: [
-    { t:'1️⃣ Термины', h:'Термин учите триадой: определение → признак → пример. ЛАЙФХАКИ: пять блоков курса: человек, экономика, политика, право, социальные отношения; в примерах называйте конкретные учреждения и законы, а не «какие-то организации». ПЛАН: определите сферу → определение → признак → конкретный пример (закон, организация, событие). ТИПИЧНАЯ ОШИБКА: «воздушные» примеры — пишите «РЖД», «Госуслуги», «ЕГЭ».', ex:'Налоги — обязательные платежи в бюджет | Монополия: один продавец, пример — «РЖД» | Термин + признак + пример', gen:()=>subjQ('soc') },
-    { t:'2️⃣ Задания на право', h:'Конституция — основной закон. Права: личные, политические, экономические, социальные. ЛАЙФХАКИ: право на образование и охрану здоровья — социальные; голосование — политическое; собственность — экономические. ПЛАН: вид права → где закреплено (Конституция) → пример реализации. ТИПИЧНАЯ ОШИБКА: относить право труда к политическим.', ex:'Право на образование — социальное | Голосование — политическое | Собственность — экономическое', gen:()=>subjQ('soc') },
-    { t:'3️⃣ Развёрнутый ответ', h:'Структура: утверждение → определение термина → 2–3 примера → вывод, связанный с утверждением. ЛАЙФХАКИ: примеры должны быть конкретными (страна, закон, событие); один абзац — одна мысль; в плане минимум 3 пункта с подпунктами, без повторов смысла. ТИПИЧНАЯ ОШИБКА: план из «вводной, основной, заключительной» — это не раскрытие темы.', ex:'«Семья — малая социальная группа» + примеры | План: определение → виды → функции | Каждый пример — конкретный', gen:()=>subjQ('soc') }
-  ]},
-  lit: { types: [
-    { t:'1️⃣ Термины', h:'Тропы и фигуры учите с примерами из произведений. ЛАЙФХАКИ: не просто назовите приём — покажите его на цитате; метафора — скрытое сравнение, эпитет — образное определение, гипербола — преувеличение. ПЛАН: термин → определение → пример из произведения → зачем автору этот приём. ТИПИЧНАЯ ОШИБКА: приём без примера — ответ неполный.', ex:'«Гроза» как метафора перемен | Эпитет: «золотая осень» | Приём + цитата', gen:()=>subjQ('lit') },
-    { t:'2️⃣ Сопоставление', h:'Тренируйте связки «автор → произведение → герой → проблема». ЛАЙФХАКИ: составьте таблицу по произведениям вашего класса и повторяйте её в обе стороны (герой → произведение); помните фамилии героев точно, «какой-то мужчина» не засчитают. ПЛАН: пары «автор → произведение» → для каждого 1–2 героя и проблема → в соответствиях начинайте с уверенных пар. ТИПИЧНАЯ ОШИБКА: неточная фамилия героя.', ex:'Крылов → «Ворона и лисица» → мораль | Таблица авторов | Герой → произведение', gen:()=>subjQ('lit') },
-    { t:'3️⃣ Сочинение', h:'Структура: ответ на вопрос → 2 примера из текста с анализом → связка («это показывает, что…») → вывод другими словами. ЛАЙФХАКИ: цитата — опора для мысли, но не пересказ; формула абзаца: тезис → цитата → «это показывает, что…» → микровывод. ТИПИЧНАЯ ОШИБКА: пересказ сюжета вместо анализа.', ex:'Тезис → цитата → «это показывает, что…» | 2 примера из текста | Вывод — ответ на вопрос', gen:()=>subjQ('lit') }
-  ]},
-  inf: { types: [
-    { t:'1️⃣ Системы счисления', h:'В двоичную: делим на 2, остатки снизу вверх. Обратно: разряды 1, 2, 4, 8, 16… ЛАЙФХАКИ: выучите степени двойки: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024; число 2ⁿ записывается как единица и n нулей. ПЛАН: направление перевода → делите на 2 / раскладывайте по разрядам → проверка обратным переводом. ТИПИЧНАЯ ОШИБКА: перепутать порядок остатков.', ex:'13₁₀ = 1101₂ | 2⁷ = 128 | 100₂ = 4₁₀', gen:()=>subjQ('inf') },
-    { t:'2️⃣ Логика', h:'И — истина только когда оба истинны. ИЛИ — когда хотя бы одно. НЕ меняет значение на противоположное. ЛАЙФХАКИ: постройте таблицу истинности для маленьких выражений; в схемах И — последовательное соединение, ИЛИ — параллельное. ПЛАН: разбейте выражение на операции → таблица истинности по строкам. ТИПИЧНАЯ ОШИБКА: ИЛИ считать истинным только при обоих истинных.', ex:'«2>1 И 3>2» = истина | НЕ(ложь) = истина | Таблица истинности', gen:()=>subjQ('inf') },
-    { t:'3️⃣ Программирование', h:'Пишите на одном языке весь год. ЛАЙФХАКИ: отработайте шаблоны: цикл с суммой, поиск максимума, подсчёт элементов, сортировка; тестируйте на маленьком примере (2–3 элемента) и крайних случаях (пустой список). ПЛАН: тип задачи → вспомните шаблон → тест на маленьком примере → крайние случаи. ТИПИЧНАЯ ОШИБКА: писать код без плана и «чинить» на экзамене.', ex:'for i in range(1, 11): s += i | Шаблон: сумма, максимум, счётчик | Тест на крайних значениях', gen:()=>subjQ('inf') }
-  ]}
-};
-// Расширенные блоки русского языка ОГЭ: изложение и сочинение
-const RUS_ADD = [
-  { t:'4️⃣ Изложение: как писать на максимум',
-    h:'Изложение — пересказ прослушанного текста своими словами с сохранением микротем каждого абзаца. Критерии: ИК1 — микротемы (нельзя потерять ни одной и нельзя добавлять лишние), ИК2 — сжатие (минимум один приём сжатия в каждом абзаце), С1К — смысловая цельность и речевая связность, ГК — грамотность (за ошибки снимают баллы!). Три приёма сжатия: 1) исключение — уберите подробности, повторы и уточнения («отправился в дорогу на перекладных» → «поехал»); 2) обобщение — замените ряд однородных одним словом («бабушки, дедушки, соседи» → «люди»); 3) замена — замените отрывок одним предложением или местоимением. План на экзамене: первый слушок — только слушайте и понимайте; второй — записывайте опорные слова каждого абзаца; пишите текст строго по своим опорам, абзац за абзацем; в конце перечитайте и проверьте орфографию и пунктуацию. Помните: изложение оценивается по сохранению микротем и качеству сжатия, а не по объёму — не пересказывайте «всё подряд».',
-    ex:'«Отправился в дорогу на перекладных» → «поехал» (исключение) | «трёх братьев, сестру и племянника» → «родных» (обобщение) | Микротемы — по одной на абзац', gen:()=>subjQ('rus') },
-  { t:'5️⃣ Сочинение ОГЭ: структура и критерии',
-    h:'Сочинение ОГЭ строится по чёткой схеме: тезис → два примера-аргумента из текста (или из текста + из жизни) → вывод. Объём — не меньше 70 слов. Критерии: С1К1 — тезис; С1К2 — два примера с комментариями (важно не пересказать эпизод, а объяснить, как он подтверждает тезис); С1К3 — связка между примерами («при этом», «однако», «не менее важно»); С1К4 — композиция и логичность. План работы: 1) переформулируйте тему в вопрос; 2) сформулируйте ответ-тезис одним предложением; 3) найдите в тексте первый эпизод и объясните его связь с тезисом; 4) второй эпизод — с другой стороны или «и это подтверждается тем, что…»; 5) вывод — тезис другими словами с расширением. Не начинайте абзацы со слов «далее» и «потом»: каждый абзац несёт свою мысль. Цитаты — короткие и точные.',
-    ex:'Тезис: «Настоящая дружба проверяется трудностями» | Пример 1 + «это показывает…» | Связка: «При этом не менее важно…» | Вывод — тезис другими словами', gen:()=>subjQ('rus') }
-];
-(function(){
-  OGE_DATA.rus.types = OGE_DATA.rus.types.concat(RUS_ADD);
-})();
-
-// ===== ОГЭ: панель подготовки =====
-(function buildOge(){
-  const sec = document.getElementById('oge');
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = '<h2>🧭 Подготовка к ОГЭ: выберите предмет</h2>' +
-    '<div class="controls"><select id="ogeSubj"></select></div>' +
-    '<p style="color:#9aa7c7;font-size:14px;">Каждый тип задания — подробное объяснение «как решать», разбор примеров, лайфхаки и мини-тренажёр с бесконечными вариантами. У русского языка — отдельные блоки по изложению и сочинению с критериями.</p>' +
-    '<div id="ogeTypes"></div>';
-  sec.appendChild(card);
-  const sel = card.querySelector('#ogeSubj');
-  OGE_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
-  sel.onchange = renderOgeTypes;
-  renderOgeTypes();
-})();
-function renderOgeTypes(){
-  const key = document.getElementById('ogeSubj').value;
-  let html = '';
-  OGE_DATA[key].types.forEach((tp, i) => {
-    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h +
-      (tp.ex ? '<div class="formula">Примеры: ' + tp.ex + '</div>' : '') +
-      '<button class="btn-main" onclick="ogTrain(' + i + ')">▶️ Тренироваться по этому типу</button> ' +
-      '<button class="btn-mini" onclick="ogBatch(' + i + ')">📚 10 заданий пачкой</button>' +
-      '<div id="ogArea' + i + '"></div><div id="ogBatch' + i + '"></div></div></div>';
-  });
-  document.getElementById('ogeTypes').innerHTML = html;
-}
-let ogCur = null;
-function ogTrain(i){
-  EXAM_CLASS = 9;
-  ogCur = OGE_DATA[document.getElementById('ogeSubj').value].types[i].gen();
-  document.getElementById('ogArea' + i).innerHTML =
-    '<div class="task-box"><div class="task-text">' + esc(ogCur.q) + '</div>' +
-    '<input id="ogInp' + i + '" placeholder="Ответ" style="width:200px"> ' +
-    '<button class="btn-mini" onclick="ogCheck(' + i + ')">Проверить</button> ' +
-    '<button class="btn-mini" onclick="ogTrain(' + i + ')">Ещё пример</button>' +
-    '<div class="feedback" id="ogFb' + i + '"></div></div>';
-  document.getElementById('ogInp' + i).focus();
-}
-function ogCheck(i){
-  const fb = document.getElementById('ogFb' + i);
-  if (sameAns(document.getElementById('ogInp' + i).value, ogCur.a)){
-    fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
-    REC.solved = (REC.solved || 0) + 1; bumpStreak(); saveRec();
-  } else {
-    fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + ogCur.a;
-  }
-}
-function ogBatch(i){
-  EXAM_CLASS = 9;
-  const arr = Array.from({length: 10}, () => OGE_DATA[document.getElementById('ogeSubj').value].types[i].gen());
-  showBatch('ogBatch' + i, arr);
-}
-
-// ===== ЧАСТЬ 3 ПРОДОЛЖАЕТСЯ С ЭТОЙ СТРОКИ (ЕГЭ: данные) =====
-// ===== ЕГЭ: панель подготовки =====
-const EGE_LIST = [['mathp','Математика (профиль)'],['mathb','Математика (база)'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика']];
-function egeGen(op){ return genMath(op, 11, 3); }
-const EGE_DATA = {
-  mathp: { types: [
-    { t:'1️⃣ Первая часть: лёгкие баллы', h:'Задания на проценты, графики, площади. ЛАЙФХАКИ: читайте единицы («тыс. человек» — умножьте на 1000!); в графиках ответ ищите по точке пересечения; в тарифных задачах считайте все варианты — самый дешёвый не очевиден. ПЛАН: выпишите данные → прикиньте порядок ответа → считайте письменно → проверьте единицы. Первая часть — 21 задание «на внимательность», здесь теряют больше, чем во второй части. ТИПИЧНАЯ ОШИБКА: невнимательность к приставкам в подписях.', ex:'Товар 2000 ₽, скидка 20% → 1600 ₽ | «Тыс. человек»: 25 тыс. = 25 000 | Три тарифа — три расчёта', gen:()=>egeGen('pct') },
-    { t:'2️⃣ Уравнения и преобразования', h:'Тригонометрия, логарифмы, показатели. ЛАЙФХАКИ: sin²α + cos²α = 1 — половина второй части; log(a×b) = log a + log b; отбрасывайте корни, не входящие в ОДЗ (в логарифмах аргумент > 0). ПЛАН: определите тип уравнения → вспомните шаблон → проверьте ОДЗ (логарифмы: аргумент > 0; корни: подкоренное ≥ 0) → отбросьте посторонние корни. ТИПИЧНАЯ ОШИБКА: потерять ОДЗ и «засчитать» лишний корень.', ex:'log₂(x) = 5 → x = 32 | 2ˣ = 32 → x = 5 | ОДЗ: x > 0', gen:()=>egeGen('eq') },
-    { t:'3️⃣ Производная и функции', h:'Максимум/минимум: f′(x) = 0, проверка знаков. ЛАЙФХАКИ: в ответе — точка экстремума, а НЕ значение функции; f′ > 0 — функция растёт; касательная параллельна прямой y = kx, когда f′ = k. ПЛАН: f′(x) по таблице → f′ = 0 → знаки производной на промежутках → вопрос: точка экстремума или ЗНАЧЕНИЕ функции — это разные ответы! ТИПИЧНАЯ ОШИБКА: дать значение функции вместо точки.', ex:'f = x³−3x → f′ = 3x²−3 = 0 → x = ±1 | f′ > 0 → рост | f′ = k для параллельности', gen:()=>egeGen('eq') },
-    { t:'4️⃣ Экономическая задача', h:'Кредиты и вклады — таблицей по месяцам. ЛАЙФХАКИ: сложный процент: A×(1+p/100)ⁿ; рисуйте таблицу начислений — так не запутаетесь; «аннуитет» — равные платежи, «дифференцированный» — уменьшающиеся. ПЛАН: определите схему (аннуитет, дифференцированный, вклад) → таблица по периодам → уравнение баланса → проверьте по первому периоду. ТИПИЧНАЯ ОШИБКА: считать процент «от первоначальной суммы» вместо текущего долга.', ex:'100 000 ₽ под 10% на год → 110 000 ₽ | Таблица по месяцам | (1+0,1)² = 1,21 → +21% за 2 года', gen:()=>egeGen('pct') },
-    { t:'5️⃣ Задача с параметром', h:'Параметр — «настраиваемая ручка». ЛАЙФХАКИ: рисуйте график и двигайте его; разбивайте на случаи (сколько корней при разных a); начните с линейных параметров, потом квадратные; проверяйте граничные значения параметра. ПЛАН: условие → уравнение с параметром a → рассмотрите случаи → проверьте граничные значения → ответ — промежуток или множество. Графический метод часто быстрее алгебры. ТИПИЧНАЯ ОШИБКА: забыть случаи на границах.', ex:'x − a = 2 → x = a + 2 — всегда один корень | График и «ручка» a | Крайние случаи — отдельно', gen:()=>egeGen('eq') }
-  ]},
-  mathb: { types: [
-    { t:'1️⃣ Вычисления и проценты', h:'База проверяет не сложность, а внимательность. ЛАЙФХАКИ: считайте в столбик; в дробях приводите к общему знаменателю; проверяйте знаки — минус потерянный = минус балл. ПЛАН: внимательно читайте вопрос → считайте столбиком → дроби к одному виду → проверьте знак ответа. База — экзамен на внимательность: каждая мелочь стоит балла. ТИПИЧНАЯ ОШИБКА: спешка и потерянный минус.', ex:'25% от 480 = 120 | 3/4 + 1/6 = 9/12 + 2/12 = 11/12 | Считайте по шагам', gen:()=>egeGen('pct') },
-    { t:'2️⃣ Графики и таблицы', h:'Читайте подписи осей и единицы. ЛАЙФХАКИ: ловушка — просят «в полдень», а в таблице «в полночь»; цена деления = разность больших делений ÷ число маленьких. ПЛАН: подписи осей и легенда → найдите нужную точку или столбец → «в полдень» ≠ «в полночь» → если просят изменение — «было → стало». ТИПИЧНАЯ ОШИБКА: ответить на похожий, но другой вопрос.', ex:'Между 5 и 10 — цена деления 1 | Читайте, ЧТО спрашивают | Единицы осей', gen:()=>egeGen('expr') },
-    { t:'3️⃣ Практическая арифметика', h:'Квитанции, тарифы, марки. ЛАЙФХАКИ: считайте по шагам письменно, не в уме; в вариантах тарифов считайте все и сравнивайте; даты и сроки считайте внимательно (включительно или нет). ПЛАН: выпишите тарифы → посчитайте каждый вариант письменно → сравните и ответьте о выборе или сумме. ТИПИЧНАЯ ОШИБКА: считать в уме и потерять один из вариантов.', ex:'4 марки по 15 ₽ + 2 по 8 ₽ = 76 ₽ | Все тарифы — на бумагу | Шаг за шагом', gen:()=>egeGen('expr') },
-    { t:'4️⃣ Стереометрия и площади', h:'Формулы наизусть: V призмы = S·h, пирамиды = S·h/3, шара = 4/3·πr³. ЛАЙФХАКИ: «уменьшили ребро в 2 раза» → объём уменьшился в 2³ = 8 раз; «увеличили в 3 раза» → в 27 раз; площадь боковой поверхности цилиндра = 2πrh. ПЛАН: формула → подстановка → проверка на реализм (объём комнаты не бывает 3 мм³). ТИПИЧНАЯ ОШИБКА: забыть кубическую зависимость.', ex:'Призма S = 12, h = 5 → V = 60 | Ребро ÷2 → V ÷8 | V шара = 4/3πr³', gen:()=>egeGen('expr') }
-  ]},
-  rus: { types: [
-    { t:'1️⃣ Орфография и словоформы', h:'Учите блоками: пре/при, н/нн, суффиксы. ЛАЙФХАКИ: каждое правило — с пятью словами-примерами; в словоформах определяйте часть речи до выбора окончания; повторяйте блоки по кругу раз в три дня. ПЛАН: часть речи и морфемный состав → правило (пре/при, н/нн, суффиксы, окончания) → слова-исключения → перечитайте слово. ТИПИЧНАЯ ОШИБКА: механический выбор без определения части речи.', ex:'дровос_к → дровОсЕк | пре/при: приехал, прекрасный | Блоки по 5 слов', gen:()=>subjQ('rus') },
-    { t:'2️⃣ Текст и средства связи', h:'Средства связи: местоимения, союзы, лексический повтор. ЛАЙФХАКИ: ищите «замену» в соседнем предложении («он» заменяет персонажа из предыдущего); средства выразительности: метафора, эпитет, олицетворение — приводите цитату. ПЛАН: средства связи между предложениями → для выразительности: приём + цитата → определите тип речи (повествование, описание, рассуждение). ТИПИЧНАЯ ОШИБКА: приём без примера из текста.', ex:'«Он» заменяет героя из прошлого предложения | Метафора + цитата | Связь через местоимение', gen:()=>subjQ('rus') },
-    { t:'3️⃣ Сочинение (кратко)', h:'Проблема → комментарий с 2 примерами и связкой → позиция автора → своё мнение + обоснование → вывод. Объём 150–300 слов. ПЛАН: примеры — из текста, обоснование — из жизни или литературы; связка между примерами обязательна («при этом…», «однако…»). Подробный блок с критериями — ниже, задание 4️⃣.', ex:'Проблема как вопрос | 2 примера + связка | Вывод возвращается к проблеме', gen:()=>subjQ('rus') }
-  ]},
-  eng: { types: [
-    { t:'1️⃣ Аудирование и чтение', h:'ЛАЙФХАКИ: слушайте выборочно — сначала поймите вопрос, потом ловите ответ; заголовки подбирайте по смыслу абзаца, а не по одному совпавшему слову; не зацикливайтесь: одно задание — не больше 1,5 минуты. ТИПИЧНАЯ ОШИБКА: выбор по одному совпавшему слову.', ex:'Заголовок по смыслу абзаца | Вопрос → ловим ответ | Одно совпавшее слово — ловушка', gen:()=>subjQ('eng') },
-    { t:'2️⃣ Грамматика и словообразование', h:'Маркеры: since/already → Perfect, yesterday → Past. ЛАЙФХАКИ: в словообразовании часть речи по окончанию: -ness, -tion, -ment — существительные; -able, -ful, -ive — прилагательные; -ly — наречия; отрицание — un-, in-, dis-. ПЛАН: время по маркерам → форма глагола → словообразование: часть речи по позиции в предложении. ТИПИЧНАЯ ОШИБКА: наречие там, где нужно прилагательное.', ex:'happy → happiness (сущ.) | quick → quickly (нареч.) | Маркеры времён', gen:()=>subjQ('eng') },
-    { t:'3️⃣ Письмо и эссе', h:'Письмо: 100–140 слов, строгий шаблон. Эссе: 200–250 слов, план из 5 пунктов, два взгляда с аргументами с обеих сторон. ЛАЙФХАКИ: слова считайте заранее — за превышение снижают балл; обращение с запятой на отдельной строке. ТИПИЧНАЯ ОШИБКА: превышение объёма.', ex:'Dear Ben, | «On the one hand… On the other hand…» | 200–250 слов', gen:()=>subjQ('eng') }
-  ]},
-  phys: { types: [
-    { t:'1️⃣ Кинематика и динамика', h:'Начинайте с чертежа сил. Всё в СИ до подстановки. ЛАЙФХАКИ: проверка размерности ловит половину ошибок; 72 км/ч = 20 м/с (делить на 3,6); при равноускоренном движении v = v₀ + at, s = v₀t + at²/2, s = (v² − v₀²)/2a. ПЛАН: чертёж сил → всё в СИ → выберите закон → проверьте размерность. ТИПИЧНАЯ ОШИБКА: знак минус в проекциях на ось.', ex:'72 км/ч = 20 м/с | Чертёж сил | v = v₀ + at', gen:()=>subjQ('phys') },
-    { t:'2️⃣ Законы сохранения', h:'Импульс — векторно, энергия — скалярно. ЛАЙФХАКИ: при неупругом ударе тела «склеиваются»: m₁v₁ + m₂v₂ = (m₁+m₂)·v; работа силы тяжести зависит только от высоты, а не от пути. ПЛАН: что сохраняется (импульс — замкнутая система; энергия — нет трения) → векторные величины — по проекциям → неупругий удар — тела «склеиваются». ТИПИЧНАЯ ОШИБКА: скалярно складывать импульс.', ex:'m₁v₁ + m₂v₂ = (m₁+m₂)v | Энергия — скаляр | Работа тяжести = mgh', gen:()=>subjQ('phys') },
-    { t:'3️⃣ Электричество и вторая часть', h:'Последовательно R = R₁ + R₂; параллельно 1/R = 1/R₁ + 1/R₂. ЛАЙФХАКИ: во второй части каждый шаг обосновывайте формулой; проверяйте, что ток в амперах, напряжение в вольтах. ПЛАН: тип соединения → последовательно: ток один, напряжение делится; параллельно: напряжение одно, токи складываются → каждый шаг с формулой → единицы проверяйте. ТИПИЧНАЯ ОШИБКА: путать последовательное и параллельное.', ex:'R₁ = R₂ = 6 Ом ∥ → R = 3 Ом | Каждый шаг с формулой | Единицы СИ', gen:()=>subjQ('phys') }
-  ]},
-  chem: { types: [
-    { t:'1️⃣ Строение атома', h:'Номер = заряд ядра = число протонов. ЛАЙФХАКИ: радиус растёт вниз и влево, электроотрицательность — вверх и вправо; высшая валентность равна номеру группы (для главных подгрупп). ПЛАН: номер → протоны = заряд ядра → электроны = протоны (в атоме) → направления роста радиуса и ЭО. ТИПИЧНАЯ ОШИБКА: перепутать направления роста.', ex:'Na: 11 протонов | Радиус: вниз-влево растёт | Группа = валентность', gen:()=>subjQ('chem') },
-    { t:'2️⃣ Расчётные задачи', h:'n = m/M; n = V/22,4; n = N/Na; выход = практический/теоретический × 100%. ЛАЙФХАКИ: в задачах с двумя реагентами считайте по недостатку; выход реакции всегда уменьшает результат. ТИПИЧНАЯ ОШИБКА: игнорировать выход реакции.', ex:'36 г воды = 2 моль | Считаем по недостатку | Выход 80% → ×0,8', gen:()=>subjQ('chem') },
-    { t:'3️⃣ Органика и цепочки', h:'Учите классы цепочками превращений: алкан → галогеналкан → спирт → альдегид → кислота. ЛАЙФХАКИ: каждая стрелка — реакция с условиями (катализатор, температура); изомеры проверяйте молекулярной формулой CₙH₂ₙ₊₂ (алканы); качественные реакции учите по классам веществ. ТИПИЧНАЯ ОШИБКА: забывать условия реакций.', ex:'CH₄ → CH₃Cl → CH₃OH → HCHO → HCOOH | Каждая стрелка — условия | Изомеры алканов', gen:()=>subjQ('chem') }
-  ]},
-  bio: { types: [
-    { t:'1️⃣ Ботаника и зоология', h:'Учите по систематике: царство → тип/отдел → класс. ЛАЙФХАКИ: покрытосеменные — цветок, плод, двойное оплодотворение; у членистоногих — хитин и линька; в соответствиях начинайте с уверенных пар. ТИПИЧНАЯ ОШИБКА: относить грибы к растениям.', ex:'Цветок + плод = покрытосеменные | Хитин у членистоногих | Систематика цепочкой', gen:()=>subjQ('bio') },
-    { t:'2️⃣ Человек', h:'Системы органов: «функция → орган → процесс». ЛАЙФХАКИ: газообмен — альвеолы; фильтрация — почки; инсулин — поджелудочная железа, адреналин — надпочечники; кровообращение: два круга, артерии — от сердца. Гормоны учите по железам. ТИПИЧНАЯ ОШИБКА: путать малый и большой круги кровообращения.', ex:'Альвеолы — газообмен | Инсулин — поджелудочная | Триада функция-орган-процесс', gen:()=>subjQ('bio') },
-    { t:'3️⃣ Генетика (вторая часть)', h:'Оформляйте схемой: P: ♀Aa × ♂Aa → G: A, a → F₁: AA, Aa, aa. ЛАЙФХАКИ: расщепление 3:1 — моногибридное скрещивание, 9:3:3:1 — дигибридное; группы крови: I = OO, II = AO, III = BO, IV = AB; сцепление: 1 морганида = 1% кроссинговера. ТИПИЧНАЯ ОШИБКА: ожидать 1:1 при скрещивании Aa × Aa.', ex:'Aa × Aa → 3:1 | Группы крови: IV = AB | Схема P → G → F₁', gen:()=>subjQ('bio') }
-  ]},
-  geo: { types: [
-    { t:'1️⃣ Источники информации', h:'Карты, таблицы, графики — половина экзамена. ЛАЙФХАКИ: тренируйте климатограммы (левая шкала — температура, правая — осадки; скошенный пик осадков — средиземноморский климат) и розы ветров (показывают повторяемость направлений); легенду карты читайте первой. ТИПИЧНАЯ ОШИБКА: перепутать шкалы климатограммы.', ex:'Скошенный пик — средиземноморский климат | Легенда карты — сначала | Климатограмма: 2 шкалы', gen:()=>subjQ('geo') },
-    { t:'2️⃣ Природа России и мира', h:'Крайние точки России, крупные формы рельефа, реки по бассейнам океанов. ЛАЙФХАКИ: Волга — внутренний сток (Каспий); Обь, Енисей, Лена — Северный Ледовитый океан; Амур — Тихий; рельеф: равнины на западе, горы на юге и востоке. ТИПИЧНАЯ ОШИБКА: «Волга впадает в Чёрное море» — нет, в Каспийское.', ex:'Волга → Каспий | Енисей → Сев. Ледовитый | Крайние точки России', gen:()=>subjQ('geo') },
-    { t:'3️⃣ Хозяйство и расчёты', h:'Естественный прирост = рождаемость − смертность (в ‰). ЛАЙФХАКИ: миграционный прирост = приехавшие − уехавшие; урбанизация — доля горожан; считайте по формулам, а не «на глаз»; помните про убыль (отрицательный прирост). ТИПИЧНАЯ ОШИБКА: забывать про убыль.', ex:'Р = 12 − 14 = −2 ‰ (убыль) | Миграция: приехали − уехали | Урбанизация — доля городов', gen:()=>subjQ('geo') }
-  ]},
-  hist: { types: [
-    { t:'1️⃣ Хронология', h:'Лента времени из 40 ключевых дат. ЛАЙФХАКИ: учите связками «событие → событие», а не списком; группируйте события по правлениям монархов; в последовательностях начинайте с самой ранней и самой поздней даты; эпохи определяйте по векам: XVIII — Петровская и дворцовые перевороты. ТИПИЧНАЯ ОШИБКА: учить даты списком без контекста.', ex:'1861 → 1864 (реформы) | XVIII век = Петровская эпоха | Связки событий', gen:()=>subjQ('hist') },
-    { t:'2️⃣ Термины и тексты', h:'В текстах ищите подсказки эпохи. ЛАЙФХАКИ: «Боярская дума» — до XVIII века; «народные комиссары» — советское время; в задании на соответствие начинайте с самых уверенных пар, остальное — исключением. ТИПИЧНАЯ ОШИБКА: относить термин к «удобной» эпохе без проверки.', ex:'«Дума» → до XVIII века | Сначала уверенные пары | Термины указывают эпоху', gen:()=>subjQ('hist') },
-    { t:'3️⃣ Аргументация (вторая часть)', h:'Аргумент = конкретное событие + год + связь с периодом. ЛАЙФХАКИ: «была война» — не аргумент; «в 1703 году основан Петербург, что закрепило выход к Балтике» — аргумент; минимум два аргумента; формула: факт + год + значение. ТИПИЧНАЯ ОШИБКА: общие фразы без дат.', ex:'Факт + год + значение | 1703: основан Петербург | Не «была война», а конкретика', gen:()=>subjQ('hist') }
-  ]},
-  soc: { types: [
-    { t:'1️⃣ Термины по блокам', h:'Пять блоков: человек, экономика, политика, право, социальные отношения. ЛАЙФХАКИ: термин учите триадой: определение → признак → пример; в примерах называйте конкретные организации и законы, а не «какие-то организации». ТИПИЧНАЯ ОШИБКА: «воздушные» примеры.', ex:'Монополия: один продавец («РЖД») | Триада: определение-признак-пример | 5 блоков курса', gen:()=>subjQ('soc') },
-    { t:'2️⃣ Работа с текстом', h:'Отвечайте своими словами с опорой на текст + знания курса. ЛАЙФХАКИ: «по тексту автор считает…» — цитируйте мысль; следующий вопрос обычно просит пример НЕ из текста — приводите пример из жизни, литературы или СМИ. ТИПИЧНАЯ ОШИБКА: пример из текста, когда просят «свой».', ex:'«По тексту автор считает…» | Пример — НЕ из текста | Своими словами', gen:()=>subjQ('soc') },
-    { t:'3️⃣ Развёрнутые задания', h:'План: минимум 3 развёрнутых пункта с подпунктами, без повторов смысла. Мини-сочинение: тезис → раскрытие → 2 примера → вывод. ЛАЙФХАКИ: выучите готовые структуры по каждой сфере; в плане не повторяйте смысл пунктов дважды. ТИПИЧНАЯ ОШИБКА: план из «введения, основной части, заключения» — это не раскрытие темы.', ex:'План: определение → виды → функции | Тезис → примеры → вывод | Структуры наизусть', gen:()=>subjQ('soc') }
-  ]},
-  lit: { types: [
-    { t:'1️⃣ Знание текстов', h:'Составьте таблицу «автор → произведения → герои → проблемы». ЛАЙФХАКИ: гоняйте её в обе стороны (герой → произведение); проблемы формулируйте как вопросы («в чём смысл жизни?»); цитаты учите короткими и яркими; фамилии героев — точно, «какой-то мужчина» не засчитают. ТИПИЧНАЯ ОШИБКА: неточные фамилии героев.', ex:'Обломов → «обломовщина» | Проблема как вопрос | Цитаты короткие', gen:()=>subjQ('lit') },
-    { t:'2️⃣ Термины и средства', h:'Тропы и фигуры — с примерами. ЛАЙФХАКИ: анафора — повтор в начале строк; инверсия — нарушение порядка слов; аллитерация — повтор согласных звуков; анализ стихотворения: тема → средства → настроение. ТИПИЧНАЯ ОШИБКА: путать метафору и сравнение.', ex:'Анафора у Есенина | Инверсия — порядок слов | Приём + пример', gen:()=>subjQ('lit') },
-    { t:'3️⃣ Сочинения', h:'Мини-сочинения 5–7 предложений: тезис → цитата → связь → вывод. Большое сочинение — не менее 250 слов с опорой на текст. ЛАЙФХАКИ: каждый тезис подкрепляйте цитатой или эпизодом; проверяйте, что каждое утверждение подкреплено текстом. ТИПИЧНАЯ ОШИБКА: пересказ вместо анализа.', ex:'Тезис → «Например, в стихотворении…» | 250+ слов с опорой | Каждый тезис — цитата', gen:()=>subjQ('lit') }
-  ]},
-  inf: { types: [
-    { t:'1️⃣ Системы счисления и объёмы', h:'Переводы между системами и объём информации (N = 2^i). ЛАЙФХАКИ: степени двойки до 2¹⁰ = 1024 — наизусть; 1 Кбайт = 1024 байта; перевод из 2-й в 16-ю — группами по 4 бита; отличайте символы от битов. ТИПИЧНАЯ ОШИБКА: путать биты и байты.', ex:'128 = 2⁷ → 7 бит | 1 Кбайт = 1024 байта | Группы по 4 бита', gen:()=>subjQ('inf') },
-    { t:'2️⃣ Графы и таблицы', h:'Таблица достижимости для дорог. ЛАЙФХАКИ: стройте таблицу путей систематически — по строкам от каждой вершины, отмечайте пройденные; перепроверяйте каждую строку: одна ошибка рушит задание. ТИПИЧНАЯ ОШИБКА: хаотичный перебор путей.', ex:'A→B→D и A→C→D | Таблица путей | Проверяйте каждую строку', gen:()=>subjQ('inf') },
-    { t:'3️⃣ Программирование (вторая часть)', h:'Один язык весь год. ЛАЙФХАКИ: шаблоны: сумма элементов, поиск максимума, подсчёт, обработка строк и файлов; пишите комментарии-подсказки себе; тестируйте на маленьком примере (2–3 элемента) и крайних случаях (пустой список); в обработке строк работайте посимвольно аккуратно. ТИПИЧНАЯ ОШИБКА: «чинить» код на экзамене без плана.', ex:'s = sum(int(x) for x in open("a.txt")) | Шаблоны обработки | Тест на маленьком файле', gen:()=>subjQ('inf') }
-  ]}
-};
-const EGE_RUS_ADD = [
-  { t:'4️⃣ Сочинение: критерии и шаблон на максимум',
-    h:'Задание 27 (сочинение) — самое «дорогое» задание русского ЕГЭ. Структура: 1) формулировка проблемы (лучше вопросом: «Какая проблема волнует автора текста?»); 2) комментарий к проблеме с двумя примерами из текста и смысловыми связками («при этом», «однако», «таким образом»); 3) позиция автора («Автор считает, что…»); 4) своё отношение с обоснованием — конкретный пример из жизни, литературы или истории; 5) вывод, возвращающий к проблеме. Объём 150–300 слов. Критерии: К1 — проблема; К2 — комментарий (примеры + связи); К4 — позиция автора; К5 — своё мнение с обоснованием; К6 — смысловая цельность; К7–К12 — грамотность (орфография, пунктуация, речь, грамматика). ЛАЙФХАКИ: примеры строго из текста и с объяснением связи с проблемой; обоснование — произведение + герой + эпизод; не начинайте со слов «В этом тексте автор пишет» — начните с проблемы; перед сдачей проверьте объём и структуру.',
-    ex:'Проблема: «Что такое равнодушие?» | Пример 1 + связь «однако» | Обоснование: «В романе… герой…» | Вывод — ответ на исходный вопрос', gen:()=>subjQ('rus') }
-];
-(function(){
-  EGE_DATA.rus.types = EGE_DATA.rus.types.concat(EGE_RUS_ADD);
-})();
-(function buildEge(){
-  const sec = document.getElementById('ege');
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = '<h2>🧭 Подготовка к ЕГЭ: выберите экзамен</h2>' +
-    '<div class="controls"><select id="egeSubj"></select></div>' +
-    '<p style="color:#9aa7c7;font-size:14px;">Масштабные разборы типов заданий с лайфхаками, планами и типичными ошибками, у русского — сочинение по критериям. Плюс мини-тренажёр и пачки заданий. Демоверсия на fipi.ru обновляется осенью — сверяйтесь с ней.</p>' +
-    '<div id="egeTypes"></div>';
-  sec.appendChild(card);
-  const sel = card.querySelector('#egeSubj');
-  EGE_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
-  sel.onchange = renderEgeTypes;
-  renderEgeTypes();
-})();
-function renderEgeTypes(){
-  const key = document.getElementById('egeSubj').value;
-  let html = '';
-  EGE_DATA[key].types.forEach((tp, i) => {
-    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h +
-      (tp.ex ? '<div class="formula">Примеры: ' + tp.ex + '</div>' : '') +
-      '<button class="btn-main" onclick="egTrain(\'' + key + '\',' + i + ')">▶️ Тренироваться по этому типу</button> ' +
-      '<button class="btn-mini" onclick="egBatch(\'' + key + '\',' + i + ')">📚 10 заданий пачкой</button>' +
-      '<div id="egArea' + i + '"></div><div id="egBatch' + i + '"></div></div></div>';
-  });
-  document.getElementById('egeTypes').innerHTML = html;
-}
-let egCur = null;
-function egTrain(key, i){
-  egCur = EGE_DATA[key].types[i].gen();
-  document.getElementById('egArea' + i).innerHTML =
-    '<div class="task-box"><div class="task-text">' + esc(egCur.q) + '</div>' +
-    '<input id="egInp' + i + '" placeholder="Ответ" style="width:200px"> ' +
-    '<button class="btn-mini" onclick="egCheck(' + i + ')">Проверить</button> ' +
-    '<button class="btn-mini" onclick="egTrain(\'' + key + '\',' + i + ')">Ещё пример</button>' +
-    '<div class="feedback" id="egFb' + i + '"></div></div>';
-  document.getElementById('egInp' + i).focus();
-}
-function egCheck(i){
-  const fb = document.getElementById('egFb' + i);
-  if (sameAns(document.getElementById('egInp' + i).value, egCur.a)){
-    fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
-    REC.solved = (REC.solved || 0) + 1; bumpStreak(); saveRec();
-  } else {
-    fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + egCur.a;
-  }
-}
-function egBatch(key, i){
-  const arr = Array.from({length: 10}, () => EGE_DATA[key].types[i].gen());
-  showBatch('egBatch' + i, arr);
-}
-
-// ===== МЦКО: подготовка (расширенная) =====
-const MCKO_LIST = [['math','Математика'],['rus','Русский язык'],['eng','Английский язык'],['phys','Физика'],['chem','Химия'],['bio','Биология'],['geo','География'],['hist','История'],['soc','Обществознание'],['lit','Литература'],['inf','Информатика'],['life','ОБЖ'],['art','Искусство'],['tech','Технология'],['pe','Физкультура']];
-const MCKO_NEW = {
-  life: { types: [
-    { t:'1️⃣ Экстренные ситуации', h:'Запомните формулу «СТОП»: С — сохраняйте спокойствие, Т — телефон, О — объективная оценка обстановки, П — помощь. План: 1) оцените обстановку и опасность для себя; 2) позвоните 112 (единый номер экстренных служб с мобильного); 3) чётко назовите адрес и суть происшествия; 4) следуйте инструкции диспетчера. При пожаре: не прячьтесь, двигайтесь к выходу против движения огня и дыма (пригнувшись), не пользуйтесь лифтом, намочите ткань и дышите через неё. При потере сознания у человека: проверьте дыхание, положите на бок, вызовите скорую. Лайфхак: 112 работает даже без SIM-карты и при отрицательном балансе.', ex:'112 — единый номер | Пожар: не прятаться, не пользоваться лифтом | Потеря сознания: на бок + скорая', gen:()=>subjQ('life') },
-    { t:'2️⃣ Дом и улица', h:'Дома: при запахе газа — перекройте газ, откройте окна, не включайте свет и электроприборы, не зажигайте огонь, выйдите и позвоните в газовую службу; при затоплении — перекройте воду и отключите электричество в мокрой зоне. На улице: переходите дорогу только на зелёный или по «зебре», не слушайте музыку в наушниках у проезжей части; к незнакомым машинам не подходите, не садитесь, не принимайте предложения; в лифте с незнакомцем — лучше не заходить. Электробезопасность: не трогайте оголённые провода, не пользуйтесь приборами мокрыми руками. Лайфхак: всегда предупреждайте родных, куда идёте и когда вернётесь.', ex:'Запах газа: перекрыть, окна, без света и огня | Переход — по «зебре» и на зелёный | Мокрыми руками — не трогать приборы', gen:()=>subjQ('life') },
-    { t:'3️⃣ Первая помощь', h:'Кровотечение: сильное — давящая повязка выше раны; при артериальном (алая, фонтаном) — прижмите артерию и вызовите скорую; жгут — только при сильном артериальном кровотечении, максимум на 1 час (запишите время наложения). Обморок: уложите, приподнимите ноги, обеспечьте доступ воздуха. Ожог: охладите прохладной водой 10–20 минут, НЕ смазывайте маслом и кремом. Обморожение: постепенно согревайте, не растирайте снегом. Отравление: не вызывайте рвоту без указания врача, сохраните упаковку препарата для врачей. Лайфхак: любая первая помощь не заменяет вызов 103/112 — вызывайте сразу.', ex:'Артериальное кровотечение: жгут + время | Ожог: прохладная вода, не масло | Обморок: ноги вверх + воздух', gen:()=>subjQ('life') }
-  ]},
-  art: { types: [
-    { t:'1️⃣ Жанры и авторы', h:'Жанры живописи: портрет (человек), пейзаж (природа), натюрморт (предметы), бытовой и исторический жанр, анималистика (животные). Ключевые авторы: Малевич — «Чёрный квадрат» (авангард), Серов — «Девочка с персиками» (импрессионизм в России), Репин — «Бурлаки на Волге» (реализм), Шишкин и Левитан — пейзаж, Айвазовский — марина (море). ПЛАН: 1) определите жанр по сюжету; 2) вспомните эпоху и направление; 3) назовите автора или предположите по манере письма. ТИПИЧНАЯ ОШИБКА: путать натюрморт и пейзаж — натюрморт это предметы, пейзаж — природа.', ex:'Море — марина (Айвазовский) | «Чёрный квадрат» — Малевич | Пейзаж — Шишкин, Левитан', gen:()=>subjQ('art') },
-    { t:'2️⃣ Средства выразительности', h:'Основные средства: цвет (тёплые — движение, холодные — покой и грусть), композиция (что в центре — главный объект; диагональ — движение), свет и тень (объём и настроение), линия и мазок (спокойствие — плавные линии, тревога — резкие). Три основных цвета в живописи: красный, жёлтый, синий; дополнительные получаются смешением. ПЛАН разбора картины: 1) что изображено; 2) как расположены объекты; 3) какое настроение через цвет и свет; 4) что хотел сказать художник. ТИПИЧНАЯ ОШИБКА: описывать картину перечислением без анализа настроения.', ex:'Тёплые цвета — радость, движение | Центр композиции — главный герой | Разбор: что → как → настроение', gen:()=>subjQ('art') },
-    { t:'3️⃣ Архитектура и музыка', h:'Архитектурные стили: готика — острые башни и витражи, барокко — пышность и изгибы, классицизм — колонны и симметрия, модерн — плавные линии и орнаменты. Знаменитые постройки: собор Василия Блаженного, Эрмитаж, Исаакиевский собор. В музыке: жанры — симфония, опера, балет, концерт; композиторы — Чайковский (балеты «Лебединое озеро», «Щелкунчик»), Моцарт, Бетховен, Рахманинов. ПЛАН: 1) определите вид искусства; 2) назовите стиль или жанр; 3) приведите пример. ТИПИЧНАЯ ОШИБКА: перепутать барокко (пышное) и классицизм (строгий).', ex:'Готика — острые башни, витражи | Чайковский — «Щелкунчик» | Классицизм — колонны и симметрия', gen:()=>subjQ('art') }
-  ]},
-  tech: { types: [
-    { t:'1️⃣ Инструменты и материалы', h:'Столярные инструменты: пила (ножовка) — распил дерева, рубанок — выравнивание поверхности, стамеска — выемки, напильник — зачистка. Измерения: штангенциркуль — точные размеры деталей с точностью до 0,1 мм, линейка и угольник — разметка. Материалы: древесина (сосна — хвойная, лёгкая; берёза — лиственная, плотная), металлы, пластики. Правила безопасности: рубанок и стамеску двигайте от себя, стружку сметайте щёткой, а не рукой; работайте в очках при сверлении. Лайфхак: инструмент всегда крепят в тисках или зажимах, а не держат деталь в руке.', ex:'Пила — распил, рубанок — выравнивание | Штангенциркуль — точность 0,1 мм | Стружку — щёткой, не рукой', gen:()=>subjQ('tech') },
-    { t:'2️⃣ Технологии и этапы производства', h:'Технологический процесс: 1) выбор материала и изучение чертежа; 2) разметка заготовки; 3) обработка (резание, сверление, точение); 4) сборка; 5) отделка (шлифовка, покраска, лак). Виды обработки: точение — на токарном станке, сверление — перпендикулярно плоскости, фрезерование — снятие слоя. Пайка — соединение металлов припоем, сварка — плавлением. Контроль качества: измерение после каждого этапа. Лайфхак: перед обработкой всегда проверяйте соответствие заготовки чертежу — исправить «перепил» нельзя.', ex:'Разметка → обработка → сборка → отделка | Точение — токарный станок | Перепил исправить нельзя — проверяйте чертёж', gen:()=>subjQ('tech') },
-    { t:'3️⃣ Проектирование и чертежи', h:'Чертёж — графическое изображение изделия в масштабе. Масштаб 1:1 — натуральная величина, 1:2 — вдвое меньше, 2:1 — вдвое больше. Линии: сплошная толстая — видимый контур, штриховая — невидимый, штрихпунктирная — ось симметрии. Размеры указываются в миллиметрах; выносные линии — за пределами контура. Проект изделия: идея → эскиз → технический рисунок → чертёж → изготовление → испытание. Лайфхак: ось симметрии помогает проверить правильность формы — деталь должна быть одинаковой с двух сторон.', ex:'1:2 — вдвое меньше реального | Штриховая линия — невидимый контур | Размеры в миллиметрах', gen:()=>subjQ('tech') }
-  ]},
-  pe: { types: [
-    { t:'1️⃣ Правила игр', h:'Футбол: 11 игроков в команде на поле, игра двумя таймами по 45 минут, гол — мяч полностью за линией ворот. Баскетбол: 5 игроков, корзина на высоте 3,05 м, ведение мяча одной рукой, два шага после ведения — нарушение «пробежка». Волейбол: 6 игроков, не более трёх касаний на одной стороне, мяч подаётся через сетку без ловли. Бег: спринт — до 400 м (100 м — короткая дистанция), старт с низкого старта. Лайфхак: в командных играх ценится пас, а не дриблинг «в одного» — передавайте мяч раньше, чем вас накроют.', ex:'Футбол — 11 игроков, 2 тайма по 45 мин | Баскетбол — 5 игроков, корзина 3,05 м | Волейбол — не более 3 касаний', gen:()=>subjQ('pe') },
-    { t:'2️⃣ Здоровый образ жизни', h:'ЗОЖ: сон 8–9 часов, завтрак обязателен, вода — 6–8 стаканов в день, разминка каждые 45 минут сидения. Основа тренировки: разминка (5–10 минут) обязательна — она предупреждает травмы; нагрузка растёт постепенно; заминка и растяжка в конце. Режим дня и учёба: чередуйте нагрузку и отдых. Вредные привычки разрушают сердечно-сосудистую и дыхательную системы. При травме: холод на первые 24 часа, покой, при подозрении на перелом — обездвижить и вызвать помощь. Лайфхак: пульс в покое 60–80 ударов в минуту — тренируйтесь следить за ним.', ex:'Сон 8–9 ч, разминка перед нагрузкой | Травма: холод + покой | Пульс в покое 60–80 уд/мин', gen:()=>subjQ('pe') },
-    { t:'3️⃣ Физическая подготовка', h:'Выносливость развивают длительные равномерные нагрузки (бег, плавание, ходьба на лыжах); сила — упражнения с отягощением и своим весом (отжимания, подтягивания); гибкость — растяжка после разминки и в заминке; быстрота — короткие спринты и челночный бег. Правила безопасности: не начинайте резко, дышите ритмично (выдох на усилие), боль в мышцах — уменьшите нагрузку, острая боль — остановитесь. Нормативы растут постепенно — прогресс важнее рекордов. Лайфхак: техника важнее количества — 10 правильных приседаний полезнее 30 с нарушенной спиной.', ex:'Выносливость — длительный бег | Сила — отжимания, подтягивания | Техника важнее количества', gen:()=>subjQ('pe') }
-  ]}
-};
-let mckoCur = null;
-(function buildMcko(){
-  const sec = document.getElementById('mcko');
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = '<h2>🧭 Подготовка к МЦКО: выберите предмет диагностики</h2>' +
-    '<div class="controls"><select id="mckoSubj"></select>' +
-    '<select id="mckoClass"></select></div>' +
-    '<p style="color:#9aa7c7;font-size:14px;">Масштабные разборы типов заданий с лайфхаками, у русского языка — отдельные блоки по изложению и сочинению. Задания генерируются строго под выбранный класс. Перечень диагностик на каждый год — на mcko.ru.</p>' +
-    '<div id="mckoTypes"></div>';
-  sec.appendChild(card);
-  const sel = card.querySelector('#mckoSubj');
-  MCKO_LIST.forEach(p => { const o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; sel.appendChild(o); });
-  const cls = card.querySelector('#mckoClass');
-  for (let cc = 4; cc <= 9; cc++){
-    const o = document.createElement('option');
-    o.value = cc; o.textContent = cc + ' класс';
-    cls.appendChild(o);
-  }
-  cls.value = '6';
-  cls.onchange = renderMckoTypes;
-  sel.onchange = renderMckoTypes;
-  renderMckoTypes();
-})();
-function mckoTypesFor(key){
-  let arr;
-  if (MCKO_NEW[key]) arr = MCKO_NEW[key].types.slice();
-  else arr = OGE_DATA[key].types.slice();
-  if (key === 'rus' && arr.indexOf(RUS_ADD[0]) === -1) arr = arr.concat(RUS_ADD);
-  return arr;
-}
-function renderMckoTypes(){
-  const key = document.getElementById('mckoSubj').value;
-  let html = '';
-  mckoTypesFor(key).forEach((tp, i) => {
-    html += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + tp.t + '</div><div class="acc-body">' + tp.h +
-      (tp.ex ? '<div class="formula">Примеры: ' + tp.ex + '</div>' : '') +
-      '<button class="btn-main" onclick="mcTrain(' + i + ')">▶️ Тренироваться по этому типу</button> ' +
-      '<button class="btn-mini" onclick="mcBatch(' + i + ')">📚 10 заданий пачкой</button>' +
-      '<div id="mcArea' + i + '"></div><div id="mcBatch' + i + '"></div></div></div>';
-  });
-  document.getElementById('mckoTypes').innerHTML = html;
-}
-function mcTrain(i){
-  EXAM_CLASS = +document.getElementById('mckoClass').value;
-  mckoCur = mckoTypesFor(document.getElementById('mckoSubj').value)[i].gen();
-  document.getElementById('mcArea' + i).innerHTML =
-    '<div class="task-box"><div class="task-text">' + esc(mckoCur.q) + '</div>' +
-    '<input id="mcInp' + i + '" placeholder="Ответ" style="width:200px"> ' +
-    '<button class="btn-mini" onclick="mcCheck(' + i + ')">Проверить</button> ' +
-    '<button class="btn-mini" onclick="mcTrain(' + i + ')">Ещё пример</button>' +
-    '<div class="feedback" id="mcFb' + i + '"></div></div>';
-  const inp = document.getElementById('mcInp' + i);
-  if (inp) inp.focus();
-}
-function mcCheck(i){
-  const fb = document.getElementById('mcFb' + i);
-  if (sameAns(document.getElementById('mcInp' + i).value, mckoCur.a)){
-    fb.className = 'feedback ok'; fb.textContent = 'Верно! 🎉';
-    REC.solved = (REC.solved || 0) + 1; bumpStreak(); saveRec();
-  } else {
-    fb.className = 'feedback bad'; fb.textContent = 'Правильный ответ: ' + mckoCur.a;
-  }
-}
-function mcBatch(i){
-  EXAM_CLASS = +document.getElementById('mckoClass').value;
-  const arr = Array.from({length: 10}, () => mckoTypesFor(document.getElementById('mckoSubj').value)[i].gen());
-  showBatch('mcBatch' + i, arr);
-}
-
-// ===== Конструктор работ =====
-let prData = null;
-let prBlocks = [];
-function prDefaultBlocks(){
-  prBlocks = [
-    { type:'examples', count:10, op:'mix', diff:2 },
-    { type:'word', count:2 }
-  ];
-  renderPrBlocks();
-}
-function prAdd(t){
-  if (t === 'examples') prBlocks.push({ type:'examples', count:10, op:'mix', diff:2 });
-  if (t === 'word') prBlocks.push({ type:'word', count:2 });
-  if (t === 'missing') prBlocks.push({ type:'missing', count:5 });
-  if (t === 'compare') prBlocks.push({ type:'compare', count:5 });
-  if (t === 'subj') prBlocks.push({ type:'subj', key:'math', count:5 });
-  if (t === 'custom') prBlocks.push({ type:'custom', text:'', ans:'' });
-  renderPrBlocks();
-}
-function prDel(i){ prBlocks.splice(i,1); renderPrBlocks(); }
-function prUp(i){
-  if (i > 0){
-    const b = prBlocks.splice(i,1)[0];
-    prBlocks.splice(i-1,0,b);
-    renderPrBlocks();
-  }
-}
-function genMissing(c){
-  if (c <= 2){
-    if (rnd(0,1)){
-      const a = rnd(2,15), s = rnd(a+3, 20);
-      return { q:'Вставьте пропущенное число: ' + a + ' + ___ = ' + s, a:String(s-a), tx:true };
-    }
-    const a = rnd(6,19), b = rnd(1,a-1);
-    return { q:'Вставьте пропущенное число: ___ − ' + b + ' = ' + (a-b), a:String(a), tx:true };
-  }
-  if (c <= 4){
-    if (rnd(0,1)){
-      const a = rnd(2,9), r = rnd(2,9), s = a*r;
-      return { q:'Вставьте пропущенное число: ' + a + ' × ___ = ' + s, a:String(r), tx:true };
-    }
-    const a = rnd(20,90), b = rnd(5,30);
-    return { q:'Вставьте пропущенное число: ' + a + ' − ___ = ' + (a-b), a:String(b), tx:true };
-  }
-  const a = rnd(20,200), b = rnd(10,150);
-  return { q:'Вставьте пропущенное число: ' + a + ' + ___ = ' + (a+b), a:String(b), tx:true };
-}
-function genCompare(c){
-  const mx = c <= 2 ? 20 : c <= 4 ? 100 : 1000;
-  let a = rnd(1,mx), b = rnd(1,mx);
-  if (rnd(0,5) === 0) b = a;
-  const ans = a === b ? '=' : (a > b ? '>' : '<');
-  return { q:'Сравните (вставьте >, < или =): ' + a + ' ___ ' + b, a:ans, tx:true };
-}
-function renderPrBlocks(){
-  const box = document.getElementById('prBlocks');
-  let h = '';
-  prBlocks.forEach((b, i) => {
-    const nm = b.type==='examples' ? 'Примеры' : b.type==='word' ? 'Текстовые задачи' : b.type==='missing' ? 'Пропущенное число' : b.type==='compare' ? 'Сравнение' : b.type==='subj' ? 'Вопросы по предмету' : 'Свой текст';
-    h += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">🧩 ' + nm +
-      ' <button class="btn-mini" onclick="event.stopPropagation();prDel(' + i + ')">✖</button></div><div class="acc-body open">';
-    if (b.type === 'examples'){
-      h += '<div class="controls">Количество: <select onchange="prBlocks[' + i + '].count=+this.value">' +
-        [5,10,15,20].map(n => '<option' + (n===b.count?' selected':'') + '>' + n + '</option>').join('') + '</select>' +
-        ' Тип: <select onchange="prBlocks[' + i + '].op=this.value">' +
-        Object.keys(OP_NAMES).map(op => '<option value="' + op + '"' + (op===b.op?' selected':'') + '>' + OP_NAMES[op] + '</option>').join('') + '</select>' +
-        ' Сложность: <select onchange="prBlocks[' + i + '].diff=+this.value">' +
-        [1,2,3].map(d => '<option value="' + d + '"' + (d===b.diff?' selected':'') + '>' + ['Легко','Средне','Сложно'][d-1] + '</option>').join('') + '</select></div>';
-    }
-    if (b.type === 'word' || b.type === 'missing' || b.type === 'compare'){
-      h += '<div class="controls">Количество: <select onchange="prBlocks[' + i + '].count=+this.value">' +
-        [5,10,15,20].map(n => '<option' + (n===b.count?' selected':'') + '>' + n + '</option>').join('') + '</select>' +
-        '<span style="color:#9aa7c7;font-size:13px;">Задания подстраиваются под класс работы.</span></div>';
-    }
-    if (b.type === 'subj'){
-      h += '<div class="controls">Предмет: <select onchange="prBlocks[' + i + '].key=this.value">' +
-        SUBJ_LIST.map(p => '<option value="' + p[0] + '"' + (p[0]===b.key?' selected':'') + '>' + p[2] + '</option>').join('') + '</select>' +
-        ' Количество: <select onchange="prBlocks[' + i + '].count=+this.value">' +
-        [3,5,10].map(n => '<option' + (n===b.count?' selected':'') + '>' + n + '</option>').join('') + '</select></div>';
-    }
-    if (b.type === 'custom'){
-      h += '<textarea oninput="prBlocks[' + i + '].text=this.value" placeholder="Напишите своё задание, например: Решите уравнение: 3x + 5 = 20" style="width:100%;min-height:60px;background:#151a3a;border:2px solid #3a4377;color:#fff;border-radius:10px;padding:9px;">' + esc(b.text||'') + '</textarea>' +
-        '<div class="controls">Ответ (для листа ответов): <input oninput="prBlocks[' + i + '].ans=this.value" value="' + esc(b.ans||'') + '" style="width:220px"></div>';
-    }
-    h += '<button class="btn-mini" onclick="prUp(' + i + ')">⬆ Выше</button></div></div>';
-  });
-  box.innerHTML = h || '<p style="color:#9aa7c7;">Добавьте хотя бы один блок — «Примеры», «Текстовая задача», «Пропущенное число», «Сравнение», «Вопрос по предмету» или «Свой текст».</p>';
-}
-function makeWork(){
-  const c = +document.getElementById('prClass').value;
-  const numbering = document.getElementById('prNum').value;
-  const start = Math.max(1, +document.getElementById('prStart').value || 1);
-  const groups = [];
-  let n = start;
-  prBlocks.forEach(b => {
-    const items = [];
-    if (b.type === 'examples'){
-      for (let i = 0; i < b.count; i++){
-        const g = genMath(b.op, c, b.diff);
-        items.push({ q: g.q, a: g.a, tx:false });
-      }
-    } else if (b.type === 'word'){
-      for (let i = 0; i < b.count; i++){
-        const g = genWord(c);
-        items.push({ q: g.q, a: g.a, tx:true });
-      }
-    } else if (b.type === 'missing'){
-      for (let i = 0; i < b.count; i++){
-        const g = genMissing(c);
-        items.push({ q: g.q, a: g.a, tx:true });
-      }
-    } else if (b.type === 'compare'){
-      for (let i = 0; i < b.count; i++){
-        const g = genCompare(c);
-        items.push({ q: g.q, a: g.a, tx:true });
-      }
-    } else if (b.type === 'subj'){
-      for (let i = 0; i < b.count; i++){
-        const g = genSubjectOne(b.key, 'mix', c);
-        items.push({ q: g.q, a: g.a, tx:true });
-      }
-    } else if (b.type === 'custom'){
-      if (b.text && b.text.trim()) items.push({ q: b.text.trim(), a: (b.ans || '—'), tx:true });
-    }
-    if (items.length){
-      groups.push({ name: numbering === '№' ? '№ ' + n : numbering + ' ' + n, items: items });
-      n++;
-    }
-  });
-  if (!groups.length){ alert('Добавьте хотя бы один блок с заданиями!'); return; }
-  prData = { title: document.getElementById('prTitle').value, groups: groups };
-  renderPr();
-}
-function renderPr(){
-  if (!prData) return;
-  let h = '';
-  prData.groups.forEach(g => {
-    h += '<h3>' + g.name + '</h3>';
-    g.items.forEach((it, i) => {
-      h += '<div class="task-text" style="font-size:16px;">' +
-        (g.items.length > 1 ? (i+1) + ') ' : '') + esc(it.q) + (it.tx ? '' : ' =') +
-        ' <span style="color:#888;">____</span></div>';
-    });
-  });
-  document.getElementById('prPreview').innerHTML = h;
-}
-function printWork(){
-  if (!prData) makeWork();
-  if (!prData) return;
-  const w = window.open('', '_blank');
-  if (!w){ alert('Разрешите всплывающие окна — без них не открыть печать!'); return; }
-  let body = '';
-  prData.groups.forEach(g => {
-    body += '<h3 class="gn">' + g.name + '</h3>';
-    g.items.forEach((it, i) => {
-      body += '<div class="pi">' + (g.items.length > 1 ? (i+1) + ') ' : '') + it.q + (it.tx ? '' : ' =') + ' <span class="pa">______</span></div>';
-    });
-  });
-  w.document.write('<html><head><title>' + prData.title + '</title><style>' +
-    'body{font-family:Arial,sans-serif;font-size:14pt;color:#111;}' +
-    'h2{text-align:center;margin:10px 0;}' +
-    '.gn{margin:18px 0 6px;font-size:16pt;}' +
-    '.meta{margin:6px 0 18px;}' +
-    '.pi{margin:14px 0;}' +
-    '.pa{letter-spacing:2px;color:#888;}' +
-    '</style></head><body>');
-  w.document.write('<h2>' + prData.title + '</h2>');
-  w.document.write('<div class="meta">Фамилия: ____________________ &nbsp; Класс: ______ &nbsp; Дата: ____________</div>');
-  w.document.write(body);
-  w.document.write('</body></html>');
-  w.document.close();
-  w.print();
-}
-function showPrAns(){
-  if (!prData) makeWork();
-  let h = '<div style="margin-top:12px;"><h3>💡 Ответы (только на экране)</h3>';
-  prData.groups.forEach(g => {
-    h += '<div class="acc-wrap"><div class="acc-head" onclick="acc(this)">' + g.name + '</div><div class="acc-body"><ul>';
-    g.items.forEach((it, i) => {
-      h += '<li>' + (i+1) + ') <b>' + esc(it.a) + '</b></li>';
-    });
-    h += '</ul></div></div>';
-  });
-  h += '</div>';
-  document.getElementById('prPreview').innerHTML += h;
-}
-(function initPrints(){
-  const pc = document.getElementById('prClass');
-  for (let i = 1; i <= 11; i++){
-    const o = document.createElement('option');
-    o.value = i; o.textContent = i + ' класс';
-    pc.appendChild(o);
-  }
-  pc.value = '5';
-  prDefaultBlocks();
-})();
-
-// ===== Кабинет учителя =====
-let JOURNAL = [], HW = [];
-try { JOURNAL = JSON.parse(localStorage.getItem('mmJournal') || '[]'); } catch(e){ JOURNAL = []; }
-try { HW = JSON.parse(localStorage.getItem('mmHW') || '[]'); } catch(e){ HW = []; }
-function saveData(){
-  localStorage.setItem('mmJournal', JSON.stringify(JOURNAL));
-  localStorage.setItem('mmHW', JSON.stringify(HW));
-}
-
-// ===== Клеточный журнал =====
-let GRID = { students: [], dates: [], cells: {} };
-try { const g = JSON.parse(localStorage.getItem('mmGrid') || 'null'); if (g && g.students) GRID = g; } catch(e){}
-function saveGrid(){ localStorage.setItem('mmGrid', JSON.stringify(GRID)); }
-function grAddStudent(){
-  const inp = document.getElementById('grStudent');
-  const n = inp.value.trim();
-  if (!n || GRID.students.includes(n)) return;
-  GRID.students.push(n);
-  saveGrid(); renderGrid();
-  inp.value = '';
-}
-function grAddDate(){
-  const inp = document.getElementById('grDate');
-  const d = inp.value.trim();
-  if (!d || GRID.dates.includes(d)) return;
-  GRID.dates.push(d);
-  saveGrid(); renderGrid();
-  inp.value = '';
-}
-function grDelStudent(i){
-  const name = GRID.students[i];
-  GRID.students.splice(i, 1);
-  Object.keys(GRID.cells).forEach(k => { if (k.split('::')[0] === name) delete GRID.cells[k]; });
-  saveGrid(); renderGrid();
-}
-function grDelDate(i){
-  const d = GRID.dates[i];
-  GRID.dates.splice(i, 1);
-  Object.keys(GRID.cells).forEach(k => { if (k.split('::')[1] === d) delete GRID.cells[k]; });
-  saveGrid(); renderGrid();
-}
-const GR_CYCLE = ['', '5', '4', '3', '2', 'н'];
-const GR_COLORS = { '5':'#1c6b34', '4':'#3d6b1c', '3':'#6b5b1c', '2':'#6b1c1c', 'н':'#444a66' };
-function grSet(si, di){
-  const key = GRID.students[si] + '::' + GRID.dates[di];
-  const now = GRID.cells[key] || '';
-  const idx = GR_CYCLE.indexOf(now);
-  const next = GR_CYCLE[(idx + 1) % GR_CYCLE.length];
-  if (next === '') delete GRID.cells[key]; else GRID.cells[key] = next;
-  saveGrid(); renderGrid();
-}
-function renderGrid(){
-  const box = document.getElementById('grTable');
-  if (!GRID.students.length || !GRID.dates.length){
-    box.innerHTML = '<p style="color:#9aa7c7;">Добавьте хотя бы одного ученика и один урок — появится таблица с клеточками.</p>';
-    return;
-  }
-  let h = '<div style="overflow-x:auto;"><table class="gr"><tr><th class="nm">Ученик</th>';
-  GRID.dates.forEach((d, di) => {
-    h += '<th>' + esc(d) + ' <button class="btn-mini" style="padding:2px 6px;" onclick="event.stopPropagation();grDelDate(' + di + ')">✖</button></th>';
-  });
-  h += '<th>Средний</th><th></th></tr>';
-  GRID.students.forEach((s, si) => {
-    h += '<tr><td class="nm">' + esc(s) + '</td>';
-    GRID.dates.forEach((d, di) => {
-      const v = GRID.cells[s + '::' + d] || '';
-      h += '<td class="cell" onclick="grSet(' + si + ',' + di + ')"' +
-        (v ? ' style="color:#fff;background:' + (GR_COLORS[v] || '#10173a') + ';"' : '') + '>' + v + '</td>';
-    });
-    const nums = GRID.dates.map(d => GRID.cells[s + '::' + d]).map(x => +x).filter(x => x >= 2 && x <= 5);
-    const avg = nums.length ? round2(nums.reduce((a,b)=>a+b,0)/nums.length) : '—';
-    h += '<td><b>' + avg + '</b></td>' +
-      '<td><button class="btn-mini" onclick="grDelStudent(' + si + ')">✖</button></td></tr>';
-  });
-  h += '</table></div>';
-  box.innerHTML = h;
-}
-
-// ===== Списочный журнал, домашки, статистика, отчёты =====
-function renderJournal(){
-  const nums = JOURNAL.map(e => +e.g).filter(g => g >= 2 && g <= 5);
-  const avg = nums.length ? round2(nums.reduce((a,b) => a+b, 0) / nums.length) : null;
-  document.getElementById('journal').innerHTML =
-    (JOURNAL.length
-      ? JOURNAL.map((e, i) => '<li>' + e.n + (e.g === 'н' ? ' — <b>н</b> (пропуск)' : ' — оценка <b>' + e.g + '</b>') +
-          (e.c ? ' — <i>' + e.c + '</i>' : '') +
-          ' <button class="btn-mini" onclick="stDel(' + i + ')">✖</button></li>').join('')
-      : '<li>Пока пусто</li>') +
-    (avg !== null ? '<li>📊 Средний балл: <b>' + avg + '</b> (по ' + nums.length + ' оценкам)</li>' : '');
-}
-function stAdd(){
-  const n = document.getElementById('stName').value.trim();
-  if (!n) return;
-  JOURNAL.push({
-    n: n,
-    g: document.getElementById('stGrade').value,
-    c: document.getElementById('stComm').value.trim()
-  });
-  saveData(); renderJournal();
-  document.getElementById('stName').value = '';
-  document.getElementById('stComm').value = '';
-}
-function stDel(i){ JOURNAL.splice(i, 1); saveData(); renderJournal(); }
-function renderHW(){
-  document.getElementById('hwList').innerHTML = HW.length
-    ? HW.map((e, i) => '<li><b>' + e.s + '</b>: ' + e.t + (e.f ? ' 📎 ' + e.f : '') +
-        ' <button class="btn-mini" onclick="hwDel(' + i + ')">✖</button></li>').join('')
-    : '<li>Заданий нет</li>';
-}
-function hwAdd(){
-  const s = document.getElementById('hwSubj').value;
-  const t = document.getElementById('hwText').value.trim();
-  const fi = document.getElementById('hwFile');
-  const fname = fi.files.length ? fi.files[0].name : '';
-  if (!t && !fname) return;
-  HW.push({ s: s, t: t || '(смотрите файл)', f: fname });
-  saveData(); renderHW();
-  document.getElementById('hwText').value = '';
-  fi.value = '';
-}
-function hwDel(i){ HW.splice(i, 1); saveData(); renderHW(); }
-function renderStats(){
-  const ck = 'c' + document.getElementById('classSel').value;
-  const b = REC[ck];
-  const absecs = JOURNAL.filter(e => e.g === 'н').length;
-  let gridScores = 0, gridCount = 0;
-  GRID.students.forEach(s => {
-    GRID.dates.forEach(d => {
-      const x = +(GRID.cells[s + '::' + d] || NaN);
-      if (x >= 2 && x <= 5){ gridScores += x; gridCount++; }
-    });
-  });
-  document.getElementById('statsBody').innerHTML =
-    '<p>Всего решено задач: <b>' + (REC.solved || 0) + '</b></p>' +
-    '<p>🔥 Серия занятий: <b>' + (REC.streak || 0) + '</b> дн. подряд</p>' +
-    '<p>Рекорд тренажёра (' + ck.slice(1) + ' класс): <b>' + (b && b.best ? b.best : 'ещё нет') + '</b> подряд</p>' +
-    '<p>Оценок в списочном журнале: <b>' + JOURNAL.length + '</b>, из них пропусков «н»: <b>' + absecs + '</b></p>' +
-    '<p>Учеников в клеточном журнале: <b>' + GRID.students.length + '</b>, уроков: <b>' + GRID.dates.length + '</b>' +
-    (gridCount ? ', средний балл по клеточкам: <b>' + round2(gridScores/gridCount) + '</b> (по ' + gridCount + ' оценкам)' : '') + '</p>' +
-    '<p>Домашних заданий: <b>' + HW.length + '</b></p>';
-}
-function cabTry(){
-  const v = document.getElementById('cabPass').value;
-  const fb = document.getElementById('cabFb');
-  if (v === CAB_PASSWORD){
-    document.getElementById('cabLogin').style.display = 'none';
-    document.getElementById('cabPanel').style.display = 'block';
-    fb.textContent = '';
-    renderGrid(); renderJournal(); renderHW(); renderStats();
-  } else {
-    fb.className = 'feedback bad';
-    fb.textContent = 'Неверный пароль';
-  }
-}
-function cabExit(){
-  document.getElementById('cabPanel').style.display = 'none';
-  document.getElementById('cabLogin').style.display = 'block';
-  document.getElementById('cabPass').value = '';
-}
-(function fillHwSubj(){
-  const hs = document.getElementById('hwSubj');
-  SUBJ_LIST.forEach(p => {
-    const o = document.createElement('option');
-    o.value = p[2]; o.textContent = p[2];
-    hs.appendChild(o);
-  });
-})();
-renderJournal(); renderHW(); renderGrid();
-
-function buildReportText(){
-  let t = 'Училка+ — отчёт учителя\n';
-  t += 'Дата: ' + new Date().toLocaleDateString('ru-RU') + '\n';
-  t += '\n=== ЖУРНАЛ ПО КЛЕТОЧКАМ ===\n';
-  if (GRID.students.length && GRID.dates.length){
-    t += 'Ученик | ' + GRID.dates.join(' | ') + ' | Средний\n';
-    GRID.students.forEach(s => {
-      const row = GRID.dates.map(d => GRID.cells[s + '::' + d] || '·');
-      const nums = GRID.dates.map(d => GRID.cells[s + '::' + d]).map(x => +x).filter(x => x >= 2 && x <= 5);
-      const avg = nums.length ? round2(nums.reduce((a,b)=>a+b,0)/nums.length) : '—';
-      t += s + ' | ' + row.join(' | ') + ' | ' + avg + '\n';
-    });
-  } else {
-    t += 'Клеточный журнал пуст\n';
-  }
-  t += '\n=== ЖУРНАЛ ОЦЕНОК ===\n';
-  if (JOURNAL.length){
-    JOURNAL.forEach(e => {
-      t += e.n + (e.g === 'н' ? ' — н (пропуск)' : ' — оценка ' + e.g) + (e.c ? ' («' + e.c + '»)' : '') + '\n';
-    });
-    const nums = JOURNAL.map(e => +e.g).filter(g => g >= 2 && g <= 5);
-    if (nums.length){
-      t += 'Средний балл: ' + round2(nums.reduce((a,b) => a+b, 0) / nums.length) + '\n';
-    }
-  } else {
-    t += 'Пока пусто\n';
-  }
-  t += '\n=== ДОМАШНИЕ ЗАДАНИЯ ===\n';
-  if (HW.length){
-    HW.forEach(e => {
-      t += e.s + ': ' + e.t + (e.f ? ' (файл: ' + e.f + ')' : '') + '\n';
-    });
-  } else {
-    t += 'Заданий нет\n';
-  }
-  t += '\n=== СТАТИСТИКА ТРЕНАЖЁРА ===\n';
-  t += 'Всего решено задач: ' + (REC.solved || 0) + '\n';
-  t += 'Серия занятий: ' + (REC.streak || 0) + ' дн. подряд\n';
-  return t;
-}
-function downloadReport(){
-  const t = buildReportText();
-  const blob = new Blob(['\uFEFF' + t], { type:'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'otchet_uchilka.txt';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-function printReport(){
-  const w = window.open('', '_blank');
-  if (!w){ alert('Разрешите всплывающие окна — без них не открыть печать!'); return; }
-  w.document.write('<html><head><title>Отчёт учителя</title><style>' +
-    'body{font-family:Arial,sans-serif;font-size:12pt;color:#111;background:#fff;}' +
-    'h2{text-align:center;}' +
-    'pre{white-space:pre-wrap;font-size:12pt;}' +
-    '</style></head><body><h2>Отчёт учителя — Училка+</h2><pre>' + buildReportText() + '</pre></body></html>');
-  w.document.close();
-  w.print();
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  window.scrollTo(0,0);
 }
 
 // ===== Живой фон: символы предмета плывут по экрану =====
 (function fxSetup(){
-  const st = document.createElement('style');
-  st.textContent = '#fxLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}' +
-    '#fxLayer span{position:absolute;bottom:-70px;font-weight:700;animation:fxFloat linear infinite}' +
-    '@keyframes fxFloat{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.18}90%{opacity:.14}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}' +
-    'header,nav,main,footer{position:relative;z-index:1}';
+  const st=document.createElement('style');
+  st.textContent='#fxLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}'+
+    '#fxLayer span{position:absolute;bottom:-70px;font-weight:700;animation:fxFloat linear infinite}'+
+    '@keyframes fxFloat{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.18}90%{opacity:.14}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}';
   document.head.appendChild(st);
-  const layer = document.createElement('div');
-  layer.id = 'fxLayer';
+  const layer=document.createElement('div');
+  layer.id='fxLayer';
   document.body.appendChild(layer);
-  const FX = {
+  const FX={
     math:['7','9','+','×','÷','%','π','√','=','x²','3,14'],
     rus:['а','б','в','г','д','ё','ж','ы','э','ю','я'],
     lit:['к','р','т','я','о','…','«»','—'],
@@ -1724,393 +222,441 @@ function printReport(){
     tech:['⚙','mm','cm','±','△'],
     pe:['●','▶','∞','s','m']
   };
-  const COLORS = {
-    math:'#8fb4ff', rus:'#a8e6a1', lit:'#ff9ec4', eng:'#7ec8ff', hist:'#ffd76a',
-    soc:'#9fb0ff', geo:'#7ef0d4', bio:'#a1e08a', phys:'#8fd4ff', chem:'#d4f06a',
-    inf:'#00e5ff', life:'#ffb36a', art:'#ff9ee6', tech:'#e0c97e', pe:'#a1ff8a'
+  const COLORS={
+    math:'#8fb4ff',rus:'#a8e6a1',lit:'#ff9ec4',eng:'#7ec8ff',hist:'#ffd76a',
+    soc:'#9fb0ff',geo:'#7ef0d4',bio:'#a1e08a',phys:'#8fd4ff',chem:'#d4f06a',
+    inf:'#00e5ff',life:'#ffb36a',art:'#ff9ee6',tech:'#e0c97e',pe:'#a1ff8a'
   };
-  const orig = setSubject;
-  setSubject = function(k){
-    orig(k);
-    const col = COLORS[k] || '#8fb4ff';
-    const syms = FX[k] || FX.math;
-    layer.innerHTML = '';
-    for (let i = 0; i < 36; i++){
-      const s = document.createElement('span');
-      s.textContent = syms[Math.floor(Math.random()*syms.length)];
-      s.style.left = (Math.random()*100) + '%';
-      s.style.fontSize = (14 + Math.random()*26) + 'px';
-      s.style.color = col;
-      s.style.animationDuration = (14 + Math.random()*22) + 's';
-      s.style.animationDelay = '-' + (Math.random()*20) + 's';
+  window.setSubject=function(k){
+    const col=COLORS[k]||'#8fb4ff';
+    const syms=FX[k]||FX.math;
+    layer.innerHTML='';
+    for(let i=0;i<36;i++){
+      const s=document.createElement('span');
+      s.textContent=syms[Math.floor(Math.random()*syms.length)];
+      s.style.left=(Math.random()*100)+'%';
+      s.style.fontSize=(14+Math.random()*26)+'px';
+      s.style.color=col;
+      s.style.animationDuration=(14+Math.random()*22)+'s';
+      s.style.animationDelay='-'+(Math.random()*20)+'s';
       layer.appendChild(s);
     }
   };
   setSubject('math');
 })();
-// ===== ГДЗ-помощник =====
-let gdzShown = false;
-function gdzTogglePass(){
-  gdzShown = !gdzShown;
-  document.getElementById('gdzPass').type = gdzShown ? 'text' : 'password';
-}
-function gdzTry(){
-  const fb = document.getElementById('gdzFb');
-  if (document.getElementById('gdzPass').value === CAB_PASSWORD){
-    document.getElementById('gdzLogin').style.display = 'none';
-    document.getElementById('gdzPanel').style.display = 'block';
-    fb.textContent = '';
-  } else {
-    fb.className = 'feedback bad';
-    fb.textContent = 'Неверный пароль';
-  }
-}
-const GDZ_BOOKS = {};
-(function(){
-  for (let c = 1; c <= 4; c++){
-    GDZ_BOOKS[c] = {
-      math: [['Моро, Волкова', 'Математика ' + c + ' класс', 'Просвещение']],
-      rus: [['Канакина, Горецкий', 'Русский язык ' + c + ' класс', 'Просвещение']],
-      lit: [['Климанова, Горецкий', 'Литературное чтение ' + c + ' класс', 'Просвещение']],
-      eng: [['Быкова, Дули', 'Английский язык (Spotlight) ' + c + ' класс', 'Просвещение']],
-      world: [['Плешаков', 'Окружающий мир ' + c + ' класс', 'Просвещение']],
-      tech: [['Роговцева', 'Технология ' + c + ' класс', 'Просвещение']]
-    };
-  }
-  GDZ_BOOKS[5] = {
-    math: [['Дорофеев, Шарыгин', 'Математика 5 класс', 'Просвещение'], ['Мерзляк, Полонский, Якир', 'Математика 5 класс', 'Вентана-Граф'], ['Виленкин, Жохов', 'Математика 5 класс', 'Мнемозина']],
-    rus: [['Ладыженская, Баранов', 'Русский язык 5 класс', 'Просвещение']],
-    lit: [['Коровина', 'Литература 5 класс', 'Просвещение']],
-    eng: [['Ваулина, Дули', 'Английский язык (Spotlight) 5 класс', 'Просвещение']],
-    bio: [['Пасечник', 'Биология 5 класс', 'Дрофа']],
-    geo: [['Лобжанидзе', 'География 5 класс', 'Дрофа']],
-    hist: [['Вигасин', 'История Древнего мира 5 класс', 'Просвещение']]
-  };
-  GDZ_BOOKS[6] = {
-    math: [['Дорофеев, Шарыгин', 'Математика 6 класс', 'Просвещение'], ['Мерзляк, Полонский, Якир', 'Математика 6 класс', 'Вентана-Граф'], ['Виленкин, Жохов', 'Математика 6 класс', 'Мнемозина']],
-    rus: [['Ладыженская, Баранов', 'Русский язык 6 класс', 'Просвещение']],
-    lit: [['Полухина', 'Литература 6 класс', 'Просвещение']],
-    eng: [['Ваулина, Дули', 'Английский язык (Spotlight) 6 класс', 'Просвещение']],
-    bio: [['Пасечник', 'Биология 6 класс', 'Дрофа']],
-    geo: [['Герасимова, Неклюкова', 'География 6 класс', 'Дрофа']],
-    hist: [['Агибалова, Донской', 'История Средних веков 6 класс', 'Просвещение']],
-    soc: [['Боголюбов', 'Обществознание 6 класс', 'Просвещение']]
-  };
-  for (let c = 7; c <= 9; c++){
-    GDZ_BOOKS[c] = {
-      alg: [['Макарычев, Миндюк', 'Алгебра ' + c + ' класс', 'Просвещение']],
-      geom: [['Атанасян', 'Геометрия ' + c + ' класс', 'Просвещение']],
-      math: [['Макарычев, Миндюк', 'Алгебра ' + c + ' класс', 'Просвещение'], ['Атанасян', 'Геометрия ' + c + ' класс', 'Просвещение']],
-      rus: [['Ладыженская, Баранов', 'Русский язык ' + c + ' класс', 'Просвещение']],
-      lit: [['Коровина', 'Литература ' + c + ' класс', 'Просвещение']],
-      eng: [['Ваулина, Дули', 'Английский язык (Spotlight) ' + c + ' класс', 'Просвещение']],
-      phys: [['Перышкин', 'Физика ' + c + ' класс', 'Дрофа']],
-      hist: [['Юдовская', 'Новая история ' + c + ' класс', 'Просвещение']],
-      soc: [['Боголюбов', 'Обществознание ' + c + ' класс', 'Просвещение']],
-      inf: [['Босова', 'Информатика ' + c + ' класс', 'БИНОМ']]
-    };
-  }
-  GDZ_BOOKS[8].chem = [['Габриелян', 'Химия 8 класс', 'Дрофа']];
-  GDZ_BOOKS[9].chem = [['Габриелян', 'Химия 9 класс', 'Дрофа']];
-  for (let c = 10; c <= 11; c++){
-    GDZ_BOOKS[c] = {
-      math: [['Колмогоров', 'Алгебра и начала анализа 10–11 класс', 'Просвещение'], ['Атанасян', 'Геометрия 10–11 класс', 'Просвещение']],
-      rus: [['Власенков, Рыбченкова', 'Русский язык ' + c + ' класс', 'Просвещение']],
-      lit: [['Коровин', 'Литература ' + c + ' класс', 'Просвещение']],
-      eng: [['Афанасьева, Дули', 'Английский язык ' + c + ' класс', 'Просвещение']],
-      phys: [['Мякишев', 'Физика ' + c + ' класс', 'Просвещение']],
-      chem: [['Габриелян', 'Химия ' + c + ' класс', 'Дрофа']],
-      bio: [['Каменский', 'Биология ' + c + ' класс', 'Дрофа']],
-      hist: [['Сахаров, Левандовский', 'История России ' + c + ' класс', 'Просвещение']],
-      soc: [['Боголюбов', 'Обществознание ' + c + ' класс', 'Просвещение']],
-      inf: [['Поляков, Еремин', 'Информатика ' + c + ' класс', 'БИНОМ']]
-    };
-  }
-})();
-const GDZ_TYPES = {
-  math: [['expr','Пример: порядок действий'],['eq','Уравнение'],['word','Текстовая задача'],['pct','Проценты'],['frac','Дроби и доли'],['quad','Квадратное уравнение']],
-  rus: [['phon','Фонетический разбор слова'],['sostav','Разбор слова по составу'],['morph','Морфологический разбор'],['syntax','Синтаксический разбор предложения']],
-  eng: [['translate','Перевод фразы'],['tense','Определение времени глагола']],
-  phys: [['formula','Задача с формулой']],
-  chem: [['molar','Молярная масса и моли'],['reaction','Уравнение реакции']],
-  lit: [['plan','Разбор произведения']],
-  hist: [['plan','Ответ по датам и фактам']],
-  soc: [['plan','Развёрнутый ответ по термину']],
-  geo: [['plan','Работа с картой и цифрами']],
-  bio: [['plan','Ответ по системам органов']],
-  inf: [['numsys','Перевод чисел в двоичную систему']],
-  life: [['plan','Ответ по правилам безопасности']],
-  art: [['plan','Разбор картины или произведения']],
-  tech: [['plan','Ответ по технологии']],
-  pe: [['plan','Ответ по физкультуре']]
+
+// ===== Помощники =====
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fstr(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):n+'/'+d}
+function num(x){return String(Math.round(x*1000)/1000).replace('.',',')}
+
+// ===== Тренажёр 2.0: темы по классам =====
+const TR_TOPICS={
+ '1':[
+  {id:'sum10',name:'Счёт в пределах 10',bases:['int']},
+  {id:'sum20',name:'Счёт в пределах 20',bases:['int']},
+  {id:'cmp',name:'Сравнение чисел',bases:['int']}
+ ],
+ '2':[
+  {id:'addsub100',name:'Сложение и вычитание в пределах 100',bases:['int']},
+  {id:'multab',name:'Умножение (таблица умножения)',bases:['int']},
+  {id:'divtab',name:'Деление (таблица деления)',bases:['int']},
+  {id:'sum20',name:'Счёт в пределах 20',bases:['int']}
+ ],
+ '3':[
+  {id:'multab',name:'Табличное умножение',bases:['int']},
+  {id:'divtab',name:'Табличное деление',bases:['int']},
+  {id:'mult2',name:'Умножение и деление (внетабличное)',bases:['int']},
+  {id:'doli',name:'Доли',bases:['int']},
+  {id:'order',name:'Порядок действий',bases:['int']}
+ ],
+ '4':[
+  {id:'bigadd',name:'Многозначные числа: сложение и вычитание',bases:['int']},
+  {id:'mult2',name:'Умножение многозначных чисел',bases:['int']},
+  {id:'div2',name:'Деление на однозначное число',bases:['int']},
+  {id:'order',name:'Порядок действий',bases:['int']},
+  {id:'doli',name:'Доли и дроби',bases:['int']}
+ ],
+ '5':[
+  {id:'common',name:'Приведение дробей к общему знаменателю',bases:['frac']},
+  {id:'addsub',name:'Сложение и вычитание дробей с разными знаменателями',bases:['frac','dec']},
+  {id:'muldiv',name:'Деление и умножение обыкновенных дробей',bases:['frac']},
+  {id:'decact',name:'Действия с десятичными дробями',bases:['dec']},
+  {id:'dec10',name:'Умножение и деление на 10, 100, 0,1 и 0,01',bases:['dec']}
+ ],
+ '6':[
+  {id:'gcd',name:'Тренажёр НОД',bases:['int']},
+  {id:'lcm',name:'Тренажёр НОК',bases:['int']},
+  {id:'pct',name:'Проценты',bases:['int','dec']},
+  {id:'prop',name:'Пропорция',bases:['int']},
+  {id:'propdep',name:'Прямая и обратная пропорциональности',bases:['int']},
+  {id:'posneg',name:'Положительные и отрицательные числа',bases:['int']}
+ ],
+ '7':[
+  {id:'pow',name:'Степень числа с натуральным показателем',bases:['int']},
+  {id:'powprop',name:'Свойства степеней',bases:['int']},
+  {id:'brack',name:'Раскрытие скобок',bases:['int']},
+  {id:'like',name:'Приведение подобных',bases:['int']},
+  {id:'mono',name:'Одночлен и его стандартный вид',bases:['int']}
+ ]
 };
-(function gdzInit(){
-  const gc = document.getElementById('gdzClass');
-  for (let c = 1; c <= 11; c++){
-    const o = document.createElement('option');
-    o.value = c; o.textContent = c + ' класс';
-    gc.appendChild(o);
-  }
-  gc.value = '5';
-  gc.onchange = gdzFill;
-  document.getElementById('gdzSubj').onchange = gdzFill;
-  gdzFill();
-})();
-function gdzFill(){
-  const c = +document.getElementById('gdzClass').value;
-  const gs = document.getElementById('gdzSubj');
-  const books = GDZ_BOOKS[c] || {};
-  const cur = gs.value;
-  gs.innerHTML = '';
-  Object.keys(books).forEach(k => {
-    const o = document.createElement('option');
-    o.value = k;
-    o.textContent = SUBJ_LIST.find(x => x[0] === k) ? SUBJ_LIST.find(x => x[0] === k)[2] : k;
-    gs.appendChild(o);
+let trTopic=null,trList=[],trIdx=0,trOk=0;
+
+function trPick(){
+  const cl=document.getElementById('trClass').value;
+  const box=document.getElementById('trTopics');
+  document.getElementById('trSetup').style.display='none';
+  document.getElementById('trGame').style.display='none';
+  box.innerHTML='';
+  TR_TOPICS[cl].forEach(t=>{
+    const c=document.createElement('div');
+    c.className='chip';
+    c.textContent=t.name;
+    c.onclick=()=>{
+      document.querySelectorAll('#trTopics .chip').forEach(x=>x.classList.remove('on'));
+      c.classList.add('on');
+      trTopic=t;trSetupShow();
+    };
+    box.appendChild(c);
   });
-  if (!books[cur]) gs.selectedIndex = 0;
-  const key = gs.value;
-  const gt = document.getElementById('gdzType');
-  gt.innerHTML = '';
-  let types = GDZ_TYPES[key] || GDZ_TYPES.math;
-  types = types.filter(tp => {
-    if (tp[0] === 'pct' || tp[0] === 'frac') return c >= 3;
-    if (tp[0] === 'quad') return c >= 8;
-    if (key === 'phys') return c >= 7;
-    if (key === 'chem') return c >= 8;
-    return true;
+}
+function trSetupShow(){
+  document.getElementById('trTopicName').textContent=trTopic.name;
+  const bb=document.getElementById('trBases');
+  bb.innerHTML='';
+  const BN={int:'Целые числа',dec:'Десятичные дроби',frac:'Обыкновенные дроби'};
+  trTopic.bases.forEach((b,i)=>{
+    const l=document.createElement('label');
+    l.style.marginRight='16px';
+    l.innerHTML='<input type="radio" name="trBase" value="'+b+'"'+(i?'':' checked')+'> '+BN[b];
+    bb.appendChild(l);
   });
-  types.forEach(tp => {
-    const o = document.createElement('option');
-    o.value = tp[0]; o.textContent = tp[1];
-    gt.appendChild(o);
-  });
-  gdzShowBook();
+  document.getElementById('trSetup').style.display='block';
+  document.getElementById('trGame').style.display='none';
 }
-function gdzShowBook(){
-  const c = +document.getElementById('gdzClass').value;
-  const key = document.getElementById('gdzSubj').value;
-  const custom = document.getElementById('gdzBookCustom').value.trim();
-  const books = GDZ_BOOKS[c] || {};
-  const list = books[key] || [];
-  const gb = document.getElementById('gdzBook');
-  gb.innerHTML = '';
-  list.forEach((b, i) => {
-    const o = document.createElement('option');
-    o.value = i; o.textContent = b[0] + ' — «' + b[1] + '»';
-    gb.appendChild(o);
-  });
-  const colr = SUBJ_LIST.find(x => x[0] === key);
-  const color = {math:'#2f4a8a',rus:'#2e7d4f',lit:'#a13a5e',eng:'#1d6fa5',hist:'#8a6a2f',soc:'#2f4a8a',geo:'#1f7a68',bio:'#3d7a2e',phys:'#1a6f9e',chem:'#6f8a2f',inf:'#3838b3',life:'#b35c1f',art:'#8a3aa1',tech:'#7a7a3f',pe:'#2e7d2e',world:'#2e7d4f'}[key] || '#2f4a8a';
-  let box = '';
-  if (custom || list.length){
-    const b = custom ? [custom, custom.split('—')[0].trim(), 'Своё издание'] : list[+gb.value || 0];
-    box = '<div style="display:flex;gap:14px;align-items:flex-start;margin:12px 0;">' +
-      '<div style="flex:0 0 130px;height:180px;border-radius:6px 12px 12px 6px;padding:12px 10px;background:linear-gradient(160deg,' + color + ',#101733);border:1px solid #3a4377;box-shadow:4px 4px 0 #0b0f26;display:flex;flex-direction:column;justify-content:space-between;">' +
-      '<div style="font-size:11px;color:#cdd6f4;">' + esc(b[2]) + '</div>' +
-      '<div><div style="font-size:13px;font-weight:700;color:#fff;">' + esc(b[1]) + '</div>' +
-      '<div style="font-size:11px;color:#cdd6f4;margin-top:4px;">' + esc(custom ? '' : b[0]) + '</div></div></div>' +
-      '<div style="flex:1;"><p style="color:#9aa7c7;font-size:14px;">Найден учебник по вашему запросу. Введите номер задания, выберите тип — и получите подробное решение с оформлением «как в тетради».</p></div></div>';
-  } else {
-    box = '<div class="tip">По этим классу и предмету учебника в списке нет. Впишите автора и название в поле «Свой учебник» — карточка и решения будут работать так же.</div>';
+function trStart(){
+  const base=document.querySelector('input[name="trBase"]:checked').value;
+  const d=+document.querySelector('input[name="trDiff"]:checked').value;
+  const n=+document.getElementById('trCount').value;
+  trList=[];trIdx=0;trOk=0;
+  for(let i=0;i<n;i++)trList.push(gen(trTopic.id,base,d));
+  document.getElementById('trSetup').style.display='none';
+  document.getElementById('trGame').style.display='block';
+  trShow();
+}
+function trShow(){
+  document.getElementById('trProg').textContent='Пример '+(trIdx+1)+' из '+trList.length+' · верно: '+trOk;
+  document.getElementById('trQ').innerHTML=trList[trIdx].q;
+  document.getElementById('trAns').value='';
+  document.getElementById('trFb').textContent='';
+  document.getElementById('trFb').className='feedback';
+  document.getElementById('trAns').focus();
+}
+function norm(s){return String(s).toLowerCase().replace(/−/g,'-').replace(/[\s*^]/g,'')}
+function ansOk(inp,a){
+  if(Array.isArray(a))return a.some(v=>norm(inp)===norm(v));
+  const s=String(inp).replace(/\s/g,'').replace(',','.');
+  const m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  const v=m?parseFloat(m[1])/parseFloat(m[2]):parseFloat(s);
+  if(isNaN(v))return false;
+  return Math.abs(v-a)<0.001;
+}
+function trCheck(){
+  const fb=document.getElementById('trFb');
+  const cur=trList[trIdx];
+  if(ansOk(document.getElementById('trAns').value,cur.a)){
+    trOk++;fb.className='feedback good';fb.textContent='✅ Верно!';
+  }else{
+    fb.className='feedback bad';
+    fb.textContent='❌ Неверно. Правильный ответ: '+(cur.aTxt||cur.a);
   }
-  document.getElementById('gdzBookBox').innerHTML = box;
+  setTimeout(()=>{fb.textContent='';fb.className='feedback';trNext();},1300);
 }
-function gdzSteps(title, steps, ans, note){
-  let h = '<div class="task-box"><h3>' + title + '</h3><div class="task-text">' + steps[0] + '</div><p style="color:#9aa7c7;font-size:13px;margin:6px 0 2px;"><b>Решение:</b></p><ol style="margin-left:20px;line-height:1.6;">';
-  for (let i = 1; i < steps.length; i++) h += '<li>' + steps[i] + '</li>';
-  h += '</ol><div class="formula">Ответ: ' + ans + '</div>';
-  if (note) h += '<div class="tip">' + note + '</div>';
-  h += '</div>';
-  return h;
-}
-function gdzExpr(c){
-  const N = c <= 2 ? 20 : c <= 4 ? 100 : c <= 6 ? 500 : 2000;
-  const a = rnd(2, N), b = rnd(2, Math.max(5, Math.round(N/10))), c2 = rnd(2, Math.max(4, Math.round(N/20))), d = rnd(2, Math.max(5, Math.round(N/10)));
-  const steps = ['Вычислите: ' + a + ' + ' + b + ' × ' + c2 + ' − ' + d,
-    'Первым действием — умножение: ' + b + ' × ' + c2 + ' = ' + (b*c2) + '.',
-    'Вторым — сложение слева направо: ' + a + ' + ' + (b*c2) + ' = ' + (a + b*c2) + '.',
-    'Третьим — вычитание: ' + (a + b*c2) + ' − ' + d + ' = ' + (a + b*c2 - d) + '.'];
-  return gdzSteps('Пример на порядок действий', steps, String(a + b*c2 - d), 'Оформляйте по действиям столбиком: каждое действие — с новой строки, над знаками — промежуточные результаты.');
-}
-function gdzEq(c){
-  const a = rnd(2,9), x = rnd(2,15), b = rnd(1,30);
-  const steps = ['Решите уравнение: ' + a + 'x + ' + b + ' = ' + (a*x + b),
-    'Переносим число ' + b + ' в правую часть, меняя знак: ' + a + 'x = ' + (a*x + b) + ' − ' + b + ' = ' + (a*x) + '.',
-    'Делим обе части на ' + a + ': x = ' + (a*x) + ' ÷ ' + a + ' = ' + x + '.',
-    'Проверка: ' + a + ' × ' + x + ' + ' + b + ' = ' + (a*x + b) + ' — верно.'];
-  return gdzSteps('Уравнение', steps, 'x = ' + x, 'Проверка подстановкой — обязательный шаг, за него ставят плюс.');
-}
-function gdzQuad(){
-  const p = rnd(1,6), q = rnd(1,6);
-  const steps = ['Решите уравнение: x² − ' + (p+q) + 'x + ' + (p*q) + ' = 0',
-    'Коэффициенты: a = 1, b = −' + (p+q) + ', c = ' + (p*q) + '.',
-    'Дискриминант: D = b² − 4ac = ' + (p+q)*(p+q) + ' − 4 × 1 × ' + (p*q) + ' = ' + ((p+q)*(p+q) - 4*p*q) + '.',
-    'D > 0 — два корня. По теореме Виета: x₁ + x₂ = ' + (p+q) + ', x₁ × x₂ = ' + (p*q) + '.',
-    'Подбираем корни: подходят x₁ = ' + p + ', x₂ = ' + q + '.'];
-  return gdzSteps('Квадратное уравнение', steps, 'x₁ = ' + p + ', x₂ = ' + q, 'Если D — полный квадрат, корни всегда целые. Сверяйте своё уравнение с вашим номером.');
-}
-function gdzWord(c){
-  if (c <= 2){
-    const a = rnd(3,10), b = rnd(2,8), e = rnd(1,4);
-    const steps = ['У Пети было ' + a + ' конфет, а у Васи — ' + b + '. Вася съел ' + e + ' конфеты. Сколько конфет осталось у мальчиков вместе?',
-      'Сначала считаем, сколько было всего: ' + a + ' + ' + b + ' = ' + (a+b) + ' (конфет).',
-      'Теперь вычитаем съеденные: ' + (a+b) + ' − ' + e + ' = ' + (a+b-e) + ' (конфет).',
-      'Пишем ответ полным предложением.'];
-    return gdzSteps('Текстовая задача', steps, (a+b-e) + ' конфет осталось у мальчиков', 'Оформление: «Было… Стало… Ответ: …». Краткую запись делаем столбиком.');
+function trNext(){
+  trIdx++;
+  if(trIdx>=trList.length){
+    document.getElementById('trGame').innerHTML='<h3>Готово! 🎉</h3><p>Правильных ответов: <b>'+trOk+'</b> из '+trList.length+' ('+Math.round(trOk/trList.length*100)+'%)</p><button class="btn-main" onclick="location.reload()">Ещё раз</button>';
+    return;
   }
-  if (c <= 4){
-    const k = rnd(3,7), m = rnd(4,9), r = rnd(10,40);
-    const steps = ['Купили ' + k + ' коробки карандашей по ' + m + ' штук в каждой и один альбом за ' + r + ' р. Сколько всего карандашей и сколько потрачено рублей, если карандаш стоит 5 р.?',
-      'Всего карандашей: ' + k + ' × ' + m + ' = ' + (k*m) + ' (штук).',
-      'Стоимость карандашей: ' + (k*m) + ' × 5 = ' + (k*m*5) + ' (р.).',
-      'Всего потрачено: ' + (k*m*5) + ' + ' + r + ' = ' + (k*m*5 + r) + ' (р.).'];
-    return gdzSteps('Текстовая задача', steps, 'Всего ' + (k*m) + ' карандашей; потрачено ' + (k*m*5 + r) + ' рублей', 'Каждое действие — с пояснением в скобках: (штук), (р.).');
+  trShow();
+}
+function gen(id,base,d){
+  let q,a,aTxt;
+  switch(id){
+    case 'sum10':{
+      const op=['+','−'][R(0,1)];let x,y;
+      if(op==='+'){x=R(0,10);y=R(0,10-x);a=x+y;}
+      else{x=R(0,10);y=R(0,x);a=x-y;}
+      q='Вычисли: <b>'+x+' '+op+' '+y+'</b>';break;
+    }
+    case 'sum20':{
+      const M=d===1?10:20;
+      const op=['+','−'][R(0,1)];let x,y;
+      if(op==='+'){x=R(2,M-1);y=R(1,M-x<1?1:M-x);a=x+y;}
+      else{x=R(2,M);y=R(1,Math.max(1,x-1));a=x-y;}
+      q='Вычисли: <b>'+x+' '+op+' '+y+'</b>';break;
+    }
+    case 'cmp':{
+      const M=d===1?20:d===2?100:1000;
+      let x=R(0,M),y=R(0,M);
+      while(y===x)y=R(0,M);
+      a=Math.max(x,y);
+      q='Какое число больше: <b>'+x+'</b> или <b>'+y+'</b>? Напиши большее число.';break;
+    }
+    case 'addsub100':{
+      const op=['+','−'][R(0,1)];let x,y;
+      if(op==='+'){x=R(11,88);y=R(11,99-x);a=x+y;}
+      else{x=R(22,99);y=R(11,x-11);a=x-y;}
+      q='Вычисли: <b>'+x+' '+op+' '+y+'</b>';break;
+    }
+    case 'multab':{
+      const x=R(2,9),y=R(2,9);a=x*y;
+      q='Вычисли: <b>'+x+' × '+y+'</b>';break;
+    }
+    case 'divtab':{
+      const y=R(2,9),z=R(2,9),x=y*z;a=z;
+      q='Вычисли: <b>'+x+' ÷ '+y+'</b>';break;
+    }
+    case 'mult2':{
+      let x,y;
+      if(d===3&&R(0,1)){x=R(11,29);y=R(11,19);}
+      else{x=R(11,49);y=R(2,9);}
+      a=x*y;
+      q='Вычисли: <b>'+x+' × '+y+'</b>';break;
+    }
+    case 'div2':{
+      const y=R(2,9),z=R(11,99),x=y*z;a=z;
+      q='Вычисли: <b>'+x+' ÷ '+y+'</b>';break;
+    }
+    case 'doli':{
+      const dn=[2,3,4,5,8][R(0,4)],whole=dn*R(1,10);
+      a=whole/dn;
+      q='Найди <b>1/'+dn+'</b> от числа '+whole;break;
+    }
+    case 'order':{
+      const x=R(2,9),y=R(2,9),z=R(2,9);
+      if(R(0,1)){a=x+y*z;q='Вычисли: <b>'+x+' + '+y+' × '+z+'</b>';}
+      else{a=(x+y)*z;q='Вычисли: <b>('+x+' + '+y+') × '+z+'</b>';}
+      break;
+    }
+    case 'bigadd':{
+      const op=['+','−'][R(0,1)];let x=R(1000,99999),y=R(1000,99999);
+      if(op==='−'&&y>x){const t=x;x=y;y=t;}
+      a=op==='+'?x+y:x-y;
+      q='Вычисли: <b>'+x+' '+op+' '+y+'</b>';break;
+    }
+    case 'common':{
+      const d1=R(2,d===1?6:12);let d2=R(2,d===1?6:12);
+      if(d1===d2)d2++;
+      q='Какой наименьший общий знаменатель у дробей <b>'+R(1,d1-1)+'/'+d1+'</b> и <b>'+R(1,d2-1)+'/'+d2+'</b>?';
+      a=lcm(d1,d2);break;
+    }
+    case 'addsub':{
+      if(base==='dec'){
+        const op=['+','−'][R(0,1)],A=R(1,99)/10,B=R(1,99)/10;
+        a=op==='+'?A+B:A-B;
+        q='Вычисли: <b>'+num(A)+' '+op+' '+num(B)+'</b>';break;
+      }
+      const op=['+','−'][R(0,1)],b=R(2,9),dd=R(2,9),a1=R(1,b-1),c1=R(1,dd-1);
+      const n=op==='+'?a1*dd+c1*b:a1*dd-c1*b;
+      a=n/(b*dd);aTxt=fstr(n,b*dd);
+      q='Вычисли: <b>'+a1+'/'+b+' '+op+' '+c1+'/'+dd+'</b>';break;
+    }
+    case 'muldiv':{
+      const op=['×','÷'][R(0,1)],b=R(2,9),dd=R(2,9),a1=R(1,b-1),c1=R(1,dd-1);
+      const n=op==='×'?a1*c1:a1*dd, den=op==='×'?b*dd:b*c1;
+      a=n/den;aTxt=fstr(n,den);
+      q='Вычисли: <b>'+a1+'/'+b+' '+op+' '+c1+'/'+dd+'</b>';break;
+    }
+    case 'decact':{
+      const op=['+','−','×','÷'][R(0,3)];let A,B;
+      if(op==='÷'){B=R(1,99)/10;A=Math.round(B*R(2,9)*100)/100;}
+      else{A=R(1,199)/10;B=R(1,99)/10;}
+      a=op==='+'?A+B:op==='−'?A-B:op==='×'?A*B:A/B;
+      q='Вычисли: <b>'+num(A)+' '+op+' '+num(B)+'</b>';break;
+    }
+    case 'dec10':{
+      const A=R(11,999)/100;
+      const F=[['× 10',10],['× 100',100],['× 0,1',0.1],['÷ 10',0.1],['÷ 100',0.01]][R(0,4)];
+      a=A*F[1];
+      q='Вычисли: <b>'+num(A)+' '+F[0]+'</b>';break;
+    }
+    case 'gcd':{
+      const M=d===1?30:d===2?100:300;
+      const x=R(4,M),y=R(4,M);a=gcd(x,y);
+      q='Найди НОД('+x+', '+y+')';break;
+    }
+    case 'lcm':{
+      const M=d===1?12:d===2?30:60;
+      const x=R(2,M),y=R(2,M);a=lcm(x,y);
+      q='Найди НОК('+x+', '+y+')';break;
+    }
+    case 'pct':{
+      if(R(0,1)){
+        const P=R(2,8)*5,N=R(2,25)*20;
+        a=N*P/100;
+        q='Найди '+P+'% от числа '+N;
+      }else{
+        const whole=R(3,10)*10,part=R(1,whole-1);
+        a=part/whole*100;
+        q='Сколько процентов составляет число '+part+' от числа '+whole+'?';
+      }
+      break;
+    }
+    case 'prop':{
+      if(R(0,1)){
+        const b=R(2,6),dd=R(2,9);let x=null,c,tries=0;
+        do{c=R(1,12);x=b*c/d;tries++;}while(!Number.isInteger(x)&&tries<50);
+        if(!Number.isInteger(x)){c=dd;x=b;}
+        a=x;
+        q='Найди x: <b>x/'+b+' = '+c+'/'+dd+'</b>';
+      }else{
+        let aa,c,x,dd,tries=0;
+        do{c=R(1,9);dd=R(2,9);x=R(2,12);aa=c*x/dd;tries++;}while(!Number.isInteger(aa)&&tries<50);
+        if(!Number.isInteger(aa)){dd=c;x=dd;aa=c;}
+        a=x;
+        q='Найди x: <b>'+aa+'/x = '+c+'/'+dd+'</b>';
+      }
+      break;
+    }
+    case 'propdep':{
+      if(R(0,1)){
+        const k=R(2,4),w2=R(2,8),t2=R(2,8);
+        a=t2;
+        q=(w2*k)+' маляров покрасят стену за '+t2+' дней. За сколько дней ту же стену покрасят '+w2+' маляров при той же производительности?';
+      }else{
+        const n1=R(2,6),k=R(2,4),p=R(3,15);
+        a=p*n1*k;
+        q='За '+n1+' тетрадей заплатили '+(p*n1)+' руб. Сколько рублей заплатят за '+(n1*k)+' тетрадей?';
+      }
+      break;
+    }
+    case 'posneg':{
+      const M=d===1?20:d===2?100:500;
+      const op=['+','−','×','÷'][R(0,3)];
+      let x=R(-M,M),y=R(-M,M);
+      if(!x)x=7;if(!y)y=5;
+      if(op==='×'){x=R(-12,12);y=R(-12,12);}
+      if(op==='÷'){y=R(1,9);x=y*R(1,10)*(R(0,1)?-1:1);}
+      a=op==='+'?x+y:op==='−'?x-y:op==='×'?x*y:x/y;
+      q='Вычисли: <b>('+x+') '+op+' ('+y+')</b>';break;
+    }
+    case 'pow':{
+      const p=d===1?R(2,3):d===2?R(2,4):R(2,6);
+      const b=R(2,9);
+      a=b**p;
+      q='Вычисли: <b>'+b+'<sup>'+p+'</sup></b>';break;
+    }
+    case 'powprop':{
+      const m=R(2,5),n=R(2,5),t=R(0,2);
+      if(t===0){aTxt='a^'+(m+n);a=[aTxt];q='Представь в виде степени: <b>a<sup>'+m+'</sup> · a<sup>'+n+'</sup></b>';}
+      if(t===1){aTxt='a^'+(m*n);a=[aTxt];q='Представь в виде степени: <b>(a<sup>'+m+'</sup>)<sup>'+n+'</sup></b>';}
+      if(t===2){const M=Math.max(m,n),N=Math.min(m,n);aTxt='a^'+(M-N);a=[aTxt];q='Представь в виде степени: <b>a<sup>'+M+'</sup> : a<sup>'+N+'</sup></b>';}
+      break;
+    }
+    case 'brack':{
+      const k=R(2,5),a1=R(1,6),b=R(1,9),s=['+','−'][R(0,1)];
+      const xs=a1===1?'x':a1+'x';
+      const coef=s==='+'?k*a1:-k*a1, konst=s==='+'?k*b:-k*b;
+      q='Раскрой скобки: <b>'+k+'('+xs+' '+s+' '+b+')</b>';
+      aTxt=(coef===1?'x':coef===-1?'-x':coef+'x')+(konst<0?'−'+(-konst):'+'+konst);
+      a=[aTxt];break;
+    }
+    case 'like':{
+      if(R(0,1)){
+        const a1=R(2,9),b1=R(1,9),c1=R(1,9),co=a1+b1-c1;
+        if(co===0)return gen(id,base,d);
+        q='Приведи подобные: <b>'+(a1===1?'x':a1+'x')+' + '+(b1===1?'x':b1+'x')+' − '+c1+'x</b>';
+        aTxt=co===1?'x':co+'x';a=[aTxt];
+      }else{
+        const a1=R(2,9),b1=R(1,9),p=R(2,20),r=R(1,20),co=a1-b1;
+        if(co===0)return gen(id,base,d);
+        q='Приведи подобные: <b>'+a1+'x + '+p+' − '+b1+'x + '+r+'</b>';
+        aTxt=(co===1?'x':co+'x')+'+'+(p+r);a=[aTxt];
+      }
+      break;
+    }
+    case 'mono':{
+      const A=R(1,6)*(R(0,1)?-1:1),B=R(1,6),p=R(1,4),q2=R(1,4),c=A*B;
+      aTxt=(c===1?'':c===-1?'-':'')+c+'x^'+(p+q2);
+      a=[aTxt];
+      q='Запиши одночлен в стандартном виде: <b>'+(A<0?'('+A+')':A)+'x<sup>'+p+'</sup> · '+B+'x<sup>'+q2+'</sup></b>';
+      break;
+    }
+    case 'eq':{
+      const k=R(2,9),x=R(-9,9),b=R(-20,20),c=k*x+b;
+      q='Решите уравнение: <b>'+k+'x '+(b<0?'− '+(-b):'+ '+b)+' = '+c+'</b>';
+      a=x;break;
+    }
   }
-  const v = rnd(40,90), t = rnd(2,5), rest = rnd(10,60);
-  const steps = ['Мотоциклист ехал ' + t + ' ч со скоростью ' + v + ' км/ч, затем ещё ' + rest + ' км по грунтовой дороге. Какой путь он проехал всего?',
-    'Считаем путь по шоссе: s = v × t = ' + v + ' × ' + t + ' = ' + (v*t) + ' (км).',
-    'Прибавляем грунтовый участок: ' + (v*t) + ' + ' + rest + ' = ' + (v*t + rest) + ' (км).',
-    'Ответ записываем с единицами измерения.'];
-  return gdzSteps('Задача на движение', steps, (v*t + rest) + ' км — весь путь', 'Помните тройку: s = v×t, v = s÷t, t = s÷v.');
+  if(typeof a==='number')a=Math.round(a*1000)/1000;
+  if(typeof aTxt==='string')q+=' <span style="color:#9aa7c7">(ответ в виде '+aTxt+')</span>';
+  return {q,a,aTxt};
 }
-function gdzPct(){
-  const p = [10,15,20,25,40,50][rnd(0,5)], n = rnd(2,30)*10;
-  const steps = ['Найдите ' + p + '% от числа ' + n + '.',
-    'Один процент: ' + n + ' ÷ 100 = ' + (n/100) + '.',
-    p + '% — это ' + p + ' раз по одному проценту: ' + (n/100) + ' × ' + p + ' = ' + (n*p/100) + '.'];
-  return gdzSteps('Задача на проценты', steps, String(n*p/100), 'Три типа задач: часть от числа; число по его части; сколько процентов одно от другого.');
+
+// ===== Подготовка к ВПР =====
+const VP_POOLS={
+ '5':[['addsub','dec'],['pct','dec'],['gcd','int'],['muldiv','frac'],['dec10','dec'],['common','frac'],['decact','dec'],['propdep','int'],['pct','int'],['addsub','frac']],
+ '6':[['posneg','int'],['prop','int'],['pct','dec'],['lcm','int'],['gcd','int'],['addsub','frac'],['posneg','int'],['prop','int'],['pct','int'],['muldiv','frac']],
+ '7':[['pow','int'],['powprop','int'],['brack','int'],['like','int'],['mono','int'],['eq','int'],['posneg','int'],['powprop','int'],['brack','int'],['like','int']]
+};
+function vpMake(){
+  const cl=document.getElementById('vpClass').value;
+  const yr=document.getElementById('vpYear').value;
+  const tasks=VP_POOLS[cl].map(p=>gen(p[0],p[1],2));
+  let html='<div class="tip">Вариант по программе, класс '+cl+', учебный год '+yr+'/'+(+yr+1)+'. Количество и формат заданий сверяйте с демоверсией на сайте ФИПИ.</div>';
+  html+=tasks.map((t,i)=>'<div class="vpTask"><b>Задание '+(i+1)+'.</b> '+t.q+'<br><button class="btn-mini" onclick="vpShow(this)">Показать ответ</button><div class="vpAns">Ответ: '+(t.aTxt||t.a)+'</div></div>').join('');
+  document.getElementById('vpOut').innerHTML=html;
 }
-function gdzFrac(){
-  const a = rnd(1,7), b = rnd(2,9), c2 = rnd(1,7), d = rnd(2,9);
-  const nok = b*d;
-  const steps = ['Вычислите: ' + a + '/' + b + ' + ' + c2 + '/' + d,
-    'Находим общий знаменатель: ' + b + ' × ' + d + ' = ' + nok + '.',
-    'Приводим дроби: ' + (a*d) + '/' + nok + ' + ' + (c2*b) + '/' + nok + '.',
-    'Складываем числители: ' + (a*d + c2*b) + '/' + nok + '.',
-    'Переводим в десятичную дробь: ≈ ' + (Math.round((a*d + c2*b)/nok*100)/100) + '.'];
-  return gdzSteps('Сложение дробей', steps, (a*d + c2*b) + '/' + nok + ' ≈ ' + (Math.round((a*d + c2*b)/nok*100)/100), 'Если знаменатели сокращаются — используйте НОК, он меньше.');
+function vpShow(b){b.nextElementSibling.style.display='block';b.style.display='none'}
+
+// ===== Конструктор работ =====
+function prCreate(){
+  const title=document.getElementById('prTitle').value;
+  const vr=document.getElementById('prVar').value||'Вариант 1';
+  const cl=document.getElementById('prClass').value;
+  const n=+document.getElementById('prCount').value;
+  const pool=VP_POOLS[cl];
+  const tasks=[];
+  for(let i=0;i<n;i++){const p=pool[i%pool.length];tasks.push(gen(p[0],p[1],2));}
+  window.PR_TASKS=tasks;
+  let h='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. Математика. '+vr+'</div>';
+  h+='<div style="color:#9aa7c7;font-size:13px;margin:6px 0 12px">Класс '+cl+' · Фамилия, имя: ______________________ · Дата: ____________</div>';
+  h+=tasks.map((t,i)=>'<div class="vpTask"><b>Задание '+(i+1)+'.</b> '+t.q+'</div>').join('');
+  document.getElementById('prOut').innerHTML='<div class="tip">Вариант готов: '+n+' заданий. Нажмите «🖨 Печать» — на второй странице будет лист ответов для учителя.</div>'+h;
+  let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. Математика. '+vr+'</div>';
+  p+='<div style="margin:8px 0 16px">Класс ______ Фамилия, имя ______________________________ Дата ____________</div>';
+  p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+t.q.replace(/<[^>]+>/g,'')+'</div><div class="pline"></div>').join('');
+  p+='<div class="pbreak"></div><div style="text-align:center;font-weight:700;font-size:16px;margin-bottom:12px">Лист ответов — '+title+', '+vr+'</div>';
+  p+='<ol>'+tasks.map(t=>'<li>'+(t.aTxt||t.a)+'</li>').join('')+'</ol>';
+  document.getElementById('printArea').innerHTML=p;
 }
-function gdzNumSys(){
-  const n = rnd(5,40);
-  let x = n, bits = '';
-  const steps = ['Переведите число ' + n + ' в двоичную систему счисления.'];
-  while (x > 0){ bits = (x % 2) + bits; steps.push('Делим ' + x + ' на 2: частное ' + Math.floor(x/2) + ', остаток ' + (x % 2) + '.'); x = Math.floor(x/2); }
-  steps.push('Читаем остатки снизу вверх: ' + bits + '.');
-  return gdzSteps('Системы счисления', steps, n + '₁₀ = ' + bits + '₂', 'Проверка: разложите ' + bits + ' по разрядам 1, 2, 4, 8… и сложите.');
+
+// ===== Кабинет учителя =====
+function cabTogglePass(){
+  const f=document.getElementById('cabPass');
+  f.type=f.type==='password'?'text':'password';
 }
-function gdzPhonetic(){
-  const words = [['яма',3,3],['ель',2,3],['юмор',4,4],['якорь',5,5],['ёж',2,3]];
-  const w = words[rnd(0, words.length-1)];
-  const steps = ['Сделайте фонетический разбор слова «' + w[0] + '».',
-    'Сколько гласных — столько слогов.',
-    'Характеристика букв: «я», «е», «ё», «ю» в начале слова или после гласной дают два звука [й] + гласный; «ь» и «ъ» звука не обозначают.',
-    'Считаем: букв — ' + w[1] + ', звуков — ' + w[2] + '.',
-    'Каждый гласный отмечаем ударением, согласные характеризуем: звонкий/глухой, твёрдый/мягкий.'];
-  return gdzSteps('Фонетический разбор', steps, 'Букв ' + w[1] + ', звуков ' + w[2], 'В тетради оформляйте столбиком: буква → звук → характеристика.');
+function cabTry(){
+  const fb=document.getElementById('cabFb');
+  if(document.getElementById('cabPass').value===CAB_PASSWORD){
+    document.getElementById('cabLogin').style.display='none';
+    document.getElementById('cabPanel').style.display='block';
+    fb.textContent='';
+  }else{
+    fb.className='feedback bad';
+    fb.textContent='Неверный пароль';
+  }
 }
-function gdzSostav(){
-  const dict = [['пришкольный','при|школь|н|ый — приставка, корень, суффикс, окончание'],['подводный','под|вод|н|ый — приставка, корень, суффикс, окончание'],['лесник','лес|ник — корень, суффикс, окончание'],['выход','вы|ход — приставка, корень, окончание'],['зимний','зим|н|ий — корень, суффикс, окончание']];
-  const w = dict[rnd(0, dict.length-1)];
-  const steps = ['Разберите слово «' + w[0] + '» по составу.',
-    '1) Окончание и основа: изменяем слово — меняющаяся часть и есть окончание.',
-    '2) Приставка: часть слова перед корнем.',
-    '3) Корень: подбираем однокоренные слова — общая часть.',
-    '4) Суффикс: часть после корня до окончания. Разбор: ' + w[1] + '.'];
-  return gdzSteps('Разбор по составу', steps, 'Слово разобрано', 'План разбора работает для любого слова — подставляйте своё из учебника.');
+function cabExit(){
+  document.getElementById('cabPanel').style.display='none';
+  document.getElementById('cabLogin').style.display='block';
+  document.getElementById('cabPass').value='';
 }
-function gdzMorph(){
-  const dict = [['кот','существительное: н.ф. — кот, постоянные: нарицательное, неодушевлённое, мужской род, 2-е склонение; непостоянные: падеж, число; роль в предложении.'],['синий','прилагательное: н.ф. — синий, качественное, полная форма; степень сравнения, род/число/падеж; в предложении — определение.'],['читать','глагол: н.ф. — читать, вид несовершенный, переходный, 1-е спряжение, изъявительное наклонение; лицо, число, время; в предложении — сказуемое.']];
-  const w = dict[rnd(0, dict.length-1)];
-  const steps = ['Сделайте морфологический разбор слова «' + w[0] + '».',
-    '1) Часть речи и начальная форма (н.ф.).',
-    '2) Постоянные признаки.',
-    '3) Непостоянные признаки.',
-    '4) Роль в предложении. Разбор: ' + w[1]];
-  return gdzSteps('Морфологический разбор', steps, 'Слово разобрано', 'Разбор пишется после полного анализа предложения: сначала основы, потом каждое слово по порядку.');
-}
-function gdzSyntax(){
-  const ex = [['Ранний дождь умыл усталую землю.', ['дождь','умыли']], ['Вечерняя звезда светила над рекой.', ['звезда','светила']]];
-  const e = ex[rnd(0,1)];
-  const steps = ['Сделайте синтаксический разбор предложения: «' + e[0] + '».',
-    '1) По смыслу и интонации — повествовательное, невосклицательное.',
-    '2) Грамматическая основа: подлежащее — «' + e[1][0] + '» (кто? что?), сказуемое — «' + e[1][1] + '» (что делает?).',
-    '3) Подлежащее подчёркиваем одной чертой, сказуемое — двумя.',
-    '4) Второстепенные члены: определения (волнистая линия), дополнения (пунктир), обстоятельства (пунктир с точкой). Даем характеристику: простое/сложное, распространённое.'];
-  return gdzSteps('Синтаксический разбор', steps, 'Схема: [ — ═ ].', 'Сначала найдите основу — от неё разбор идёт по порядку.');
-}
-function gdzFormula(){
-  const v = rnd(40,90), t = rnd(2,6);
-  const steps = ['Задача: тело движется со скоростью ' + v + ' км/ч в течение ' + t + ' ч. Найдите путь.',
-    'Дано: v = ' + v + ' км/ч; t = ' + t + ' ч. Найти: s.',
-    'СИ: единицы согласованы (км и ч — считаем путь в км).',
-    'Формула: s = v × t.',
-    'Вычисление: s = ' + v + ' × ' + t + ' = ' + (v*t) + ' км.'];
-  return gdzSteps('Задача с формулой', steps, (v*t) + ' км', 'Оформление «Дано → СИ → Решение → Ответ» — стандарт любой физической задачи.');
-}
-function gdzMolar(){
-  const subs = [['H₂O', [['H',1,1],['O',1,16]], 18], ['CO₂', [['C',1,12],['O',2,16]], 44], ['NaCl', [['Na',1,23],['Cl',1,35.5]], 58.5], ['H₂SO₄', [['H',2,1],['S',1,32],['O',4,16]], 98]];
-  const s = subs[rnd(0,3)];
-  let calc = s[1].map(x => x[0] + ' × ' + x[1] + ' = ' + (x[1]*x[2])).join(' + ');
-  const steps = ['Найдите молярную массу ' + s[0] + '.',
-    'Берём атомные массы из таблицы Менделеева: ' + s[1].map(x => x[0] + ' — ' + x[2]).join(', ') + '.',
-    'Учитываем индексы: ' + calc + '.',
-    'Складываем: M(' + s[0] + ') = ' + s[2] + ' г/моль.'];
-  return gdzSteps('Молярная масса', steps, 'M(' + s[0] + ') = ' + s[2] + ' г/моль', 'Молярная масса численно равна молекулярной — не теряйте индексы!');
-}
-function gdzReaction(){
-  const rs = [['Zn + HCl → ZnCl₂ + H₂', 'Zn + 2HCl = ZnCl₂ + H₂↑', 'Уравниваем хлор: справа 2 атома Cl — ставим 2 перед HCl. Затем водород — тоже 2. Проверяем цинк: по 1 атому.'], ['Mg + O₂ → MgO', '2Mg + O₂ = 2MgO', 'Слева 2 атома O — ставим 2 перед MgO, теперь справа 2 Mg — ставим 2 перед Mg.'], ['CH₄ + O₂ → CO₂ + H₂O', 'CH₄ + 2O₂ = CO₂ + 2H₂O', 'Углерод уравнен (1:1). Водорода слева 4 — ставим 2 перед H₂O. Теперь кислорода справа 2+2=4 — ставим 2 перед O₂.']];
-  const r = rs[rnd(0,2)];
-  const steps = ['Уравняйте реакцию: ' + r[0],
-    'Записываем скелетную схему.',
-    r[2],
-    'Проверяем каждый элемент: число атомов слева = справа. Итог: ' + r[1]];
-  return gdzSteps('Уравнение реакции', steps, r[1], 'Стрелка «↑» — газ, «↓» — осадок. Начинайте уравнивать с металлов, водород и кислород — в конце.');
-}
-function gdzTranslate(){
-  const pairs = [['She has already done her homework.', ['She','она'], ['has already done','уже сделала (Present Perfect)'], ['her homework','своё домашнее задание']], ['They went to the park yesterday.', ['They','они'], ['went','пошли (Past Simple: go → went)'], ['to the park','в парк'], ['yesterday','вчера']], ['I am reading an interesting book now.', ['I','я'], ['am reading','читаю (Present Continuous: сейчас)'], ['an interesting book','интересную книгу']]];
-  const p = pairs[rnd(0,2)];
-  let steps = ['Переведите предложение: «' + p[0] + '»'];
-  for (let i = 1; i < p.length; i++) steps.push('Фрагмент «' + p[i][0] + '» — ' + p[i][1] + '.');
-  steps.push('Собираем перевод целиком, соблюдая порядок слов.');
-  return gdzSteps('Перевод', steps, 'Перевод готов — соберите из фрагментов выше', 'Порядок слов в английском строгий: подлежащее → сказуемое → остальное.');
-}
-function gdzTense(){
-  const tenses = [['Present Simple','факты, привычки. Маркеры: always, usually, every day. He works.'],['Past Simple','завершённое действие. Маркеры: yesterday, last week. He worked.'],['Present Perfect','результат к настоящему моменту. Маркеры: already, just, never. He has worked.'],['Future Simple','план на будущее. Маркеры: tomorrow, next year. He will work.']];
-  const t = tenses[rnd(0,3)];
-  const steps = ['Определите время глагола в предложении с глаголом «work».',
-    '1) Ищем маркер времени в предложении.',
-    '2) ' + t[0] + ': ' + t[1],
-    '3) Форма: ' + t[2]];
-  return gdzSteps('Времена глагола', steps, t[0], 'Алгоритм: маркер → время → форма глагола.');
-}
-function gdzPlan(){
-  const key = document.getElementById('gdzSubj').value;
-  const g = subjQ(key === 'world' ? 'rus' : key);
-  const steps = ['Вопрос: ' + g.q,
-    '1) Даем определение термина или суть понятия — одним точным предложением.',
-    '2) Называем 2–3 признака или факта, которые раскрывают вопрос.',
-    '3) Приводим конкретный пример: дата, событие, учреждение, случай.',
-    '4) Делаем вывод, связывающий пример с вопросом.'];
-  return gdzSteps('Развёрнутый ответ', steps, 'Полный ответ собран из четырёх шагов', 'Правильный ответ на ваш номер ищите так же: определение → признаки → пример → вывод. Эталонный ответ: «' + esc(g.a) + '».');
-}
-function gdzFind(){
-  const c = +document.getElementById('gdzClass').value;
-  const key = document.getElementById('gdzSubj').value;
-  const num = document.getElementById('gdzNum').value.trim();
-  const type = document.getElementById('gdzType').value;
-  gdzShowBook();
-  const map = {
-    expr: gdzExpr, eq: gdzEq, quad: gdzQuad, word: gdzWord, pct: gdzPct, frac: gdzFrac,
-    phon: gdzPhonetic, sostav: gdzSostav, morph: gdzMorph, syntax: gdzSyntax,
-    formula: gdzFormula, molar: gdzMolar, reaction: gdzReaction,
-    translate: gdzTranslate, tense: gdzTense, plan: gdzPlan, numsys: gdzNumSys
-  };
-  const title = '№ ' + (num || '—') + '. ' + (document.getElementById('gdzType').selectedOptions[0] ? document.getElementById('gdzType').selectedOptions[0].textContent : 'Решение');
-  document.getElementById('gdzResult').innerHTML = (map[type] || gdzPlan)(c);
-}
-document.getElementById('gdzBookCustom').addEventListener('input', gdzShowBook);
-document.getElementById('gdzBook').addEventListener('change', gdzShowBook);
+
+if(document.getElementById('trTopics'))trPick();
 </script>
 </body>
 </html>
