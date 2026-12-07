@@ -91,7 +91,6 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
 .bookCover .bt{font-size:46px;font-weight:800;letter-spacing:2px;margin-top:60px}
 .bookCover .bs{font-size:16px;opacity:.85;margin-top:10px}
 .bookPageNo{text-align:center;color:#9aa7c7;font-size:13px;margin:10px 0 2px}
-/* Кабинет: журнал и работы */
 .cabNav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cabNav .st{padding:9px 16px;border:1px solid #3a4a6b;border-radius:10px;cursor:pointer;font-size:14px;background:rgba(26,36,64,.9);color:#9aa7c7;transition:.15s}
 .cabNav .st:hover{border-color:#7aa2ff;color:#e8eeff}
@@ -619,7 +618,6 @@ function trTrainCheck(){
   fb.className='feedback '+(ok===trList.length?'good':'bad');
   fb.textContent='Результат: '+ok+' из '+trList.length+(ok===trList.length?' — отлично! 🎉':'. Исправьте ошибки и нажмите «Проверить» ещё раз или «Новые примеры».');
 }
-}
 
 // ===== Генератор заданий с решениями =====
 const READ_WORDS=['МАМА','ПАПА','КОТ','ДОМ','МЯЧ','ЛУНА','СОК','РЫБА','ЛУЧ','ШАР','НОС','ЁЛКА','ЮЛА','ЯБЛОКО','ТОРТ','КИТ'];
@@ -910,7 +908,7 @@ const LESSON={
   quiz:[{q:'МА+МА = ?',o:['мама','мама-ма','амам'],a:0},{q:'Сколько слогов в слове РУКИ?',o:['1','2','3'],a:1},{q:'СО+БА+КА = ?',o:['собака','сабока','баксоа'],a:0}],
   summary:'Соединяем слоги — получаем слово. МА+ШИ+НА = машина.'},
  'sum10':{theory:'<b>Сложение</b> — когда числа объединяем: 3 конфеты и 2 конфеты — это 5 конфет.<span class="ex">3 + 2 = 5</span><b>Вычитание</b> — когда убираем часть: было 7, забрали 2, осталось 5.<span class="ex">7 − 2 = 5</span>От перестановки слагаемых сумма не меняется: 3 + 2 = 2 + 3.',
-  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5.',
+  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5. Считать можно на пальцах, по линейке или в уме.',
   quiz:[{q:'Сколько будет 4 + 3?',o:['6','7','8'],a:1},{q:'Сколько будет 9 − 4?',o:['4','5','6'],a:1},{q:'Что больше: 6 или 9?',o:['6','9'],a:1}],
   summary:'Складываем — объединяем. Вычитаем — забираем часть. 3+2=5, 7−2=5.'},
  'sum20':{theory:'Переход через десяток: сначала дополняем до 10, потом добавляем остаток.<span class="ex">8 + 5 = 8 + 2 + 3 = 10 + 3 = 13</span>При вычитании тоже удобно отнимать по частям: сначала до 10, потом остаток.<span class="ex">13 − 5 = 13 − 3 − 2 = 8</span>',
@@ -1539,6 +1537,7 @@ function cabWorkDel(i){
   cabSet(C);
   cabRenderWorks();
 }
+const COLS=20;
 const JN_SEQ=['','5','4','3','2','Н'];
 function journalAdd(){
   const inp=document.getElementById('jnName');
@@ -1565,7 +1564,6 @@ function journalCell(r,c){
   cabSet(C);
   journalRender();
 }
-const COLS=20;
 function journalRender(){
   const C=cabGet();
   const box=document.getElementById('jnTable');
@@ -1606,9 +1604,9 @@ function cabTry(){
     document.getElementById('cabLogin').style.display='none';
     document.getElementById('cabPanel').style.display='block';
     fb.textContent='';
-    cabRenderWorks();
     document.getElementById('cabJournal').style.display='none';
     document.getElementById('cabWorks').style.display='block';
+    cabRenderWorks();
   }else{
     fb.className='feedback bad';
     fb.textContent='Неверный пароль';
