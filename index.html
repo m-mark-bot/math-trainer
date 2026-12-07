@@ -84,13 +84,33 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
 #lesBody{min-height:120px}
 .bookPage{background:#f5eeda;color:#232323;border-radius:12px;padding:22px;min-height:300px;box-shadow:inset 0 0 40px rgba(120,90,40,.15);text-align:center}
 .bookPage .bigLet{font-size:84px;font-weight:800;color:#8a2b2b;letter-spacing:6px}
-.bookPage .syl{font-size:30px;font-weight:700;color:#1f4d8f;letter-spacing:4px;margin:12px 0}
+.bookPage .syl{font-size:26px;font-weight:700;color:#1f4d8f;letter-spacing:2px;margin:12px 0;line-height:1.8}
 .bookPage .wrd{font-size:24px;color:#232323;margin:4px 0}
 .bookPage .sent{font-size:19px;color:#444;margin-top:14px;font-style:italic}
 .bookCover{background:linear-gradient(160deg,#b23a3a,#8a2b2b);color:#fff}
 .bookCover .bt{font-size:46px;font-weight:800;letter-spacing:2px;margin-top:60px}
 .bookCover .bs{font-size:16px;opacity:.85;margin-top:10px}
 .bookPageNo{text-align:center;color:#9aa7c7;font-size:13px;margin:10px 0 2px}
+/* Кабинет: журнал и работы */
+.cabNav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cabNav .st{padding:9px 16px;border:1px solid #3a4a6b;border-radius:10px;cursor:pointer;font-size:14px;background:rgba(26,36,64,.9);color:#9aa7c7;transition:.15s}
+.cabNav .st:hover{border-color:#7aa2ff;color:#e8eeff}
+.cabNav .st.on{background:linear-gradient(135deg,#2f5dd0,#7a3cd0);border-color:#7aa2ff;color:#fff}
+.cabWork{background:rgba(26,36,64,.85);border:1px solid #3a4a6b;border-radius:12px;padding:12px 16px;margin:10px 0}
+.cabWork .meta{color:#9aa7c7;font-size:13px;margin:4px 0}
+.jwrap{overflow:auto;max-height:520px;border:1px solid #3a4a6b;border-radius:10px}
+table.journal{border-collapse:collapse;min-width:100%}
+.journal th,.journal td{border:1px solid #3a4a6b;padding:8px 10px;text-align:center;font-size:14px}
+.journal th{background:rgba(26,36,64,.9);color:#cfe0ff;position:sticky;top:0}
+.journal td:first-child{text-align:left;min-width:150px;font-weight:600;background:rgba(26,36,64,.6)}
+.jcell{cursor:pointer;user-select:none;min-width:44px;transition:.1s}
+.jcell:hover{background:rgba(47,93,208,.25)}
+.jcell.g5{color:#8ff0a4;font-weight:700}
+.jcell.g4{color:#8fd4ff;font-weight:700}
+.jcell.g3{color:#ffd76a;font-weight:700}
+.jcell.g2{color:#ff8f8f;font-weight:700}
+.jcell.gn{color:#9aa7c7;font-weight:700}
+.javg{color:#8ff0a4;font-weight:700}
 #printPanel{display:none;position:fixed;inset:0;background:rgba(5,10,22,.75);z-index:50;overflow:auto}
 #printPanel .card{max-width:460px;margin:60px auto}
 #printPanel label{display:block;margin:8px 0;font-size:15px;cursor:pointer}
@@ -142,7 +162,7 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
       <div class="controls" style="margin-top:16px">
         <button class="btn-main" id="btnTrain" onclick="trStart()">▶ Решать тренажёр</button>
         <button class="btn-main" id="btnBook" onclick="bookOpen()" style="display:none;background:linear-gradient(135deg,#b23a3a,#8a2b2b)">📖 Открыть букварь</button>
-        <button class="btn-main" onclick="lesOpen()" style="background:linear-gradient(135deg,#b0601e,#d08a2f)">🔥 Разминка (урок)</button>
+        <button class="btn-main" id="btnLes" onclick="lesOpen()" style="background:linear-gradient(135deg,#b0601e,#d08a2f)">🔥 Разминка (урок)</button>
       </div>
     </div>
     <div id="trGame" style="display:none">
@@ -156,12 +176,14 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
           <h3>Готово! 🎉</h3>
           <p id="trScore" style="font-size:17px"></p>
           <button class="btn-main" onclick="trAgain()">↻ Пройти заново</button>
+          <button class="btn-main" onclick="trStart()">🔁 Новые примеры</button>
         </div>
       </div>
       <div id="trTrain" style="display:none">
         <div id="trTList"></div>
         <div class="controls">
           <button class="btn-main" onclick="trTrainCheck()">✔ Проверить</button>
+          <button class="btn-main" onclick="trStart()">🔁 Новые примеры</button>
           <button class="btn-main" onclick="trAgain()">↻ Пройти заново</button>
         </div>
         <div class="feedback" id="trTFb"></div>
@@ -282,8 +304,20 @@ footer{text-align:center;color:#7c88a8;padding:18px;font-size:13px}
     </div>
     <div id="cabPanel" style="display:none">
       <h3>Добро пожаловать!</h3>
-      <p style="color:#9aa7c7">Здесь можно собирать варианты в разделе «🖨 Варианты» и распечатывать их. Конструктор сам подбирает задания по программе выбранного класса, а лист ответов печатается на второй странице.</p>
-      <button class="btn-mini" onclick="cabExit()">Выйти</button>
+      <div class="cabNav">
+        <button class="st on" id="ctWorks" onclick="cabTab('works',this)">📚 Работы</button>
+        <button class="st" id="ctJournal" onclick="cabTab('journal',this)">📒 Классный журнал</button>
+        <button class="btn-mini" onclick="cabExit()" style="margin-left:auto">Выйти</button>
+      </div>
+      <div id="cabWorks"></div>
+      <div id="cabJournal" style="display:none">
+        <div class="tip">Оценки ставятся кликом по клетке: пусто → 5 → 4 → 3 → 2 → Н (отсутствует) → снова пусто. Всё сохраняется в вашем браузере — даже после перезагрузки страницы.</div>
+        <div class="controls">
+          <input id="jnName" placeholder="Фамилия и имя ученика" style="width:260px">
+          <button class="btn-main" onclick="journalAdd()">＋ Добавить ученика</button>
+        </div>
+        <div id="jnTable"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -362,10 +396,10 @@ const TR_CLASSES=[
 ];
 const TR_TOPICS={
  '0':[
-  {id:'cnt',name:'Учимся считать (1–10)',bases:['int'],memo:'Счёт предметов и простые прибавления.'},
+  {id:'cnt',name:'Учимся считать (1–10)',bases:['int'],memo:'Счёт предметов: бабочки, звёздочки, машинки — каждый раз новые.'},
   {id:'readlet',name:'Учимся читать: буквы',bases:['int'],memo:'Первая буква слова. Ответ — буква.'},
   {id:'readslog',name:'Учимся читать: слоги и слова',bases:['int'],memo:'Соединяем слоги в слова. Ответ — слово.'},
-  {id:'bukvar',name:'📖 Букварь',bases:['int'],memo:'Обучающая книжка: обложка и страницы с буквами, слогами и словами. В конце — контрольный диктант по чтению.'}
+  {id:'bukvar',name:'📖 Букварь',bases:['int'],memo:'Обучающая книжка: буквы, слоги, слова, предложения. В конце — контрольный диктант по чтению.'}
  ],
  '1':[
   {id:'sum10',name:'Счёт в пределах 10',bases:['int'],memo:'Сложение и вычитание чисел от 0 до 10.'},
@@ -468,13 +502,26 @@ function optRow(el,items,cur){
 }
 function trSetupShow(){
   document.getElementById('trTopicName').textContent='Тема: '+trTopic.name;
-  document.getElementById('trMemo').innerHTML='<b>Что тренируем:</b> '+trTopic.memo+
-    '<br><b>Ответ вводите в одно поле:</b> целое число — например <b>−4</b>; десятичная дробь — через запятую, например <b>−2,5</b> (можно и с точкой: −2.5); обыкновенная дробь — через слэш, например <b>−3/4</b> (сокращать не обязательно). Для букв и слов — просто буква или слово.';
   const isBook=trTopic.id==='bukvar';
   document.getElementById('trOpts').style.display=isBook?'none':'block';
   document.getElementById('btnTrain').style.display=isBook?'none':'';
   document.getElementById('btnBook').style.display=isBook?'':'none';
-  if(!isBook){
+  document.getElementById('btnLes').style.display=isBook?'none':'';
+  if(isBook){
+    document.getElementById('trMemo').innerHTML=
+      '<b>Что тренируем:</b> обучающая книжка: обложка и страницы с буквами — на каждой буква, все слоги с ней, слова и предложение для чтения по слогам. После букв — страницы с предложениями. В конце — контрольный диктант по чтению.'+
+      '<br><b>Как пользоваться:</b> ничего настраивать и вводить не нужно — просто нажмите «📖 Открыть букварь» и листайте страницы.';
+  }else if(trClassCur==='0'){
+    const PRE={
+      'cnt':'Считай предметы и называй число. Ответ — число, например <b>7</b>.',
+      'readlet':'Найди первую букву слова. Ответ — одна буква, например <b>М</b>.',
+      'readslog':'Соедини слоги в слово. Ответ — слово, например <b>мама</b>.'
+    };
+    document.getElementById('trMemo').innerHTML='<b>Что тренируем:</b> '+trTopic.memo+
+      '<br><b>Как отвечать:</b> '+(PRE[trTopic.id]||'Просто напиши ответ.')+' Дробей и минусов здесь нет — только простые ответы.';
+  }else{
+    document.getElementById('trMemo').innerHTML='<b>Что тренируем:</b> '+trTopic.memo+
+      '<br><b>Ответ вводите в одно поле:</b> целое число — например <b>−4</b>; десятичная дробь — через запятую, например <b>−2,5</b> (можно и с точкой: −2.5); обыкновенная дробь — через слэш, например <b>−3/4</b> (сокращать не обязательно).';
     optRow(document.getElementById('trMode'),[{v:'train',name:'Тренировочный (списком)'},{v:'check',name:'Проверочный (по одному)'}],'train');
     const BN={int:'Целые числа',dec:'Десятичные дроби',frac:'Обыкновенные дроби'};
     optRow(document.getElementById('trBases'),trTopic.bases.map(b=>({v:b,name:BN[b]})),trTopic.bases[0]);
@@ -570,7 +617,8 @@ function trTrainCheck(){
   });
   const fb=document.getElementById('trTFb');
   fb.className='feedback '+(ok===trList.length?'good':'bad');
-  fb.textContent='Результат: '+ok+' из '+trList.length+(ok===trList.length?' — отлично! 🎉':'. Исправьте ошибки и нажмите «Проверить» ещё раз или «Пройти заново».');
+  fb.textContent='Результат: '+ok+' из '+trList.length+(ok===trList.length?' — отлично! 🎉':'. Исправьте ошибки и нажмите «Проверить» ещё раз или «Новые примеры».');
+}
 }
 
 // ===== Генератор заданий с решениями =====
@@ -862,7 +910,7 @@ const LESSON={
   quiz:[{q:'МА+МА = ?',o:['мама','мама-ма','амам'],a:0},{q:'Сколько слогов в слове РУКИ?',o:['1','2','3'],a:1},{q:'СО+БА+КА = ?',o:['собака','сабока','баксоа'],a:0}],
   summary:'Соединяем слоги — получаем слово. МА+ШИ+НА = машина.'},
  'sum10':{theory:'<b>Сложение</b> — когда числа объединяем: 3 конфеты и 2 конфеты — это 5 конфет.<span class="ex">3 + 2 = 5</span><b>Вычитание</b> — когда убираем часть: было 7, забрали 2, осталось 5.<span class="ex">7 − 2 = 5</span>От перестановки слагаемых сумма не меняется: 3 + 2 = 2 + 3.',
-  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5. Считать можно на пальцах, по линейке или в уме.',
+  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5.',
   quiz:[{q:'Сколько будет 4 + 3?',o:['6','7','8'],a:1},{q:'Сколько будет 9 − 4?',o:['4','5','6'],a:1},{q:'Что больше: 6 или 9?',o:['6','9'],a:1}],
   summary:'Складываем — объединяем. Вычитаем — забираем часть. 3+2=5, 7−2=5.'},
  'sum20':{theory:'Переход через десяток: сначала дополняем до 10, потом добавляем остаток.<span class="ex">8 + 5 = 8 + 2 + 3 = 10 + 3 = 13</span>При вычитании тоже удобно отнимать по частям: сначала до 10, потом остаток.<span class="ex">13 − 5 = 13 − 3 − 2 = 8</span>',
@@ -970,8 +1018,6 @@ const LESSON={
   quiz:[{q:'Чему равен коэффициент в одночлене 6x³?',o:['6','3','x'],a:0},{q:'3x · 2x² = ?',o:['6x³','6x⁶','5x³'],a:0},{q:'Что записано в стандартном виде?',o:['6x³','3·2x²','x³·6'],a:0}],
   summary:'Коэффициент впереди, степени складываем: 3x · 2x² = 6x³.'}
 };
-const ALGEBRA_IDS=['pow','powprop','brack','like','mono'];
-const FRACTION_IDS=['common','addsub','muldiv'];
 
 // ===== Этапы урока — свои для каждого класса =====
 function stagesFor(){
@@ -1029,7 +1075,7 @@ function lesBuildStages(){
 }
 function tasks_cur(pref){return pref==='st'?lesStorm:lesTasks}
 
-// ===== Сборка этапа: возвращает HTML и задания =====
+// ===== Сборка этапа =====
 function buildStage(k){
   const T=trTopic,L=LESSON[T.id]||{};
   const gid=T.id==='bukvar'?'cnt':T.id;
@@ -1088,7 +1134,7 @@ function buildStage(k){
   }
   if(k==='final'){
     h='<div class="theoryBox"><b>📜 Итоговая памятка по теме «'+T.name+'»</b><br>'+(L.summary||'Памятка появится позже.')+'</div>';
-    h+='<div class="theoryBox" style="border-left-color:#8ff0a4"><b>Формат ответа</b><br>Целое — например <b>−4</b>. Десятичная дробь — <b>−2,5</b> (или −2.5). Обыкновенная дробь — через слэш: <b>−3/4</b>. Буква или слово — просто напиши его.</div>';
+    h+='<div class="theoryBox" style="border-left-color:#8ff0a4"><b>Формат ответа</b><br>'+(trClassCur==='0'?'Для дошкольного возраста: числа — просто 7; буквы — одна буква, например М; слова — одним словом, например мама.':'Целое — например <b>−4</b>. Десятичная дробь — <b>−2,5</b> (или −2.5). Обыкновенная дробь — через слэш: <b>−3/4</b>.')+'</div>';
     h+='<p style="color:#8ff0a4;font-size:16px">Урок пройден! 🎉 Теперь закрепи знания в тренажёре.</p>';
   }
   return {html:h,tasks:(k==='storm'?lesStorm:lesTasks)};
@@ -1132,7 +1178,7 @@ function quizPick(qi,oi,correct){
   else{opts[oi].classList.add('err');opts[correct].classList.add('ok');document.getElementById('qf'+qi).textContent='❌ Верный ответ выделен зелёным.';document.getElementById('qf'+qi).className='feedback bad';}
 }
 
-// ===== Печать урока: окно настроек с выбором этапов =====
+// ===== Печать урока =====
 function lesPrint(){
   if(!les)return;
   const box=document.getElementById('ppStages');
@@ -1179,9 +1225,9 @@ function ppGo(){
   window.print();
 }
 
-// ===== БУКВАРЬ: обучающая книжка =====
+// ===== БУКВАРЬ =====
 const ALPHABET=[
- ['А','а','МА · НА · РА','аист, арбуз','Аня ест арбуз.'],
+ ['А','а','А · Я','аист, арбуз','Аня ест арбуз.'],
  ['Б','б','БА · БО · БУ','банан, барабан','Боря барабанит.'],
  ['В','в','ВА · ВО · ВЫ','вода, вата','Вера пьёт воду.'],
  ['Г','г','ГА · ГО · ГУ','гора, гусь','Гусь идёт к горе.'],
@@ -1215,7 +1261,22 @@ const ALPHABET=[
  ['Ю','ю','Ю-ЛА · МЮ','юла, юг','Юра крутит юлу.'],
  ['Я','я','Я-МА · МЯ','яма, яблоко','Яша ест яблоко.']
 ];
-let bookPage=0; // 0 — обложка, 1..33 — буквы
+const BOOK_SENTS=[
+ {t:'Кто что ест',s:'Мама ест арбуз. Папа ест банан. Кот пьёт молоко. Яша ест яблоко. Ира ест ирис.'},
+ {t:'Кто где живёт',s:'Лиса живёт в лесу. Утка живёт на пруду. Ёж живёт под ёлкой. Гусь живёт у горы.'},
+ {t:'Дела вокруг нас',s:'Вера моет окно. Паша несёт хлеб. Гена рисует дом. Нина поливает цветок.'},
+ {t:'Весёлая поляна',s:'На поляне стоит ракета. В реке живёт щука. Вот и моя яма. Ура!'}
+];
+function bookMax(){return ALPHABET.length+BOOK_SENTS.length}
+function sylFull(e){
+  const up=e[0];
+  if('БВГДЖЗКЛМНПРСТФХЦЧШЩ'.indexOf(up)>=0){
+    const V=['А','О','У','Ы','Э'];
+    return V.map(v=>up+v).join(' · ');
+  }
+  return e[2];
+}
+let bookPage=0;
 
 function bookOpen(){
   document.getElementById('trSetup').style.display='none';
@@ -1231,7 +1292,7 @@ function bookClose(){
   document.getElementById('trSetup').style.display='block';
 }
 function bookNav(dir){
-  const max=ALPHABET.length;
+  const max=bookMax();
   bookPage+=dir;
   if(bookPage<0)bookPage=0;
   if(bookPage>max)bookPage=max;
@@ -1240,29 +1301,38 @@ function bookNav(dir){
 function bookRender(){
   const body=document.getElementById('bookBody');
   if(bookPage===0){
-    body.innerHTML='<div class="bookPage bookCover" style="min-height:340px"><div class="bt">📖 БУКВАРЬ</div><div class="bs">обучающая книжка «Училки+» для дошкольников<br>учимся читать: буквы → слоги → слова</div><div class="bs" style="margin-top:30px">Перелистывай страницы кнопками «Назад» и «Вперёд».<br>На каждой странице: буква, слоги для чтения, слова и предложение.</div></div>';
+    body.innerHTML='<div class="bookPage bookCover" style="min-height:340px"><div class="bt">📖 БУКВАРЬ</div><div class="bs">обучающая книжка «Училки+» для дошкольников<br>учимся читать: буквы → слоги → слова → предложения</div><div class="bs" style="margin-top:30px">Перелистывай страницы кнопками «Назад» и «Вперёд».<br>На каждой странице: буква, слоги, слова и предложение. В конце — предложения для чтения по слогам и контрольный диктант.</div></div>';
     document.getElementById('bookPageNo').textContent='Обложка';
-  }else{
+  }else if(bookPage<=ALPHABET.length){
     const e=ALPHABET[bookPage-1];
-    let inner='<div class="bookPage" style="min-height:340px"><div class="bigLet">'+e[0]+' '+e[1]+'</div><div class="syl">'+e[2]+'</div><div class="wrd"><b>Слова:</b> '+e[3]+'</div><div class="sent">«'+e[4]+'»</div>';
-    if(bookPage===ALPHABET.length)inner+='<div class="sent" style="margin-top:18px;color:#8a2b2b;font-weight:700">Это последняя страница! Появилась кнопка «✍️ Контрольный диктант по чтению» — внизу.</div>';
+    let inner='<div class="bookPage" style="min-height:340px"><div class="bigLet">'+e[0]+' '+e[1]+'</div><div class="syl">'+sylFull(e)+'</div><div class="wrd"><b>Слова:</b> '+e[3]+'</div><div class="sent"><b>Предложение:</b> «'+e[4]+'»</div>';
+    if(bookPage===ALPHABET.length)inner+='<div class="sent" style="margin-top:18px;color:#8a2b2b;font-weight:700">Это была последняя буква! Дальше — страницы с предложениями. Читай по слогам!</div>';
     inner+='</div>';
     body.innerHTML=inner;
-    document.getElementById('bookPageNo').textContent='Страница '+bookPage+' из '+ALPHABET.length+' · буква '+e[0];
+    document.getElementById('bookPageNo').textContent='Страница '+bookPage+' из '+bookMax()+' · буква '+e[0];
+  }else{
+    const p=BOOK_SENTS[bookPage-ALPHABET.length-1];
+    body.innerHTML='<div class="bookPage" style="min-height:340px"><div class="syl" style="color:#8a2b2b">'+p.t+'</div><div class="sent" style="font-size:24px;line-height:2.2;font-style:normal">'+p.s+'</div><div class="sent" style="font-size:15px;color:#888">Читай по слогам: ма-ма ест ар-буз. Потом перечитай словами целиком.</div></div>';
+    document.getElementById('bookPageNo').textContent='Страница '+bookPage+' из '+bookMax()+' · предложения';
   }
-  document.getElementById('btnDict').style.display=(bookPage===ALPHABET.length)?'':'none';
+  document.getElementById('btnDict').style.display=(bookPage===bookMax())?'':'none';
 }
 function bookPrintPageHTML(i,withName){
-  let p='';
+  let p='<div class="pbreak"></div>';
   if(i===0){
-    p+='<div class="pbreak"></div><div style="text-align:center;border:3px solid #000;border-radius:12px;padding:60px 20px"><div style="font-size:34px;font-weight:800">БУКВАРЬ</div><div style="font-size:14px;margin-top:10px">обучающая книжка «Училки+» для дошкольников</div></div>';
-  }else{
+    p+='<div style="text-align:center;border:3px solid #000;border-radius:12px;padding:60px 20px"><div style="font-size:34px;font-weight:800">БУКВАРЬ</div><div style="font-size:14px;margin-top:10px">обучающая книжка «Училки+» для дошкольников</div></div>';
+  }else if(i<=ALPHABET.length){
     const e=ALPHABET[i-1];
-    p+='<div class="pbreak"></div><div style="text-align:center;font-size:72px;font-weight:800">'+e[0]+' '+e[1]+'</div>';
-    p+='<div style="text-align:center;font-size:28px;font-weight:700;margin:16px 0">'+e[2]+'</div>';
+    p+='<div style="text-align:center;font-size:72px;font-weight:800">'+e[0]+' '+e[1]+'</div>';
+    p+='<div style="text-align:center;font-size:26px;font-weight:700;margin:16px 0">'+sylFull(e)+'</div>';
     p+='<div style="font-size:20px;margin:10px 0">Слова: '+e[3]+'</div>';
-    p+='<div style="font-size:18px;font-style:italic;margin:10px 0">«'+e[4]+'»</div>';
+    p+='<div style="font-size:18px;font-style:italic;margin:10px 0">Предложение: «'+e[4]+'»</div>';
     p+='<div style="font-size:18px;margin-top:24px">Пропиши букву: '+e[1]+' '+e[1]+' '+e[1]+' '+e[1]+' '+e[1]+' '+e[1]+'</div>';
+    if(withName)p+='<div style="margin-top:30px">Фамилия, имя ______________________________ Дата ____________</div>';
+  }else{
+    const pg=BOOK_SENTS[i-ALPHABET.length-1];
+    p+='<div style="text-align:center;font-size:26px;font-weight:800">'+pg.t+'</div>';
+    p+='<div style="font-size:22px;line-height:2.2;margin:18px 0">'+pg.s+'</div>';
     if(withName)p+='<div style="margin-top:30px">Фамилия, имя ______________________________ Дата ____________</div>';
   }
   return p;
@@ -1270,7 +1340,7 @@ function bookPrintPageHTML(i,withName){
 function bookPrint(all){
   let p='<div style="text-align:center;font-size:14px;color:#555">Училка+ · 📖 Букварь'+(all?' · вся книга':'')+'</div>';
   if(all){
-    for(let i=0;i<=ALPHABET.length;i++)p+=bookPrintPageHTML(i,true);
+    for(let i=0;i<=bookMax();i++)p+=bookPrintPageHTML(i,true);
   }else{
     p+=bookPrintPageHTML(bookPage,true);
   }
@@ -1278,7 +1348,7 @@ function bookPrint(all){
   window.print();
 }
 
-// ===== Контрольный диктант по чтению (букварь) =====
+// ===== Контрольный диктант по чтению =====
 const DICT_NAMES=['Аня','Боря','Вера','Гена','Дима','Егор','Женя','Зина','Ира','Катя','Лёва','Маша','Нина','Оля','Паша','Рома','Соня','Тома','Юра','Яша'];
 const DICT_ANIMALS=['кот','лиса','гусь','утка','цапля','щука','ёж','жук','собака','корова','конь'];
 const DICT_NOM=['аист','арбуз','банан','барабан','вода','вата','гора','дом','дуб','ель','ёлка','зима','зонт','ива','май','чайник','каша','лужа','море','нора','окно','оса','парта','река','ракета','сок','сумка','туча','тапки','утюг','флаг','фонарь','хлеб','цветок','чай','часы','шарф','шуба','щётка','сыр','мыло','экран','этаж','юла','юг','яма','яблоко','молоко','соль'];
@@ -1348,7 +1418,7 @@ function dictClose(){
   document.getElementById('bookBox').style.display='block';
 }
 
-// ===== Пулы заданий для МЦКО и конструктора =====
+// ===== Пулы заданий =====
 const MK_POOLS={
  '0':[['cnt','int'],['readlet','int'],['readslog','int']],
  '1':[['sum10','int'],['sum20','int'],['cmp','int']],
@@ -1399,7 +1469,8 @@ function mkFinish(){
   document.getElementById('mkScore').textContent='Правильных ответов: '+ok+' из '+MK_TASKS.length+(ok===MK_TASKS.length?' — отлично! 🎉':'');
 }
 
-// ===== Конструктор работ =====
+// ===== Конструктор работ + прикрепление в кабинет =====
+let prLast=null; // последняя созданная работа
 function prCreate(){
   const title=document.getElementById('prTitle').value;
   const subj=document.getElementById('prSubject').value;
@@ -1410,19 +1481,121 @@ function prCreate(){
   const pool=MK_POOLS[cl];
   const tasks=[];
   for(let i=0;i<n;i++){const p=pool[i%pool.length];tasks.push(gen(p[0],p[1],2));}
+  prLast={title,subj,vr,clName,n,created:new Date().toLocaleString('ru-RU'),
+    plain:tasks.map(t=>t.q.replace(/<[^>]+>/g,'')),
+    answers:tasks.map(t=>String(t.aTxt||t.a))};
   let h='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   h+='<div style="color:#9aa7c7;font-size:13px;margin:6px 0 12px">'+clName+' · Фамилия, имя: ______________________ · Дата: ____________</div>';
   h+=tasks.map((t,i)=>'<div class="mkTask"><b>Задание '+(i+1)+'.</b> '+t.q+'</div>').join('');
-  document.getElementById('prOut').innerHTML='<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» — на второй странице лист ответов для учителя.</div>'+h;
+  h+='<div class="controls" style="margin-top:14px"><button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button></div>';
+  document.getElementById('prOut').innerHTML='<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» — на второй странице лист ответов. «📌 Прикрепить» — работа появится в кабинете учителя.</div>'+h;
   let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   p+='<div style="margin:8px 0 16px">'+clName+' · Фамилия, имя ______________________________ Дата ____________</div>';
-  p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+t.q.replace(/<[^>]+>/g,'')+'</div><div class="pline"></div>').join('');
+  p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+prLast.plain[i]+'</div><div class="pline"></div>').join('');
   p+='<div class="pbreak"></div><div style="text-align:center;font-weight:700;font-size:16px;margin-bottom:12px">Лист ответов — '+title+', '+vr+'</div>';
-  p+='<ol>'+tasks.map(t=>'<li>'+(t.aTxt||t.a)+'</li>').join('')+'</ol>';
+  p+='<ol>'+prLast.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
   document.getElementById('printArea').innerHTML=p;
 }
+function prAttach(){
+  if(!prLast){return}
+  const CAB=JSON.parse(localStorage.getItem('ucCab')||'{"works":[],"journal":[]}');
+  CAB.works.push(prLast);
+  localStorage.setItem('ucCab',JSON.stringify(CAB));
+  document.getElementById('prOut').insertAdjacentHTML('afterbegin',
+    '<div class="tip" style="border-color:#8ff0a4;color:#8ff0a4">📌 Работа прикреплена в кабинет учителя (раздел «🔐 Кабинет» → «📚 Работы»).</div>');
+}
 
-// ===== Кабинет учителя =====
+// ===== Кабинет: вкладки, работы, классный журнал =====
+function cabTab(t,btn){
+  document.getElementById('cabWorks').style.display=t==='works'?'block':'none';
+  document.getElementById('cabJournal').style.display=t==='journal'?'block':'none';
+  document.getElementById('ctWorks').classList.toggle('on',t==='works');
+  document.getElementById('ctJournal').classList.toggle('on',t==='journal');
+  if(t==='works')cabRenderWorks();
+  if(t==='journal')journalRender();
+}
+function cabGet(){return JSON.parse(localStorage.getItem('ucCab')||'{"works":[],"journal":[]}')}
+function cabSet(C){localStorage.setItem('ucCab',JSON.stringify(C))}
+function cabRenderWorks(){
+  const C=cabGet();
+  const box=document.getElementById('cabWorks');
+  if(!C.works.length){
+    box.innerHTML='<div class="tip">Пока нет прикреплённых работ. Создайте работу в разделе «🖨 Варианты» и нажмите «📌 Прикрепить в кабинет учителя».</div>';
+    return;
+  }
+  box.innerHTML=C.works.map((w,i)=>
+    '<div class="cabWork"><b>'+(i+1)+'. '+w.title+' — '+w.subj+', '+w.vr+'</b>'+
+    '<div class="meta">'+w.clName+' · '+w.n+' заданий · создана: '+w.created+'</div>'+
+    '<details style="margin-top:6px"><summary style="cursor:pointer;color:#8fd4ff">Задания</summary>'+
+    '<div style="margin:8px 0 4px">'+w.plain.map((q,j)=>'<div style="margin:6px 0">'+(j+1)+'. '+q+'</div>').join('')+'</div></details>'+
+    '<details style="margin-top:4px"><summary style="cursor:pointer;color:#8fd4ff">Ответы (для учителя)</summary>'+
+    '<div style="margin:8px 0 4px">'+w.answers.map((x,j)=>(j+1)+'. '+x).join(' · ')+'</div></details>'+
+    '<div class="controls"><button class="btn-mini" onclick="cabWorkDel('+i+')">🗑 Удалить</button></div></div>'
+  ).join('');
+}
+function cabWorkDel(i){
+  const C=cabGet();
+  C.works.splice(i,1);
+  cabSet(C);
+  cabRenderWorks();
+}
+const JN_SEQ=['','5','4','3','2','Н'];
+function journalAdd(){
+  const inp=document.getElementById('jnName');
+  const name=inp.value.trim();
+  if(!name){return}
+  const C=cabGet();
+  C.journal.push({name,cells:[]});
+  cabSet(C);
+  inp.value='';
+  journalRender();
+}
+function journalDel(i){
+  const C=cabGet();
+  C.journal.splice(i,1);
+  cabSet(C);
+  journalRender();
+}
+function journalCell(r,c){
+  const C=cabGet();
+  const st=C.journal[r];
+  while(st.cells.length<COLS)st.cells.push('');
+  const idx=JN_SEQ.indexOf(st.cells[c]||'');
+  st.cells[c]=JN_SEQ[(idx+1)%JN_SEQ.length];
+  cabSet(C);
+  journalRender();
+}
+const COLS=20;
+function journalRender(){
+  const C=cabGet();
+  const box=document.getElementById('jnTable');
+  if(!C.journal.length){
+    box.innerHTML='<div class="tip">Список пуст — добавьте первого ученика выше.</div>';
+    return;
+  }
+  let h='<div class="jwrap"><table class="journal"><tr><th>Ученик</th>';
+  for(let c=0;c<COLS;c++)h+='<th>'+(c+1)+'</th>';
+  h+='<th>Ср.</th><th></th></tr>';
+  C.journal.forEach((st,r)=>{
+    h+='<tr><td>'+st.name+'</td>';
+    let sum=0,cnt=0;
+    for(let c=0;c<COLS;c++){
+      const v=st.cells[c]||'';
+      let cls='';
+      if(v==='5')cls='g5';
+      if(v==='4')cls='g4';
+      if(v==='3')cls='g3';
+      if(v==='2')cls='g2';
+      if(v==='Н')cls='gn';
+      if(v>='2'&&v<='5'){sum+=+v;cnt++;}
+      h+='<td class="jcell '+cls+'" onclick="journalCell('+r+','+c+')">'+v+'</td>';
+    }
+    h+='<td class="javg">'+(cnt?(sum/cnt).toFixed(1):'—')+'</td>';
+    h+='<td><button class="btn-mini" onclick="journalDel('+r+')">🗑</button></td></tr>';
+  });
+  h+='</table></div>';
+  box.innerHTML=h;
+}
 function cabTogglePass(){
   const f=document.getElementById('cabPass');
   f.type=f.type==='password'?'text':'password';
@@ -1433,6 +1606,9 @@ function cabTry(){
     document.getElementById('cabLogin').style.display='none';
     document.getElementById('cabPanel').style.display='block';
     fb.textContent='';
+    cabRenderWorks();
+    document.getElementById('cabJournal').style.display='none';
+    document.getElementById('cabWorks').style.display='block';
   }else{
     fb.className='feedback bad';
     fb.textContent='Неверный пароль';
