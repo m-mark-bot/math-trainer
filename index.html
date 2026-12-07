@@ -262,6 +262,7 @@ table.journal{border-collapse:collapse;min-width:100%}
         <option>Математика</option>
       </select>
       <select id="prTitle">
+        <option>Классная работа</option>
         <option>Домашняя работа</option>
         <option>Самостоятельная работа</option>
         <option>Контрольная работа</option>
@@ -720,7 +721,7 @@ function gen(id,base,d){
     }
     case 'order':{
       const x=R(2,9),y=R(2,9),z=R(2,9);
-      if(R(0,1)){a=x+y*z;q='Вычисли: <b>'+x+' + '+y+' × '+z+'</b>';s='Сначала умножение: '+y+' × '+z+' = '+(y*z)+'; затем '+x+' + '+(y*z)+' = '+a;}
+      if(R(0,1)){a=x+y*z;q='Вычисli: <b>'+x+' + '+y+' × '+z+'</b>';s='Сначала умножение: '+y+' × '+z+' = '+(y*z)+'; затем '+x+' + '+(y*z)+' = '+a;}
       else{a=(x+y)*z;q='Вычисли: <b>('+x+' + '+y+') × '+z+'</b>';s='Сначала скобки: '+x+' + '+y+' = '+(x+y)+'; затем '+(x+y)+' × '+z+' = '+a;}
       break;
     }
@@ -1489,8 +1490,7 @@ function prCreate(){
      '<button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button>'+
      '<button class="btn-main" style="background:linear-gradient(135deg,#1d5c33,#2f8a4f)" onclick="prPdf()">⬇ PDF с ответами</button></div>';
   document.getElementById('prOut').innerHTML=
-    '<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» печатает только лист для учеников — без ответов. «⬇ PDF с ответами» открывает отдельный лист ответов для учителя: в окне печати выберите «Сохранить как PDF».</div>'+h;
-  // Печать — только лист для учеников, без ответов
+    '<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» печатает только лист для учеников — без ответов. «⬇ PDF с ответами» открывает лист ответов для учителя: в окне печати выберите «Сохранить как PDF».</div>'+h;
   let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   p+='<div style="margin:8px 0 16px">'+clName+' · Фамилия, имя ______________________________ Дата ____________</div>';
   p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+prLast.plain[i]+'</div><div class="pline"></div>').join('');
