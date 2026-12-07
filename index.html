@@ -289,6 +289,11 @@ table.journal{border-collapse:collapse;min-width:100%}
       <button class="btn-main" onclick="prCreate()">Создать</button>
       <button class="btn-main" onclick="window.print()">🖨 Печать</button>
     </div>
+    <div class="controls" style="margin-top:2px">
+      <input id="ydToken" type="password" placeholder="OAuth-токен Яндекс Диска" style="width:280px">
+      <button class="btn-mini" onclick="ydToggleTok()">👁</button>
+      <span style="color:#9aa7c7;font-size:12px">Токен — на oauth.yandex.ru, разрешение «Яндекс Диск REST API». Хранится только в вашем браузере.</span>
+    </div>
     <div id="prOut"></div>
   </div>
 </section>
@@ -503,7 +508,8 @@ function optRow(el,items,cur){
 function trSetupShow(){
   document.getElementById('trTopicName').textContent='Тема: '+trTopic.name;
   const isBook=trTopic.id==='bukvar';
-  document.getElementById('trOpts').style.display=isBook?'none':'block';
+  const isPre=trClassCur==='0';
+  document.getElementById('trOpts').style.display=(isBook||isPre)?'none':'block';
   document.getElementById('btnTrain').style.display=isBook?'none':'';
   document.getElementById('btnBook').style.display=isBook?'':'none';
   document.getElementById('btnLes').style.display=isBook?'none':'';
@@ -511,14 +517,9 @@ function trSetupShow(){
     document.getElementById('trMemo').innerHTML=
       '<b>Что тренируем:</b> обучающая книжка: обложка и страницы с буквами — на каждой буква, все слоги с ней, слова и предложение для чтения по слогам. После букв — страницы с предложениями. В конце — контрольный диктант по чтению.'+
       '<br><b>Как пользоваться:</b> ничего настраивать и вводить не нужно — просто нажмите «📖 Открыть букварь» и листайте страницы.';
-  }else if(trClassCur==='0'){
-    const PRE={
-      'cnt':'Считай предметы и называй число. Ответ — число, например <b>7</b>.',
-      'readlet':'Найди первую букву слова. Ответ — одна буква, например <b>М</b>.',
-      'readslog':'Соедини слоги в слово. Ответ — слово, например <b>мама</b>.'
-    };
+  }else if(isPre){
     document.getElementById('trMemo').innerHTML='<b>Что тренируем:</b> '+trTopic.memo+
-      '<br><b>Как отвечать:</b> '+(PRE[trTopic.id]||'Просто напиши ответ.')+' Дробей и минусов здесь нет — только простые ответы.';
+      '<br><b>Как отвечать:</b> просто напиши ответ — число, букву или слово. Настройки не нужны: тренажёр сам подберёт лёгкие примеры.';
   }else{
     document.getElementById('trMemo').innerHTML='<b>Что тренируем:</b> '+trTopic.memo+
       '<br><b>Ответ вводите в одно поле:</b> целое число — например <b>−4</b>; десятичная дробь — через запятую, например <b>−2,5</b> (можно и с точкой: −2.5); обыкновенная дробь — через слэш, например <b>−3/4</b> (сокращать не обязательно).';
@@ -538,10 +539,16 @@ const BN_MAP={int:'int',dec:'dec',frac:'frac'};
 const DN_MAP={'Лёгкие':1,'Средние':2,'Сложные':3};
 const CN_MAP={'10 примеров':10,'20 примеров':20,'30 примеров':30};
 function trStart(){
-  const base=BN_MAP[document.querySelector('#trBases .optBtn.on').textContent];
-  const d=DN_MAP[document.querySelector('#trDiff .optBtn.on').textContent];
-  const n=CN_MAP[document.querySelector('#trCnt .optBtn.on').textContent];
-  trMode=document.querySelector('#trMode .optBtn.on').textContent.indexOf('Проверочный')===0?'check':'train';
+  // Исправлено: для дошкольного возраста блок настроек пуст, поэтому читаем его только для 1–7 классов
+  let base='int',d=1,n=10;
+  if(trClassCur!=='0'){
+    base=BN_MAP[document.querySelector('#trBases .optBtn.on').textContent];
+    d=DN_MAP[document.querySelector('#trDiff .optBtn.on').textContent];
+    n=CN_MAP[document.querySelector('#trCnt .optBtn.on').textContent];
+    trMode=document.querySelector('#trMode .optBtn.on').textContent.indexOf('Проверочный')===0?'check':'train';
+  }else{
+    trMode='train';
+  }
   trList=[];trIdx=0;trOk=0;
   for(let i=0;i<n;i++)trList.push(gen(trTopic.id,base,d));
   document.getElementById('trSetup').style.display='none';
@@ -721,7 +728,7 @@ function gen(id,base,d){
     }
     case 'order':{
       const x=R(2,9),y=R(2,9),z=R(2,9);
-      if(R(0,1)){a=x+y*z;q='Вычисli: <b>'+x+' + '+y+' × '+z+'</b>';s='Сначала умножение: '+y+' × '+z+' = '+(y*z)+'; затем '+x+' + '+(y*z)+' = '+a;}
+      if(R(0,1)){a=x+y*z;q='Вычисли: <b>'+x+' + '+y+' × '+z+'</b>';s='Сначала умножение: '+y+' × '+z+' = '+(y*z)+'; затем '+x+' + '+(y*z)+' = '+a;}
       else{a=(x+y)*z;q='Вычисли: <b>('+x+' + '+y+') × '+z+'</b>';s='Сначала скобки: '+x+' + '+y+' = '+(x+y)+'; затем '+(x+y)+' × '+z+' = '+a;}
       break;
     }
@@ -1468,7 +1475,7 @@ function mkFinish(){
   document.getElementById('mkScore').textContent='Правильных ответов: '+ok+' из '+MK_TASKS.length+(ok===MK_TASKS.length?' — отлично! 🎉':'');
 }
 
-// ===== Конструктор работ + PDF с ответами + прикрепление в кабинет =====
+// ===== Конструктор работ + PDF + Яндекс Диск + кабинет =====
 let prLast=null; // последняя созданная работа
 function prCreate(){
   const title=document.getElementById('prTitle').value;
@@ -1488,9 +1495,10 @@ function prCreate(){
   h+=tasks.map((t,i)=>'<div class="mkTask"><b>Задание '+(i+1)+'.</b> '+t.q+'</div>').join('');
   h+='<div class="controls" style="margin-top:14px">'+
      '<button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button>'+
-     '<button class="btn-main" style="background:linear-gradient(135deg,#1d5c33,#2f8a4f)" onclick="prPdf()">⬇ PDF с ответами</button></div>';
+     '<button class="btn-main" style="background:linear-gradient(135deg,#1d5c33,#2f8a4f)" onclick="prPdf()">⬇ PDF с ответами</button>'+
+     '<button class="btn-main" style="background:linear-gradient(135deg,#c04d20,#e0761e)" onclick="prDisk()">☁ На Яндекс Диск</button></div>';
   document.getElementById('prOut').innerHTML=
-    '<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» печатает только лист для учеников — без ответов. «⬇ PDF с ответами» открывает лист ответов для учителя: в окне печати выберите «Сохранить как PDF».</div>'+h;
+    '<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» — только лист для учеников, без ответов. «⬇ PDF с ответами» — лист ответов: в окне печати выберите «Сохранить как PDF». «☁ На Яндекс Диск» — отправляет лист ответов на ваш Диск в папку «Училка+».</div>'+h;
   let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   p+='<div style="margin:8px 0 16px">'+clName+' · Фамилия, имя ______________________________ Дата ____________</div>';
   p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+prLast.plain[i]+'</div><div class="pline"></div>').join('');
@@ -1524,6 +1532,62 @@ function prPdf(){
     '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
   win.document.close();
 }
+function ydToggleTok(){
+  const f=document.getElementById('ydToken');
+  f.type=f.type==='password'?'text':'password';
+}
+function ydBuildHTML(w){
+  return '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
+    '<style>body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
+    'h1{font-size:18px;text-align:center}p{font-size:13px;color:#444}'+
+    'li{margin:8px 0;font-size:16px}'+
+    '</style></head><body>'+
+    '<h1>Лист ответов — '+w.title+'. '+w.subj+'. '+w.vr+'</h1>'+
+    '<p>'+w.clName+' · создана: '+w.created+'</p>'+
+    '<ol>'+w.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+    '</body></html>';
+}
+async function ydUpload(){
+  if(!prLast)return;
+  const tok=document.getElementById('ydToken').value.trim();
+  const out=document.getElementById('prOut');
+  if(!tok){
+    out.insertAdjacentHTML('afterbegin',
+      '<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Впишите OAuth-токен Яндекс Диска в поле над кнопками. Получить его можно на oauth.yandex.ru (разрешение «Яндекс Диск REST API»).</div>');
+    return;
+  }
+  const w=prLast;
+  const fname='Училка+ · Ответы — '+w.title+', '+w.vr+' ('+w.clName+').html';
+  const path=encodeURIComponent('disk:/Училка+/'+fname);
+  out.insertAdjacentHTML('afterbegin',
+    '<div class="tip" id="ydStatus">☁ Отправляем на Яндекс Диск…</div>');
+  try{
+    // 1) Запрашиваем ссылку для загрузки (она сама создаёт папку «Училка+», если её нет)
+    const r1=await fetch('https://cloud-api.yandex.net/v1/disk/resources/upload?overwrite=true&path='+path,
+      {method:'GET',headers:{'Authorization':'OAuth '+tok}});
+    if(r1.status===401){
+      document.getElementById('ydStatus').outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Токен неверный или устарел — получите новый на oauth.yandex.ru.</div>';
+      return;
+    }
+    if(!r1.ok){
+      document.getElementById('ydStatus').outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Диск вернул ошибку '+r1.status+'. Проверьте токен и место на Диске.</div>';
+      return;
+    }
+    const j1=await r1.json();
+    // 2) Загружаем содержимое по полученной ссылке
+    const r2=await fetch(j1.href,{method:'PUT',body:ydBuildHTML(w)});
+    if(r2.ok){
+      document.getElementById('ydStatus').outerHTML=
+        '<div class="tip" style="border-color:#8ff0a4;color:#8ff0a4">☁ Готово! Файл «'+fname+'» на Яндекс Диске, в папке «Училка+». Откройте его там и выберите «Печать → Сохранить как PDF» — получите PDF с ответами.</div>';
+    }else{
+      document.getElementById('ydStatus').outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Не удалось загрузить файл (код '+r2.status+'). Попробуйте ещё раз.</div>';
+    }
+  }catch(e){
+    const st=document.getElementById('ydStatus');
+    if(st)st.outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Сеть недоступна или запрос заблокирован. Проверьте интернет и повторите.</div>';
+  }
+}
+function prDisk(){ydUpload()}
 
 // ===== Кабинет: вкладки, работы, классный журнал =====
 function cabTab(t,btn){
