@@ -908,7 +908,7 @@ const LESSON={
   quiz:[{q:'МА+МА = ?',o:['мама','мама-ма','амам'],a:0},{q:'Сколько слогов в слове РУКИ?',o:['1','2','3'],a:1},{q:'СО+БА+КА = ?',o:['собака','сабока','баксоа'],a:0}],
   summary:'Соединяем слоги — получаем слово. МА+ШИ+НА = машина.'},
  'sum10':{theory:'<b>Сложение</b> — когда числа объединяем: 3 конфеты и 2 конфеты — это 5 конфет.<span class="ex">3 + 2 = 5</span><b>Вычитание</b> — когда убираем часть: было 7, забрали 2, осталось 5.<span class="ex">7 − 2 = 5</span>От перестановки слагаемых сумма не меняется: 3 + 2 = 2 + 3.',
-  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5. Считать можно на пальцах, по линейке или в уме.',
+  concept:'Числа от 0 до 10. Прибавить — значит шагнуть вперёд по числовой линейке: 7 + 3 — это шаги 8, 9, 10. Вычесть — шагнуть назад: 7 − 2 — это 6, 5.',
   quiz:[{q:'Сколько будет 4 + 3?',o:['6','7','8'],a:1},{q:'Сколько будет 9 − 4?',o:['4','5','6'],a:1},{q:'Что больше: 6 или 9?',o:['6','9'],a:1}],
   summary:'Складываем — объединяем. Вычитаем — забираем часть. 3+2=5, 7−2=5.'},
  'sum20':{theory:'Переход через десяток: сначала дополняем до 10, потом добавляем остаток.<span class="ex">8 + 5 = 8 + 2 + 3 = 10 + 3 = 13</span>При вычитании тоже удобно отнимать по частям: сначала до 10, потом остаток.<span class="ex">13 − 5 = 13 − 3 − 2 = 8</span>',
@@ -1467,7 +1467,7 @@ function mkFinish(){
   document.getElementById('mkScore').textContent='Правильных ответов: '+ok+' из '+MK_TASKS.length+(ok===MK_TASKS.length?' — отлично! 🎉':'');
 }
 
-// ===== Конструктор работ + прикрепление в кабинет =====
+// ===== Конструктор работ + PDF с ответами + прикрепление в кабинет =====
 let prLast=null; // последняя созданная работа
 function prCreate(){
   const title=document.getElementById('prTitle').value;
@@ -1485,13 +1485,15 @@ function prCreate(){
   let h='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   h+='<div style="color:#9aa7c7;font-size:13px;margin:6px 0 12px">'+clName+' · Фамилия, имя: ______________________ · Дата: ____________</div>';
   h+=tasks.map((t,i)=>'<div class="mkTask"><b>Задание '+(i+1)+'.</b> '+t.q+'</div>').join('');
-  h+='<div class="controls" style="margin-top:14px"><button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button></div>';
-  document.getElementById('prOut').innerHTML='<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» — на второй странице лист ответов. «📌 Прикрепить» — работа появится в кабинете учителя.</div>'+h;
+  h+='<div class="controls" style="margin-top:14px">'+
+     '<button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button>'+
+     '<button class="btn-main" style="background:linear-gradient(135deg,#1d5c33,#2f8a4f)" onclick="prPdf()">⬇ PDF с ответами</button></div>';
+  document.getElementById('prOut').innerHTML=
+    '<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» печатает только лист для учеников — без ответов. «⬇ PDF с ответами» открывает отдельный лист ответов для учителя: в окне печати выберите «Сохранить как PDF».</div>'+h;
+  // Печать — только лист для учеников, без ответов
   let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   p+='<div style="margin:8px 0 16px">'+clName+' · Фамилия, имя ______________________________ Дата ____________</div>';
   p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+prLast.plain[i]+'</div><div class="pline"></div>').join('');
-  p+='<div class="pbreak"></div><div style="text-align:center;font-weight:700;font-size:16px;margin-bottom:12px">Лист ответов — '+title+', '+vr+'</div>';
-  p+='<ol>'+prLast.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
   document.getElementById('printArea').innerHTML=p;
 }
 function prAttach(){
@@ -1501,6 +1503,26 @@ function prAttach(){
   localStorage.setItem('ucCab',JSON.stringify(CAB));
   document.getElementById('prOut').insertAdjacentHTML('afterbegin',
     '<div class="tip" style="border-color:#8ff0a4;color:#8ff0a4">📌 Работа прикреплена в кабинет учителя (раздел «🔐 Кабинет» → «📚 Работы»).</div>');
+}
+function prPdf(){
+  if(!prLast)return;
+  const w=prLast;
+  const win=window.open('','_blank');
+  if(!win){
+    document.getElementById('prOut').insertAdjacentHTML('afterbegin',
+      '<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для этого сайта — и нажмите кнопку ещё раз.</div>');
+    return;
+  }
+  win.document.write('<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
+    '<style>body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
+    'h1{font-size:18px;text-align:center}p{font-size:13px;color:#444}'+
+    'li{margin:8px 0;font-size:16px}'+
+    '</style></head><body>'+
+    '<h1>Лист ответов — '+w.title+'. '+w.subj+'. '+w.vr+'</h1>'+
+    '<p>'+w.clName+' · создана: '+w.created+'</p>'+
+    '<ol>'+w.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+    '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
+  win.document.close();
 }
 
 // ===== Кабинет: вкладки, работы, классный журнал =====
