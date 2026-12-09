@@ -117,6 +117,7 @@ table.journal{border-collapse:collapse;min-width:100%}
 #printPanel .card{max-width:460px;margin:60px auto}
 #printPanel label{display:block;margin:8px 0;font-size:15px;cursor:pointer}
 #printArea{display:none}
+#printBrand{display:none}
  @page{
   margin:14mm 12mm 20mm;
 }
@@ -129,19 +130,30 @@ table.journal{border-collapse:collapse;min-width:100%}
 #printArea::before{
   content:"У";
   position:fixed;
-  right:11mm;
+  right:10mm;
   bottom:5mm;
-  font:900 13px Arial,sans-serif;
+  font:900 14px Arial,sans-serif;
   color:#7548D8;
 }
 #printArea::after{
   content:"+";
   position:fixed;
-  right:8mm;
-  bottom:5mm;
-  font:900 13px Arial,sans-serif;
+  right:7.6mm;
+  bottom:5.3mm;
+  font:900 14px Arial,sans-serif;
   color:#3478E5;
-}}
+}
+#printBrand{
+  display:block;
+  position:fixed;
+  right:8mm;
+  bottom:3mm;
+  font:400 8px Arial,sans-serif;
+  color:#8a8a8a;
+  letter-spacing:.4px;
+  text-align:right;
+}
+}
 </style>
 </head>
 <body>
@@ -308,13 +320,9 @@ table.journal{border-collapse:collapse;min-width:100%}
         <option value="20">20 заданий</option>
       </select>
       <button class="btn-main" onclick="prCreate()">Создать</button>
-      <button class="btn-main" onclick="window.print()">🖨 Печать</button>
+      <button class="btn-main" onclick="window.print()">🖨 Печать и PDF</button>
     </div>
-    <div class="controls" style="margin-top:2px">
-      <input id="ydToken" type="password" placeholder="OAuth-токен Яндекс Диска" style="width:280px">
-      <button class="btn-mini" onclick="ydToggleTok()">👁</button>
-      <span style="color:#9aa7c7;font-size:12px">Токен — на oauth.yandex.ru, разрешение «Яндекс Диск REST API». Хранится только в вашем браузере.</span>
-    </div>
+    <div id="prTypes"></div>
     <div id="prOut"></div>
   </div>
 </section>
@@ -366,6 +374,8 @@ table.journal{border-collapse:collapse;min-width:100%}
 </div>
 
 <div id="printArea"></div>
+
+<div id="printBrand"><span>Училка+ · умный тренажёр</span></div>
 
 <script>
 const CAB_PASSWORD='1234'; // ← впишите свой пароль кабинета
@@ -1496,8 +1506,188 @@ function mkFinish(){
   document.getElementById('mkScore').textContent='Правильных ответов: '+ok+' из '+MK_TASKS.length+(ok===MK_TASKS.length?' — отлично! 🎉':'');
 }
 
-// ===== Конструктор работ + PDF + Яндекс Диск + кабинет =====
+// ===== Конструктор работ: банк текстовых задач по классам =====
 let prLast=null; // последняя созданная работа
+const T_NAMES=['Аня','Боря','Вера','Гена','Дима','Ира','Костя','Лёва','Маша','Оля'];
+function plural(n,forms){
+  const n10=n%10,n100=n%100;
+  if(n10===1&&n100!==11)return forms[0];
+  if(n10>=2&&n10<=4&&(n100<10||n100>=20))return forms[1];
+  return forms[2];
+}
+function tg0(){ // дошкольный
+  const who=T_NAMES[R(0,T_NAMES.length-1)],t=R(0,2);
+  if(t===0){
+    const x=R(1,5),y=R(1,5);
+    return{q:'У <b>'+who+'</b> '+x+' '+plural(x,['яблоко','яблока','яблок'])+' и '+y+' '+plural(y,['груша','груши','груш'])+'. Сколько всего фруктов?',a:x+y,s:x+' + '+y+' = '+(x+y)};
+  }
+  if(t===1){
+    const x=R(2,9),y=R(1,x-1);
+    return{q:'Было <b>'+x+'</b> '+plural(x,['конфета','конфеты','конфет'])+', '+y+' съели. Сколько конфет осталось?',a:x-y,s:x+' − '+y+' = '+(x-y)};
+  }
+  const x=R(1,6),y=R(1,6);
+  return{q:'На столе <b>'+x+'</b> '+plural(x,['тарелка','тарелки','тарелок'])+' и <b>'+y+'</b> '+plural(y,['чашка','чашки','чашек'])+'. Сколько всего предметов на столе?',a:x+y,s:x+' + '+y+' = '+(x+y)};
+}
+function tg1(){ // 1 класс
+  const who=T_NAMES[R(0,T_NAMES.length-1)],t=R(0,3);
+  if(t===0){
+    const x=R(2,9),y=R(1,Math.max(1,10-x));
+    return{q:'В вазе было '+x+' '+plural(x,['конфета','конфеты','конфет'])+', положили ещё '+y+'. Сколько стало?',a:x+y,s:x+' + '+y+' = '+(x+y)};
+  }
+  if(t===1){
+    const x=R(5,20),y=R(1,x-1);
+    return{q:who+' задумал число '+x+', а потом назвал число на '+y+' меньше. Какое число назвал '+who+'?',a:x-y,s:x+' − '+y+' = '+(x-y)};
+  }
+  if(t===2){
+    const x=R(2,10),y=R(1,10);
+    return{q:'У '+who+' '+x+' '+plural(x,['карандаш','карандаша','карандашей'])+', а у друга на '+y+' больше. Сколько карандашей у друга?',a:x+y,s:x+' + '+y+' = '+(x+y)};
+  }
+  const x=R(11,20),y=R(1,x-1);
+  return{q:'Было '+x+' руб., потратили '+y+' руб. Сколько рублей осталось?',a:x-y,s:x+' − '+y+' = '+(x-y)};
+}
+function tg2(){ // 2 класс
+  const t=R(0,3);
+  if(t===0){
+    const x=R(15,80),y=R(10,99-x);
+    return{q:'Тетрадь стоит '+x+' руб., блокнот — '+y+' руб. Сколько рублей стоят вместе?',a:x+y,s:x+' + '+y+' = '+(x+y)};
+  }
+  if(t===1){
+    const x=R(50,99),y=R(10,49);
+    return{q:'Было '+x+' руб., потратили '+y+' руб. Сколько рублей осталось?',a:x-y,s:x+' − '+y+' = '+(x-y)};
+  }
+  if(t===2){
+    let x=R(20,60),y=R(20,60);
+    while(y===x)y=R(20,60);
+    return{q:'В первом автобусе '+x+' человек, во втором — '+y+'. На сколько человек больше в первом автобусе?',a:Math.abs(x-y),s:x+' − '+y+' = '+(x-y)+', ответ: '+Math.abs(x-y)};
+  }
+  const x=R(20,60),y=R(5,x-5);
+  return{q:'В книге '+x+' страниц, прочитано '+y+' страниц. Сколько страниц осталось прочитать?',a:x-y,s:x+' − '+y+' = '+(x-y)};
+}
+function tg3(){ // 3 класс
+  const t=R(0,3);
+  if(t===0){
+    const x=R(2,7),y=R(2,9);
+    return{q:'В '+x+' '+plural(x,['коробке','коробках','коробках'])+' лежит по '+y+' карандашей. Сколько всего карандашей?',a:x*y,s:y+' × '+x+' = '+(x*y)};
+  }
+  if(t===1){
+    const kids=R(2,9),tot=kids*R(1,12);
+    return{q:tot+' конфет раздали '+kids+' '+plural(kids,['ребёнку','детям','детям'])+' поровну. Сколько конфет получил каждый?',a:tot/kids,s:tot+' ÷ '+kids+' = '+(tot/kids)};
+  }
+  if(t===2){
+    const D=[2,3,4][R(0,2)],whole=D*R(1,5),eaten=whole/D;
+    return{q:'Мама испекла '+whole+' блинов, семья съела <b>1/'+D+'</b> часть. Сколько блинов съели?',a:eaten,s:'1/'+D+' от '+whole+': '+whole+' ÷ '+D+' = '+eaten};
+  }
+  const x=R(2,7),y=x*R(1,9);
+  return{q:'В '+x+' ящиках поровну разложено '+y+' кг яблок. Сколько кг яблок в одном ящике?',a:y/x,s:y+' ÷ '+x+' = '+(y/x)};
+}
+function tg4(){ // 4 класс
+  const t=R(0,3);
+  if(t===0){
+    const v=R(40,90),h=R(2,9);
+    return{q:'Автомобиль ехал '+h+' '+plural(h,['час','часа','часов'])+' со скоростью '+v+' км/ч. Какой путь проехал автомобиль?',a:v*h,s:'Путь = скорость × время: '+v+' × '+h+' = '+(v*h)+' км'};
+  }
+  if(t===1){
+    const a=R(3,12),b=R(2,a-1);
+    return{q:'Прямоугольник имеет стороны '+a+' см и '+b+' см. Найдите его периметр.',a:2*(a+b),s:'Периметр = 2 · (a + b) = 2 · ('+a+' + '+b+') = '+(2*(a+b))+' см'};
+  }
+  if(t===2){
+    const a=R(3,12),b=R(2,12);
+    return{q:'Прямоугольник имеет стороны '+a+' см и '+b+' см. Найдите его площадь.',a:a*b,s:'Площадь = a × b = '+a+' × '+b+' = '+(a*b)+' кв. см'};
+  }
+  const rate=R(3,8),h1=R(2,5),h2=R(2,5),made=rate*h1;
+  return{q:'За '+h1+' '+plural(h1,['час','часа','часов'])+' рабочий сделал '+made+' деталей (поровну за каждый час). Сколько деталей он сделает за '+h2+' '+plural(h2,['час','часа','часов'])+'?',a:rate*h2,s:'За 1 час: '+made+' : '+h1+' = '+rate+' деталей. За '+h2+' часов: '+rate+' × '+h2+' = '+(rate*h2)};
+}
+function tg5(){ // 5 класс
+  const t=R(0,3);
+  if(t===0){
+    const A=R(10,90)/10,B=R(5,80)/10;
+    return{q:'Тетрадь стоит '+num(A)+' руб., ручка — '+num(B)+' руб. Сколько рублей стоят вместе?',a:Math.round((A+B)*100)/100,s:num(A)+' + '+num(B)+' = '+num(A+B)+' руб.'};
+  }
+  if(t===1){
+    const A=R(10,90)/10,B=R(5,80)/10,sum=Math.round((A+B)*100)/100,paid=Math.ceil(sum)+R(1,3);
+    return{q:'Покупка стоит '+num(sum)+' руб. Покупатель дал '+paid+' руб. Сколько сдачи?',a:Math.round((paid-sum)*100)/100,s:'Сдача = '+paid+' − '+num(sum)+' = '+num(paid-sum)+' руб.'};
+  }
+  if(t===2){
+    const P=R(2,5)*5,price=R(10,90)*10,off=price*P/100;
+    return{q:'Цена товара — '+price+' руб. Скидка составляет '+P+'%. Какова новая цена?',a:Math.round((price-off)*100)/100,s:'Скидка: '+price+' · '+P+'/100 = '+off+' руб. Новая цена: '+price+' − '+off+' = '+(price-off)+' руб.'};
+  }
+  const D=R(2,5),pages=D*R(10,25),read=pages/D;
+  return{q:'В книге '+pages+' страниц, прочитано <b>1/'+D+'</b> книги. Сколько страниц прочитано?',a:read,s:'1/'+D+' от '+pages+': '+pages+' ÷ '+D+' = '+read};
+}
+function tg6(){ // 6 класс
+  const t=R(0,3);
+  if(t===0){
+    const P=R(5,9)*5,price=R(100,900);
+    return{q:'Товар стоит '+price+' руб. Скидка — '+P+'%. Какова новая цена?',a:price-price*P/100,s:'Скидка: '+price+' · '+P+'/100 = '+(price*P/100)+' руб. Новая цена: '+(price-price*P/100)+' руб.'};
+  }
+  if(t===1){
+    const m=R(2,6),p=R(20,60),z=R(2,9);
+    return{q:m+' м ткани стоят '+m*p+' руб. Сколько рублей стоят '+z+' м такой ткани?',a:z*p,s:'Цена 1 м: '+(m*p)+' : '+m+' = '+p+' руб. За '+z+' м: '+p+' × '+z+' = '+(z*p)+' руб.'};
+  }
+  if(t===2){
+    const m=R(-15,10),d=R(3,20);
+    return{q:'Утром было '+m+' °C, к вечеру температура понизилась на '+d+' °C. Какой стала температура к вечеру?',a:m-d,s:m+' − '+d+' = '+(m-d)+' °C'};
+  }
+  const v=R(40,90),h=R(2,6);
+  return{q:'Автомобиль проехал '+v*h+' км за '+h+' '+plural(h,['час','часа','часов'])+'. Какова его скорость?',a:v,s:'Скорость = путь ÷ время: '+(v*h)+' : '+h+' = '+v+' км/ч'};
+}
+function tg7(){ // 7 класс
+  const t=R(0,3);
+  if(t===0){
+    const k=R(2,9),b=R(-20,20),x=R(-9,9),c=k*x+b;
+    return{q:'Задумали число. Если его умножить на '+k+' и прибавить '+b+', получится '+c+'. Найдите задуманное число.',a:x,s:'Пусть x — задуманное число: '+k+'x + '+b+' = '+c+'. '+k+'x = '+(c-b)+', x = '+(c-b)+' : '+k+' = '+x};
+  }
+  if(t===1){
+    const x=R(4,49);
+    return{q:'Сумма двух последовательных натуральных чисел равна '+(2*x+1)+'. Найдите меньшее из них.',a:x,s:'Пусть меньшее — x, тогда x + (x + 1) = '+(2*x+1)+'. 2x = '+(2*x)+', x = '+x};
+  }
+  if(t===2){
+    const rate=R(3,9),m1=R(2,6),m2=R(2,6),tot=rate*m1;
+    return{q:'За '+m1+' минут мастер делает '+tot+' деталей. Сколько деталей он сделает за '+m2+' минут (с той же скоростью)?',a:rate*m2,s:'За 1 минуту: '+tot+' : '+m1+' = '+rate+'. За '+m2+' минут: '+rate+' × '+m2+' = '+(rate*m2)};
+  }
+  const N=R(4,12);
+  return{q:'На первую клетку положили 1 зёрнышко, на каждую следующую — в 2 раза больше, чем на предыдущую. Сколько зёрен окажется на <b>'+N+'-й</b> клетке?',a:2**(N-1),s:'На клетке с номером N число зёрен равно 2^(N−1). 2^'+(N-1)+' = '+(2**(N-1))};
+}
+function poolGen(cl){
+  const p=MK_POOLS[cl];
+  return()=>{const x=p[R(0,p.length-1)];return gen(x[0],x[1],2)};
+}
+const PR_TYPES={
+ '0':[{id:'ex',name:'Примеры и счёт',g:poolGen('0')},{id:'task',name:'Текстовые задачи',g:tg0}],
+ '1':[{id:'ex',name:'Примеры в пределах 10–20',g:poolGen('1')},{id:'cmp',name:'Сравнение чисел',g:()=>gen('cmp','int',2)},{id:'task',name:'Текстовые задачи',g:tg1}],
+ '2':[{id:'ex',name:'Примеры в пределах 100',g:poolGen('2')},{id:'tab',name:'Таблица умножения',g:()=>gen('multab','int',2)},{id:'task',name:'Текстовые задачи',g:tg2}],
+ '3':[{id:'ex',name:'Примеры (умножение и деление)',g:poolGen('3')},{id:'doli',name:'Доли',g:()=>gen('doli','int',2)},{id:'task',name:'Текстовые задачи',g:tg3}],
+ '4':[{id:'ex',name:'Примеры (многозначные числа)',g:poolGen('4')},{id:'order',name:'Порядок действий',g:()=>gen('order','int',2)},{id:'task',name:'Текстовые задачи',g:tg4}],
+ '5':[{id:'ex',name:'Примеры (дроби, десятичные)',g:poolGen('5')},{id:'frac',name:'Обыкновенные дроби',g:()=>{const p=[['addsub','frac'],['muldiv','frac'],['common','frac']];const x=p[R(0,2)];return gen(x[0],x[1],2)}},{id:'pct',name:'Проценты',g:()=>gen('pct','int',2)},{id:'task',name:'Текстовые задачи',g:tg5}],
+ '6':[{id:'ex',name:'Примеры (НОД, НОК, знаки)',g:poolGen('6')},{id:'pct',name:'Проценты',g:()=>gen('pct','dec',2)},{id:'prop',name:'Пропорции',g:()=>gen('prop','int',2)},{id:'task',name:'Текстовые задачи',g:tg6}],
+ '7':[{id:'ex',name:'Примеры (степени, скобки)',g:poolGen('7')},{id:'eq',name:'Уравнения',g:()=>gen('eq','int',2)},{id:'pow',name:'Степени',g:()=>gen('pow','int',2)},{id:'task',name:'Текстовые задачи',g:tg7}]
+};
+function prToggle(el){el.parentElement.classList.toggle('on')}
+function prTypesShow(){
+  const box=document.getElementById('prTypes');
+  const cl=document.getElementById('prClass').value;
+  box.innerHTML='<div style="color:#9aa7c7;font-size:14px;margin:12px 0 2px">Типы заданий — нажимайте на название, чтобы включить/выключить, рядом выберите количество. Если не включить ни один — соберётся обычный вариант из выбранных ниже заданий.</div>';
+  PR_TYPES[cl].forEach(t=>{
+    const chip=document.createElement('div');
+    chip.className='chip';
+    chip.style.cssText='display:flex;align-items:center;gap:10px;max-width:440px;padding:10px 14px';
+    chip.innerHTML='<span style="flex:1;cursor:pointer;user-select:none" onclick="prToggle(this)">'+t.name+'</span>'+
+      '<select class="prCntSel"><option value="2">2 шт.</option><option value="5">5 шт.</option><option value="10">10 шт.</option><option value="15">15 шт.</option><option value="20">20 шт.</option></select>';
+    if(t.id==='ex'){chip.classList.add('on');chip.querySelector('.prCntSel').value='10';}
+    box.appendChild(chip);
+  });
+}
+function prCollect(cl){
+  const out=[];
+  document.querySelectorAll('#prTypes .chip').forEach(chip=>{
+    if(!chip.classList.contains('on'))return;
+    const cnt=+chip.querySelector('.prCntSel').value;
+    const t=PR_TYPES[cl].find(x=>x.name===chip.querySelector('span').textContent);
+    if(!t)return;
+    for(let i=0;i<cnt;i++)out.push(t.g());
+  });
+  return out;
+}
 function prCreate(){
   const title=document.getElementById('prTitle').value;
   const subj=document.getElementById('prSubject').value;
@@ -1505,21 +1695,22 @@ function prCreate(){
   const cl=document.getElementById('prClass').value;
   const clName=cl==='0'?'Дошкольный возраст':'Класс '+cl;
   const n=+document.getElementById('prCount').value;
-  const pool=MK_POOLS[cl];
-  const tasks=[];
-  for(let i=0;i<n;i++){const p=pool[i%pool.length];tasks.push(gen(p[0],p[1],2));}
-  prLast={title,subj,vr,clName,n,created:new Date().toLocaleString('ru-RU'),
+  // Сборка по вкладкам типов; если ничего не включено — прежняя логика (пул по классу, prCount заданий)
+  const tasks=prCollect(cl);
+  if(!tasks.length){
+    const pool=MK_POOLS[cl];
+    for(let i=0;i<n;i++){const p=pool[i%pool.length];tasks.push(gen(p[0],p[1],2));}
+  }
+  prLast={title,subj,vr,clName,n:tasks.length,created:new Date().toLocaleString('ru-RU'),
     plain:tasks.map(t=>t.q.replace(/<[^>]+>/g,'')),
     answers:tasks.map(t=>String(t.aTxt||t.a))};
   let h='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   h+='<div style="color:#9aa7c7;font-size:13px;margin:6px 0 12px">'+clName+' · Фамилия, имя: ______________________ · Дата: ____________</div>';
   h+=tasks.map((t,i)=>'<div class="mkTask"><b>Задание '+(i+1)+'.</b> '+t.q+'</div>').join('');
   h+='<div class="controls" style="margin-top:14px">'+
-     '<button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button>'+
-     '<button class="btn-main" style="background:linear-gradient(135deg,#1d5c33,#2f8a4f)" onclick="prPdf()">⬇ PDF с ответами</button>'+
-     '<button class="btn-main" style="background:linear-gradient(135deg,#c04d20,#e0761e)" onclick="prDisk()">☁ На Яндекс Диск</button></div>';
+     '<button class="btn-main" onclick="prAttach()">📌 Прикрепить в кабинет учителя</button></div>';
   document.getElementById('prOut').innerHTML=
-    '<div class="tip">Вариант готов: '+n+' заданий. «🖨 Печать» — только лист для учеников, без ответов. «⬇ PDF с ответами» — лист ответов: в окне печати выберите «Сохранить как PDF». «☁ На Яндекс Диск» — отправляет лист ответов на ваш Диск в папку «Училка+».</div>'+h;
+    '<div class="tip">Вариант готов: '+tasks.length+' заданий. «🖨 Печать и PDF» — откроется окно печати: там можно и распечатать лист, и «Сохранить как PDF» (выбор принтера → «Сохранить как PDF»). Ответов на листе нет — только задания для учеников.</div>'+h;
   let p='<div style="text-align:center;font-weight:700;font-size:18px">'+title+'. '+subj+'. '+vr+'</div>';
   p+='<div style="margin:8px 0 16px">'+clName+' · Фамилия, имя ______________________________ Дата ____________</div>';
   p+=tasks.map((t,i)=>'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+prLast.plain[i]+'</div><div class="pline"></div>').join('');
@@ -1533,90 +1724,6 @@ function prAttach(){
   document.getElementById('prOut').insertAdjacentHTML('afterbegin',
     '<div class="tip" style="border-color:#8ff0a4;color:#8ff0a4">📌 Работа прикреплена в кабинет учителя (раздел «🔐 Кабинет» → «📚 Работы»).</div>');
 }
-function prPdf(){
-  if(!prLast)return;
-  const w=prLast;
-  const win=window.open('','_blank');
-  if(!win){
-    document.getElementById('prOut').insertAdjacentHTML('afterbegin',
-      '<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для этого сайта — и нажмите кнопку ещё раз.</div>');
-    return;
-  }
-    win.document.write('<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
-    '<style>'+
-    '@page{margin:14mm 12mm 20mm}'+
-    'body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
-    'h1{font-size:18px;text-align:center}p{font-size:13px;color:#444}'+
-    'li{margin:8px 0;font-size:16px}'+
-    '@media print{.print-brand{position:fixed;right:8mm;bottom:5mm;font:900 13px Arial,sans-serif;letter-spacing:-1px}.print-brand .u{color:#7548D8}.print-brand .plus{color:#3478E5}}'+
-    '</style></head><body>'+
-    '<h1>Лист ответов — '+w.title+'. '+w.subj+'. '+w.vr+'</h1>'+
-    '<p>'+w.clName+' · создана: '+w.created+'</p>'+
-    '<ol>'+w.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
-    '<div class="print-brand"><span class="u">У</span><span class="plus">+</span></div>'+
-    '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
-  win.document.close();
-}
-function ydToggleTok(){
-  const f=document.getElementById('ydToken');
-  f.type=f.type==='password'?'text':'password';
-}
-function ydBuildHTML(w){
-  return '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
-    '<style>'+
-    '@page{margin:14mm 12mm 20mm}'+
-    'body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
-    'h1{font-size:18px;text-align:center}p{font-size:13px;color:#444}'+
-    'li{margin:8px 0;font-size:16px}'+
-    '@media print{.print-brand{position:fixed;right:8mm;bottom:5mm;font:900 13px Arial,sans-serif;letter-spacing:-1px}.print-brand .u{color:#7548D8}.print-brand .plus{color:#3478E5}}'+
-    '</style></head><body>'+
-    '<h1>Лист ответов — '+w.title+'. '+w.subj+'. '+w.vr+'</h1>'+
-    '<p>'+w.clName+' · создана: '+w.created+'</p>'+
-    '<ol>'+w.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
-    '<div class="print-brand"><span class="u">У</span><span class="plus">+</span></div>'+
-    '</body></html>';
-}
-async function ydUpload(){
-  if(!prLast)return;
-  const tok=document.getElementById('ydToken').value.trim();
-  const out=document.getElementById('prOut');
-  if(!tok){
-    out.insertAdjacentHTML('afterbegin',
-      '<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Впишите OAuth-токен Яндекс Диска в поле над кнопками. Получить его можно на oauth.yandex.ru (разрешение «Яндекс Диск REST API»).</div>');
-    return;
-  }
-  const w=prLast;
-  const fname='Училка+ · Ответы — '+w.title+', '+w.vr+' ('+w.clName+').html';
-  const path=encodeURIComponent('disk:/Училка+/'+fname);
-  out.insertAdjacentHTML('afterbegin',
-    '<div class="tip" id="ydStatus">☁ Отправляем на Яндекс Диск…</div>');
-  try{
-    // 1) Запрашиваем ссылку для загрузки (она сама создаёт папку «Училка+», если её нет)
-    const r1=await fetch('https://cloud-api.yandex.net/v1/disk/resources/upload?overwrite=true&path='+path,
-      {method:'GET',headers:{'Authorization':'OAuth '+tok}});
-    if(r1.status===401){
-      document.getElementById('ydStatus').outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Токен неверный или устарел — получите новый на oauth.yandex.ru.</div>';
-      return;
-    }
-    if(!r1.ok){
-      document.getElementById('ydStatus').outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Диск вернул ошибку '+r1.status+'. Проверьте токен и место на Диске.</div>';
-      return;
-    }
-    const j1=await r1.json();
-    // 2) Загружаем содержимое по полученной ссылке
-    const r2=await fetch(j1.href,{method:'PUT',body:ydBuildHTML(w)});
-    if(r2.ok){
-      document.getElementById('ydStatus').outerHTML=
-        '<div class="tip" style="border-color:#8ff0a4;color:#8ff0a4">☁ Готово! Файл «'+fname+'» на Яндекс Диске, в папке «Училка+». Откройте его там и выберите «Печать → Сохранить как PDF» — получите PDF с ответами.</div>';
-    }else{
-      document.getElementById('ydStatus').outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Не удалось загрузить файл (код '+r2.status+'). Попробуйте ещё раз.</div>';
-    }
-  }catch(e){
-    const st=document.getElementById('ydStatus');
-    if(st)st.outerHTML='<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Сеть недоступна или запрос заблокирован. Проверьте интернет и повторите.</div>';
-  }
-}
-function prDisk(){ydUpload()}
 
 // ===== Кабинет: вкладки, работы, классный журнал =====
 function cabTab(t,btn){
@@ -1734,6 +1841,9 @@ function cabExit(){
 }
 
 trBuildClasses();
+document.getElementById('prClass').addEventListener('change',prTypesShow);
+prTypesShow();
 </script>
 </body>
 </html>
+
