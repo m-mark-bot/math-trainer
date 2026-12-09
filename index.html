@@ -117,13 +117,31 @@ table.journal{border-collapse:collapse;min-width:100%}
 #printPanel .card{max-width:460px;margin:60px auto}
 #printPanel label{display:block;margin:8px 0;font-size:15px;cursor:pointer}
 #printArea{display:none}
+ @page{
+  margin:14mm 12mm 20mm;
+}
 @media print{
  body{background:#fff}
  header,nav,footer,main,#printPanel,#fxLayer{display:none!important}
  #printArea{display:block!important;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;font-family:Arial,sans-serif}
  #printArea .pline{border-bottom:1px dotted #000;height:24px;margin:6px 0}
  #printArea .pbreak{page-break-before:always}
+#printArea::before{
+  content:"У";
+  position:fixed;
+  right:11mm;
+  bottom:5mm;
+  font:900 13px Arial,sans-serif;
+  color:#7548D8;
 }
+#printArea::after{
+  content:"+";
+  position:fixed;
+  right:8mm;
+  bottom:5mm;
+  font:900 13px Arial,sans-serif;
+  color:#3478E5;
+}}
 </style>
 </head>
 <body>
@@ -1524,14 +1542,18 @@ function prPdf(){
       '<div class="tip" style="border-color:#ff8f8f;color:#ff8f8f">Браузер заблокировал всплывающее окно. Разрешите всплывающие окна для этого сайта — и нажмите кнопку ещё раз.</div>');
     return;
   }
-  win.document.write('<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
-    '<style>body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
+    win.document.write('<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
+    '<style>'+
+    '@page{margin:14mm 12mm 20mm}'+
+    'body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
     'h1{font-size:18px;text-align:center}p{font-size:13px;color:#444}'+
     'li{margin:8px 0;font-size:16px}'+
+    '@media print{.print-brand{position:fixed;right:8mm;bottom:5mm;font:900 13px Arial,sans-serif;letter-spacing:-1px}.print-brand .u{color:#7548D8}.print-brand .plus{color:#3478E5}}'+
     '</style></head><body>'+
     '<h1>Лист ответов — '+w.title+'. '+w.subj+'. '+w.vr+'</h1>'+
     '<p>'+w.clName+' · создана: '+w.created+'</p>'+
     '<ol>'+w.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+    '<div class="print-brand"><span class="u">У</span><span class="plus">+</span></div>'+
     '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
   win.document.close();
 }
@@ -1541,13 +1563,17 @@ function ydToggleTok(){
 }
 function ydBuildHTML(w){
   return '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Ответы — '+w.title+', '+w.vr+'</title>'+
-    '<style>body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
+    '<style>'+
+    '@page{margin:14mm 12mm 20mm}'+
+    'body{font-family:Arial,sans-serif;padding:30px;color:#000}'+
     'h1{font-size:18px;text-align:center}p{font-size:13px;color:#444}'+
     'li{margin:8px 0;font-size:16px}'+
+    '@media print{.print-brand{position:fixed;right:8mm;bottom:5mm;font:900 13px Arial,sans-serif;letter-spacing:-1px}.print-brand .u{color:#7548D8}.print-brand .plus{color:#3478E5}}'+
     '</style></head><body>'+
     '<h1>Лист ответов — '+w.title+'. '+w.subj+'. '+w.vr+'</h1>'+
     '<p>'+w.clName+' · создана: '+w.created+'</p>'+
     '<ol>'+w.answers.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+    '<div class="print-brand"><span class="u">У</span><span class="plus">+</span></div>'+
     '</body></html>';
 }
 async function ydUpload(){
