@@ -331,16 +331,375 @@ function trCopy(){copyText(wsText())}
 function trSaveMat(){if(!TR.tasks.length){toast("Сначала сгенерируйте задания");return}S.materials.push({id:uid(),type:"ws",title:"Тренажёр: "+TR.topic,subject:TR.subject,cls:TR.cls,topic:TR.topic,count:TR.count,variants:TR.variants,tasks:TR.tasks.slice(),date:new Date().toLocaleDateString("ru-RU")});save();addPoints(10);toast("Материал сохранён в «Мои материалы»")}
 /* ================= МОИ МАТЕРИАЛЫ ================= */
 VIEWS.materials=function(){
- $("view").innerHTML=`<div class="card"><h2>📁 Мои материалы</h2><div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><label>Фильтр по предмету</label><select id="fSubj" onchange="renderMats()"><option value="">Все предметы</option>${SUBJ.map(s=>`<option>${s}</option>`).join("")}</select></div><div style="flex:1;min-width:160px"><label>Фильтр по классу</label><select id="fCls" onchange="renderMats()"><option value="">Все классы</option>${CLS.map(c=>`<option>${c}</option>`).join("")}</select></div></div><button class="btn" onclick="matForm()">＋ Создать материал</button><div id="matList"></div></div>`;
+ $("view").innerHTML=`<div class="card"><h2>📁 Мои материалы</h2><div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><label>Фильтр по предмету</label><select id="fSubj" onchange="renderMats()"><option value="">Все предметы</option>${SUBJ.map(s=>`<option>${s}</option>`).join("")}</select></div><div style="flex:1;min-width:160px"><label>Фильтр по классу</label><select id="fCls" onchange="renderMats()"><option value="">Все классы</option>${CLS.map(c=>`<option>${c}</option>`).join("")}</select></div></div><button class="btn" onclick="matForm()">＋ Создать материал</button> <button class="btn gray" onclick="VIEWS.lib()">📚 Библиотека готовых материалов</button><div id="matTabs"></div><div id="matList"></div></div>`;
  renderMats();
 }
 const TYPE_NAMES={ws:"Тренажёр",plan:"План урока",cons:"Конспект",pres:"Презентация"};
-function renderMats(){const fs=$("fSubj").value,fc=$("fCls").value;const list=S.materials.filter(m=>(!fs||m.subject==fs)&&(!fc||String(m.cls)==fc));
- $("matList").innerHTML=list.length?list.map(m=>`<div class="card" style="background:#faf9ff"><b>${esc(m.title)}</b> <span class="chip sm">${TYPE_NAMES[m.type]||m.type}</span> <span class="chip sm">${esc(m.subject||"")}</span> <span class="chip sm">${esc(m.cls||"")} кл.</span> <span style="color:var(--mut)">${esc(m.date||"")}</span><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="matOpen('${m.id}')">Открыть</button><button class="btn sm gray" onclick="matPrint('${m.id}')">🖨 Печать/PDF</button><button class="btn sm gray" onclick="matSend('${m.id}','tg')">✈ Telegram</button><button class="btn sm gray" onclick="matSend('${m.id}','mx')">💬 Max</button><button class="btn sm gray" onclick="matToTask('${m.id}')">📋 В задания</button><button class="btn sm red" onclick="matDel('${m.id}')">Удалить</button></div></div>`).join(""):`<p style="color:var(--mut)">Материалов пока нет. Создайте первый!</p>`}
+function renderMats(){if($("matTabs"))$("matTabs").innerHTML=matTabHtml();const fs=$("fSubj").value,fc=$("fCls").value;const list=S.materials.filter(m=>(!fs||m.subject==fs)&&(!fc||String(m.cls)==fc)&&((window.matTab||"all")!="fav"||m.fav));
+ $("matList").innerHTML=list.length?list.map(m=>`<div class="card" style="background:#faf9ff"><b>${esc(m.title)}</b> <span class="chip sm" style="cursor:pointer" onclick="matFav('${m.id}')">${m.fav?"★":"☆"}</span> <span class="chip sm">${m.kind||TYPE_NAMES[m.type]||m.type}</span> <span class="chip sm">${esc(m.subject||"")}</span> <span class="chip sm">${esc(m.cls||"")} кл.</span> <span style="color:var(--mut)">${esc(m.date||"")}${m.time?" · "+m.time:""}</span><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="matOpen('${m.id}')">Открыть</button><button class="btn sm gray" onclick="matPrint('${m.id}')">🖨 Печать/PDF</button><button class="btn sm gray" onclick="matSend('${m.id}','tg')">✈ Telegram</button><button class="btn sm gray" onclick="matSend('${m.id}','mx')">💬 Max</button><button class="btn sm gray" onclick="matToTask('${m.id}')">📋 В задания</button><button class="btn sm red" onclick="matDel('${m.id}')">Удалить</button></div></div>`).join(""):`<p style="color:var(--mut)">Материалов пока нет. Создайте первый!</p>`}
+/* ====== КОНСТРУКТОР МАТЕРИАЛОВ v2 (Училка+) ====== */
+const WT_NAMES={quiz:"Задание к теме",ws:"Рабочий лист",hw:"Домашняя работа",plan:"План урока",pres:"Презентация",oge:"ОГЭ/ЕГЭ",cw:"Контрольная работа",vpr:"ВПР",check:"Проверить работы"};
+const KIND_EMOJI={quiz:"⚡",ws:"📋",hw:"🏠",cw:"🧪",plan:"🧩",pres:"🖥",oge:"🎓",vpr:"📊",check:"📷",cons:"📒"};
+const HUB=[["quiz","⚡","Задание к теме","Быстрые 5 заданий с интерактивной проверкой"],["ws","📋","Рабочий лист","Варианты, уровни сложности и 13 типов заданий"],["hw","🏠","Домашняя работа","Ученик решает и сдаёт вам на проверку"],["plan","🧩","План урока","Цели, этапы со временем, реплики учителя и ДЗ"],["pres","🖥","Презентация","Настоящие слайды с примерами и решениями"],["oge","🎓","ОГЭ / ЕГЭ","По структуре демоверсии: блок, тренировка, пробник"],["cw","🧪","Контрольная / самостоятельная","С временем, уровнями и ключами"],["check","📷","Проверить работы","Фото тетрадей — отметки всему классу"],["vpr","📊","ВПР","По структуре демоверсии ВПР: классы 4–8 и 10"]];
 function matForm(){
- $("view").innerHTML=`<div class="card"><h2>＋ Создать материал</h2><p>Тип материала:</p><div><span class="chip active" id="mt1" onclick="matType('ws',this)">Тренажёр (рабочий лист)</span><span class="chip" id="mt2" onclick="matType('plan',this)">План урока</span><span class="chip" id="mt3" onclick="matType('pres',this)">Презентация</span></div><div id="matTypeBody"></div></div>`;
- matType("ws",$("mt1"));
+ $("view").innerHTML=`<div class="card"><h2>＋ Создать материал</h2><p>Выберите тип материала:</p><div style="display:flex;gap:12px;flex-wrap:wrap" id="matHub"></div></div><button class="btn gray" onclick="VIEWS.materials()">← К моим материалам</button>`;
+ $("matHub").innerHTML=HUB.map(h=>`<div class="card" style="cursor:pointer;text-align:center;flex:1;min-width:210px;max-width:250px" onclick="wizOpen('${h[0]}')"><div style="font-size:40px">${h[1]}</div><h3>${h[2]}</h3><p style="color:var(--mut);font-size:14px">${h[3]}</p></div>`).join("");
 }
+const WTOPICS={"Русский язык":{
+"1":[["Различение предложения и слова","rusDict"],["Работа с предложением: выделение слов, изменение их порядка","rusOrf"],["Составление предложений из слов","rusDict"],["Слова — названия предметов, признаков и действий","rusDict"],["Большая буква в начале предложения","rusOrf"],["Правописание сочетаний чк, чн","rusOrf"],["Восстановление деформированного текста","rusDict"],["Безударные гласные в корне слова","rusOrf"],["Мягкий знак — показатель мягкости согласных","rusOrf"],["Заглавная буква в именах и фамилиях","rusDict"],["Перенос слов","rusDict"],["Слог и ударение","rusDict"]],
+"2":[["Понятие об орфограмме","rusOrf"],["Корень слова. Однокоренные слова","rusDict"],["Приставка и суффикс","rusDict"],["Имя существительное","rusDict"],["Имя прилагательное","rusDict"],["Глагол","rusDict"],["Местоимение","rusDict"],["Однородные члены предложения","rusDict"],["Парные согласные в корне слова","rusOrf"],["Текст. Заголовок и план текста","rusDict"]],
+"3":[["Имя существительное: падежи","rusDict"],["Имя прилагательное: род и число","rusDict"],["Глагол: времена","rusDict"],["Правописание приставок и предлогов","rusOrf"],["Разделительный твёрдый знак","rusOrf"],["Виды предложений по цели высказывания","rusDict"],["Второстепенные члены предложения","rusDict"],["Типы текстов: повествование, описание, рассуждение","rusDict"],["Непроизносимые согласные","rusOrf"]],
+"4":[["Правописание личных окончаний глаголов","rusOrf"],["Склонение имён существительных","rusDict"],["Безударные окончания существительных и прилагательных","rusOrf"],["Наречие","rusDict"],["Обращение","rusDict"],["Однородные члены и знаки при них","rusDict"],["Простые и сложные предложения","rusDict"],["Сочинение и изложение","rusDict"],["Фонетический разбор слова","rusDict"],["Разбор слова по составу","rusDict"]]}};
+function wizTopics(s,c){const a=(TOPICS[s]||{})[c]||[],b=(WTOPICS[s]||{})[c]||[],seen={},out=[];[...a,...b].forEach(x=>{if(!seen[x[0]]){seen[x[0]]=1;out.push(x)}});return out}
+function genOf(s,c,topic){const x=wizTopics(s,c).find(t=>t[0]==topic);return x?x[1]:"bank"}
+const SUBTOPICS={"Числа от 0 до 10":["Единица счёта: десяток","Счёт примеров: запись результата цифрами","Цифра, число и цифра ноль при изменении вычислений"],"Числа от 1 до 9":["Счёт предметов","Запись и сравнение чисел","Состав чисел"],"Сложение и вычитание в пределах 10":["Сложение вида +1, +2","Вычитание вида −1, −2","Перестановка слагаемых","Связь сложения и вычитания"],"Сложение и вычитание в пределах 20":["Переход через десяток","Названия компонентов действий","Проверка вычислений","Вычитание — обратное действие к сложению"],"Таблица умножения":["Умножение на 2 и 3","Умножение на 4 и 5","Умножение на 6 и 7","Умножение на 8 и 9","Деление — обратное действие"],"Проценты":["Процент от числа","Число по проценту","Скидки и повышение цены"],"Задачи на движение":["Формула s=v·t","Встречное движение","Движение вдогонку"],"Совместная работа":["Производительность","Две трубы и бассейн","Бригады и дни"],"Скидки и наценки":["Скидка в процентах","Повышение цены","Двойное изменение цены"],"Площади и периметры":["Площадь прямоугольника","Периметр","Площадь квадрата"],"Объёмы и площади":["Объём параллелепипеда","Площади фигур"]};
+const TTYPES=["Множественный выбор","Заполнение пропусков","Краткий ответ","Истина/ложь","Соединение столбцов","Найти лишнее","Последовательность","Кроссворд","Реши примеры","Реши задачу","Сравни числа","Таблица","Математический рисунок"];
+const WTIME={15:5,25:7,30:8,45:10,60:14,90:18,180:25};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);const t=a[i];a[i]=a[j];a[j]=t}return a}
+function genTask(ty,d,gen){
+ const base=()=>GENS[gen]?GENS[gen](d,rnd(0,99)):GENS.bank(d,rnd(0,99));
+ const t=base();
+ if(ty=="Реши примеры")return{q:t.q,a:t.a};
+ if(ty=="Краткий ответ")return{q:t.q,a:t.a};
+ if(ty=="Заполнение пропусков"){const sa=String(t.a);const q=t.q.indexOf(sa)>=0?t.q.replace(sa,"____"):t.q.replace("?"," ____ =");return{q,a:t.a}}
+ if(ty=="Множественный выбор"){const n=parseFloat(String(t.a).replace(",","."));let opts;
+  if(isFinite(n)){const st=new Set([n]);let g=0;while(st.size<4&&g<60){const off=n+rnd(-9,9);if(off!==n&&off>0)st.add(off);g++}opts=[...st].map(x=>String(x))}else{opts=[String(t.a),"не знаю","невозможно сказать"]}
+  return{q:t.q+" — выбери вариант:",a:t.a,choices:shuffle(opts)}}
+ if(ty=="Истина/ложь"){const n=parseFloat(String(t.a).replace(",","."));const right=isFinite(n)&&Math.random()<0.5;
+  const claim=right?String(t.a):(isFinite(n)?String(n+rnd(1,5)):"другое значение");
+  return{q:t.q+" Ответ «"+claim+"». Верно или нет?",a:right?"да":"нет",choices:["да","нет"]}}
+ if(ty=="Соединение столбцов"){
+  const pairs=[],used={};let g=0;
+  while(pairs.length<4&&g<50){const x=base();const k=x.q+"|"+x.a;if(!used[k]){used[k]=1;pairs.push(x)}g++}
+  const letters=["А","Б","В","Г"];const R=shuffle(pairs.map(p=>String(p.a)));
+  const ans=pairs.map((p,i)=>(i+1)+"-"+letters[R.indexOf(String(p.a))]).join(", ");
+  return{q:"Соедини столбцы:\n"+pairs.map((p,i)=>(i+1)+") "+p.q.replace(/= \?/g,"= ").trim()).join("\n")+"\n"+R.map((r,i)=>letters[i]+") "+r).join("\n")+"\n(запиши пары, например: 1-Б)",a:ans}}
+ if(ty=="Найти лишнее"){const k=rnd(0,2);let nums,odd;
+  if(k==0){nums=[2,4,6,10];odd=7}else if(k==1){nums=[5,10,15,25];odd=11}else{nums=[8,16,24];odd=30}
+  return{q:"Найди лишнее число: "+shuffle(nums.concat([odd])).join(", "),a:String(odd)}}
+ if(ty=="Последовательность"){
+  if(d==2){const a0=rnd(1,4);const sq=[a0,a0*2,a0*4,a0*8];return{q:"Найди закономерность и продолжи: "+sq.join(", ")+", ?",a:String(sq[3]*2)}}
+  const a0=rnd(1,9),st=rnd(2,4+2*d);const seq=[a0,a0+st,a0+2*st,a0+3*st];return{q:"Продолжи ряд: "+seq.join(", ")+", ?",a:String(a0+4*st)}}
+ if(ty=="Кроссворд"){const CROSS=[["Сумма длин сторон многоугольника","периметр"],["Результат вычитания","разность"],["Результат сложения","сумма"],["Результат деления","частное"],["Результат умножения","произведение"],["Фигура с четырьмя прямыми углами","прямоугольник"],["Число, которое делят","делимое"],["Равенство с неизвестной","уравнение"]];const c=CROSS[rnd(0,CROSS.length-1)];return{q:"Кроссворд. По горизонтали: "+c[0]+" ("+c[1].length+" букв)",a:c[1]}}
+ if(ty=="Сравни числа"){const a=rnd(1,9+20*d),b=rnd(1,9+20*d);return{q:"Сравни: "+a+" и "+b,a:a>b?">":a<b?"<":"="}}
+ if(ty=="Таблица"){const x=rnd(2,9);const f=d==0?"2·x":d==1?"5·x":"x·x";const val=d==0?2*x:(d==1?5*x:x*x);return{q:"Заполни таблицу: если x = "+x+", то "+f+" = ?",a:String(val)}}
+ if(ty=="Математический рисунок"){
+  if(d==2){const a=rnd(3,7),b=rnd(2,5);return{q:"Нарисуй прямоугольник "+a+" на "+b+" клетки. Сколько клеток внутри?",a:String(a*b)}}
+  const k=rnd(2,5),m=rnd(2,5);return{q:"Нарисуй "+k+" групп по "+m+" кружков. Сколько всего кружков?",a:String(k*m)}}
+ if(ty=="Реши задачу"){let g2=gen;
+  if(WMAT.subj=="Математика"){const ci=CLS.indexOf(String(WMAT.cls));g2=ci<=2?"count20":(ci<=4?"tasksEasy":["wordMove","wordWork","wordShop","eq"][rnd(0,3)])}
+  if(GENS[g2]){const x=GENS[g2](d,rnd(0,99));return{q:x.q,a:x.a}}
+  return{q:t.q,a:t.a}}
+ return{q:t.q,a:t.a};
+}
+let WMAT={};
+function wizOpen(t){
+ WMAT={type:t,step:1,subj:SUBJ.indexOf("Математика")>=0?"Математика":SUBJ[0],cls:"1",topic:null,subs:[],count:10,vars:1,mode:t=="quiz"?"m":"diff",e:3,m:4,h:3,types:["Реши примеры","Реши задачу","Краткий ответ"],wish:"",img:"bw",file:"",cform:"Тематическая",ctime:45,pfmt:"сценарный",inc:["Рефлексия","Домашнее задание"],ptype:"КОМБ",form:"ЕГЭ профильный · 11 кл",year:"2026",omode:"Тематический блок",tasks_n:10,pn:10,sections:[]};
+ if(t=="quiz"){WMAT.count=5;WMAT.vars=1}
+ wizGo();
+}
+function wizGo(){const t=WMAT.type;
+ if(t=="pres")return wizPres();
+ if(t=="check")return wizCheck();
+ if(t=="plan")return wizPlanStep();
+ if(t=="oge"||t=="vpr")return wizExamStep();
+ return wizTaskStep();
+}
+function wizGuard(topics,head){
+ if(topics.length)return false;
+ $("view").innerHTML=`<div class="card"><h2>${head}</h2><p>Список тем для этого предмета и класса ещё составляется — загляни позже! 🌱</p><button class="btn gray" onclick="VIEWS.materials()">← Назад</button></div>`;
+ return true;
+}
+function wizTaskStep(){
+ const topics=wizTopics(WMAT.subj,WMAT.cls);
+ if(wizGuard(topics,WT_NAMES[WMAT.type]))return;
+ if(!WMAT.topic||!topics.some(x=>x[0]==WMAT.topic))WMAT.topic=topics[0][0];
+ if(WMAT.step==1){
+  $("view").innerHTML=`<div class="card"><h2>${WT_NAMES[WMAT.type]} · шаг 1 из 3 — основы</h2>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><div><label>Предмет</label><select id="wSubj" onchange="WMAT.subj=this.value;WMAT.topic=null;WMAT.step=1;wizTaskStep()">${SUBJ.map(x=>`<option ${x==WMAT.subj?"selected":""}>${x}</option>`).join("")}</select></div><div><label>Класс</label><select id="wCls" onchange="WMAT.cls=this.value;WMAT.topic=null;WMAT.step=1;wizTaskStep()">${CLS.map(x=>`<option ${String(x)==String(WMAT.cls)?"selected":""}>${x}</option>`).join("")}</select></div></div>
+  <label>Тема</label><select id="wTopic" onchange="WMAT.topic=this.value;WMAT.subs=[];WMAT.step=1;wizTaskStep()">${topics.map(x=>`<option ${x[0]==WMAT.topic?"selected":""}>${esc(x[0])}</option>`).join("")}</select>
+  <p style="color:var(--mut);font-size:13px">Списки тем пополняются: математика и русский язык — самые полные.</p>
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.step=2;wizTaskStep()">Следующий шаг →</button><button class="btn gray" onclick="VIEWS.materials()">← Назад</button></div></div>`;
+  return}
+ if(WMAT.step==2){
+  const subs=SUBTOPICS[WMAT.topic]||null;
+  const timeHtml=WMAT.type=="cw"?`<label>Тип работы</label><div>${["Тематическая","Четвертная","Полугодовая","Годовая","Входная диагностика","Самостоятельная"].map(x=>`<span class="chip ${WMAT.cform==x?"active":""}" onclick="WMAT.cform='${x}';wizTaskStep()">${x}</span>`).join("")}</div><label>Время выполнения</label><div>${[15,25,30,45,60,90,180].map(x=>`<span class="chip ${WMAT.ctime==x?"active":""}" onclick="WMAT.ctime=${x};WMAT.count=${WTIME[x]};wizTaskStep()">${x} мин</span>`).join("")}</div><p style="color:var(--mut);font-size:13px">Для выбранного времени рекомендуемое число заданий уже подставлено — можно поменять вручную.</p>`:"";
+  const diffHtml=WMAT.mode=="diff"?`<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:8px"><div>Простые: <button class="btn sm gray" onclick="WMAT.e=Math.max(1,WMAT.e-1);wizTaskStep()">−</button> <b>${WMAT.e}</b> <button class="btn sm" onclick="WMAT.e=Math.min(10,WMAT.e+1);wizTaskStep()">+</button></div><div>Средние: <button class="btn sm gray" onclick="WMAT.m=Math.max(1,WMAT.m-1);wizTaskStep()">−</button> <b>${WMAT.m}</b> <button class="btn sm" onclick="WMAT.m=Math.min(10,WMAT.m+1);wizTaskStep()">+</button></div><div>Сложные: <button class="btn sm gray" onclick="WMAT.h=Math.max(0,WMAT.h-1);wizTaskStep()">−</button> <b>${WMAT.h}</b> <button class="btn sm" onclick="WMAT.h=Math.min(10,WMAT.h+1);wizTaskStep()">+</button></div></div>`:"";
+  $("view").innerHTML=`<div class="card"><h2>${WT_NAMES[WMAT.type]} · шаг 2 из 3 — состав</h2>
+  <label>Что включить из темы (можно выбрать несколько)</label><div>${subs?subs.map(x=>`<span class="chip ${WMAT.subs.indexOf(x)>=0?"active":""}" onclick="wizTogSub(this)">${esc(x)}</span>`).join(""):`<span class="chip active">Вся тема целиком</span>`}</div>
+  ${timeHtml}
+  <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:10px"><div><label>Заданий</label><input type="number" id="wCnt" min="3" max="25" value="${WMAT.count}" style="width:90px"></div><div><label>Вариантов</label><input type="number" id="wVar" min="1" max="5" value="${WMAT.vars}" style="width:90px"></div></div>
+  <label>Сложность</label><div>${[["m","Простая"],["m1","Средняя"],["m2","Сложная"],["diff","Дифференцированная"]].map(x=>`<span class="chip ${WMAT.mode==x[0]?"active":""}" onclick="WMAT.mode='${x[0]}';wizTaskStep()">${x[1]}</span>`).join("")}</div>${diffHtml}
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.count=Math.max(3,Math.min(25,parseInt(document.getElementById('wCnt').value)||10));WMAT.vars=Math.max(1,Math.min(5,parseInt(document.getElementById('wVar').value)||1));WMAT.step=3;wizTaskStep()">Следующий шаг →</button><button class="btn gray" onclick="WMAT.step=1;wizTaskStep()">← Назад</button></div></div>`;
+  return}
+ $("view").innerHTML=`<div class="card"><h2>${WT_NAMES[WMAT.type]} · шаг 3 из 3 — детали</h2>
+  <label>Типы заданий (можно выбрать несколько)</label><div>${TTYPES.map(x=>`<span class="chip ${WMAT.types.indexOf(x)>=0?"active":""}" onclick="wizTogType(this)">${x}</span>`).join("")}</div>
+  <label>Пожелания (не обязательно)</label><textarea id="wWish" rows="2" style="width:100%">${esc(WMAT.wish)}</textarea>
+  <label>Стиль картинок</label><div>${[["none","Без картинок"],["bw","Чёрно-белые"],["col","Цветные"]].map(x=>`<span class="chip ${WMAT.img==x[0]?"active":""}" onclick="WMAT.img='${x[0]}';wizTaskStep()">${x[1]}</span>`).join("")}</div>
+  <label>Файлы-источники (не обязательно)</label><input type="file" id="wFile" accept=".pdf,.doc,.docx,.xlsx,.png,.jpg"><p style="color:var(--mut);font-size:13px">Мы запомним название файла; разбор его содержимого — в следующем обновлении.</p>
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.wish=document.getElementById('wWish').value.trim();const f=document.getElementById('wFile');WMAT.file=f&&f.files&&f.files[0]?f.files[0].name:'';wizBuild()">✨ Создать</button><button class="btn gray" onclick="WMAT.step=2;wizTaskStep()">← Назад</button></div></div>`;
+}
+function wizTogSub(el){const x=el.textContent.trim();const i=WMAT.subs.indexOf(x);if(i>=0)WMAT.subs.splice(i,1);else WMAT.subs.push(x);el.classList.toggle("active")}
+function wizTogType(el){const x=el.textContent.trim();const i=WMAT.types.indexOf(x);if(i>=0)WMAT.types.splice(i,1);else WMAT.types.push(x);el.classList.toggle("active")}
+function wizBuild(){
+ const s=WMAT.subj,c=WMAT.cls,topic=WMAT.topic,gen0=genOf(s,c,topic),g2=GENS[gen0]?gen0:"bank";
+ const kind=WT_NAMES[WMAT.type];
+ const dist=WMAT.mode=="m"?{0:WMAT.count}:WMAT.mode=="m1"?{1:WMAT.count}:WMAT.mode=="m2"?{2:WMAT.count}:{0:WMAT.e,1:WMAT.m,2:WMAT.h};
+ const stamp=new Date();
+ for(let v=0;v<WMAT.vars;v++){
+  const tasks=[];
+  [0,1,2].forEach(d=>{const n=dist[d]||0;for(let i=0;i<n;i++){const ty=WMAT.types.length?WMAT.types[i%WMAT.types.length]:"Краткий ответ";const t=genTask(ty,d,g2);t.ty=ty;if(WMAT.img=="col")t.q="🎨 "+t.q;else if(WMAT.img=="bw")t.q="◻ "+t.q;tasks.push(t)}});
+  if(!tasks.length)tasks.push(genTask("Краткий ответ",1,g2));
+  S.materials.push({id:uid(),type:"ws",kind,title:kind+(WMAT.type=="cw"?" ("+WMAT.cform+", "+WMAT.ctime+" мин)":"")+": "+topic+" ("+s+", "+c+" кл.)"+(WMAT.vars>1?" — вариант "+(v+1):""),subject:s,cls:c,topic,subs:WMAT.subs.slice(),tasks,wish:WMAT.wish,file:WMAT.file,date:stamp.toLocaleDateString("ru-RU"),time:stamp.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})});
+ }
+ save();addPoints(10);toast("Материал создан!");VIEWS.materials();
+}
+
+/* ====== Часть 2: планы, презентации, экзамены, проверка работ, библиотека ====== */
+const PT_LBL={"ОНЗ":"ОНЗ (открытие нового знания)","ЗАК":"Закрепление","ОБОБ":"Обобщение","КОНТ":"Развивающий контроль","ПРАК":"Практикум","КОМБ":"Комбинированный"};
+const PT_DESC={"ОНЗ":"Вводим новый материал, расширяем понятийную базу.","ЗАК":"Отработка умений, рефлексия учеников.","ОБОБ":"Систематизация знаний, методы учебной деятельности.","КОНТ":"Проверка с рефлексивным разбором затруднений.","ПРАК":"Серия однотипных задач или упражнений по алгоритму.","КОМБ":"Мотивация, новый материал, закрепление и рефлексия в одном уроке."};
+const INC_LABELS=["Рефлексия","Физкультминутка","Межпредметные связи","Работа в парах","Домашнее задание","Творческое задание","Разный уровень детей","Оборудование"];
+function wizPlanStep(){
+ const topics=wizTopics(WMAT.subj,WMAT.cls);
+ if(wizGuard(topics,"🧩 План урока"))return;
+ if(!WMAT.topic||!topics.some(x=>x[0]==WMAT.topic))WMAT.topic=topics[0][0];
+ if(WMAT.step==1){
+  $("view").innerHTML=`<div class="card"><h2>🧩 План урока · шаг 1 из 3</h2>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><div><label>Предмет</label><select id="wSubj" onchange="WMAT.subj=this.value;WMAT.topic=null;WMAT.step=1;wizPlanStep()">${SUBJ.map(x=>`<option ${x==WMAT.subj?"selected":""}>${x}</option>`).join("")}</select></div><div><label>Класс</label><select id="wCls" onchange="WMAT.cls=this.value;WMAT.topic=null;WMAT.step=1;wizPlanStep()">${CLS.map(x=>`<option ${String(x)==String(WMAT.cls)?"selected":""}>${x}</option>`).join("")}</select></div></div>
+  <label>Тема</label><select id="wTopic" onchange="WMAT.topic=this.value;WMAT.step=1;wizPlanStep()">${topics.map(x=>`<option ${x[0]==WMAT.topic?"selected":""}>${esc(x[0])}</option>`).join("")}</select>
+  <p style="color:var(--mut);font-size:13px">Банк тем пополняется: русский язык уже есть по 1–4 классам.</p>
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.step=2;wizPlanStep()">Следующий шаг →</button><button class="btn gray" onclick="VIEWS.materials()">← Назад</button></div></div>`;
+  return}
+ if(WMAT.step==2){
+  $("view").innerHTML=`<div class="card"><h2>🧩 План урока · шаг 2 из 3</h2>
+  <label>Тип урока</label><div>${["ОНЗ","ЗАК","ОБОБ","КОНТ","ПРАК","КОМБ"].map(k=>`<span class="chip ${WMAT.ptype==k?"active":""}" onclick="WMAT.ptype='${k}';wizPlanStep()">${PT_LBL[k]}</span>`).join("")}</div><p style="color:var(--mut);font-size:13px">${PT_DESC[WMAT.ptype]}</p>
+  <label>Формат плана</label><div><span class="chip ${WMAT.pfmt=="сценарный"?"active":""}" onclick="WMAT.pfmt='сценарный';wizPlanStep()">Сценарный (основной)</span><span class="chip ${WMAT.pfmt=="тезисный"?"active":""}" onclick="WMAT.pfmt='тезисный';wizPlanStep()">Тезисный</span></div>
+  <label>Что обязательно включить (можно всё)</label><div>${INC_LABELS.map(x=>`<span class="chip ${WMAT.inc.indexOf(x)>=0?"active":""}" onclick="wizTogInc(this)">${x}</span>`).join("")}</div>
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.step=3;wizPlanStep()">Следующий шаг →</button><button class="btn gray" onclick="WMAT.step=1;wizPlanStep()">← Назад</button></div></div>`;
+  return}
+ $("view").innerHTML=`<div class="card"><h2>🧩 План урока · шаг 3 из 3</h2>
+  <label>Пожелания (не обязательно)</label><textarea id="wWish" rows="2" style="width:100%">${esc(WMAT.wish)}</textarea>
+  <label>Файлы-источники (не обязательно)</label><input type="file" id="wFile"><p style="color:var(--mut);font-size:13px">Мы запомним название файла; разбор содержимого — в следующем обновлении.</p>
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.wish=document.getElementById('wWish').value.trim();const f=document.getElementById('wFile');WMAT.file=f&&f.files&&f.files[0]?f.files[0].name:'';wizPlanBuild()">✨ Создать план урока</button><button class="btn gray" onclick="WMAT.step=2;wizPlanStep()">← Назад</button></div></div>`;
+}
+function wizTogInc(el){const x=el.textContent.trim();const i=WMAT.inc.indexOf(x);if(i>=0){WMAT.inc.splice(i,1);el.classList.remove("active")}else{WMAT.inc.push(x);el.classList.add("active")}}
+function wizPlanBuild(){
+ const s=WMAT.subj,c=WMAT.cls,topic=WMAT.topic;
+ let out=makePlan(s,c,topic,60);
+ if(WMAT.pfmt=="тезисный"){
+  out="ПЛАН УРОКА (тезисно)\nПредмет: "+s+" · Класс: "+c+"\nТема: «"+topic+"»\n\n• Организационный момент — 2 мин\n• Актуализация знаний — 5 мин\n• Объяснение темы — 10 мин\n• Практика — 20 мин\n• Закрепление — 5 мин\n• Итоги и домашнее задание — 3 мин\n\nЦели: изучить тему «"+topic+"», закрепить умение решать задания по теме.\n";
+ }else{
+  out+="\n\nСЦЕНАРИЙ: РЕПЛИКИ УЧИТЕЛЯ\n• Старт: «Здравствуйте! Проверьте готовность к уроку. Сегодня — тема «"+topic+"».»\n• Актуализация: «Вспомним предыдущую тему: ...(фронтальный опрос). Ожидаемые ответы разбираем вместе.»\n• Объяснение: «Смотрите на доску. Проговариваем алгоритм хором, записываем образец в тетрадь.»\n• Практика: «Первые три задания решаем вместе, дальше — самостоятельно. Эталон решения на доске.»\n• Закрепление: «Поменяйтесь тетрадями — взаимопроверка по эталону.»\n• Рефлексия: «Что нового узнали? Что было трудным? Оцените себя от 1 до 5.»\n";
+  const blocks={"Физкультминутка":"\nФИЗКУЛЬТМИНУТКА (2 мин): «Встали — потянулись — три наклона — улыбнулись — сели. Продолжаем работу.»","Работа в парах":"\nРАБОТА В ПАРАХ: на этапе закрепления — взаимопроверка по эталону, помощь соседу.","Домашнее задание":"\nДОМАШНЕЕ ЗАДАНИЕ: тренажёр по теме в «Училке+» (средний уровень) + номера из учебника.","Творческое задание":"\nТВОРЧЕСКОЕ ЗАДАНИЕ: составь свою задачу по теме и обменяйся с соседом.","Разный уровень детей":"\nРАЗНЫЙ УРОВЕНЬ: базовые задания для всех; задания со звёздочкой — для сильных учеников.","Оборудование":"\nОБОРУДОВАНИЕ: доска, проектор или презентация «Училки+», карточки с заданиями, оценочные листы.","Межпредметные связи":"\nМЕЖПРЕДМЕТНЫЕ СВЯЗИ: короткая вставка о том, где тема встречается в других предметах и в жизни."};
+  if(WMAT.inc.indexOf("Рефлексия")<0)out=out.replace("• Рефлексия: «Что нового узнали? Что было трудным? Оцените себя от 1 до 5.»\n","");
+  WMAT.inc.forEach(x=>{if(blocks[x])out+=blocks[x]});
+ }
+ const stamp=new Date();
+ S.materials.push({id:uid(),type:"plan",kind:"План урока",title:"План урока: "+topic+" ("+s+", "+c+" кл.)",subject:s,cls:c,topic,duration:60,data:out,wish:WMAT.wish,file:WMAT.file,date:stamp.toLocaleDateString("ru-RU"),time:stamp.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})});
+ save();addPoints(10);toast("План урока готов!");VIEWS.materials();
+}
+function wizPres(){
+ const topics=wizTopics(WMAT.subj,WMAT.cls);
+ if(wizGuard(topics,"🖥 Презентация"))return;
+ if(!WMAT.topic||!topics.some(x=>x[0]==WMAT.topic))WMAT.topic=topics[0][0];
+ $("view").innerHTML=`<div class="card"><h2>🖥 Презентация</h2>
+ <div style="display:flex;gap:14px;flex-wrap:wrap"><div><label>Предмет</label><select id="wSubj" onchange="WMAT.subj=this.value;WMAT.topic=null;wizPres()">${SUBJ.map(x=>`<option ${x==WMAT.subj?"selected":""}>${x}</option>`).join("")}</select></div><div><label>Класс</label><select id="wCls" onchange="WMAT.cls=this.value;WMAT.topic=null;wizPres()">${CLS.map(x=>`<option ${String(x)==String(WMAT.cls)?"selected":""}>${x}</option>`).join("")}</select></div></div>
+ <label>Количество слайдов</label><div>${[5,10,15,20,25,30].map(x=>`<span class="chip ${WMAT.pn==x?"active":""}" onclick="WMAT.pn=${x};wizPres()">${x}</span>`).join("")}</div>
+ <label>Тема</label><select id="wTopic" onchange="WMAT.topic=this.value;wizPres()">${topics.map(x=>`<option ${x[0]==WMAT.topic?"selected":""}>${esc(x[0])}</option>`).join("")}</select>
+ <label>Пожелания (не обязательно)</label><textarea id="wWish" rows="2" style="width:100%">${esc(WMAT.wish)}</textarea>
+ <label>Файлы-источники (не обязательно)</label><input type="file" id="wFile">
+ <div style="margin-top:12px"><button class="btn" onclick="WMAT.topic=document.getElementById('wTopic').value;WMAT.wish=document.getElementById('wWish').value.trim();const f=document.getElementById('wFile');WMAT.file=f&&f.files&&f.files[0]?f.files[0].name:'';wizPresBuild()">✨ Создать презентацию</button><button class="btn gray" onclick="VIEWS.materials()">← Назад</button></div></div>`;
+}
+function richSlides(s,c,topic,n){
+ const g0=genOf(s,c,topic);const g2=GENS[g0]?g0:"bank";
+ const G=(d,i)=>(GENS[g2]||GENS.bank)(d,i);
+ const th=(THEORY[g2]||THEORY.bank||"");
+ const sl=[];
+ sl.push({t:topic,x:s+" · "+c+" класс. Тема: "+topic,h:`<div style="text-align:center"><div style="font-size:22px;color:var(--mut)">${esc(s)} · ${esc(c)} класс</div><div style="font-size:42px;font-weight:800;margin-top:14px">${esc(topic)}</div></div>`});
+ sl.push({t:"Цели урока",x:"Узнать новое о теме «"+topic+"» и научиться решать задания.",h:`<div style="font-size:26px;line-height:1.8"><p>🎯 Познакомиться с темой «${esc(topic)}»</p><p>💡 Понять главное правило темы</p><p>✏ Научиться решать задания</p></div>`});
+ const warm=[0,1,2].map(i=>{const t=G(0,i*7+1);return (i+1)+") "+esc(t.q)+" <span style='color:#999;font-size:16px'>(ответ: "+esc(t.a)+")</span>"}).join("<br>");
+ sl.push({t:"Разминка (устно)",x:"Три быстрых задания на устный счёт.",h:`<div style="font-size:26px;line-height:2">${warm}</div>`});
+ sl.push({t:"Главное правило темы",x:th,h:`<div style="font-size:24px;line-height:1.7;white-space:pre-wrap">${esc(th)}</div>`});
+ const ex=G(1,rnd(0,99));
+ sl.push({t:"Разбор примера",x:ex.q+" Ответ: "+ex.a,h:`<div style="font-size:26px;line-height:1.8">${esc(ex.q)}<br><b>Решение:</b> ответ — <b>${esc(ex.a)}</b>.<br><span style="color:var(--mut);font-size:18px">Проговариваем каждый шаг вслух.</span></div>`});
+ if(n<6){sl[4]={t:"Итоги урока",x:"...",h:`<div style="font-size:24px;line-height:1.8">✅ Изучили тему «${esc(topic)}»<br>✅ Решали примеры и задачи<br>📖 Дома: повторить объяснение и решить задания в «Училке+»</div>`};return sl}
+ let gi=0;
+ while(sl.length<n-1){const t=G(rnd(0,2),gi++);sl.push({t:"Практика",x:t.q+" Ответ: "+t.a,h:`<div style="font-size:28px">Задача ${sl.length-4}: ${esc(t.q)}</div><div style="margin-top:24px;color:#999;font-size:18px">Ответ: ${esc(t.a)}</div>`})}
+ sl.push({t:"Итоги урока",x:"...",h:`<div style="font-size:24px;line-height:1.8">✅ Изучили тему «${esc(topic)}»<br>✅ Решали примеры и задачи<br>📖 Дома: повторить объяснение и решить задания в «Училке+»</div>`});
+ return sl.slice(0,n);
+}
+function wizPresBuild(){
+ const s=WMAT.subj,c=WMAT.cls,topic=WMAT.topic;
+ const slides=richSlides(s,c,topic,WMAT.pn||10);
+ const stamp=new Date();
+ S.materials.push({id:uid(),type:"pres",kind:"Презентация",title:"Презентация: "+topic+" ("+s+", "+c+" кл.)",subject:s,cls:c,topic,slides,wish:WMAT.wish,file:WMAT.file,date:stamp.toLocaleDateString("ru-RU"),time:stamp.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})});
+ save();addPoints(10);toast("Презентация готова!");VIEWS.materials();
+}
+const EGEMAP=[["1","Планиметрия: клетчатая бумага","geomAdj"],["2","Векторы на плоскости",null],["3","Стереометрия: многогранники",null],["4","Вероятность: простые события",null],["5","Вероятность: сложные события",null],["6","Простейшие уравнения","eq"],["7","Вычисления и преобразования","alg"],["8","Производная и её смысл",null],["9","Текстовые задачи","wordMove"],["10","Графики функций","prop"],["11","Исследование функций","eq"],["12","Уравнения (триго, показательные)","eq"],["13","Стереометрия (развёрнутая)",null],["14","Неравенства","eq"],["15","Экономическая задача","wordShop"],["16","Планиметрия (развёрнутая)","geomEq"],["17","Стереометрия (доказательство)",null],["18","Задача с параметром","alg"],["19","Числа и их свойства","alg"]];
+const OGE_MAP=[["Алгебра: уравнения и системы","eq"],["Алгебра: вычисления и упрощение","alg"],["Алгебра: графики функций","prop"],["Реальная математика: проценты","percent"],["Реальная математика: практические задачи","wordShop"],["Геометрия: треугольники","geomTri"],["Геометрия: углы и площади","geomAdj"]];
+const VPR_MAP=[["Числа и вычисления","addsub100"],["Умножение и деление","mult"],["Текстовые задачи","tasksEasy"],["Единицы измерения","units"],["Доли и дроби","frac"],["Проценты","percent"],["Геометрия","geomAdj"]];
+function wizExamStep(){
+ const t=WMAT.type;
+ if(WMAT.step==1){
+  const forms=t=="oge"?["ЕГЭ профильный · 11 кл","ЕГЭ базовый · 11 кл","ОГЭ · 9 кл"]:["ВПР · 4 кл","ВПР · 5 кл","ВПР · 6 кл","ВПР · 7 кл","ВПР · 8 кл","ВПР · 10 кл"];
+  $("view").innerHTML=`<div class="card"><h2>${WT_NAMES[t]} · шаг 1 из 3 — экзамен</h2>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><div><label>Предмет</label><select id="wSubj" onchange="WMAT.subj=this.value;wizExamStep()">${SUBJ.map(x=>`<option ${x==WMAT.subj?"selected":""}>${x}</option>`).join("")}</select></div></div>
+  <label>${t=="oge"?"Форма экзамена":"Класс"}</label><div>${forms.map(x=>`<span class="chip ${WMAT.form==x?"active":""}" onclick="WMAT.form='${x}';wizExamStep()">${x}</span>`).join("")}</div>
+  <label>Год спецификации</label><div>${["2027","2026","2025","2024"].map(x=>`<span class="chip ${WMAT.year==x?"active":""}" onclick="WMAT.year='${x}';wizExamStep()">${x}</span>`).join("")}</div>
+  <p style="color:var(--bad);font-size:13px">Важно: структура и номера — по демоверсиям 2024–2026. Перед экзаменом обязательно сверь номера с актуальной демоверсией на сайте ФИПИ (fipi.ru).</p>
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.step=2;wizExamStep()">Следующий шаг →</button><button class="btn gray" onclick="VIEWS.materials()">← Назад</button></div></div>`;
+  return}
+ if(WMAT.step==2){
+  const modes=["Тематический блок","Точечная тренировка","Полный пробник"];
+  let numsHtml="";
+  if(WMAT.form.indexOf("профильный")>=0){
+   numsHtml=`<label>Номера заданий (можно несколько — для тематического блока)</label><div>${EGEMAP.map((x,i)=>`<span class="chip ${WMAT.nums.indexOf(i)>=0?"active":""}" onclick="egNum(${i},this)">№${x[0]} ${x[1]}</span><span class="chip sm" style="cursor:pointer" onclick="egTog(${i})">ⓘ</span>`).join(" ")}</div><div id="egInfo"></div>`;
+  }else{
+   const secs=t=="oge"?OGE_MAP:VPR_MAP;
+   numsHtml=`<label>Разделы (можно несколько)</label><div>${secs.map((x,i)=>`<span class="chip ${WMAT.sections.indexOf(i)>=0?"active":""}" onclick="egSec(${i},this)">${x[0]}</span>`).join(" ")}</div>${t=="vpr"&&WMAT.form.match(/8|10/)?"<p style=\"color:var(--mut);font-size:13px\">Для 8 и 10 классов банка заданий ВПР пока нет — соберём лист из близких тем текущей программы.</p>":""}`;
+  }
+  $("view").innerHTML=`<div class="card"><h2>${WT_NAMES[t]} · шаг 2 из 3 — режим</h2>
+  <label>Режим листа</label><div>${modes.map(x=>`<span class="chip ${WMAT.omode==x?"active":""}" onclick="WMAT.omode='${x}';wizExamStep()">${x}</span>`).join("")}</div>
+  <label>Сколько задач</label><div>${[3,5,10,15,20].map(x=>`<span class="chip ${WMAT.tasks_n==x?"active":""}" onclick="WMAT.tasks_n=${x};wizExamStep()">${x}</span>`).join("")}</div>
+  <label>Вариантов</label><div>${[1,2,3,4,5].map(x=>`<span class="chip ${WMAT.vars==x?"active":""}" onclick="WMAT.vars=${x};wizExamStep()">${x}</span>`).join("")}</div>
+  ${numsHtml}
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.step=3;wizExamStep()">Следующий шаг →</button><button class="btn gray" onclick="WMAT.step=1;wizExamStep()">← Назад</button></div></div>`;
+  return}
+ $("view").innerHTML=`<div class="card"><h2>${WT_NAMES[t]} · шаг 3 из 3 — детали</h2>
+  <label>Иллюстрации</label><div>${[["bw","Чёрно-белые"],["col","Цветные"],["none","Без картинок"]].map(x=>`<span class="chip ${WMAT.img==x[0]?"active":""}" onclick="WMAT.img='${x[0]}';wizExamStep()">${x[1]}</span>`).join("")}</div>
+  <label>Пожелания (не обязательно)</label><textarea id="wWish" rows="2" style="width:100%">${esc(WMAT.wish)}</textarea>
+  <label>Файлы-источники (не обязательно)</label><input type="file" id="wFile">
+  <div style="margin-top:12px"><button class="btn" onclick="WMAT.wish=document.getElementById('wWish').value.trim();const f=document.getElementById('wFile');WMAT.file=f&&f.files&&f.files[0]?f.files[0].name:'';wizExamBuild()">✨ Создать</button><button class="btn gray" onclick="WMAT.step=2;wizExamStep()">← Назад</button></div></div>`;
+}
+function egNum(i,el){const k=WMAT.nums.indexOf(i);if(k>=0)WMAT.nums.splice(k,1);else WMAT.nums.push(i);el.classList.toggle("active")}
+function egSec(i,el){const k=WMAT.sections.indexOf(i);if(k>=0)WMAT.sections.splice(k,1);else WMAT.sections.push(i);el.classList.toggle("active")}
+function egTog(i){
+ const x=EGEMAP[i];const box=document.getElementById("egInfo");if(!box)return;
+ box.innerHTML=`<div class="card" style="background:#fffbe8"><b>№${x[0]} — ${x[1]}</b><p style="font-size:14px;line-height:1.5">В «Училке+»: ${x[2]?"есть генератор по этой теме — задачи возьмём из него.":"полного тренажёра по этому номеру пока нет — возьмём задачи из ближайшей темы и честно подпишем это в листе."}</p><p style="font-size:13px;color:var(--bad)">Номера соответствуют демоверсии 2024–2026: сверь с актуальной на fipi.ru.</p></div>`;
+}
+function wizExamBuild(){
+ const t=WMAT.type,s=WMAT.subj,kind=WT_NAMES[t];
+ const stamp=new Date();
+ const cls=t=="oge"?(WMAT.form.indexOf("ОГЭ")>=0?"9":"11"):WMAT.form.replace("ВПР · ","").replace(" кл","");
+ for(let v=0;v<WMAT.vars;v++){
+  const tasks=[];
+  const pick=(d,g,lab)=>{const x=(GENS[g]||GENS.bank)(d,rnd(0,99));tasks.push({q:lab+" "+x.q,a:x.a})};
+  if(t=="oge"){
+   let list=WMAT.omode=="Полный пробник"?OGE_MAP.slice():WMAT.sections.length?OGE_MAP.filter((x,i)=>WMAT.sections.indexOf(i)>=0):OGE_MAP.slice();
+   if(WMAT.omode=="Точечная тренировка")list=list.slice(0,1);
+   const per=WMAT.omode=="Полный пробник"?1:Math.max(1,Math.round(WMAT.tasks_n/list.length));
+   list.forEach(x=>{for(let i=0;i<per;i++)pick(Math.min(2,rnd(0,2)),x[1],x[0])});
+  }else if(WMAT.form.indexOf("профильный")>=0){
+   let list=WMAT.omode=="Полный пробник"?EGEMAP.slice():WMAT.nums.length?EGEMAP.filter((x,i)=>WMAT.nums.indexOf(i)>=0):EGEMAP.slice(0,5);
+   if(WMAT.omode=="Точечная тренировка")list=list.slice(0,1);
+   const per=WMAT.omode=="Полный пробник"?1:Math.max(1,Math.round(WMAT.tasks_n/list.length));
+   list.forEach(x=>{const dev=x[2]?0:1;for(let i=0;i<per;i++)pick(Math.min(2,rnd(0,2)),x[2],"№"+x[0]+" ("+x[1]+")"+(dev?" [тема в разработке — задача из близкого раздела]":""))});
+  }else{
+   let list=WMAT.omode=="Полный пробник"?VPR_MAP.slice():WMAT.sections.length?VPR_MAP.filter((x,i)=>WMAT.sections.indexOf(i)>=0):VPR_MAP.slice();
+   if(WMAT.omode=="Точечная тренировка")list=list.slice(0,1);
+   const per=WMAT.omode=="Полный пробник"?1:Math.max(1,Math.round(WMAT.tasks_n/list.length));
+   const cnum=parseInt(cls)||4;
+   list.forEach(x=>{for(let i=0;i<per;i++)pick(Math.min(2,rnd(0,2)),x[1],x[0]+(cnum>=8?" [банк ВПР в разработке — лист из близких тем]":""))});
+  }
+  S.materials.push({id:uid(),type:"ws",kind,title:kind+" · "+s+" · "+WMAT.form+" · "+WMAT.year+(WMAT.vars>1?" — вариант "+(v+1):""),subject:s,cls,topic:"Экзамен",note:"Структура — по демоверсии ФИПИ; перед экзаменом сверь номера с актуальной версией на fipi.ru",tasks,wish:WMAT.wish,file:WMAT.file,date:stamp.toLocaleDateString("ru-RU"),time:stamp.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})});
+ }
+ save();addPoints(10);toast(kind+" готов!");VIEWS.materials();
+}
+function wizCheck(){
+ if(!S.checks)S.checks=[];
+ const stu=S.students||[];
+ $("view").innerHTML=`<div class="card"><h2>📷 Проверить работы</h2>
+ <div style="display:flex;gap:14px;flex-wrap:wrap"><div><label>Ученик</label><select id="ckStu">${stu.map(x=>`<option>${esc(x)}</option>`).join("")||"<option>— добавь учеников во вкладке «К доске!»</option>"}</select></div><div><label>Задание</label><select id="ckMat">${S.materials.filter(m=>m.tasks).map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join("")||"<option>— пока нет заданий</option>"}</select></div></div>
+ <label>Фото тетради</label><input type="file" id="ckPhoto" accept="image/*" onchange="ckPrev()"><div id="ckPrev"></div>
+ <p style="color:var(--mut);font-size:13px">Фото можно загрузить прямо с телефона; удобный переход по QR — в следующем обновлении.</p>
+ <div><label>Балл (0–5)</label><input type="number" id="ckScore" min="0" max="5" value="5" style="width:90px"></div>
+ <label>Комментарий для ученика</label><textarea id="ckCmt" rows="2" style="width:100%"></textarea>
+ <div style="margin-top:12px"><button class="btn" onclick="ckSave()">✔ Сохранить отметку</button><button class="btn gray" onclick="VIEWS.materials()">← Назад</button></div>
+ <div id="ckList"></div></div>`;
+ renderCkList();
+}
+function ckPrev(){
+ const f=document.getElementById("ckPhoto");if(!f.files||!f.files[0]){document.getElementById("ckPrev").innerHTML="";return}
+ const url=URL.createObjectURL(f.files[0]);
+ document.getElementById("ckPrev").innerHTML=`<img src="${url}" style="max-width:100%;max-height:220px;border-radius:8px;margin-top:8px">`;
+}
+function ckSave(){
+ const stu=$("ckStu").value||"ученик";
+ const matId=$("ckMat").value;
+ const mt=(S.materials.find(x=>x.id==matId)||{}).title||"задание";
+ const sc=Math.max(0,Math.min(5,Math.round(+$("ckScore").value)||0));
+ const cmt=$("ckCmt").value.trim();
+ const f=document.getElementById("ckPhoto");const photo=f&&f.files&&f.files[0]?f.files[0].name:"";
+ S.checks.push({id:uid(),student:stu,matTitle:mt,score:sc,cmt,photo,date:new Date().toLocaleDateString("ru-RU"),time:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})});
+ save();addPoints(3);toast("Отметка сохранена");renderCkList();$("ckCmt").value="";$("ckScore").value="5";
+}
+function renderCkList(){
+ const w=$("ckList");if(!w)return;
+ const arr=(S.checks||[]);
+ w.innerHTML=arr.length?`<h3 style="margin-top:14px">История проверок</h3>`+arr.slice(-10).reverse().map(c=>`<div class="task"><span style="flex:1"><b>${esc(c.student)}</b> · ${esc(c.date)}${c.time?" "+esc(c.time):""}<br><span style="color:var(--mut)">${esc(c.matTitle||"задание")}${c.photo?" · 📷 "+esc(c.photo):""}${c.cmt?" · "+esc(c.cmt):""}</span></span><span class="chip">${c.score}/5</span></div>`).join(""):`<p style="color:var(--mut);margin-top:10px">Пока ничего не проверено.</p>`;
+}
+const LIB=[
+ {cat:"Своя игра",items:[{id:"lib_game1",title:"Математика: разминка 1–2",desc:"Викторина на 100/200/300 очков по устному счёту"}]},
+ {cat:"Классный час",items:[{id:"lib_class1",title:"Правила нашего класса",desc:"Готовый сценарий классного часа на начало года"}]},
+ {cat:"Рабочие листы",items:[{id:"lib_ws1",title:"Рабочий лист: счёт до 20",desc:"Примеры и задачи для 1–2 класса"},{id:"lib_ws3",title:"Рабочий лист: умножение и деление",desc:"Примеры для 3–4 класса"},{id:"lib_ws5",title:"Рабочий лист: дроби",desc:"Задания на сравнение и действия с дробями"}]},
+ {cat:"Раскраски",items:[{id:"lib_color1",title:"Соедини точки — звезда",desc:"Раскраска по точкам от 1 до 10"}]},
+ {cat:"Оформление класса",items:[{id:"lib_poster1",title:"Плакат: правила урока",desc:"Плакат для доски или стены"}]},
+ {cat:"Классному руководителю",items:[]}
+];
+function starSVG(){
+ const pts=[];
+ for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5;const r=i%2==0?80:34;pts.push([100+r*Math.cos(a),100+r*Math.sin(a)])}
+ const path=pts.map((p,i)=>(i==0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")+" Z";
+ return `<svg viewBox="0 0 200 200" style="max-width:420px;margin:auto;display:block"><path d="${path}" fill="none" stroke="#8e44ad" stroke-width="1.5"/>`+pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="#fff" stroke="#8e44ad"/><text x="${p[0].toFixed(1)}" y="${(p[1]+4).toFixed(1)}" text-anchor="middle" font-size="9" fill="#333">${i+1}</text>`).join("")+"</svg>";
+}
+function libBuild(id){
+ if(id=="lib_game1"){const tasks=[];const cfg=[[0,"100",GENS.count20],[1,"200",GENS.tasksEasy],[2,"300",GENS.addsub100]];
+  cfg.forEach(c=>{for(let i=0;i<5;i++){const x=c[2](c[0],i);tasks.push({q:"["+c[1]+" очков] "+x.q,a:x.a})}});
+  return{type:"ws",kind:"Своя игра",title:"Своя игра: Математика · разминка 1–2",subject:"Математика",cls:"2",topic:"Разминка",tasks,wish:"Очки указаны у каждого вопроса; ответ ведущему — в списке ответов"}}
+ if(id=="lib_class1")return{type:"plan",kind:"Классный час",title:"Классный час: Правила нашего класса",subject:"Классный час",cls:"—",topic:"Правила",data:"КЛАССНЫЙ ЧАС «ПРАВИЛА НАШЕГО КЛАССА»\n\n1. Приветствие и разминка: «За что мы любим наш класс?» (5 мин)\n2. Мозговой штурм: какие правила помогут учиться весело и дружно? Варианты записываем на доске. (10 мин)\n3. Голосование: выбираем 5 главных правил.\n4. Игра «Да/нет»: ведущий показывает правило, класс хлопает, если согласен. (10 мин)\n5. Каждый рисует эмодзи к своему любимому правилу.\n6. Итог: правила подписывают все и вешают лист на доску. (5 мин)\n\n(Свободные места заполни под свой класс.)"};
+ if(id=="lib_ws1"){const tasks=[];for(let i=0;i<12;i++){const x=GENS.count20(0,i);tasks.push({q:x.q,a:x.a})}return{type:"ws",kind:"Рабочий лист",title:"Рабочий лист: счёт до 20",subject:"Математика",cls:"2",topic:"Счёт",tasks}}
+ if(id=="lib_ws3"){const tasks=[];for(let i=0;i<12;i++){const x=(i%2?GENS.div:GENS.mult)(1,i);tasks.push({q:x.q,a:x.a})}return{type:"ws",kind:"Рабочий лист",title:"Рабочий лист: умножение и деление",subject:"Математика",cls:"3",topic:"Таблица умножения",tasks}}
+ if(id=="lib_ws5"){const tasks=[];for(let i=0;i<12;i++){const x=GENS.frac(1,i);tasks.push({q:x.q,a:x.a})}return{type:"ws",kind:"Рабочий лист",title:"Рабочий лист: дроби",subject:"Математика",cls:"5",topic:"Дроби",tasks}}
+ if(id=="lib_color1")return{type:"pres",kind:"Раскраска",title:"Раскраска: соедини точки — звезда",subject:"Внеурочка",cls:"1",topic:"Мелкая моторика",slides:[{t:"Соедини точки — звезда",x:"Соедини точки по порядку от 1 до 10 и раскрась звезду. Затем посчитай, сколько вершин у звезды.",h:starSVG()}]};
+ if(id=="lib_poster1")return{type:"pres",kind:"Оформление класса",title:"Плакат: правила урока",subject:"Внеурочка",cls:"—",topic:"Оформление",slides:[{t:"Правила урока",x:"1. Слушай учителя и товарищей.\n2. Отвечай, подняв руку.\n3. Проверь порядок на парте.\n4. Говори спокойно и по делу.\n5. Хвали соседа за удачную идею.",h:`<div style="font-size:26px;line-height:2"><p>🙏 1. Слушай учителя и товарищей.</p><p>✋ 2. Отвечай, подняв руку.</p><p>📚 3. Проверь порядок на парте.</p><p>💬 4. Говори спокойно и по делу.</p><p>⭐ 5. Хвали соседа за удачную идею.</p></div>`}]};
+ return null;
+}
+function libOpen(id){
+ const b=libBuild(id);if(!b)return;
+ let body="";
+ if(b.tasks)body=b.tasks.map((t,i)=>`<div class="task"><span style="flex:1">${i+1}. ${esc(t.q)}</span><span class="chip sm">${esc(t.a)}</span></div>`).join("");
+ else body=`<pre style="white-space:pre-wrap;font-size:16px">${esc(b.data)}</pre>`;
+ if(id=="lib_color1")body=`<div style="text-align:center">${starSVG()}</div><p>Соедини точки по порядку от 1 до 10 и раскрась звезду.</p>`;
+ $("view").innerHTML=`<div class="card"><h2>${esc(b.title)}</h2><span class="chip">${esc(b.kind)}</span> <span class="chip sm">${esc(b.subject)}</span> <span class="chip sm">${esc(b.cls)} кл.</span><div style="margin-top:12px">${body}</div></div><div class="noprint" style="margin-top:12px"><button class="btn" onclick="libToMat('${id}')">📋 Взять в материалы</button><button class="btn gray" onclick="VIEWS.lib()">← Библиотека</button></div>`;
+}
+function libToMat(id){
+ const b=libBuild(id);if(!b)return;
+ const stamp=new Date();
+ S.materials.push(Object.assign({id:uid(),date:stamp.toLocaleDateString("ru-RU"),time:stamp.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})},b));
+ save();addPoints(10);toast("Взято в материалы!");VIEWS.materials();
+}
+VIEWS.lib=function(){
+ $("view").innerHTML=`<div class="card"><h2>📚 Библиотека готовых материалов</h2><p style="color:var(--mut)">Посмотри материал и забери его в «Мои материалы» одной кнопкой.</p><div id="libTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div><div id="libList" style="margin-top:12px"></div></div><button class="btn gray" onclick="VIEWS.materials()">← К моим материалам</button>`;
+ libTab(window.libTabName||"Все");
+};
+function libTab(cat){
+ window.libTabName=cat;
+ const w=$("libTabs");if(!w)return;
+ w.innerHTML=["Все"].concat(LIB.map(x=>x.cat)).map(c=>`<span class="chip ${c==cat?"active":""}" onclick="libTab('${c}')">${c}</span>`).join("");
+ const cats=cat=="Все"?LIB:LIB.filter(x=>x.cat==cat);
+ const html=cats.map(c=>c.items.length?`<h3>${c.cat}</h3>`+c.items.map(it=>`<div class="task" style="cursor:pointer" onclick="libOpen('${it.id}')"><span style="flex:1"><b>${it.title}</b><br><span style="color:var(--mut)">${it.desc}</span></span></div>`).join(""):"").join("");
+ $("libList").innerHTML=html||`<p style="color:var(--mut)">В этой рубрике пока пусто — материалы добавляются.</p>`;
+}
+function matTabHtml(){
+ const t=window.matTab||"all";
+ return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="chip ${t=="all"?"active":""}" onclick="matTabSet('all')">Все типы</span><span class="chip ${t=="fav"?"active":""}" onclick="matTabSet('fav')">★ Только избранные</span></div>`;
+}
+function matTabSet(t){window.matTab=t;renderMats()}
+function matFav(id){const m=S.materials.find(x=>x.id==id);if(m){m.fav=!m.fav;save();renderMats()}}
+/*EXTRAS_JSON
+{"libBtn":"<button class=\"btn gray\" onclick=\"VIEWS.lib()\">📚 Библиотека готовых материалов</button>"}
+EXTRAS_JSON*/
+
 let MT="ws";
 function matType(t,el){MT=t;if(el){[...el.parentNode.children].forEach(x=>x.classList.remove("active"));el.classList.add("active")}
  $("matTypeBody").innerHTML=`<div style="display:flex;gap:14px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><label>Предмет</label><select id="mSubj">${SUBJ.map(s=>`<option>${s}</option>`).join("")}</select></div><div style="flex:1;min-width:160px"><label>Класс</label><select id="mCls">${CLS.map(c=>`<option>${c}</option>`).join("")}</select></div></div>`+
@@ -360,7 +719,7 @@ function matCreate(){
 function matOpen(id){const m=S.materials.find(x=>x.id==id);if(!m)return;
  if(m.type=="ws"){TR.subject=m.subject;TR.cls=String(m.cls);TR.topic=m.topic;TR.tasks=m.tasks.slice();TR.showAns=false;VIEWS.trainers();renderTrTasks();$("trOut")&&($("trWork").innerHTML=`<div class="card"><h3>📖 ${esc(m.title)}</h3><div id="trOut"></div></div>`,renderTrTasks())}
  else if(m.type=="plan"){$("view").innerHTML=`<div class="card"><h2>🧩 ${esc(m.title)}</h2><pre style="white-space:pre-wrap;font-size:19px">${esc(m.data)}</pre></div><div class="noprint"><button class="btn" onclick="VIEWS.materials()">← Назад</button><button class="btn gray" onclick="matPrint('${m.id}')">🖨 Печать/PDF</button></div>`}
- else{let i=0;const draw=()=>{$("view").innerHTML=`<div class="slide"><h1>${esc(m.slides[i].t)}</h1><p>${esc(m.slides[i].x)}</p></div><div class="noprint" style="margin-top:14px;display:flex;gap:10px"><button class="btn gray" onclick="${i>0?"matSlideNav(-1)":""}" ${i==0?"disabled":""}>← Назад</button><span style="align-self:center">Слайд ${i+1} из ${m.slides.length}</span><button class="btn" onclick="${i<m.slides.length-1?"matSlideNav(1)":""}" ${i==m.slides.length-1?"disabled":""}>Вперёд →</button><button class="btn gray" onclick="VIEWS.materials()">← К материалам</button></div>`;draw._cur=i};draw._cur=0;window._presDraw=draw;window._presM=m;draw()}
+ else{let i=0;const draw=()=>{$("view").innerHTML=`<div class="slide"><h1>${esc(m.slides[i].t)}</h1>${m.slides[i].h?m.slides[i].h:"<p>"+esc(m.slides[i].x)+"</p>"}</div><div class="noprint" style="margin-top:14px;display:flex;gap:10px"><button class="btn gray" onclick="${i>0?"matSlideNav(-1)":""}" ${i==0?"disabled":""}>← Назад</button><span style="align-self:center">Слайд ${i+1} из ${m.slides.length}</span><button class="btn" onclick="${i<m.slides.length-1?"matSlideNav(1)":""}" ${i==m.slides.length-1?"disabled":""}>Вперёд →</button><button class="btn gray" onclick="VIEWS.materials()">← К материалам</button></div>`;draw._cur=i};draw._cur=0;window._presDraw=draw;window._presM=m;draw()}
 }
 function matSlideNav(d){window._presDraw._cur+=d;window._presDraw()}
 function matPrint(id){const m=S.materials.find(x=>x.id==id);if(!m)return;let body="";
@@ -538,7 +897,7 @@ function matOpen(id){const m=S.materials.find(x=>x.id==id);if(!m)return;
  $("trWork").innerHTML=`<div class="card"><h3>📖 ${esc(m.title)}</h3><div id="trOut"></div></div>`;renderTrTasks()}
  else if(m.type=="plan"){$("view").innerHTML=`<div class="card"><h2>🧩 ${esc(m.title)}</h2><pre style="white-space:pre-wrap;font-size:19px">${esc(m.data)}</pre><div class="noprint"><button class="btn" onclick="VIEWS.materials()">← Назад</button><button class="btn gray" onclick="matPrint('${m.id}')">🖨 Печать/PDF</button><button class="btn gray" onclick="copyText(${JSON.stringify(m.data.slice(0,4000))})">📋 Копировать</button></div></div>`}
  else{window._presM=m;window._presI=0;presDraw()}}
-function presDraw(){const m=window._presM;let i=window._presI||0;$("view").innerHTML=`<div class="slide"><h1>${esc(m.slides[i].t)}</h1><p style="margin-top:16px;white-space:pre-wrap">${esc(m.slides[i].x)}</p></div><div class="noprint" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn gray" onclick="presNav(-1)" ${i==0?"disabled":""}>← Назад</button><span style="align-self:center">Слайд ${i+1} из ${m.slides.length}</span><button class="btn" onclick="presNav(1)" ${i==m.slides.length-1?"disabled":""}>Вперёд →</button><button class="btn gray" onclick="VIEWS.materials()">← К материалам</button></div>`}
+function presDraw(){const m=window._presM;let i=window._presI||0;$("view").innerHTML=`<div class="slide"><h1>${esc(m.slides[i].t)}</h1>${m.slides[i].h?m.slides[i].h:"<p style='margin-top:16px;white-space:pre-wrap'>"+esc(m.slides[i].x)+"</p>"}</div><div class="noprint" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn gray" onclick="presNav(-1)" ${i==0?"disabled":""}>← Назад</button><span style="align-self:center">Слайд ${i+1} из ${m.slides.length}</span><button class="btn" onclick="presNav(1)" ${i==m.slides.length-1?"disabled":""}>Вперёд →</button><button class="btn gray" onclick="VIEWS.materials()">← К материалам</button></div>`}
 function presNav(d){window._presI=Math.max(0,Math.min(window._presM.slides.length-1,(window._presI||0)+d));presDraw()}
 /* ================= БАЗА ЗНАНИЙ ================= */
 VIEWS.knowledge=function(){
