@@ -140,7 +140,33 @@ html[data-look=kosmos] .back-link{color:#c4b5fd}
 .fadein{animation:fade .4s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.hdr,.tabs,.wnav,.noprint{display:none!important}.layout{padding:0;max-width:none;width:100%}.card{box-shadow:none;border:1px solid #ccc}body{background:#fff}}
+@page{size:A4;margin:10mm}
+@media print{
+.hdr,.tabs,.wnav,.noprint,.snav,.mdel{display:none!important}
+html{font-size:16.5px}
+body{background:#fff!important;color:#14101f!important;min-height:auto!important}
+html[data-look=dark] body,html[data-look=kosmos] body{background:#fff!important;color:#14101f!important;background-image:none!important}
+.layout{display:block!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+.card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:2mm 0!important;background:#fff!important;color:#14101f!important}
+.wz-hdr b,.card h2{font-size:1.5rem!important}
+.card h3,.sec{font-size:1.2rem!important}
+.tq{font-size:1.12rem!important;line-height:1.5!important}
+.tqnum{color:#7c3aed!important}
+.plan-doc p,.plan-doc li,.sum li{font-size:1.02rem!important}
+input,textarea,select{background:#fff!important;color:#14101f!important;border-color:#94a3b8!important}
+.opt{border-color:#94a3b8!important}
+.ttable td,.ttable th,.sttable td,.sttable th{border-color:#94a3b8!important;color:#14101f!important}
+.sttable th{background:#f1ebff!important;color:#5b21b6!important}
+.sttable td:first-child{color:#5b21b6!important}
+.badge{background:#ede9fe!important;color:#5b21b6!important}
+.stepbadge{background:#f1ebff!important;color:#5b21b6!important}
+.banner{background:#f1ebff!important;color:#3b0764!important;border:1.5px solid #c4b5fd}
+.slidebox{min-height:auto!important;background:#fff!important;border:1.5px solid #ccc;border-radius:0!important;padding:4mm 2mm!important}
+.slidebox h2{font-size:1.7rem!important}
+.res-line{background:#f0fdf4!important;color:#15803d!important}
+.task,.plan-doc h3,.keys .krow{break-inside:avoid}.fadein{animation:none!important;opacity:1!important;transform:none!important}
+h2,h3{break-after:avoid}
+}
 .logo-preview{font-size:2.6rem;font-weight:800;letter-spacing:-1px;padding:6px 0}
 </style>
 </head>
