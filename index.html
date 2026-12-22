@@ -279,6 +279,16 @@
   .color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.16); }
   svg.ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   svg.ico-lg { width: 22px; height: 22px; }
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+  .rule-panel { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 18px; padding: 16px; }
+  .rule-panel h4 { font-size: 0.98rem; margin-bottom: 10px; }
+  .rule-ex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; font-weight: 700; margin: 6px 0 2px; }
+  .rule-note { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
+  .remember-banner { background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.28); border-radius: 16px; padding: 13px 16px; margin-top: 12px; font-size: 0.92rem; }
+  .mode-card { text-align: left; padding: 14px; border-radius: 18px; border: 2px solid var(--glass-border); background: var(--glass-strong); cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+  .mode-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,122,255,0.14); }
+  .mode-card strong { display: block; font-size: 0.98rem; margin-bottom: 4px; }
+  .mode-card span { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
 
   @media (max-width: 640px) {
     .dock-btn { min-width: 50px; padding: 6px 8px; font-size: 0.64rem; }
@@ -386,14 +396,86 @@
       <div class="between">
         <div>
           <span class="badge">7 класс · Алгебра / Математика</span>
-          <h3 class="mt-1">Игра «Сложи или умножь»</h3>
+          <h3 class="mt-1">Сначала определи действие</h3>
         </div>
         <div class="row">
           <span class="badge" id="gameScore">Счёт: 0</span>
           <button type="button" onclick="closeGame()">К тренажёру</button>
         </div>
       </div>
-      <div class="big-problem" id="gameExpr">4x² ? 7x²</div>
+
+      <div class="rules-grid">
+        <div class="rule-panel">
+          <h4>Сложение и вычитание</h4>
+          <div class="rule-ex">3x + 2x = 5x</div>
+          <div class="rule-ex">4a² − 7a² = −3a²</div>
+          <div class="rule-note">Считаем коэффициенты. Буквенная часть подобных одночленов не меняется.</div>
+          <div class="rule-ex">2x + 3y</div>
+          <div class="rule-note" style="margin-bottom:0;">Неподобные слагаемые нельзя привести.</div>
+        </div>
+        <div class="rule-panel">
+          <h4>Умножение</h4>
+          <div class="rule-ex">3x · 2x = 6x²</div>
+          <div class="rule-ex">4a² · (−7a²) = −28a⁴</div>
+          <div class="rule-note">Умножаем коэффициенты. Показатели степеней одинаковых букв складываем.</div>
+          <div class="rule-ex">2x · 3y = 6xy</div>
+          <div class="rule-note" style="margin-bottom:0;">Можно умножать и неподобные одночлены.</div>
+        </div>
+      </div>
+
+      <div class="remember-banner">
+        <strong>Запомни:</strong> 3x + 2x и 3x · 2x — разные действия. При сложении степень не меняется, при умножении степени с одинаковым основанием складываются.
+      </div>
+
+      <div class="mt-3">
+        <h3>Выбери режим</h3>
+        <div class="grid grid-4 mt-2" id="gameModeCards">
+          <div class="mode-card active" data-gmode="disc" onclick="selectGameMode('disc')">
+            <strong>Различаю</strong>
+            <span>Выбери правило: привести подобные, умножить или оставить сумму.</span>
+          </div>
+          <div class="mode-card" data-gmode="train" onclick="selectGameMode('train')">
+            <strong>Тренируюсь</strong>
+            <span>Сравни похожие примеры, выбери правило и введи результат.</span>
+          </div>
+          <div class="mode-card" data-gmode="check" onclick="selectGameMode('check')">
+            <strong>Проверяю себя</strong>
+            <span>Смешанные задания без выбора правила и подсказок.</span>
+          </div>
+          <div class="mode-card" data-gmode="exam" onclick="selectGameMode('exam')">
+            <strong>Проверка на оценку</strong>
+            <span>12 заданий, одна попытка. Оценка и ошибки — в конце.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-3">
+        <div>
+          <label class="muted">Сложность</label>
+          <select id="gameDiffSelect" class="mt-1" onchange="nextGameRound()">
+            <option value="1">1 · Одна буква, простые степени</option>
+            <option value="2">2 · Степени и две буквы</option>
+            <option value="3">3 · Знаки и порядок букв</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted">Количество заданий</label>
+          <select id="gameCountSelect" class="mt-1" onchange="resetGameSeries()">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="12" selected>12</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="between mt-3">
+        <span class="badge" id="gameProgressLabel">Задание 1 из 12</span>
+        <span class="badge" id="gameModeLabel">Режим: Различаю</span>
+      </div>
+
+      <div class="big-problem" id="gameExpr">4x² + 7x²</div>
       <p class="muted" id="gamePrompt" style="text-align:center;">Сначала выберите правильное действие:</p>
       <div class="grid grid-3 mt-2" id="gameRuleBtns">
         <button type="button" onclick="checkGameRule('add')">Привести подобные</button>
@@ -417,7 +499,7 @@
           <button type="button" onclick="kbdAdd('1')">1</button>
           <button type="button" onclick="kbdAdd('2')">2</button>
           <button type="button" onclick="kbdAdd('3')">3</button>
-          <button type="button" onclick="kbdAdd('m')">m</button>
+          <button type="button" onclick="kbdAdd('a')">a</button>
           <button type="button" onclick="kbdAdd('−')">−</button>
           <button type="button" onclick="kbdAdd('0')">0</button>
           <button type="button" onclick="kbdAdd('+')">+</button>
@@ -426,6 +508,7 @@
         </div>
       </div>
       <div id="gameFeedback" class="callout rule mt-2" style="display:none;"></div>
+      <div id="gameSummary" class="card mt-3" style="display:none;"></div>
       <div class="row mt-2" style="justify-content:flex-end;">
         <button type="button" class="btn-primary" onclick="nextGameRound()">Следующий пример</button>
       </div>
@@ -800,6 +883,10 @@ let state = {
   correct: 0,
   answered: false,
   gameScore: 0,
+  gameMode: 'disc',
+  gameStep: 0,
+  gameCorrect: 0,
+  gameErrors: [],
   gameRound: null,
   wizStep: 1,
   wizType: 'worksheet',
@@ -1172,34 +1259,94 @@ function openGame() {
   document.getElementById('quizBox').style.display = 'none';
   document.getElementById('resultBox').style.display = 'none';
   document.getElementById('gameBox').style.display = 'block';
-  nextGameRound();
+  resetGameSeries();
 }
 function closeGame() {
   document.getElementById('gameBox').style.display = 'none';
   document.getElementById('theoryBox').style.display = 'block';
 }
-function nextGameRound() {
+function selectGameMode(mode) {
+  state.gameMode = mode;
+  document.querySelectorAll('#gameModeCards .mode-card').forEach(el => {
+    el.classList.toggle('active', el.dataset.gmode === mode);
+  });
+  if (mode === 'exam') {
+    document.getElementById('gameCountSelect').value = '12';
+  }
+  resetGameSeries();
+}
+function resetGameSeries() {
+  state.gameStep = 0;
+  state.gameCorrect = 0;
+  state.gameErrors = [];
+  document.getElementById('gameSummary').style.display = 'none';
+  nextGameRound();
+}
+function buildGameRound(diff) {
   const a = randInt(2, 7);
   const b = randInt(2, 7);
+  const v = diff === 1 ? 'x' : 'a';
   const kind = ['add','mul','none'][randInt(0, 2)];
-  if (kind === 'add') state.gameRound = { expr:`${a}x² + ${b}x²`, rule:'add', ans:`${a+b}x^2` };
-  else if (kind === 'mul') state.gameRound = { expr:`${a}x² · ${b}x²`, rule:'mul', ans:`${a*b}x^4` };
-  else state.gameRound = { expr:`${a}x² + ${b}x`, rule:'none', ans:`${a}x^2+${b}x` };
+  if (diff === 1) {
+    if (kind === 'add') return { expr:`${a}x + ${b}x`, rule:'add', ans:`${a+b}x` };
+    if (kind === 'mul') return { expr:`${a}x · ${b}x`, rule:'mul', ans:`${a*b}x^2` };
+    return { expr:`${a}x + ${b}y`, rule:'none', ans:`${a}x+${b}y` };
+  }
+  if (diff === 2) {
+    if (kind === 'add') return { expr:`${a}${v}² + ${b}${v}²`, rule:'add', ans:`${a+b}${v}^2` };
+    if (kind === 'mul') return { expr:`${a}${v}² · ${b}${v}²`, rule:'mul', ans:`${a*b}${v}^4` };
+    return { expr:`${a}x² + ${b}y`, rule:'none', ans:`${a}x^2+${b}y` };
+  }
+  if (kind === 'add') return { expr:`${a}a² − ${b}a²`, rule:'add', ans:`${a-b}a^2` };
+  if (kind === 'mul') return { expr:`${a}a² · (−${b}a²)`, rule:'mul', ans:`-${a*b}a^4` };
+  return { expr:`${a}x + ${b}y`, rule:'none', ans:`${a}x+${b}y` };
+}
+function nextGameRound() {
+  const total = Number(document.getElementById('gameCountSelect').value || 12);
+  const diff = Number(document.getElementById('gameDiffSelect').value || 1);
+  if (state.gameMode === 'exam' && state.gameStep >= total) {
+    showGameExamSummary(total);
+    return;
+  }
+  state.gameStep++;
+  state.gameRound = buildGameRound(diff);
+  const modeNames = { disc:'Различаю', train:'Тренируюсь', check:'Проверяю себя', exam:'Проверка на оценку' };
+  document.getElementById('gameProgressLabel').textContent = `Задание ${state.gameStep} из ${total}`;
+  document.getElementById('gameModeLabel').textContent = `Режим: ${modeNames[state.gameMode] || 'Различаю'}`;
   document.getElementById('gameExpr').textContent = state.gameRound.expr;
-  document.getElementById('gameSimplifyWrap').style.display = 'none';
   document.getElementById('gameFeedback').style.display = 'none';
   document.getElementById('gameInput').value = '';
+
+  if (state.gameMode === 'check') {
+    document.getElementById('gamePrompt').textContent = 'Без подсказок: сразу введите упрощённое выражение:';
+    document.getElementById('gameRuleBtns').style.display = 'none';
+    document.getElementById('gameSimplifyWrap').style.display = 'block';
+  } else {
+    document.getElementById('gamePrompt').textContent = 'Сначала выберите правильное действие:';
+    document.getElementById('gameRuleBtns').style.display = 'grid';
+    document.getElementById('gameSimplifyWrap').style.display = 'none';
+  }
 }
 function checkGameRule(rule) {
   const fb = document.getElementById('gameFeedback');
+  const ok = rule === state.gameRound.rule;
+  if (state.gameMode === 'exam') {
+    if (ok) { state.gameCorrect++; state.gameScore++; }
+    else state.gameErrors.push(`${state.gameRound.expr} → правильный ответ: ${state.gameRound.ans}`);
+    document.getElementById('gameScore').textContent = `Счёт: ${state.gameScore}`;
+    nextGameRound();
+    return;
+  }
   fb.style.display = 'block';
-  if (rule === state.gameRound.rule) {
+  if (ok) {
+    state.gameScore++;
+    document.getElementById('gameScore').textContent = `Счёт: ${state.gameScore}`;
     fb.className = 'callout rule mt-2';
     fb.innerHTML = '<strong>Верно!</strong>Теперь упростите выражение с помощью экранной клавиатуры.';
     document.getElementById('gameSimplifyWrap').style.display = 'block';
   } else {
     fb.className = 'callout bad mt-2';
-    fb.innerHTML = '<strong>Не совсем.</strong>Посмотрите на знак действия и степени переменной x.';
+    fb.innerHTML = '<strong>Не совсем.</strong>Посмотрите на знак действия и степени букв.';
   }
 }
 function kbdAdd(ch) { document.getElementById('gameInput').value += ch; }
@@ -1208,9 +1355,17 @@ function kbdClear() { document.getElementById('gameInput').value = ''; }
 function checkGameExpr() {
   const val = document.getElementById('gameInput').value.replace(/\s+/g,'').replace(/−/g,'-').toLowerCase();
   const target = state.gameRound.ans.replace(/\s+/g,'').toLowerCase();
+  const ok = val === target;
+  if (state.gameMode === 'exam') {
+    if (ok) { state.gameCorrect++; state.gameScore++; }
+    else state.gameErrors.push(`${state.gameRound.expr} → ${state.gameRound.ans}`);
+    document.getElementById('gameScore').textContent = `Счёт: ${state.gameScore}`;
+    nextGameRound();
+    return;
+  }
   const fb = document.getElementById('gameFeedback');
   fb.style.display = 'block';
-  if (val === target) {
+  if (ok) {
     state.gameScore++;
     document.getElementById('gameScore').textContent = `Счёт: ${state.gameScore}`;
     fb.className = 'callout rule mt-2';
@@ -1219,6 +1374,16 @@ function checkGameExpr() {
     fb.className = 'callout bad mt-2';
     fb.innerHTML = `<strong>Почти!</strong>Ожидалось: <code>${state.gameRound.ans}</code>`;
   }
+}
+function showGameExamSummary(total) {
+  const pct = Math.round((state.gameCorrect / Math.max(1, total)) * 100);
+  const grade = pct >= 88 ? 5 : pct >= 70 ? 4 : pct >= 50 ? 3 : 2;
+  const sum = document.getElementById('gameSummary');
+  sum.style.display = 'block';
+  const errHtml = state.gameErrors.length
+    ? `<ul class="mt-1" style="padding-left:18px;">${state.gameErrors.map(e=>`<li>${e}</li>`).join('')}</ul>`
+    : '<p class="muted mt-1">Ошибок нет — блестяще!</p>';
+  sum.innerHTML = `<h3>Итог проверки на оценку: ${grade}</h3><p class="muted mt-1">Верно: ${state.gameCorrect} из ${total} (${pct}%)</p><div class="mt-2"><strong>Ошибки:</strong>${errHtml}</div>`;
 }
 
 /* Материалы */
