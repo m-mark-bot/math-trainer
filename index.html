@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Училка+ — iOS 26 Liquid Glass</title>
+<title>Училка+ — учись на плюс!</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23007aff'/%3E%3Cstop offset='100%25' stop-color='%235856d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-family='-apple-system,Segoe UI,Roboto,sans-serif' font-size='44' font-weight='800' fill='%23ffffff' text-anchor='middle'%3E%D0%A3%2B%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23007aff'/%3E%3Cstop offset='100%25' stop-color='%235856d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-family='-apple-system,Segoe UI,Roboto,sans-serif' font-size='44' font-weight='800' fill='%23ffffff' text-anchor='middle'%3E%D0%A3%2B%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --accent: #007aff;
@@ -80,6 +82,7 @@
     width: 40px; height: 40px; border-radius: 14px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: grid; place-items: center; color: #fff;
+    font-weight: 800; font-size: 1.2rem;
     box-shadow: 0 6px 18px rgba(0, 122, 255, 0.32);
   }
   .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -149,7 +152,7 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.18);
   }
-  textarea { min-height: 210px; resize: vertical; line-height: 1.55; }
+  textarea { min-height: 290px; resize: vertical; line-height: 1.55; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; }
 
   .grid { display: grid; gap: 16px; }
   .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -255,7 +258,7 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto;
     background: var(--glass-strong);
     backdrop-filter: blur(32px) saturate(200%);
     border: 1px solid var(--glass-border);
@@ -282,18 +285,19 @@
     .card { padding: 16px; }
   }
 </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Училка+">
+<meta name="theme-color" content="#9333ea">
 </head>
 <body>
 
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo" aria-hidden="true">
-        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"/><path d="M6 10.5v5c0 2 3 3.5 6 3.5s6-1.5 6-3.5v-5"/></svg>
-      </div>
+      <div class="brand-logo">У+</div>
       <div>
         <h1>Училка+</h1>
-        <span>iOS 26 · Liquid Glass · Просвещение 1–11 кл.</span>
+        <span>Учись на плюс! · Просвещение 1–11 кл.</span>
       </div>
     </div>
     <div class="row">
@@ -315,7 +319,7 @@
         <div>
           <span class="badge">Офлайн-режим · Локальное хранение</span>
           <h2 class="mt-1" style="font-size:1.75rem;">Добро пожаловать в «Училку+»</h2>
-          <p class="muted mt-1">Все предметы издательства «Просвещение» (1–11 классы), теория, тренажёр, игра «Сложи или умножь», расписание и мастер создания материалов с экспортом презентаций.</p>
+          <p class="muted mt-1">Все предметы издательства «Просвещение» (1–11 классы), теория, тренажёр, игра «Сложи или умножь», расписание и умный генератор реальных заданий (5 / 10 / 15 / 20) с ключом ответов.</p>
         </div>
         <button class="btn-primary" type="button" onclick="openWizard()">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
@@ -338,7 +342,7 @@
       <div class="card" style="cursor:pointer;" onclick="openWizard()">
         <svg class="ico ico-lg" style="color:var(--success);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
         <h3 class="mt-1">Мастер «+» (4 шага)</h3>
-        <p class="muted mt-1">Рабочий лист, Д/З, план урока, презентация (.pptx), ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО.</p>
+        <p class="muted mt-1">Рабочий лист, Д/З, план урока, презентация, ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО на 5–20 заданий.</p>
       </div>
     </div>
 
@@ -460,31 +464,37 @@
   <section id="tab-materials" class="section">
     <div class="card">
       <h2>Материалы</h2>
-      <p class="muted mt-1">Быстрое создание конспекта и теста (5 заданий + ключ). Для расширенных шаблонов (рабочий лист, Д/З, план урока, презентация .pptx, ОГЭ/ЕГЭ, ВПР/МЦКО) нажмите «+» на нижней панели.</p>
+      <p class="muted mt-1">Автоматическая генерация реальных примеров, задач и вопросов по выбранному предмету, классу и теме с готовым ключом ответов.</p>
       <div class="grid grid-3 mt-2">
         <div>
           <label class="muted">Предмет</label>
-          <select id="matSubject" class="mt-1" onchange="onMatChange()"></select>
+          <select id="matSubject" class="mt-1" onchange="onMatChange(true)"></select>
         </div>
         <div>
           <label class="muted">Класс</label>
-          <select id="matGrade" class="mt-1" onchange="onMatChange()"></select>
+          <select id="matGrade" class="mt-1" onchange="onMatChange(false)"></select>
         </div>
         <div>
           <label class="muted">Тема</label>
           <select id="matTopic" class="mt-1"></select>
         </div>
       </div>
+      <div class="mt-2">
+        <label class="muted">Количество заданий:</label>
+        <div class="row mt-1" id="matCountChips"></div>
+      </div>
       <div class="row mt-2">
         <button type="button" class="btn-primary" onclick="genMaterial('notes')">Создать конспект</button>
-        <button type="button" onclick="genMaterial('test')">Создать тест (5 заданий + ключ)</button>
+        <button type="button" class="btn-primary" onclick="genMaterial('test')">Создать тест</button>
+        <button type="button" onclick="genMaterial('worksheet')">Рабочий лист</button>
+        <button type="button" onclick="genMaterial('hw')">Д/З</button>
         <button type="button" onclick="openWizard()">Открыть мастер «+»</button>
       </div>
-      <textarea id="matOutput" class="mt-2" placeholder="Здесь появится готовый материал..."></textarea>
+      <textarea id="matOutput" class="mt-2" placeholder="Здесь появится готовый материал с реальными заданиями и ответами..."></textarea>
       <div class="row mt-2">
         <button type="button" onclick="copyText('matOutput')">Скопировать</button>
         <button type="button" onclick="printMaterial()">Печать</button>
-        <button type="button" class="btn-success" id="btnExportPptx" onclick="exportCurrentPptx()" style="display:none;">Скачать презентацию (.pptx)</button>
+        <button type="button" class="btn-success" id="btnExportPptx" onclick="exportCurrentPptx()" style="display:none;">Скачать презентацию (.html)</button>
       </div>
     </div>
   </section>
@@ -526,7 +536,7 @@
       <div class="between mt-3">
         <div>
           <strong>Тёмная тема</strong>
-          <p class="muted">Ночной стиль Liquid Glass</p>
+          <p class="muted">Комфортный ночной режим</p>
         </div>
         <button type="button" id="themeBtn" onclick="toggleTheme()">Переключить тему</button>
       </div>
@@ -600,13 +610,13 @@ const SUBJECTS = [
 ];
 
 const WIZ_TYPES = [
-  { id:'worksheet', name:'Рабочий лист', desc:'Задания для урока и самопроверки' },
-  { id:'hw', name:'Д/З', desc:'Домашнее задание с ответами' },
-  { id:'lessonplan', name:'План урока', desc:'Структура урока по ФГОС' },
-  { id:'pptx', name:'Презентация (.pptx)', desc:'Слайды с экспортом в файл' },
-  { id:'exam', name:'ОГЭ / ЕГЭ', desc:'Вариант в формате экзамена' },
-  { id:'control', name:'Контрольная / Самостоятельная', desc:'Проверочная работа' },
-  { id:'vpr', name:'ВПР / МЦКО', desc:'Диагностическая работа' },
+  { id:'worksheet', name:'Рабочий лист', desc:'Реальные задания для урока и самопроверки' },
+  { id:'hw', name:'Д/З', desc:'Домашнее задание с примерами и ключом' },
+  { id:'lessonplan', name:'План урока', desc:'Структура урока по ФГОС с примерами по теме' },
+  { id:'pptx', name:'Презентация (.html)', desc:'Слайды с теорией, примерами и практикой' },
+  { id:'exam', name:'ОГЭ / ЕГЭ', desc:'Вариант в формате экзамена с ответами' },
+  { id:'control', name:'Контрольная / Самостоятельная', desc:'Проверочная работа на 5 / 10 / 15 / 20 заданий' },
+  { id:'vpr', name:'ВПР / МЦКО', desc:'Диагностическая работа с ключом' },
   { id:'trainer', name:'Тренажёр', desc:'Открыть основной тренажёр' }
 ];
 
@@ -628,14 +638,27 @@ const SUBJECT_GRADES = {
 };
 
 function getTopics(subj, grade) {
-  if ((subj === 'Математика' || subj === 'Алгебра') && Number(grade) === 7) {
+  grade = Number(grade);
+  if ((subj === 'Математика' || subj === 'Алгебра') && grade === 7) {
     return ['Одночлены и подобные слагаемые', 'Линейные уравнения', 'Степень с натуральным показателем'];
+  }
+  if (subj === 'Математика' && grade === 1) {
+    return ['Сложение и вычитание в пределах 10', 'Сложение и вычитание в пределах 20', 'Простые задачи на сложение и вычитание'];
   }
   if (subj === 'Математика' && grade <= 4) {
     return ['Сложение и вычитание', 'Таблица умножения', 'Простые задачи'];
   }
   if (subj === 'Математика') {
     return ['Обыкновенные дроби', 'Проценты и отношения', 'Отрицательные числа'];
+  }
+  if (subj === 'Алгебра') {
+    return ['Линейные уравнения', 'Квадратные уравнения', 'Функции и графики'];
+  }
+  if (subj === 'Геометрия') {
+    return ['Треугольники и углы', 'Площади фигур', 'Окружность и круг'];
+  }
+  if (subj === 'Вероятность и статистика') {
+    return ['Среднее арифметическое и медиана', 'Вероятность случайного события', 'Диаграммы и таблицы'];
   }
   if (subj === 'Русский язык') return ['Орфография и безударные гласные', 'Части речи', 'Знаки препинания'];
   if (subj === 'Литература') return ['Жанры и сюжет', 'Художественные средства', 'Анализ произведения'];
@@ -657,11 +680,35 @@ const THEORY = {
     bad: 'Так нельзя: угадывать ответ наугад или менять порядок действий без проверки.',
     remember: 'Запомни: краткая проверка результата занимает 5 секунд и спасает от обидных ошибок.'
   },
+  'Сложение и вычитание в пределах 10': {
+    rule: 'При сложении к первому числу прибавляем второе (получаем большее число). При вычитании из большего числа вычитаем меньшее.',
+    example: '2 + 2 = 4; 5 + 3 = 8; 9 − 4 = 5.',
+    bad: 'Так нельзя: вычитать большее число из меньшего в 1 классе (например, 3 − 7).',
+    remember: 'Запомни: сложение проверяем вычитанием (4 − 2 = 2), а вычитание — сложением (5 + 4 = 9).'
+  },
+  'Сложение и вычитание в пределах 20': {
+    rule: 'При сложении с переходом через 10 сначала дополняем первое число до 10, а потом прибавляем остаток.',
+    example: '8 + 5 = 8 + 2 + 3 = 13. 14 − 6 = 14 − 4 − 2 = 8.',
+    bad: 'Так нельзя: забывать десяток при счёте (8 + 5 ≠ 3).',
+    remember: 'Запомни состав числа 10: 1+9, 2+8, 3+7, 4+6, 5+5.'
+  },
   'Одночлены и подобные слагаемые': {
     rule: 'Подобные слагаемые складывают по коэффициентам, буквенную часть оставляют без изменения. При умножении одночленов коэффициенты умножают, а показатели одинаковых степеней складывают.',
     example: '4x² + 7x² = 11x² (подобные). 4x² · 7x² = 28x⁴ (умножение одночленов).',
     bad: 'Так нельзя: 4x² + 7x² ≠ 11x⁴ и 4x² + 7x ≠ 11x³ (разные степени не складываются!).',
     remember: 'Запомни: «+» — только коэффициенты; «·» — коэффициенты умножаем, степени складываем.'
+  },
+  'Таблица умножения': {
+    rule: 'Умножение — это сложение одинаковых слагаемых. От перестановки множителей произведение не меняется.',
+    example: '3 · 4 = 4 + 4 + 4 = 12; 6 · 7 = 42.',
+    bad: 'Так нельзя: путать умножение и сложение (3 · 4 ≠ 7).',
+    remember: 'Запомни: любое число при умножении на 0 даёт 0, а на 1 — само себя.'
+  },
+  'Линейные уравнения': {
+    rule: 'Чтобы решить уравнение вида ax + b = c, переносим b в правую часть с противоположным знаком, затем делим на a.',
+    example: '2x + 3 = 11 → 2x = 8 → x = 4.',
+    bad: 'Так нельзя: переносить слагаемое через знак «=» без смены знака.',
+    remember: 'Запомни: подставьте найденный x в исходное уравнение для проверки.'
   }
 };
 
@@ -669,43 +716,77 @@ const BANK = {
   'Русский язык': [
     { q:'Выберите верное написание слова:', opts:['инжинер','инженер','енженер','инжинир'], a:1, h:'Словарное слово с буквой Е.' },
     { q:'Какая часть речи обозначает признак предмета?', opts:['Глагол','Прилагательное','Наречие','Существительное'], a:1, h:'Отвечает на вопросы «какой? какая?».' },
-    { q:'Укажите слово с проверяемой безударной гласной:', opts:['в..да','к..р..ндаш','м..локо','с..бака'], a:0, h:'Проверочное слово: вóды.' }
+    { q:'Укажите слово с проверяемой безударной гласной:', opts:['в..да','к..р..ндаш','м..локо','с..бака'], a:0, h:'Проверочное слово: вóды.' },
+    { q:'Сколько падежей в русском языке?', opts:['4','5','6','7'], a:2, h:'Именительный, родительный, дательный, винительный, творительный, предложный.' },
+    { q:'Выберите слово с приставкой при- (приближение):', opts:['прекрасный','приехать','преодолеть','преградить'], a:1, h:'Значение приближения к чему-либо.' },
+    { q:'В каком слове на конце пишется мягкий знак?', opts:['врач','ноч','ключ','грач'], a:1, h:'Существительное женского рода 3-го склонения: ночь.' },
+    { q:'Укажите главный член предложения, который отвечает на вопросы «кто? что?»:', opts:['Сказуемое','Подлежащее','Определение','Дополнение'], a:1, h:'Обозначает предмет речи.' },
+    { q:'Выберите правильное написание наречия:', opts:['здесь','сдесь','здес','сдес'], a:0, h:'Слово «здесь» начинается с буквы З.' }
   ],
   'Литература': [
     { q:'Кто написал поэму «Руслан и Людмила»?', opts:['М.Ю. Лермонтов','А.С. Пушкин','Н.В. Гоголь','И.С. Тургенев'], a:1, h:'Классик русской литературы, родился в 1799 году.' },
-    { q:'Сравнение предметов по сходству без слов «как» — это:', opts:['Эпитет','Метафора','Рифма','Сюжет'], a:1, h:'Скрытое сравнение.' }
+    { q:'Сравнение предметов по сходству без слов «как» — это:', opts:['Эпитет','Метафора','Рифма','Сюжет'], a:1, h:'Скрытое сравнение.' },
+    { q:'Кто автор повести «Муму»?', opts:['А.П. Чехов','И.С. Тургенев','Л.Н. Толстой','Н.А. Некрасов'], a:1, h:'Рассказ о дворнике Герасиме.' },
+    { q:'К какому роду литературы относится сказка?', opts:['Эпос','Лирика','Драма','Баллада'], a:0, h:'Повествование о событиях.' },
+    { q:'Образное определение предмета (например, «золотая осень») — это:', opts:['Эпитет','Олицетворение','Гипербола','Антитеза'], a:0, h:'Выразительное прилагательное.' },
+    { q:'Кто написал басню «Ворона и Лисица»?', opts:['И.А. Крылов','А.С. Пушкин','С.А. Есенин','А.А. Блок'], a:0, h:'Знаменитый русский баснописец.' }
   ],
   'История': [
     { q:'В каком году произошло Крещение Руси?', opts:['862','988','1240','1380'], a:1, h:'Князь Владимир Святославич.' },
-    { q:'Как называется форма правления при одном правителе с неограниченной властью?', opts:['Республика','Абсолютная монархия','Федерация','Демократия'], a:1, h:'Например, в России при Петре I.' }
+    { q:'Как называется форма правления при одном правителе с неограниченной властью?', opts:['Республика','Абсолютная монархия','Федерация','Демократия'], a:1, h:'Например, в России при Петре I.' },
+    { q:'В каком году состоялась Куликовская битва?', opts:['1242','1380','1480','1612'], a:1, h:'Князь Дмитрий Донской.' },
+    { q:'Какой город основал Пётр I в 1703 году?', opts:['Москву','Новгород','Санкт-Петербург','Казань'], a:2, h:'Северная столица России.' },
+    { q:'В каком году началась Великая Отечественная война?', opts:['1939','1941','1943','1945'], a:1, h:'22 июня.' },
+    { q:'Как назывался первый свод законов Древней Руси?', opts:['Русская Правда','Соборное уложение','Судебник','Манифест'], a:0, h:'Составлен при Ярославе Мудром.' }
   ],
   'Обществознание': [
     { q:'Основной закон Российской Федерации — это:', opts:['Кодекс','Конституция','Устав','Декрет'], a:1, h:'Принята 12 декабря 1993 года.' },
-    { q:'К биологическим потребностям человека относится:', opts:['Общение','Творчество','Сон и пища','Самореализация'], a:2, h:'Без них невозможно выживание организма.' }
+    { q:'К биологическим потребностям человека относится:', opts:['Общение','Творчество','Сон и пища','Самореализация'], a:2, h:'Без них невозможно выживание организма.' },
+    { q:'Обязательный безвозмездный платёж государству — это:', opts:['Премия','Налог','Кредит','Дивиденд'], a:1, h:'Собирается с доходов и имущества.' },
+    { q:'Что относится к духовной сфере жизни общества?', opts:['Торговля','Наука и искусство','Выборы','Производство'], a:1, h:'Связано с культурой и знаниями.' },
+    { q:'С какого возраста наступает полная гражданская дееспособность в РФ?', opts:['14 лет','16 лет','18 лет','21 год'], a:2, h:'Совершеннолетие.' }
   ],
   'География': [
     { q:'Самый большой материк Земли:', opts:['Африка','Северная Америка','Евразия','Австралия'], a:2, h:'Состоит из Европы и Азии.' },
-    { q:'Самое глубокое озеро мира:', opts:['Байкал','Виктория','Ладожское','Каспийское'], a:0, h:'Расположено в России.' }
+    { q:'Самое глубокое озеро мира:', opts:['Байкал','Виктория','Ладожское','Каспийское'], a:0, h:'Расположено в России.' },
+    { q:'Самый большой океан планеты:', opts:['Атлантический','Индийский','Тихий','Северный Ледовитый'], a:2, h:'Занимает около трети поверхности Земли.' },
+    { q:'Какая линия делит Землю на Северное и Южное полушария?', opts:['Нулевой меридиан','Экватор','Тропик','Полярный круг'], a:1, h:'Самая длинная параллель.' },
+    { q:'Столица Российской Федерации:', opts:['Санкт-Петербург','Москва','Новосибирск','Екатеринбург'], a:1, h:'Расположена на реке Москве.' }
   ],
   'Биология': [
     { q:'Основная структурная единица всего живого:', opts:['Молекула','Клетка','Орган','Ткань'], a:1, h:'Изучается наукой цитологией.' },
-    { q:'Какой газ растения поглощают при фотосинтезе?', opts:['Кислород','Углекислый газ','Азот','Водород'], a:1, h:'Формула CO₂.' }
+    { q:'Какой газ растения поглощают при фотосинтезе?', opts:['Кислород','Углекислый газ','Азот','Водород'], a:1, h:'Формула CO₂.' },
+    { q:'Какой органоид клетки называют «энергетической станцией»?', opts:['Ядро','Рибосома','Митохондрия','Вакуоль'], a:2, h:'Синтезирует АТФ.' },
+    { q:'Сколько камер в сердце человека?', opts:['2','3','4','5'], a:2, h:'Два предсердия и два желудочка.' },
+    { q:'Как называется зелёный пигмент растений?', opts:['Гемоглобин','Хлорофилл','Меланин','Каротин'], a:1, h:'Находится в хлоропластах.' }
   ],
   'Физика': [
     { q:'Единица измерения силы в системе СИ:', opts:['Джоуль','Ватт','Ньютон','Паскаль'], a:2, h:'Названа в честь Исаака Ньютона.' },
-    { q:'Формула пути при равномерном движении:', opts:['s = v · t','s = v / t','s = m · g','s = F / S'], a:0, h:'Скорость, умноженная на время.' }
+    { q:'Формула пути при равномерном движении:', opts:['s = v · t','s = v / t','s = m · g','s = F / S'], a:0, h:'Скорость, умноженная на время.' },
+    { q:'Формула второго закона Ньютона:', opts:['F = m · a','p = m · v','A = F · s','P = U · I'], a:0, h:'Сила равна произведению массы на ускорение.' },
+    { q:'Единица измерения электрического напряжения:', opts:['Ампер','Ом','Вольт','Ватт'], a:2, h:'Измеряется вольтметром.' },
+    { q:'Ускорение свободного падения на Земле примерно равно:', opts:['5 м/с²','9,8 м/с²','15 м/с²','20 м/с²'], a:1, h:'Часто округляют до 10 м/с².' }
   ],
   'Химия': [
     { q:'Химический символ кислорода:', opts:['H','O','C','N'], a:1, h:'От латинского Oxygenium.' },
-    { q:'Формула воды:', opts:['CO₂','H₂O','NaCl','O₂'], a:1, h:'Два атома водорода и один кислорода.' }
+    { q:'Формула воды:', opts:['CO₂','H₂O','NaCl','O₂'], a:1, h:'Два атома водорода и один кислорода.' },
+    { q:'Химическая формула поваренной соли:', opts:['NaCl','HCl','NaOH','CaCO₃'], a:0, h:'Хлорид натрия.' },
+    { q:'Какой газ самый лёгкий в природе?', opts:['Кислород','Азот','Водород','Гелий'], a:2, h:'Первый элемент таблицы Менделеева (H).' },
+    { q:'Среда раствора с pH < 7 является:', opts:['Щелочной','Нейтральной','Кислой','Солевой'], a:2, h:'Чем ниже pH, тем сильнее кислота.' }
   ],
   'Английский язык': [
     { q:'Выберите верную форму: She ___ to school every day.', opts:['go','goes','going','went'], a:1, h:'Present Simple, 3-е лицо ед. числа (+es).' },
-    { q:'Переведите слово «library»:', opts:['Книжный магазин','Библиотека','Тетрадь','Учебник'], a:1, h:'Место, где берут книги читать.' }
+    { q:'Переведите слово «library»:', opts:['Книжный магазин','Библиотека','Тетрадь','Учебник'], a:1, h:'Место, где берут книги читать.' },
+    { q:'Какое слово является множественным числом от «child»?', opts:['childs','childes','children','childrens'], a:2, h:'Слово-исключение.' },
+    { q:'Выберите верный перевод: «Я читаю сейчас».', opts:['I read now','I am reading now','I was reading','I will read'], a:1, h:'Present Continuous: am/is/are + V-ing.' },
+    { q:'Вторая форма (Past Simple) глагола «go»:', opts:['goed','gone','went','goes'], a:2, h:'Неправильный глагол: go — went — gone.' }
   ],
   'Информатика': [
     { q:'Сколько бит в одном байте?', opts:['4','8','16','1024'], a:1, h:'Степень двойки: 2³.' },
-    { q:'Число 5 в двоичной системе счисления:', opts:['100','101','110','111'], a:1, h:'4 + 1 = 5.' }
+    { q:'Число 5 в двоичной системе счисления:', opts:['100','101','110','111'], a:1, h:'4 + 1 = 5.' },
+    { q:'Какое устройство является «мозгом» компьютера?', opts:['Монитор','Процессор','Клавиатура','Мышь'], a:1, h:'CPU — центральное процессорное устройство.' },
+    { q:'Сколько килобайт в 1 мегабайте?', opts:['100','512','1000','1024'], a:3, h:'В двоичной системе 2¹⁰ = 1024.' },
+    { q:'Чему равно число 10 в двоичной записи (1010₂) в десятичной системе?', opts:['8','9','10','12'], a:2, h:'8 + 0 + 2 + 0 = 10.' }
   ]
 };
 
@@ -713,6 +794,7 @@ let state = {
   mode: 'Тренируюсь',
   difficulty: 1,
   count: 5,
+  matCount: 10,
   questions: [],
   qIndex: 0,
   correct: 0,
@@ -724,15 +806,192 @@ let state = {
   wizSubject: 'Математика',
   wizGrade: 7,
   wizTopic: 'Одночлены и подобные слагаемые',
+  wizCount: 10,
   lastPptxData: null
 };
 
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function makeOptionsFromAns(ans, spread = 4, minVal = null) {
+  const set = new Set([ans]);
+  while (set.size < 4) {
+    let delta = randInt(-spread, spread);
+    if (delta === 0) delta = spread;
+    let cand = ans + delta;
+    if (minVal !== null && cand < minVal) cand = ans + Math.abs(delta);
+    set.add(cand);
+  }
+  const opts = Array.from(set).sort(() => Math.random() - 0.5);
+  return { opts: opts.map(String), a: opts.indexOf(ans) };
+}
+
+function genMathQuestion(diff = 1, grade = 7, topic = '') {
+  grade = Number(grade) || 7;
+  const t = (topic || '').toLowerCase();
+
+  // 1 класс: сложение и вычитание в пределах 10 или 20
+  if (grade === 1) {
+    const limit = t.includes('20') ? 20 : 10;
+    const isSub = Math.random() < 0.45;
+    if (t.includes('задач')) {
+      const a = randInt(1, Math.min(6, limit - 2));
+      const b = randInt(1, limit - a);
+      if (!isSub) {
+        const ans = a + b;
+        const { opts, a: ai } = makeOptionsFromAns(ans, 3, 0);
+        return { q: `У Кати было ${a} ябл., ей дали ещё ${b} ябл. Сколько всего яблок?`, opts, a: ai, h: `Сложите: ${a} + ${b}.`, ansText: `${ans} ябл.` };
+      } else {
+        const total = a + b;
+        const { opts, a: ai } = makeOptionsFromAns(a, 3, 0);
+        return { q: `На ветке сидело ${total} птиц, ${b} улетели. Сколько птиц осталось?`, opts, a: ai, h: `Вычтите: ${total} − ${b}.`, ansText: `${a} птиц` };
+      }
+    }
+    if (!isSub) {
+      const a = randInt(1, limit - 1);
+      const b = randInt(1, limit - a);
+      const ans = a + b;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 3, 0);
+      return { q: `${a} + ${b} = ?`, opts, a: ai, h: `Прибавьте к ${a} число ${b}.`, ansText: String(ans) };
+    } else {
+      const x = randInt(2, limit);
+      const y = randInt(1, x - 1);
+      const ans = x - y;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 3, 0);
+      return { q: `${x} − ${y} = ?`, opts, a: ai, h: `Вычтите из ${x} число ${y}.`, ansText: String(ans) };
+    }
+  }
+
+  // 2–4 классы
+  if (grade <= 4) {
+    if (t.includes('умножен')) {
+      const x = randInt(2, 9);
+      const y = randInt(2, 9);
+      const ans = x * y;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 6, 1);
+      return { q: `${x} · ${y} = ?`, opts, a: ai, h: `Вспомните таблицу умножения на ${x}.`, ansText: String(ans) };
+    }
+    if (t.includes('задач')) {
+      const boxes = randInt(2, 6);
+      const per = randInt(3, 8);
+      const ans = boxes * per;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 6, 1);
+      return { q: `В ${boxes} коробках по ${per} карандашей. Сколько всего карандашей?`, opts, a: ai, h: `Умножьте ${boxes} на ${per}.`, ansText: `${ans} кар.` };
+    }
+    const max = diff === 1 ? 30 : diff === 2 ? 60 : 100;
+    const op = Math.random() < 0.4 ? '+' : (Math.random() < 0.75 ? '−' : '·');
+    if (op === '+') {
+      const a = randInt(5, max), b = randInt(5, max);
+      const ans = a + b;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 6, 0);
+      return { q: `${a} + ${b} = ?`, opts, a: ai, h: 'Сложите десятки и единицы.', ansText: String(ans) };
+    } else if (op === '−') {
+      const x = randInt(15, max), y = randInt(3, x - 1);
+      const ans = x - y;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 6, 0);
+      return { q: `${x} − ${y} = ?`, opts, a: ai, h: 'Проверьте сложением.', ansText: String(ans) };
+    } else {
+      const x = randInt(2, 9), y = randInt(2, 9);
+      const ans = x * y;
+      const { opts, a: ai } = makeOptionsFromAns(ans, 6, 0);
+      return { q: `${x} · ${y} = ?`, opts, a: ai, h: 'Таблица умножения.', ansText: String(ans) };
+    }
+  }
+
+  // Одночлены и подобные слагаемые (7 класс)
+  if (t.includes('одночлен') || t.includes('подобн')) {
+    const a = randInt(2, 9), b = randInt(2, 9);
+    const kind = Math.random() < 0.5 ? 'add' : 'mul';
+    if (kind === 'add') {
+      const ans = `${a + b}x²`;
+      const opts = [ans, `${a + b}x⁴`, `${a * b}x²`, `${Math.abs(a - b)}x²`].sort(() => Math.random() - 0.5);
+      return { q: `Упростите: ${a}x² + ${b}x²`, opts, a: opts.indexOf(ans), h: 'Складываем только коэффициенты, степень не меняем.', ansText: ans };
+    } else {
+      const ans = `${a * b}x⁴`;
+      const opts = [ans, `${a * b}x²`, `${a + b}x⁴`, `${a * b}x³`].sort(() => Math.random() - 0.5);
+      return { q: `Выполните умножение: ${a}x² · ${b}x²`, opts, a: opts.indexOf(ans), h: 'Коэффициенты умножаем, показатели складываем: 2 + 2 = 4.', ansText: ans };
+    }
+  }
+
+  // Линейные уравнения
+  if (t.includes('уравнен')) {
+    const a = randInt(2, 6);
+    const x = randInt(1, 9);
+    const b = randInt(1, 10);
+    const c = a * x + b;
+    const { opts, a: ai } = makeOptionsFromAns(x, 3, 0);
+    return { q: `Решите уравнение: ${a}x + ${b} = ${c}`, opts, a: ai, h: `Вычтите ${b} из ${c}, затем разделите на ${a}.`, ansText: `x = ${x}` };
+  }
+
+  // Степень
+  if (t.includes('степен')) {
+    const base = randInt(2, 5);
+    const p = randInt(2, 3);
+    const ans = Math.pow(base, p);
+    const { opts, a: ai } = makeOptionsFromAns(ans, 5, 1);
+    return { q: `Вычислите: ${base}^${p}`, opts, a: ai, h: `Умножьте число ${base} само на себя ${p} раз(а).`, ansText: String(ans) };
+  }
+
+  // Проценты
+  if (t.includes('процент')) {
+    const base = randInt(2, 10) * 10;
+    const pct = [10, 20, 25, 50][randInt(0, 3)];
+    const ans = (base * pct) / 100;
+    if (Number.isInteger(ans)) {
+      const { opts, a: ai } = makeOptionsFromAns(ans, 5, 0);
+      return { q: `Найдите ${pct}% от числа ${base}`, opts, a: ai, h: `Разделите ${base} на 100 и умножьте на ${pct}.`, ansText: String(ans) };
+    }
+  }
+
+  // Отрицательные числа
+  if (t.includes('отрицательн')) {
+    const a = randInt(-15, -2);
+    const b = randInt(3, 18);
+    const ans = a + b;
+    const { opts, a: ai } = makeOptionsFromAns(ans, 4);
+    return { q: `Вычислите: (${a}) + ${b}`, opts, a: ai, h: 'Из большего модуля вычтите меньший и поставьте знак большего.', ansText: String(ans) };
+  }
+
+  // Общая математика 5–11
+  const max = diff === 1 ? 15 : diff === 2 ? 30 : 60;
+  const a = randInt(2, max), b = randInt(2, max);
+  const op = Math.random() < 0.45 ? '+' : (Math.random() < 0.75 ? '−' : '·');
+  let ans, q;
+  if (op === '+') { ans = a + b; q = `${a} + ${b} = ?`; }
+  else if (op === '−') { const x = Math.max(a, b), y = Math.min(a, b); ans = x - y; q = `${x} − ${y} = ?`; }
+  else { const x = randInt(2, 12), y = randInt(2, 12); ans = x * y; q = `${x} · ${y} = ?`; }
+  const { opts, a: ai } = makeOptionsFromAns(ans, 5, 0);
+  return { q, opts, a: ai, h: `Проверьте действие «${op}».`, ansText: String(ans) };
+}
+
+function buildTaskList(subj, grade, topic, count) {
+  const isMath = ['Математика','Алгебра','Геометрия','Вероятность и статистика'].includes(subj);
+  const tasks = [];
+  if (isMath) {
+    for (let i = 0; i < count; i++) {
+      tasks.push(genMathQuestion(state.difficulty, grade, topic));
+    }
+  } else {
+    const pool = BANK[subj] || BANK['Русский язык'];
+    for (let i = 0; i < count; i++) {
+      const base = pool[i % pool.length];
+      tasks.push({
+        q: base.q,
+        opts: [...base.opts],
+        a: base.a,
+        h: base.h,
+        ansText: base.opts[base.a]
+      });
+    }
+  }
+  return tasks;
+}
+
 function init() {
-  // Populate home subjects
   const hs = document.getElementById('homeSubjects');
   hs.innerHTML = SUBJECTS.map(s => `<span class="chip" onclick="quickOpenSubject('${s}')">${s}</span>`).join('');
 
-  // Populate selects
   const fillSubj = id => {
     const el = document.getElementById(id);
     el.innerHTML = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('');
@@ -744,8 +1003,19 @@ function init() {
 
   loadSettings();
   onTrainerSubjectChange();
+  renderMatCountChips();
   onMatChange(true);
   renderSchedule();
+}
+
+function renderMatCountChips() {
+  const box = document.getElementById('matCountChips');
+  if (!box) return;
+  box.innerHTML = [5, 10, 15, 20].map(c => `<span class="chip ${state.matCount===c?'active':''}" onclick="setMatCount(${c})">${c} заданий</span>`).join('');
+}
+function setMatCount(c) {
+  state.matCount = c;
+  renderMatCountChips();
 }
 
 function quickOpenSubject(s) {
@@ -812,7 +1082,7 @@ function renderTheory() {
       <div>
         <strong>Количество заданий:</strong>
         <div class="row mt-1">
-          ${[5,10,12,20].map(c => `<span class="chip ${state.count===c?'active':''}" onclick="setCount(${c})">${c}</span>`).join('')}
+          ${[5,10,15,20].map(c => `<span class="chip ${state.count===c?'active':''}" onclick="setCount(${c})">${c}</span>`).join('')}
         </div>
       </div>
     </div>
@@ -826,32 +1096,11 @@ function setMode(m) { state.mode = m; renderTheory(); }
 function setDiff(d) { state.difficulty = d; renderTheory(); }
 function setCount(c) { state.count = c; renderTheory(); }
 
-function genMathQuestion(diff) {
-  const max = diff === 1 ? 12 : diff === 2 ? 25 : 60;
-  const a = Math.floor(Math.random() * max) + 2;
-  const b = Math.floor(Math.random() * max) + 2;
-  const op = Math.random() < 0.5 ? '+' : (Math.random() < 0.6 ? '−' : '·');
-  let ans, q;
-  if (op === '+') { ans = a + b; q = `${a} + ${b} = ?`; }
-  else if (op === '−') { const x = Math.max(a,b), y = Math.min(a,b); ans = x - y; q = `${x} − ${y} = ?`; }
-  else { const x = Math.floor(Math.random()*9)+2, y = Math.floor(Math.random()*9)+2; ans = x * y; q = `${x} · ${y} = ?`; }
-  const set = new Set([ans]);
-  while (set.size < 4) set.add(Math.max(0, ans + (Math.floor(Math.random()*7)-3 || 4)));
-  const opts = Array.from(set).sort(() => Math.random()-0.5);
-  return { q, opts: opts.map(String), a: opts.indexOf(ans), h: `Проверьте действие «${op}» по разрядам.` };
-}
-
 function startQuiz() {
   const subj = document.getElementById('trSubject').value;
-  const isMath = ['Математика','Алгебра','Геометрия','Вероятность и статистика'].includes(subj);
-  state.questions = [];
-  for (let i = 0; i < state.count; i++) {
-    if (isMath) state.questions.push(genMathQuestion(state.difficulty));
-    else {
-      const pool = BANK[subj] || BANK['Русский язык'];
-      state.questions.push(pool[i % pool.length]);
-    }
-  }
+  const grade = Number(document.getElementById('trGrade').value);
+  const topic = document.getElementById('trTopic').value;
+  state.questions = buildTaskList(subj, grade, topic, state.count);
   state.qIndex = 0; state.correct = 0; state.answered = false;
   document.getElementById('theoryBox').style.display = 'none';
   document.getElementById('gameBox').style.display = 'none';
@@ -930,13 +1179,13 @@ function closeGame() {
   document.getElementById('theoryBox').style.display = 'block';
 }
 function nextGameRound() {
-  const a = Math.floor(Math.random()*6)+2;
-  const b = Math.floor(Math.random()*6)+2;
-  const kind = ['add','mul','none'][Math.floor(Math.random()*3)];
+  const a = randInt(2, 7);
+  const b = randInt(2, 7);
+  const kind = ['add','mul','none'][randInt(0, 2)];
   if (kind === 'add') state.gameRound = { expr:`${a}x² + ${b}x²`, rule:'add', ans:`${a+b}x^2` };
   else if (kind === 'mul') state.gameRound = { expr:`${a}x² · ${b}x²`, rule:'mul', ans:`${a*b}x^4` };
   else state.gameRound = { expr:`${a}x² + ${b}x`, rule:'none', ans:`${a}x^2+${b}x` };
-  document.getElementById('gameExpr').textContent = state.gameRound.expr.replace(/\+/g, '+').replace('·', '·');
+  document.getElementById('gameExpr').textContent = state.gameRound.expr;
   document.getElementById('gameSimplifyWrap').style.display = 'none';
   document.getElementById('gameFeedback').style.display = 'none';
   document.getElementById('gameInput').value = '';
@@ -973,12 +1222,14 @@ function checkGameExpr() {
 }
 
 /* Материалы */
-function onMatChange(initGrades) {
+function onMatChange(updateGrades) {
   const s = document.getElementById('matSubject').value;
   const gSel = document.getElementById('matGrade');
-  if (initGrades || !gSel.options.length) {
+  if (updateGrades || !gSel.options.length) {
     const grades = SUBJECT_GRADES[s] || [1,2,3,4,5,6,7,8,9,10,11];
+    const prev = Number(gSel.value);
     gSel.innerHTML = grades.map(g => `<option value="${g}">${g} класс</option>`).join('');
+    if (grades.includes(prev)) gSel.value = prev;
   }
   const g = gSel.value;
   const tSel = document.getElementById('matTopic');
@@ -987,30 +1238,142 @@ function onMatChange(initGrades) {
 
 function genMaterial(type, custom) {
   const s = custom?.subject || document.getElementById('matSubject').value;
-  const g = custom?.grade || document.getElementById('matGrade').value;
+  const g = Number(custom?.grade || document.getElementById('matGrade').value);
   const t = custom?.topic || document.getElementById('matTopic').value;
+  const count = Number(custom?.count || state.matCount || 10);
+  const letters = ['а', 'б', 'в', 'г'];
+  const th = THEORY[t] || THEORY.default;
+  const tasks = buildTaskList(s, g, t, count);
+
+  const exportBtn = document.getElementById('btnExportPptx');
+  if (exportBtn) exportBtn.style.display = (type === 'pptx') ? 'inline-flex' : 'none';
+
   let txt = '';
   if (type === 'notes') {
-    txt = `КОНСПЕКТ: ${s} (${g} класс)\nТема: ${t}\n\n1. Главная идея:\nИзучаем базовое правило и типовые примеры.\n\n2. Алгоритм работы:\n- Прочитать условие\n- Выделить известные данные\n- Применить правило и проверить ответ\n\n3. Запомни:\nНе торопись с ответом — всегда делай проверку.`;
-  } else if (type === 'test') {
-    txt = `ТЕСТ (5 заданий + ключ): ${s} (${g} класс)\nТема: ${t}\n\n1. Выберите верное определение по теме «${t}».\n2. Найдите ошибку в приведённом примере.\n3. Выполните базовое задание №1.\n4. Выполните задание повышенной сложности.\n5. Запишите краткий вывод по теме.\n\nКЛЮЧ:\n1-б, 2-а, 3-в, 4-г, 5-свободный ответ по критериям.`;
+    const sampleExamples = tasks.slice(0, Math.min(5, tasks.length)).map((x, i) => `${i+1}. ${x.q}  →  Ответ: ${x.ansText}`).join('\n');
+    txt = `КОНСПЕКТ: ${s} (${g} класс)\nТема: ${t}\n\n1. Основное правило:\n${th.rule}\n\n2. Примеры с разбором:\n${th.example}\n${sampleExamples}\n\n3. Частая ошибка (так нельзя):\n${th.bad}\n\n4. Важно запомнить:\n${th.remember}`;
+  } else if (type === 'test' || type === 'control' || type === 'exam' || type === 'vpr') {
+    const titleMap = {
+      test: 'ТЕСТ',
+      control: 'КОНТРОЛЬНАЯ / САМОСТОЯТЕЛЬНАЯ РАБОТА',
+      exam: 'ВАРИАНТ ОГЭ / ЕГЭ',
+      vpr: 'ДИАГНОСТИЧЕСКАЯ РАБОТА ВПР / МЦКО'
+    };
+    const body = tasks.map((x, i) => {
+      const optsLine = x.opts.map((o, idx) => `${letters[idx]}) ${o}`).join('   ');
+      return `${i+1}. ${x.q}\n   ${optsLine}`;
+    }).join('\n\n');
+    const key = tasks.map((x, i) => `${i+1}) ${letters[x.a]} — ${x.ansText}`).join('\n');
+    txt = `${titleMap[type]} (${count} заданий + ключ)\nПредмет: ${s}, ${g} класс\nТема: ${t}\n\n${body}\n\n────────────────────────\nКЛЮЧ ОТВЕТОВ:\n${key}`;
   } else if (type === 'worksheet') {
-    txt = `РАБОЧИЙ ЛИСТ · ${s}, ${g} класс\nТема: ${t}\nФИО: ___________________  Дата: __________\n\nРазминка:\n1. Запишите ключевое правило темы своими словами.\n\nОсновная часть:\n2. Решите 3 типовых задания.\n3. Найдите и исправьте ошибку.\n4. Творческое задание: составьте свой пример.\n\nРефлексия: [ ] Всё понятно  [ ] Нужна практика`;
+    const body = tasks.map((x, i) => `${i+1}. ${x.q}\n   Ответ: ____________________`).join('\n\n');
+    const key = tasks.map((x, i) => `${i+1}) ${x.ansText}`).join(',  ');
+    txt = `РАБОЧИЙ ЛИСТ · ${s}, ${g} класс\nТема: ${t}\nФИО: _______________________  Дата: __________\n\nЗадания (${count} шт.):\n\n${body}\n\n────────────────────────\nОТВЕТЫ ДЛЯ ПРОВЕРКИ:\n${key}`;
   } else if (type === 'hw') {
-    txt = `ДОМАШНЕЕ ЗАДАНИЕ · ${s}, ${g} класс\nТема: ${t}\n\nБазовый уровень:\n1. Повторите правило из конспекта.\n2. Выполните задания №1–3.\n\nПовышенный уровень:\n3. Составьте 2 вопроса для одноклассников.\n\nСамопроверка: сверьте ответы с критериями.`;
+    const body = tasks.map((x, i) => `${i+1}. ${x.q}`).join('\n');
+    const key = tasks.map((x, i) => `${i+1}) ${x.ansText}`).join('   |   ');
+    txt = `ДОМАШНЕЕ ЗАДАНИЕ (${count} заданий)\nПредмет: ${s}, ${g} класс\nТема: ${t}\n\nВыполните задания в тетради:\n${body}\n\n────────────────────────\nКЛЮЧ ДЛЯ САМОПРОВЕРКИ:\n${key}`;
   } else if (type === 'lessonplan') {
-    txt = `ПЛАН УРОКА (ФГОС) · ${s}, ${g} класс\nТема: ${t}\n\n1. Организационный момент (2 мин)\n2. Актуализация знаний (5 мин)\n3. Объяснение нового материала (15 мин)\n4. Практическая отработка (15 мин)\n5. Итог и рефлексия (5 мин)\n6. Домашнее задание (3 мин)`;
+    const sample = tasks.slice(0, 3).map((x, i) => `   • ${x.q} (ответ: ${x.ansText})`).join('\n');
+    txt = `ПЛАН УРОКА (ФГОС) · ${s}, ${g} класс\nТема: ${t}\n\n1. Организационный момент (2 мин)\n2. Актуализация знаний (5 мин)\n3. Объяснение нового материала (15 мин):\n   ${th.rule}\n   Пример: ${th.example}\n4. Практическая отработка (15 мин):\n${sample}\n5. Итог и рефлексия (5 мин)\n6. Домашнее задание (3 мин)`;
   } else if (type === 'pptx') {
-    txt = `ПРЕЗЕНТАЦИЯ (.pptx) · ${s}, ${g} класс\nТема: ${t}\n\nСлайд 1: ${t} (${s}, ${g} класс)\nСлайд 2: Цели и задачи урока\nСлайд 3: Основное правило\nСлайд 4: Примеры и разбор\nСлайд 5: Практика и итоги`;
-    state.lastPptxData = { title: t, subtitle: `${s} · ${g} класс`, slides: [
-      { title: t, body: `${s} · ${g} класс · Просвещение` },
-      { title: 'Цели урока', body: '1. Понять правило\n2. Разобрать примеры\n3. Закрепить на практике' },
-      { title: 'Основное правило', body: (THEORY[t] || THEORY.default).rule },
-      { title: 'Практика', body: 'Решите задания в тренажёре и проверьте результат.' }
-    ]};
-    document.getElementById('btnExportPptx').style.display = 'inline-flex';
-  } else {
-    txt = `${WIZ_TYPES.find(w=>w.id===type)?.name || type.toUpperCase()} · ${s}, ${g} класс\nТема: ${t}\n\nЧасть 1. Задания с кратким ответом (1–5).\nЧасть 2. Задания с развёрнутым ответом (6–7).\nКритерии оценивания: 88%+ — «5», 70%+ — «4», 50%+ — «3».`;
+    const practiceTasks = tasks.slice(0, Math.min(6, tasks.length));
+    const practiceSlides = practiceTasks.map((x, i) => `${i+1}. ${x.q}`).join('\n');
+    const keySlide = practiceTasks.map((x, i) => `${i+1}) ${x.ansText}`).join('\n');
+    const isCount10 = (g === 1 && t.includes('10'));
+    const isCount20 = (g === 1 && t.includes('20'));
+
+    const slides = [];
+    slides.push({
+      tag: 'Титульный слайд',
+      title: t,
+      subtitle: `${s} · ${g} класс · Просвещение`,
+      body: `Урок-презентация с понятным объяснением, разбором и примерами.`,
+      accent: '#007aff'
+    });
+
+    if (isCount10) {
+      slides.push({
+        tag: 'Шаг 1 · Знакомимся с числами',
+        title: 'Числа от 1 до 10',
+        subtitle: 'Прочитай все числа по порядку вслух!',
+        body: '1  •  2  •  3  •  4  •  5  •  6  •  7  •  8  •  9  •  10\n\nКаждое следующее число на 1 больше предыдущего:\n1 → +1 → 2 → +1 → 3 → +1 → 4 → +1 → 5\n6 → +1 → 7 → +1 → 8 → +1 → 9 → +1 → 10',
+        accent: '#0ea5e9'
+      });
+      slides.push({
+        tag: 'Шаг 2 · Как складывать и вычитать',
+        title: 'Пошаговое правило',
+        subtitle: 'Смотрим на числовой ряд',
+        body: '• Чтобы СЛОЖИТЬ (a + b): найди число a и сделай b шагов ВПРАВО.\n  Пример: 4 + 3 → 5, 6, 7. Ответ: 7.\n\n• Чтобы ВЫЧЕСТЬ (a − b): найди число a и сделай b шагов ВЛЕВО.\n  Пример: 8 − 2 → 7, 6. Ответ: 6.',
+        accent: '#10b981'
+      });
+      slides.push({
+        tag: 'Шаг 3 · Запомни и не путай',
+        title: 'Состав числа 10',
+        subtitle: 'Пары, которые в сумме дают 10',
+        body: '1 + 9 = 10      2 + 8 = 10      3 + 7 = 10\n4 + 6 = 10      5 + 5 = 10\n\nТак нельзя: вычитать большее число из меньшего (например, 3 − 7).',
+        accent: '#f59e0b'
+      });
+    } else if (isCount20) {
+      slides.push({
+        tag: 'Шаг 1 · Десятки и единицы',
+        title: 'Числа от 11 до 20',
+        subtitle: 'Прочитай числа по порядку',
+        body: '11  •  12  •  13  •  14  •  15  •  16  •  17  •  18  •  19  •  20\n\nЧисло 14 — это 1 десяток (10) и 4 единицы (4).',
+        accent: '#0ea5e9'
+      });
+      slides.push({
+        tag: 'Шаг 2 · Переход через десяток',
+        title: 'Как складывать и вычитать',
+        subtitle: 'Разбиваем на удобные части',
+        body: '• СЛОЖЕНИЕ: дополни первое число до 10, потом прибавь остаток.\n  Пример: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.\n\n• ВЫЧИТАНИЕ: сначала отними до 10, потом остаток.\n  Пример: 14 − 6 = 14 − 4 − 2 = 10 − 2 = 8.',
+        accent: '#10b981'
+      });
+    } else {
+      slides.push({
+        tag: 'Шаг 1 · Главное правило',
+        title: 'Как решать правильно',
+        subtitle: `Разбираем тему «${t}»`,
+        body: `${th.rule}`,
+        accent: '#0ea5e9'
+      });
+      slides.push({
+        tag: 'Шаг 2 · Примеры с объяснением',
+        title: 'Смотрим, как это работает',
+        subtitle: 'Разбор типовых примеров',
+        body: `${th.example}`,
+        accent: '#10b981'
+      });
+      slides.push({
+        tag: 'Шаг 3 · Важно запомнить',
+        title: 'Так нельзя! И главный секрет',
+        subtitle: 'Не допускай частых ошибок',
+        body: `${th.bad}\n\n${th.remember}`,
+        accent: '#f59e0b'
+      });
+    }
+
+    slides.push({
+      tag: 'Шаг 4 · Практика',
+      title: 'Решаем примеры вместе',
+      subtitle: 'Попробуй решить самостоятельно',
+      body: practiceSlides,
+      accent: '#8b5cf6'
+    });
+    slides.push({
+      tag: 'Шаг 5 · Самопроверка',
+      title: 'Ответы для проверки',
+      subtitle: 'Сверь свои результаты',
+      body: keySlide,
+      accent: '#10b981'
+    });
+
+    txt = `ПРЕЗЕНТАЦИЯ · ${s}, ${g} класс\nТема: ${t}\n\n` + slides.map((sl, idx) => `Слайд ${idx+1}: ${sl.title}\n${sl.body}`).join('\n\n────────────────────────\n\n');
+    state.lastPptxData = {
+      title: t,
+      subtitle: `${s} · ${g} класс`,
+      slides
+    };
   }
   document.getElementById('matOutput').value = txt;
 }
@@ -1023,21 +1386,108 @@ function copyText(id) {
 
 function printMaterial() {
   const txt = document.getElementById('matOutput').value || 'Нет данных для печати.';
+  const esc = txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const w = window.open('', '_blank');
-  w.document.write(`<pre style="font-family:sans-serif;white-space:pre-wrap;padding:24px;">${txt}</pre>`);
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Печать — Училка+</title><style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding:32px;line-height:1.6;color:#0f172a;white-space:pre-wrap;font-size:15px;}@media print{body{padding:12px;}}</style></head><body>${esc}</body></html>`);
   w.document.close();
   w.print();
 }
 
-/* Простой офлайн-экспорт презентации (HTML-слайдшоу с расширением .pptx-ready / HTML) */
 function exportCurrentPptx() {
   if (!state.lastPptxData) return;
   const d = state.lastPptxData;
-  const slidesXml = d.slides.map((s,i)=>`<section style="page-break-after:always;padding:48px;font-family:sans-serif;background:#f8fafc;border:1px solid #cbd5e1;margin:16px;border-radius:16px;"><h1>${i+1}. ${s.title}</h1><p style="font-size:20px;white-space:pre-line;">${s.body}</p></section>`).join('');
-  const blob = new Blob([`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>${d.title}</title></head><body>${slidesXml}</body></html>`], {type:'application/vnd.ms-powerpoint;charset=utf-8'});
+  const esc = str => String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const slidesHtml = d.slides.map((s, i) => `
+    <section class="slide" style="--c:${s.accent || '#007aff'}">
+      <div class="slide-top">
+        <span class="tag">${esc(s.tag || ('Слайд ' + (i+1)))}</span>
+        <span class="num">${i+1} / ${d.slides.length}</span>
+      </div>
+      <h1>${esc(s.title)}</h1>
+      ${s.subtitle ? `<p class="sub">${esc(s.subtitle)}</p>` : ''}
+      <div class="body">${esc(s.body)}</div>
+      <div class="foot">Училка+ — учись на плюс! · ${esc(d.subtitle)}</div>
+    </section>
+  `).join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(d.title)} — Училка+</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f172a;
+    color: #0f172a;
+    padding: 32px 16px 64px;
+  }
+  .toolbar {
+    max-width: 1024px; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    color: #f8fafc;
+  }
+  .toolbar button {
+    background: #007aff; color: #fff; border: none; border-radius: 12px;
+    padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .slide {
+    width: 100%; max-width: 1024px; aspect-ratio: 16 / 9;
+    background: #ffffff;
+    border-radius: 28px;
+    margin: 0 auto 32px;
+    padding: 44px 56px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    border-top: 10px solid var(--c);
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .tag {
+    background: color-mix(in srgb, var(--c) 14%, #ffffff);
+    color: var(--c);
+    font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  }
+  .num { color: #64748b; font-weight: 700; font-size: 14px; }
+  h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; letter-spacing: -0.02em; color: #0f172a; margin-bottom: 8px; }
+  .sub { font-size: clamp(16px, 1.8vw, 22px); color: #475569; margin-bottom: 24px; }
+  .body {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 28px 32px;
+    font-size: clamp(18px, 2.1vw, 26px);
+    line-height: 1.55;
+    white-space: pre-line;
+    color: #1e293b;
+    display: flex; align-items: center;
+  }
+  .foot { margin-top: 18px; font-size: 13px; color: #94a3b8; font-weight: 600; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .slide { box-shadow: none; margin: 0; border-radius: 0; width: 100vw; height: 100vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>${esc(d.title)}</strong> · ${esc(d.subtitle)}</div>
+    <button onclick="window.print()">Печать / Сохранить в PDF</button>
+  </div>
+  ${slidesHtml}
+</body>
+</html>`;
+
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `uchilka-${d.title.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-')}.ppt`;
+  a.download = `uchilka-${d.title.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-')}.html`;
   a.click();
 }
 
@@ -1055,7 +1505,6 @@ function wizMove(delta) {
     closeWizard(); switchTab('trainer'); return;
   }
   state.wizStep = Math.max(1, Math.min(4, state.wizStep + delta));
-  if (delta > 0 && state.wizStep === 4 && false) {}
   renderWizard();
 }
 function finishWizard() {
@@ -1068,8 +1517,15 @@ function finishWizard() {
     switchTab('trainer');
     return;
   }
+  state.matCount = state.wizCount;
+  renderMatCountChips();
+  document.getElementById('matSubject').value = state.wizSubject;
+  onMatChange(true);
+  document.getElementById('matGrade').value = state.wizGrade;
+  onMatChange(false);
+  document.getElementById('matTopic').value = state.wizTopic;
   switchTab('materials');
-  genMaterial(state.wizType, { subject: state.wizSubject, grade: state.wizGrade, topic: state.wizTopic });
+  genMaterial(state.wizType, { subject: state.wizSubject, grade: state.wizGrade, topic: state.wizTopic, count: state.wizCount });
 }
 function renderWizard() {
   const step = state.wizStep;
@@ -1099,9 +1555,17 @@ function renderWizard() {
   } else {
     const topics = getTopics(state.wizSubject, state.wizGrade);
     if (!topics.includes(state.wizTopic)) state.wizTopic = topics[0];
-    document.getElementById('wizTitle').textContent = 'Выберите тему';
+    document.getElementById('wizTitle').textContent = 'Тема и количество заданий';
     nextBtn.textContent = 'Создать'; nextBtn.onclick = finishWizard;
-    body.innerHTML = `<div class="grid">${topics.map(t => `<button type="button" class="option-btn ${state.wizTopic===t?'correct':''}" onclick="state.wizTopic='${t}';renderWizard()">${t}</button>`).join('')}</div>`;
+    body.innerHTML = `
+      <div class="grid">${topics.map(t => `<button type="button" class="option-btn ${state.wizTopic===t?'correct':''}" onclick="state.wizTopic='${t}';renderWizard()">${t}</button>`).join('')}</div>
+      <div class="mt-3">
+        <strong>Количество заданий:</strong>
+        <div class="row mt-1">
+          ${[5, 10, 15, 20].map(c => `<span class="chip ${state.wizCount===c?'active':''}" onclick="state.wizCount=${c};renderWizard()">${c} заданий</span>`).join('')}
+        </div>
+      </div>
+    `;
   }
 }
 
