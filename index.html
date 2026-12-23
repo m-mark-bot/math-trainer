@@ -294,10 +294,131 @@
     .dock-btn { min-width: 50px; padding: 6px 8px; font-size: 0.64rem; }
     .card { padding: 16px; }
   }
+
+  /* Правила (интерактивная памятка) */
+  .rule-sheet {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 24px;
+    padding: 20px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    margin-top: 16px;
+  }
+  body.dark .rule-sheet {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .rule-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(0, 122, 255, 0.15);
+  }
+  .rule-sheet-badge {
+    background: #1d4ed8;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .rule-sheet-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #1e3a8a;
+  }
+  body.dark .rule-sheet-title { color: #93c5fd; }
+  .rule-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .rs-card {
+    border-radius: 18px;
+    border: 1.5px solid rgba(15, 23, 42, 0.09);
+    background: #f8fafc;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body.dark .rs-card {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .rs-card-h {
+    padding: 8px 14px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+  }
+  .rs-card-b {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    flex: 1;
+  }
+  .rs-card-b ul { padding-left: 18px; margin-top: 6px; }
+  .rs-card-b li { margin-bottom: 4px; }
+  .rs-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    background: rgba(0, 122, 255, 0.09);
+    padding: 2px 7px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 2px 2px 2px 0;
+  }
+  .rs-vs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .rs-ok {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .rs-no {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .rs-summary {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+    color: #fff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .rs-summary-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    flex: 1;
+    font-size: 0.88rem;
+  }
+  .rs-summary-items span { display: inline-flex; align-items: center; gap: 6px; }
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Училка+">
 <meta name="theme-color" content="#9333ea">
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 </head>
 <body>
 
@@ -353,6 +474,19 @@
         <svg class="ico ico-lg" style="color:var(--success);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
         <h3 class="mt-1">Мастер «+» (4 шага)</h3>
         <p class="muted mt-1">Рабочий лист, Д/З, план урока, презентация, ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО на 5–20 заданий.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt-3">
+      <div class="card" style="cursor:pointer;" onclick="switchTab('schedule')">
+        <svg class="ico ico-lg" style="color:var(--warning);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <h3 class="mt-1">Расписание</h3>
+        <p class="muted mt-1">Ваше расписание уроков по дням недели — та же вкладка, что и в нижнем меню.</p>
+      </div>
+      <div class="card" style="cursor:pointer;" onclick="switchTab('rules')">
+        <svg class="ico ico-lg" style="color:#ec4899;" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <h3 class="mt-1">Правила (1–7 кл.)</h3>
+        <p class="muted mt-1">Наглядная карточка-памятка по любому предмету «Просвещения» с примерами, разбором ошибок и скачиванием.</p>
       </div>
     </div>
 
@@ -589,7 +723,7 @@
       <div class="row mt-2">
         <button type="button" onclick="copyText('matOutput')">Скопировать</button>
         <button type="button" onclick="printMaterial()">Печать</button>
-        <button type="button" class="btn-success" id="btnExportPptx" onclick="exportCurrentPptx()" style="display:none;">Скачать презентацию (.html)</button>
+        <button type="button" class="btn-success" id="btnExportPptx" onclick="exportCurrentPptx()" style="display:none;">Скачать презентацию (.pptx)</button>
       </div>
     </div>
   </section>
@@ -612,6 +746,53 @@
       </div>
     </div>
     <div id="scheduleList" class="grid grid-2 mt-3"></div>
+  </section>
+
+
+  <!-- ПРАВИЛА (1–7 КЛАСС) -->
+  <section id="tab-rules" class="section">
+    <div class="card">
+      <div class="between">
+        <div>
+          <span class="badge">Издательство «Просвещение» · 1–7 классы</span>
+          <h2 class="mt-1">Правила</h2>
+          <p class="muted mt-1">Выберите класс (1–7), предмет и тему — карточка-памятка автоматически подстроится под структуру выбранного предмета.</p>
+        </div>
+      </div>
+      <div class="grid grid-3 mt-2">
+        <div>
+          <label class="muted">Класс (только 1–7)</label>
+          <select id="ruleGrade" class="mt-1" onchange="onRuleGradeChange()"></select>
+        </div>
+        <div>
+          <label class="muted">Предмет (Просвещение)</label>
+          <select id="ruleSubject" class="mt-1" onchange="onRuleSubjectChange()"></select>
+        </div>
+        <div>
+          <label class="muted">Тема</label>
+          <select id="ruleTopic" class="mt-1" onchange="onRuleTopicChange()"></select>
+        </div>
+      </div>
+      <div class="mt-2" id="ruleSubtopicWrap" style="display:none;">
+        <label class="muted">Подтема (уточнение)</label>
+        <select id="ruleSubtopic" class="mt-1"></select>
+      </div>
+      <div class="row mt-2">
+        <button type="button" class="btn-primary" onclick="generateRuleSheet()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          Сгенерировать правила
+        </button>
+      </div>
+    </div>
+
+    <div id="ruleSheetContainer"></div>
+    <div id="ruleDownloadBar" class="row mt-2" style="display:none; justify-content:flex-end;">
+      <button type="button" onclick="printRuleSheet()">Печать / PDF</button>
+      <button type="button" class="btn-success" onclick="downloadRuleSheet()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Скачать правила
+      </button>
+    </div>
   </section>
 
   <!-- НАСТРОЙКИ -->
@@ -708,7 +889,7 @@ const WIZ_TYPES = [
   { id:'worksheet', name:'Рабочий лист', desc:'Реальные задания для урока и самопроверки' },
   { id:'hw', name:'Д/З', desc:'Домашнее задание с примерами и ключом' },
   { id:'lessonplan', name:'План урока', desc:'Структура урока по ФГОС с примерами по теме' },
-  { id:'pptx', name:'Презентация (.html)', desc:'Слайды с теорией, примерами и практикой' },
+  { id:'pptx', name:'Презентация (.pptx)', desc:'Слайды с теорией, примерами и практикой' },
   { id:'exam', name:'ОГЭ / ЕГЭ', desc:'Вариант в формате экзамена с ответами' },
   { id:'control', name:'Контрольная / Самостоятельная', desc:'Проверочная работа на 5 / 10 / 15 / 20 заданий' },
   { id:'vpr', name:'ВПР / МЦКО', desc:'Диагностическая работа с ключом' },
@@ -2036,99 +2217,110 @@ function printMaterial() {
 function exportCurrentPptx() {
   if (!state.lastPptxData) return;
   const d = state.lastPptxData;
-  const esc = str => String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const slidesHtml = d.slides.map((s, i) => `
-    <section class="slide" style="--c:${s.accent || '#007aff'}">
-      <div class="slide-top">
-        <span class="tag">${esc(s.tag || ('Слайд ' + (i+1)))}</span>
-        <span class="num">${i+1} / ${d.slides.length}</span>
-      </div>
-      <h1>${esc(s.title)}</h1>
-      ${s.subtitle ? `<p class="sub">${esc(s.subtitle)}</p>` : ''}
-      <div class="body">${esc(s.body)}</div>
-      <div class="foot">Училка+ — учись на плюс! · ${esc(d.subtitle)}</div>
-    </section>
-  `).join('');
+  const safeName = `uchilka-${d.title.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-')}.pptx`;
 
-  const html = `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(d.title)} — Училка+</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #0f172a;
-    color: #0f172a;
-    padding: 32px 16px 64px;
+  if (typeof PptxGenJS === 'undefined') {
+    alert('Библиотека PPTX ещё загружается или нет подключения к интернету. Проверьте сеть и нажмите ещё раз.');
+    return;
   }
-  .toolbar {
-    max-width: 1024px; margin: 0 auto 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    color: #f8fafc;
-  }
-  .toolbar button {
-    background: #007aff; color: #fff; border: none; border-radius: 12px;
-    padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer;
-  }
-  .slide {
-    width: 100%; max-width: 1024px; aspect-ratio: 16 / 9;
-    background: #ffffff;
-    border-radius: 28px;
-    margin: 0 auto 32px;
-    padding: 44px 56px;
-    display: flex; flex-direction: column;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-    border-top: 10px solid var(--c);
-    page-break-after: always;
-    position: relative;
-    overflow: hidden;
-  }
-  .slide-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .tag {
-    background: color-mix(in srgb, var(--c) 14%, #ffffff);
-    color: var(--c);
-    font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px;
-  }
-  .num { color: #64748b; font-weight: 700; font-size: 14px; }
-  h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; letter-spacing: -0.02em; color: #0f172a; margin-bottom: 8px; }
-  .sub { font-size: clamp(16px, 1.8vw, 22px); color: #475569; margin-bottom: 24px; }
-  .body {
-    flex: 1;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 28px 32px;
-    font-size: clamp(18px, 2.1vw, 26px);
-    line-height: 1.55;
-    white-space: pre-line;
-    color: #1e293b;
-    display: flex; align-items: center;
-  }
-  .foot { margin-top: 18px; font-size: 13px; color: #94a3b8; font-weight: 600; }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .toolbar { display: none; }
-    .slide { box-shadow: none; margin: 0; border-radius: 0; width: 100vw; height: 100vh; }
-  }
-</style>
-</head>
-<body>
-  <div class="toolbar">
-    <div><strong>${esc(d.title)}</strong> · ${esc(d.subtitle)}</div>
-    <button onclick="window.print()">Печать / Сохранить в PDF</button>
-  </div>
-  ${slidesHtml}
-</body>
-</html>`;
 
-  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `uchilka-${d.title.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-')}.html`;
-  a.click();
+  const pptx = new PptxGenJS();
+  pptx.layout = 'LAYOUT_16x9';
+  pptx.author = 'Училка+';
+  pptx.subject = d.subtitle || '';
+  pptx.title = d.title || 'Презентация';
+
+  const cleanHex = c => (c || '#007aff').replace('#', '').toUpperCase();
+
+  d.slides.forEach((s, i) => {
+    const slide = pptx.addSlide();
+    const accent = cleanHex(s.accent || '#007aff');
+
+    // Light crisp background
+    slide.background = { color: 'F8FAFC' };
+
+    // Top accent stripe
+    slide.addShape(pptx.ShapeType.rect, {
+      x: 0, y: 0, w: 10, h: 0.14,
+      fill: { color: accent }, line: { color: accent }
+    });
+
+    // Tag pill
+    slide.addShape(pptx.ShapeType.roundRect, {
+      x: 0.55, y: 0.38, w: 3.2, h: 0.4, rectRadius: 0.2,
+      fill: { color: accent }, line: { color: accent }
+    });
+    slide.addText(String(s.tag || ('Слайд ' + (i + 1))), {
+      x: 0.55, y: 0.38, w: 3.2, h: 0.4,
+      fontSize: 11, bold: true, color: 'FFFFFF',
+      align: 'center', valign: 'middle', fontFace: 'Arial'
+    });
+
+    // Slide number
+    slide.addText(`${i + 1} / ${d.slides.length}`, {
+      x: 8.4, y: 0.38, w: 1.05, h: 0.4,
+      fontSize: 11, bold: true, color: '64748B',
+      align: 'right', valign: 'middle', fontFace: 'Arial'
+    });
+
+    if (i === 0) {
+      // Beautiful Title Slide
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x: 0.55, y: 1.15, w: 8.9, h: 3.65, rectRadius: 0.22,
+        fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', width: 1.5 }
+      });
+      slide.addText(String(s.title || ''), {
+        x: 0.95, y: 1.55, w: 8.1, h: 1.25,
+        fontSize: 34, bold: true, color: '0F172A',
+        align: 'left', valign: 'middle', fontFace: 'Arial'
+      });
+      if (s.subtitle) {
+        slide.addText(String(s.subtitle), {
+          x: 0.95, y: 2.8, w: 8.1, h: 0.55,
+          fontSize: 18, bold: true, color: accent,
+          align: 'left', valign: 'middle', fontFace: 'Arial'
+        });
+      }
+      slide.addText(String(s.body || ''), {
+        x: 0.95, y: 3.45, w: 8.1, h: 0.95,
+        fontSize: 15, color: '475569',
+        align: 'left', valign: 'top', fontFace: 'Arial'
+      });
+    } else {
+      // Content Slide
+      slide.addText(String(s.title || ''), {
+        x: 0.55, y: 0.92, w: 8.9, h: 0.65,
+        fontSize: 26, bold: true, color: '0F172A',
+        align: 'left', valign: 'middle', fontFace: 'Arial'
+      });
+      if (s.subtitle) {
+        slide.addText(String(s.subtitle), {
+          x: 0.55, y: 1.52, w: 8.9, h: 0.4,
+          fontSize: 14, color: '475569',
+          align: 'left', valign: 'middle', fontFace: 'Arial'
+        });
+      }
+      // Body card
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x: 0.55, y: 2.02, w: 8.9, h: 2.95, rectRadius: 0.18,
+        fill: { color: 'FFFFFF' }, line: { color: 'E2E8F0', width: 1.25 }
+      });
+      slide.addText(String(s.body || ''), {
+        x: 0.85, y: 2.22, w: 8.3, h: 2.55,
+        fontSize: 16, color: '1E293B',
+        align: 'left', valign: 'middle', fontFace: 'Arial',
+        lineSpacingMultiple: 1.22
+      });
+    }
+
+    // Footer
+    slide.addText(`Училка+ — учись на плюс!  •  ${d.subtitle || ''}`, {
+      x: 0.55, y: 5.15, w: 8.9, h: 0.3,
+      fontSize: 10, color: '94A3B8', fontFace: 'Arial'
+    });
+  });
+
+  pptx.writeFile({ fileName: safeName });
 }
 
 /* Мастер создания «+» (4 шага) */
@@ -2306,6 +2498,261 @@ function runAutoTest() {
   log.innerHTML = `<strong>Автотест пройден</strong>Цепочка «тема → тренировка (5/5) → оценка» выполнена успешно. Итоговая оценка: <b>${grade}</b>.`;
 }
 
+
+/* === ПРАВИЛА (1–7 КЛАСС, ИЗДАТЕЛЬСТВО «ПРОСВЕЩЕНИЕ») === */
+const RULE_SUBTOPICS = {
+  'Одночлены и подобные слагаемые': [
+    'Одночлен и стандартный вид',
+    'Приведение подобных слагаемых',
+    'Умножение одночленов'
+  ],
+  'Линейные уравнения': [
+    'Решение уравнений ax + b = c',
+    'Уравнения со скобками'
+  ],
+  'Причастие и причастный оборот': [
+    'Признаки причастия',
+    'Запятые при причастном обороте'
+  ]
+};
+
+function initRulesTab() {
+  const gSel = document.getElementById('ruleGrade');
+  if (!gSel) return;
+  gSel.innerHTML = [1,2,3,4,5,6,7].map(g => `<option value="${g}">${g} класс</option>`).join('');
+  gSel.value = '7';
+  const sSel = document.getElementById('ruleSubject');
+  sSel.innerHTML = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join('');
+  onRuleGradeChange();
+}
+
+function onRuleGradeChange() {
+  const g = Number(document.getElementById('ruleGrade').value);
+  const sSel = document.getElementById('ruleSubject');
+  const prev = sSel.value;
+  const available = SUBJECTS.filter(s => {
+    const grades = SUBJECT_GRADES[s] || [1,2,3,4,5,6,7];
+    return grades.includes(g);
+  });
+  sSel.innerHTML = available.map(s => `<option value="${s}">${s}</option>`).join('');
+  if (available.includes(prev)) sSel.value = prev;
+  else if (available.includes('Алгебра')) sSel.value = 'Алгебра';
+  onRuleSubjectChange();
+}
+
+function onRuleSubjectChange() {
+  const s = document.getElementById('ruleSubject').value;
+  const g = Number(document.getElementById('ruleGrade').value);
+  const tSel = document.getElementById('ruleTopic');
+  const topics = getTopics(s, g);
+  tSel.innerHTML = topics.map(t => `<option value="${t}">${t}</option>`).join('');
+  onRuleTopicChange();
+}
+
+function onRuleTopicChange() {
+  const t = document.getElementById('ruleTopic').value;
+  const wrap = document.getElementById('ruleSubtopicWrap');
+  const subSel = document.getElementById('ruleSubtopic');
+  const subs = RULE_SUBTOPICS[t];
+  if (subs && subs.length) {
+    wrap.style.display = 'block';
+    subSel.innerHTML = subs.map(x => `<option value="${x}">${x}</option>`).join('');
+  } else {
+    wrap.style.display = 'none';
+    subSel.innerHTML = '';
+  }
+}
+
+function buildRuleData(subj, grade, topic, subtopic) {
+  const th = THEORY[topic] || THEORY.default;
+  const tLow = (topic || '').toLowerCase();
+
+  // Специальный подробный шаблон как на примере пользователя (Алгебра 7 класс — Одночлен)
+  if ((subj === 'Алгебра' || subj === 'Математика') && (tLow.includes('одночлен') || tLow.includes('подобн'))) {
+    return {
+      title: subtopic || 'Одночлен',
+      badge: `${subj} · ${grade} класс`,
+      cards: [
+        {
+          color: '#ea580c',
+          title: 'Понятие',
+          html: `<p><strong>Одночлен</strong> — это произведение числового множителя и степеней переменных (или число), в котором переменные не входят в знаменатель и под знак корня.</p>
+                 <div class="mt-1"><strong>Примеры одночленов:</strong><br><span class="rs-mono">5a²b</span> <span class="rs-mono">−3x</span> <span class="rs-mono">7</span> <span class="rs-mono">0</span> <span class="rs-mono">xy³</span></div>`
+        },
+        {
+          color: '#0284c7',
+          title: 'Одночлен или не одночлен?',
+          html: `<div class="rs-vs">
+                   <div class="rs-ok"><strong>✔ Одночлены</strong><br><span class="rs-mono">4a²</span><br><span class="rs-mono">−6xy³</span><br><span class="rs-mono">0, 7</span><br><span class="rs-mono">a⁴b</span></div>
+                   <div class="rs-no"><strong>✖ Не одночлены</strong><br><span class="rs-mono">a + b</span> сумма<br><span class="rs-mono">2 / x</span> знаменатель<br><span class="rs-mono">√x</span> под корнем<br><span class="rs-mono">x² − 1</span> разность</div>
+                 </div>`
+        },
+        {
+          color: '#6366f1',
+          title: 'Стандартный вид одночлена',
+          html: `<p>Числовой множитель стоит первым, а каждая переменная встречается только один раз в виде степени.</p>
+                 <div class="mt-1"><strong>Примеры:</strong> <span class="rs-mono">−2a²b</span> <span class="rs-mono">5x³</span> <span class="rs-mono">7</span> <span class="rs-mono">0</span></div>
+                 <ul class="mt-1"><li>Перемножить числовые множители.</li><li>Собрать одинаковые переменные.</li><li>Сложить показатели степеней.</li></ul>
+                 <div class="mt-1"><span class="rs-mono">−2a²b · 3ab³ = −6a³b⁴</span></div>`
+        },
+        {
+          color: '#059669',
+          title: 'Коэффициент и буквенная часть',
+          html: `<div style="text-align:center;margin:6px 0;"><span class="rs-mono" style="font-size:1.15rem;">−5a³b²</span></div>
+                 <p><strong>Коэффициент:</strong> <span class="rs-mono">−5</span><br><strong>Буквенная часть:</strong> <span class="rs-mono">a³b²</span></p>
+                 <div class="mt-1"><strong>Примеры:</strong><br><span class="rs-mono">7x²y</span> → коэф. 7<br><span class="rs-mono">−x⁴</span> → коэф. −1<br><span class="rs-mono">x</span> → коэф. 1</div>`
+        },
+        {
+          color: '#9333ea',
+          title: 'Степень одночлена',
+          html: `<p>Сумма показателей степеней всех его переменных.</p>
+                 <div class="mt-1"><span class="rs-mono">5a³b²</span> → 3 + 2 = <b>5</b><br><span class="rs-mono">−7x⁴</span> → <b>4</b><br><span class="rs-mono">3xy</span> → 1 + 1 = <b>2</b><br><span class="rs-mono">8</span> → <b>0</b></div>`
+        }
+      ],
+      summary: [
+        'Одночлен — произведение числа и степеней переменных',
+        'Стандартный вид: число впереди, переменные по одному разу',
+        'Степень — сумма показателей всех переменных'
+      ]
+    };
+  }
+
+  // Адаптивные карточки под любой другой предмет (без лишних математических граф)
+  const isMath = ['Математика','Алгебра','Геометрия','Вероятность и статистика'].includes(subj);
+  const isLang = ['Русский язык','Английский язык','Литература'].includes(subj);
+  const isScience = ['Физика','Химия','Биология','География'].includes(subj);
+
+  const cards = [
+    {
+      color: '#ea580c',
+      title: 'Понятие и правило',
+      html: `<p>${th.rule}</p>`
+    },
+    {
+      color: '#0284c7',
+      title: isLang ? 'Верно или ошибка?' : 'Как правильно / Так нельзя',
+      html: `<div class="rs-vs">
+               <div class="rs-ok"><strong>✔ Правильно</strong><br>${th.example}</div>
+               <div class="rs-no"><strong>✖ Так нельзя</strong><br>${th.bad}</div>
+             </div>`
+    },
+    {
+      color: '#6366f1',
+      title: isMath ? 'Алгоритм решения' : (isScience ? 'Как применять в задачах' : 'Пошаговый разбор'),
+      html: `<ul>
+               <li>Внимательно прочитайте условие и выделите главное по теме «${topic}».</li>
+               <li>Определите, какое правило или признак подходит.</li>
+               <li>Выполните действие и обязательно проверьте ответ.</li>
+             </ul>`
+    }
+  ];
+
+  if (th.remember) {
+    cards.push({
+      color: '#059669',
+      title: 'Важно запомнить',
+      html: `<p>${th.remember}</p>`
+    });
+  }
+
+  return {
+    title: subtopic ? `${topic}: ${subtopic}` : topic,
+    badge: `${subj} · ${grade} класс`,
+    cards,
+    summary: [
+      th.remember || 'Сначала правило и проверка контекста — потом ответ.',
+      `Предмет: ${subj} (${grade} кл.)`
+    ]
+  };
+}
+
+let lastRuleSheetHtml = '';
+
+function generateRuleSheet() {
+  const grade = Number(document.getElementById('ruleGrade').value);
+  const subj = document.getElementById('ruleSubject').value;
+  const topic = document.getElementById('ruleTopic').value;
+  const subWrap = document.getElementById('ruleSubtopicWrap');
+  const subtopic = subWrap.style.display !== 'none' ? document.getElementById('ruleSubtopic').value : '';
+
+  const data = buildRuleData(subj, grade, topic, subtopic);
+  const cardsHtml = data.cards.map(c => `
+    <div class="rs-card">
+      <div class="rs-card-h" style="background:${c.color};">${c.title}</div>
+      <div class="rs-card-b">${c.html}</div>
+    </div>
+  `).join('');
+
+  const sumHtml = data.summary.map(s => `<span>✔ ${s}</span>`).join('');
+
+  const sheetHtml = `
+    <div class="rule-sheet" id="activeRuleSheet">
+      <div class="rule-sheet-head">
+        <div class="rule-sheet-badge">${data.badge}</div>
+        <div class="rule-sheet-title">${data.title}</div>
+        <span class="badge">Училка+</span>
+      </div>
+      <div class="rule-cards-grid">${cardsHtml}</div>
+      <div class="rs-summary">
+        <strong style="font-size:0.95rem;">Главное в уроке:</strong>
+        <div class="rs-summary-items">${sumHtml}</div>
+      </div>
+    </div>
+  `;
+
+  lastRuleSheetHtml = sheetHtml;
+  document.getElementById('ruleSheetContainer').innerHTML = sheetHtml;
+  document.getElementById('ruleDownloadBar').style.display = 'flex';
+}
+
+function downloadRuleSheet() {
+  if (!lastRuleSheetHtml) return;
+  const topic = document.getElementById('ruleTopic').value || 'правила';
+  const docHtml = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Правила: ${topic} — Училка+</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #f1f5f9; padding: 24px; color: #0f172a; }
+  .rule-sheet { max-width: 1020px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 12px 32px rgba(15,23,42,0.1); }
+  .rule-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
+  .rule-sheet-badge { background: #1d4ed8; color: #fff; padding: 6px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+  .rule-sheet-title { font-size: 30px; font-weight: 900; color: #1e3a8a; }
+  .badge { background: #e2e8f0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .rule-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .rs-card { border-radius: 18px; border: 1.5px solid #e2e8f0; background: #f8fafc; overflow: hidden; }
+  .rs-card-h { padding: 8px 14px; color: #fff; font-weight: 800; font-size: 15px; }
+  .rs-card-b { padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+  .rs-card-b ul { padding-left: 18px; margin-top: 6px; }
+  .rs-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; background: #e0f2fe; padding: 2px 6px; border-radius: 6px; display: inline-block; margin: 2px 2px 2px 0; }
+  .rs-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rs-ok { background: #dcfce7; border: 1px solid #86efac; border-radius: 10px; padding: 8px; }
+  .rs-no { background: #fee2e2; border: 1px solid #fca5a5; border-radius: 10px; padding: 8px; }
+  .rs-summary { margin-top: 14px; background: linear-gradient(135deg, #1d4ed8, #4f46e5); color: #fff; border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .rs-summary-items { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; }
+  @media print { body { background: #fff; padding: 0; } .rule-sheet { box-shadow: none; } }
+</style>
+</head>
+<body>${lastRuleSheetHtml}</body>
+</html>`;
+  const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `pravila-${topic.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'-')}.html`;
+  a.click();
+}
+
+function printRuleSheet() {
+  if (!lastRuleSheetHtml) return;
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Печать правил — Училка+</title><style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;} .rule-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;} .rs-card{border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;} .rs-card-h{color:#fff;padding:6px 12px;font-weight:700;} .rs-card-b{padding:10px 12px;font-size:13px;} .rs-vs{display:grid;grid-template-columns:1fr 1fr;gap:6px;} .rs-ok{background:#dcfce7;padding:6px;border-radius:8px;} .rs-no{background:#fee2e2;padding:6px;border-radius:8px;} .rs-summary{margin-top:12px;background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:12px;}</style></head><body>${lastRuleSheetHtml}</body></html>`);
+  w.document.close();
+  w.print();
+}
+
+initRulesTab();
 init();
 </script>
 </body>
