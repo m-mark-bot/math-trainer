@@ -529,8 +529,8 @@
     <div id="gameBox" class="card mt-3" style="display:none;">
       <div class="between">
         <div>
-          <span class="badge">7 класс · Алгебра / Математика</span>
-          <h3 class="mt-1">Сначала определи действие</h3>
+          <span class="badge" id="gameBadge">7 класс · Алгебра / Математика</span>
+          <h3 class="mt-1" id="gameTitle">Сначала определи действие</h3>
         </div>
         <div class="row">
           <span class="badge" id="gameScore">Счёт: 0</span>
@@ -538,28 +538,9 @@
         </div>
       </div>
 
-      <div class="rules-grid">
-        <div class="rule-panel">
-          <h4>Сложение и вычитание</h4>
-          <div class="rule-ex">3x + 2x = 5x</div>
-          <div class="rule-ex">4a² − 7a² = −3a²</div>
-          <div class="rule-note">Считаем коэффициенты. Буквенная часть подобных одночленов не меняется.</div>
-          <div class="rule-ex">2x + 3y</div>
-          <div class="rule-note" style="margin-bottom:0;">Неподобные слагаемые нельзя привести.</div>
-        </div>
-        <div class="rule-panel">
-          <h4>Умножение</h4>
-          <div class="rule-ex">3x · 2x = 6x²</div>
-          <div class="rule-ex">4a² · (−7a²) = −28a⁴</div>
-          <div class="rule-note">Умножаем коэффициенты. Показатели степеней одинаковых букв складываем.</div>
-          <div class="rule-ex">2x · 3y = 6xy</div>
-          <div class="rule-note" style="margin-bottom:0;">Можно умножать и неподобные одночлены.</div>
-        </div>
-      </div>
+      <div class="rules-grid" id="gameRulesGrid"></div>
 
-      <div class="remember-banner">
-        <strong>Запомни:</strong> 3x + 2x и 3x · 2x — разные действия. При сложении степень не меняется, при умножении степени с одинаковым основанием складываются.
-      </div>
+      <div class="remember-banner" id="gameRememberBanner"></div>
 
       <div class="mt-3">
         <h3>Выбери режим</h3>
@@ -619,27 +600,7 @@
       <div id="gameSimplifyWrap" style="display:none;" class="mt-3">
         <label class="muted">Упрости выражение (например: 11x^2 или 28x^4)</label>
         <input id="gameInput" class="mt-1" type="text" placeholder="Введите ответ" style="font-size:1.15rem;font-weight:700;text-align:center;">
-        <div class="kbd">
-          <button type="button" onclick="kbdAdd('7')">7</button>
-          <button type="button" onclick="kbdAdd('8')">8</button>
-          <button type="button" onclick="kbdAdd('9')">9</button>
-          <button type="button" onclick="kbdAdd('x')">x</button>
-          <button type="button" onclick="kbdBack()">⌫</button>
-          <button type="button" onclick="kbdAdd('4')">4</button>
-          <button type="button" onclick="kbdAdd('5')">5</button>
-          <button type="button" onclick="kbdAdd('6')">6</button>
-          <button type="button" onclick="kbdAdd('y')">y</button>
-          <button type="button" onclick="kbdAdd('^')">^</button>
-          <button type="button" onclick="kbdAdd('1')">1</button>
-          <button type="button" onclick="kbdAdd('2')">2</button>
-          <button type="button" onclick="kbdAdd('3')">3</button>
-          <button type="button" onclick="kbdAdd('a')">a</button>
-          <button type="button" onclick="kbdAdd('−')">−</button>
-          <button type="button" onclick="kbdAdd('0')">0</button>
-          <button type="button" onclick="kbdAdd('+')">+</button>
-          <button type="button" onclick="kbdClear()" style="grid-column:span 2;">Очистить</button>
-          <button type="button" class="btn-primary" onclick="checkGameExpr()">Проверить</button>
-        </div>
+        <div class="kbd" id="gameKbd"></div>
       </div>
       <div id="gameFeedback" class="callout rule mt-2" style="display:none;"></div>
       <div id="gameSummary" class="card mt-3" style="display:none;"></div>
@@ -1083,18 +1044,18 @@ const TOPIC_BANKS = {
     'Спирты, карбоновые кислоты и полимеры'
   ],
   bio: [
-    'Клетка и ткани',
-    'Растения и животные',
-    'Организм человека',
+    'Царства живой природы (Бактерии, Грибы, Растения, Животные)',
+    'Клетка — структурная и функциональная единица живого',
+    'Ткани растений и животных',
+    'Органы и системы органов растений',
     'Фотосинтез и дыхание растений',
-    'Бактерии, грибы и лишайники',
-    'Системы органов человека',
-    'Нервная и эндокринная регуляция',
-    'Генетика и наследственность',
-    'Эволюция и естественный отбор',
-    'Экология и биосфера',
-    'Микробиология и иммунитет',
-    'Биотехнологии'
+    'Размножение и развитие растений',
+    'Беспозвоночные и позвоночные животные',
+    'Опорно-двигательная и кровеносная системы человека',
+    'Нервная система и органы чувств человека',
+    'Обмен веществ, пищеварение и дыхание',
+    'Наследственность, изменчивость и генетика',
+    'Эволюция органического мира и экология'
   ],
   info: [
     'Системы счисления',
@@ -1171,6 +1132,87 @@ function getTopics(subj, grade) {
     }
   }
   return uniq;
+}
+
+
+const BIO_THEORY = {
+  'Царства живой природы (Бактерии, Грибы, Растения, Животные)': {
+    rule: 'Живые организмы делят на царства по строению клеток, способу питания и жизнедеятельности: бактерии (прокариоты без ядра), грибы (гетеротрофы с хитиновой клеточной стенкой), растения (автотрофы с хлоропластами и целлюлозой), животные (гетеротрофы без клеточной стенки).',
+    example: 'Бактерии — сенная палочка; Грибы — шампиньон, дрожжи; Растения — дуб, фасоль; Животные — лягушка, лисица.',
+    bad: 'Относить грибы к растениям только потому, что они неподвижны, или считать вирусы клеточными организмами.',
+    remember: 'Клеточная стенка: у растений — целлюлоза, у грибов — хитин, у животных её нет.'
+  },
+  'Клетка — структурная и функциональная единица живого': {
+    rule: 'Клетка — наименьшая единица строения и развития организмов. Основные части: мембрана (обмен веществ), цитоплазма (среда), ядро/нуклеоид (наследственная информация), митохондрии (энергия АТФ), рибосомы (синтез белка).',
+    example: 'В растительной клетке дополнительно есть клеточная стенка, хлоропласты и крупная вакуоль с клеточным соком.',
+    bad: 'Считать, что митохондрии есть только у животных (они есть и у растений, и у грибов).',
+    remember: 'Хлоропласты = фотосинтез; митохондрии = энергия; ядро = ДНК.'
+  },
+  'Ткани растений и животных': {
+    rule: 'Ткань — группа клеток и межклеточного вещества, сходных по строению и выполняющих общую функцию. У растений: образовательная, покровная, проводящая, механическая, основная. У животных: эпителиальная, соединительная, мышечная, нервная.',
+    example: 'Ксилема (сосуды) проводит воду вверх; флоэма (ситовидные трубки) — органические вещества; кровь — соединительная ткань.',
+    bad: 'Путать ткани органов с самими органами (например, называть кровь органом).',
+    remember: 'У растений — проводящие сосуды и устьица; у животных — нервная и мышечная ткани.'
+  },
+  'Органы и системы органов растений': {
+    rule: 'Вегетативные органы (корень, стебель, лист) обеспечивают питание и рост; генеративные (цветок, плод, семя) — размножение. Корень закрепляет растение и всасывает воду с минеральными солями.',
+    example: 'Главный корень развивается из корешка зародыша; корневые волоски увеличивают площадь всасывания.',
+    bad: 'Считать клубень картофеля корнем (это видоизменённый побег, на нём есть почки-«глазки»).',
+    remember: 'Побег = стебель + листья + почки.'
+  },
+  'Фотосинтез и дыхание растений': {
+    rule: 'Фотосинтез идёт на свету в хлоропластах: из CO₂ и H₂O образуются глюкоза и O₂. Дыхание идёт круглосуточно во всех живых клетках: органические вещества окисляются с поглощением O₂ и выделением CO₂ и энергии.',
+    example: '6CO₂ + 6H₂O → (свет, хлорофилл) → C₆H₁₂O₆ + 6O₂.',
+    bad: 'Думать, что растения дышат только ночью, а днём только фотосинтезируют.',
+    remember: 'Фотосинтез — запасает энергию на свету; дыхание — освобождает её всегда.'
+  },
+  'Размножение и развитие растений': {
+    rule: 'Половое размножение связано со слиянием гамет (образование семян/спор), вегетативное — с размножением частями тела (черенки, луковицы, усы) без изменения генотипа.',
+    example: 'У цветковых растений двойное оплодотворение; у папоротников и мхов для оплодотворения нужна вода.',
+    bad: 'Считать семена органом вегетативного размножения.',
+    remember: 'Черенок и луковица дают точную копию материнского растения.'
+  },
+  'Беспозвоночные и позвоночные животные': {
+    rule: 'Позвоночные (хордовые) имеют внутренний осевой скелет/позвоночник (рыбы, земноводные, пресмыкающиеся, птицы, млекопитающие). Беспозвоночные не имеют позвоночника (членистоногие, моллюски, черви).',
+    example: 'Насекомые — 3 пары ног и хитиновый панцирь; птицы — перья и теплокровность.',
+    bad: 'Относить китов и дельфинов к рыбам (это млекопитающие: выкармливают детёнышей молоком).',
+    remember: 'Теплокровные — только птицы и млекопитающие.'
+  },
+  'Опорно-двигательная и кровеносная системы человека': {
+    rule: 'Скелет и мышцы обеспечивают опору и движение. Сердце (4 камеры) и сосуды образуют два круга кровообращения: малый (газообмен в лёгких) и большой (доставка O₂ и веществ ко всем органам).',
+    example: 'Артерии несут кровь от сердца, вены — к сердцу, капилляры — обмен веществ.',
+    bad: 'Считать, что артериальная кровь всегда течёт только по артериям (в лёгочной артерии течёт венозная кровь).',
+    remember: 'Артерии = от сердца; вены = к сердцу.'
+  },
+  'Нервная система и органы чувств человека': {
+    rule: 'Нервная система регулирует работу организма с помощью рефлексов (рефлекторная дуга: рецептор → чувствительный нейрон → ЦНС → двигательный нейрон → рабочий орган).',
+    example: 'Коленный рефлекс; глаз — сетчатка с палочками (сумерки) и колбочками (цвет).',
+    bad: 'Путать головной и спинной мозг по функциям безусловных рефлексов.',
+    remember: 'Кора больших полушарий отвечает за сознание, речь и сложные условные рефлексы.'
+  },
+  'Обмен веществ, пищеварение и дыхание': {
+    rule: 'В пищеварительном тракте белки расщепляются до аминокислот, жиры — до глицерина и жирных кислот, углеводы — до глюкозы. В лёгких (альвеолах) происходит газообмен.',
+    example: 'Печень вырабатывает желчь (эмульгирует жиры); желудок расщепляет белки (пепсин).',
+    bad: 'Считать, что ферменты желудка переваривают пищу в тонком кишечнике (там работают ферменты поджелудочной и кишечного сока).',
+    remember: 'Белки → аминокислоты; углеводы → глюкоза; жиры → глицерин + жирные кислоты.'
+  },
+  'Наследственность, изменчивость и генетика': {
+    rule: 'Наследственность — передача признаков потомкам (ДНК, гены). Изменчивость — появление различий: наследственная (мутации, комбинации) и ненаследственная (модификационная, не затрагивает генотип).',
+    example: 'Загар — модификационная изменчивость; дальтонизм — наследственный признак.',
+    bad: 'Считать, что приобретённые при жизни тренировки или шрамы передаются детям по наследству.',
+    remember: 'Модификации имеют пределы — норму реакции.'
+  },
+  'Эволюция органического мира и экология': {
+    rule: 'Эволюция — историческое развитие видов под действием наследственной изменчивости, борьбы за существование и естественного отбора. Экология изучает связи организмов со средой (продуценты, консументы, редуценты).',
+    example: 'Цепь питания: трава (продуцент) → заяц (консумент I) → лиса (консумент II); бактерии гниения (редуценты).',
+    bad: 'Считать, что естественный отбор действует на одну особь без учёта размножения и среды.',
+    remember: 'Энергия по цепи питания передаётся примерно на 10% на каждый следующий уровень.'
+  }
+};
+
+function getTheoryEntry(subj, topic) {
+  if (subj === 'Биология' && BIO_THEORY[topic]) return BIO_THEORY[topic];
+  return THEORY[topic] || THEORY.default;
 }
 
 const THEORY = {
@@ -1788,7 +1830,7 @@ function renderTheory() {
       remember: `Контекст и маркер времени определяют форму глагола.`
     }
   };
-  const th = THEORY[topic] || subjFallback[subj] || THEORY.default;
+  const th = (subj === 'Биология' && BIO_THEORY[topic]) ? BIO_THEORY[topic] : (THEORY[topic] || subjFallback[subj] || THEORY.default);
   document.getElementById('theoryBox').innerHTML = `
     <div class="between">
       <div>
@@ -1900,13 +1942,162 @@ function backToTheory() {
   document.getElementById('theoryBox').style.display = 'block';
 }
 
-/* Игра «Сложи или умножь» */
+/* Игра «Сложи или умножь» — универсальная для всех предметов и тем */
+function getGameConfig() {
+  const subj = document.getElementById('trSubject')?.value || 'Математика';
+  const grade = Number(document.getElementById('trGrade')?.value || 7);
+  const topic = document.getElementById('trTopic')?.value || 'Одночлены и подобные слагаемые';
+  const tLow = topic.toLowerCase();
+  const th = getTheoryEntry(subj, topic);
+
+  if ((subj === 'Алгебра' || subj === 'Математика') && (tLow.includes('одночлен') || tLow.includes('подобн'))) {
+    return {
+      kind: 'monomials',
+      badge: `${grade} класс · ${subj} · ${topic}`,
+      title: 'Сначала определи действие',
+      panels: [
+        { h: 'Сложение и вычитание', ex: ['3x + 2x = 5x', '4a² − 7a² = −3a²'], note: 'Считаем коэффициенты. Буквенная часть подобных одночленов не меняется.', ex2: '2x + 3y', note2: 'Неподобные слагаемые нельзя привести.' },
+        { h: 'Умножение', ex: ['3x · 2x = 6x²', '4a² · (−7a²) = −28a⁴'], note: 'Умножаем коэффициенты. Показатели степеней одинаковых букв складываем.', ex2: '2x · 3y = 6xy', note2: 'Можно умножать и неподобные одночлены.' }
+      ],
+      remember: 'Запомни: 3x + 2x и 3x · 2x — разные действия. При сложении степень не меняется, при умножении степени с одинаковым основанием складываются.',
+      rules: [
+        { id: 'add', label: 'Привести подобные' },
+        { id: 'mul', label: 'Умножить одночлены' },
+        { id: 'none', label: 'Слагаемые не подобны' }
+      ],
+      keys: ['7','8','9','x','⌫','4','5','6','y','²','1','2','3','a','−','0','+','^','Очистить','Проверить']
+    };
+  }
+
+  if ((subj === 'Алгебра' || subj === 'Математика') && tLow.includes('степен')) {
+    return {
+      kind: 'power',
+      badge: `${grade} класс · ${subj} · ${topic}`,
+      title: 'Определи правило действий со степенями',
+      panels: [
+        { h: 'Произведение степеней', ex: ['a² · a³ = a⁵', '2³ · 2² = 2⁵ = 32'], note: 'При умножении степеней с одинаковым основанием показатели складываются.' },
+        { h: 'Частное и степень степени', ex: ['a⁵ : a² = a³', '(a²)³ = a⁶'], note: 'При делении показатели вычитаются, при возведении степени в степень — перемножаются.' }
+      ],
+      remember: th.remember || 'Основание оставляем тем же, а с показателями работаем по правилу действия.',
+      rules: [
+        { id: 'add', label: 'Сложить показатели (·)' },
+        { id: 'mul', label: 'Перемножить ((a^m)^n)' },
+        { id: 'none', label: 'Вычесть показатели (:)' }
+      ],
+      keys: ['7','8','9','a','⌫','4','5','6','x','²','1','2','3','³','−','0','+','^','Очистить','Проверить']
+    };
+  }
+
+  if (subj === 'Биология') {
+    return {
+      kind: 'bio',
+      badge: `${grade} класс · Биология · ${topic}`,
+      title: 'Биологический практикум: определи процесс и признак',
+      panels: [
+        { h: 'Суть темы', ex: [th.rule], note: '' },
+        { h: 'Примеры и ориентиры', ex: [th.example], note: th.remember || '' }
+      ],
+      remember: `Запомни: ${th.remember || 'Соотнеси структуру, процесс и функцию.'}`,
+      rules: [
+        { id: 'add', label: 'Верный признак / процесс' },
+        { id: 'mul', label: 'Функция / результат' },
+        { id: 'none', label: 'Ошибочное утверждение' }
+      ],
+      keys: ['Клетка','Ядро','Хлоропласт','Митохондрия','⌫','ДНК','АТФ','CO₂','O₂','Ткань','Орган','Рефлекс','Эволюция','Симбиоз','Очистить','Проверить']
+    };
+  }
+
+  if (subj === 'Русский язык') {
+    return {
+      kind: 'rus',
+      badge: `${grade} класс · Русский язык · ${topic}`,
+      title: 'Орфография и пунктуация: выбери правило',
+      panels: [
+        { h: 'Правило темы', ex: [th.rule], note: '' },
+        { h: 'Образцы и исключения', ex: [th.example], note: th.bad || '' }
+      ],
+      remember: `Запомни: ${th.remember || 'Проверяй морфему и грамматическую основу.'}`,
+      rules: [
+        { id: 'add', label: 'Нужна запятая / НН' },
+        { id: 'mul', label: 'Пишется слитно / ПРИ-' },
+        { id: 'none', label: 'Без запятой / Н / ПРЕ-' }
+      ],
+      keys: ['н','нн','при','пре','⌫','не','ни','ь','ъ','—','«','»',',','·','Очистить','Проверить']
+    };
+  }
+
+  if (subj === 'Английский язык') {
+    return {
+      kind: 'eng',
+      badge: `${grade} класс · English · ${topic}`,
+      title: 'Grammar & Usage: choose the rule',
+      panels: [
+        { h: 'Rule', ex: [th.rule], note: '' },
+        { h: 'Examples', ex: [th.example], note: th.remember || '' }
+      ],
+      remember: `Remember: ${th.remember || 'Check the time marker and subject.'}`,
+      rules: [
+        { id: 'add', label: 'Present / Base form' },
+        { id: 'mul', label: 'Continuous / -ing' },
+        { id: 'none', label: 'Past / Irregular' }
+      ],
+      keys: ['am','is','are','have','⌫','was','were','did','will','ed','ing','not','?','.', 'Очистить','Проверить']
+    };
+  }
+
+  return {
+    kind: 'generic',
+    badge: `${grade} класс · ${subj} · ${topic}`,
+    title: 'Практикум по теме: определи критерий',
+    panels: [
+      { h: 'Ключевое правило', ex: [th.rule], note: '' },
+      { h: 'Примеры и проверка', ex: [th.example], note: th.bad || '' }
+    ],
+    remember: `Запомни: ${th.remember || 'Опирайся на факты и определения темы.'}`,
+    rules: [
+      { id: 'add', label: 'Верное утверждение' },
+      { id: 'mul', label: 'Применение правила' },
+      { id: 'none', label: 'Ошибка / исключение' }
+    ],
+    keys: ['1','2','3','4','⌫','5','6','7','8','9','0','+','−','·','Очистить','Проверить']
+  };
+}
+
+function renderGameHeaderAndKeyboard() {
+  const cfg = getGameConfig();
+  document.getElementById('gameBadge').textContent = cfg.badge;
+  document.getElementById('gameTitle').textContent = cfg.title;
+  document.getElementById('gameRulesGrid').innerHTML = cfg.panels.map(p => `
+    <div class="rule-panel">
+      <h4>${p.h}</h4>
+      ${p.ex.map(e => `<div class="rule-ex">${e}</div>`).join('')}
+      ${p.note ? `<div class="rule-note">${p.note}</div>` : ''}
+      ${p.ex2 ? `<div class="rule-ex">${p.ex2}</div>` : ''}
+      ${p.note2 ? `<div class="rule-note" style="margin-bottom:0;">${p.note2}</div>` : ''}
+    </div>
+  `).join('');
+  document.getElementById('gameRememberBanner').innerHTML = cfg.remember;
+
+  document.getElementById('gameRuleBtns').innerHTML = cfg.rules.map(r =>
+    `<button type="button" onclick="checkGameRule('${r.id}')">${r.label}</button>`
+  ).join('');
+
+  const kbd = document.getElementById('gameKbd');
+  kbd.innerHTML = cfg.keys.map(k => {
+    if (k === '⌫') return `<button type="button" onclick="kbdBack()">⌫</button>`;
+    if (k === 'Очистить') return `<button type="button" onclick="kbdClear()">Очистить</button>`;
+    if (k === 'Проверить') return `<button type="button" class="btn-primary" onclick="checkGameExpr()">Проверить</button>`;
+    return `<button type="button" onclick="kbdAdd('${k.replace(/'/g,"\\'")}')">${k}</button>`;
+  }).join('');
+}
+
 function openGame() {
   switchTab('trainer');
   document.getElementById('theoryBox').style.display = 'none';
   document.getElementById('quizBox').style.display = 'none';
   document.getElementById('resultBox').style.display = 'none';
   document.getElementById('gameBox').style.display = 'block';
+  renderGameHeaderAndKeyboard();
   resetGameSeries();
 }
 function closeGame() {
@@ -1924,6 +2115,7 @@ function selectGameMode(mode) {
   resetGameSeries();
 }
 function resetGameSeries() {
+  renderGameHeaderAndKeyboard();
   state.gameStep = 0;
   state.gameCorrect = 0;
   state.gameErrors = [];
@@ -1931,8 +2123,57 @@ function resetGameSeries() {
   nextGameRound();
 }
 function buildGameRound(diff) {
+  const cfg = getGameConfig();
   const a = randInt(2, 7);
   const b = randInt(2, 7);
+
+  if (cfg.kind === 'power') {
+    const pick = randInt(0, 2);
+    if (pick === 0) return { expr:`a^${a} · a^${b}`, rule:'add', ans:`a^${a+b}` };
+    if (pick === 1) return { expr:`(a^${a})^${b}`, rule:'mul', ans:`a^${a*b}` };
+    const hi = Math.max(a, b) + 2, lo = Math.min(a, b);
+    return { expr:`a^${hi} : a^${lo}`, rule:'none', ans:`a^${hi-lo}` };
+  }
+
+  if (cfg.kind === 'bio') {
+    const items = [
+      { expr:'Хлоропласт: образование глюкозы и O₂ на свету', rule:'add', ans:'Фотосинтез' },
+      { expr:'Митохондрия: синтез АТФ при дыхании клетки', rule:'mul', ans:'Энергия' },
+      { expr:'Грибы — это автотрофные растения с хлорофиллом', rule:'none', ans:'Ошибка' }
+    ];
+    return items[randInt(0, items.length - 1)];
+  }
+
+  if (cfg.kind === 'rus') {
+    const items = [
+      { expr:'Книга, прочитанная вчера, лежала на столе.', rule:'add', ans:'нн' },
+      { expr:'приплыть к берегу', rule:'mul', ans:'при' },
+      { expr:'Прочитанная вчера книга лежала на столе.', rule:'none', ans:'н' }
+    ];
+    return items[randInt(0, items.length - 1)];
+  }
+
+  if (cfg.kind === 'eng') {
+    const items = [
+      { expr:'She ___ coffee every morning.', rule:'add', ans:'drinks' },
+      { expr:'Look! They ___ football now.', rule:'mul', ans:'are playing' },
+      { expr:'Yesterday we ___ to the park.', rule:'none', ans:'went' }
+    ];
+    return items[randInt(0, items.length - 1)];
+  }
+
+  if (cfg.kind === 'generic') {
+    const subj = document.getElementById('trSubject')?.value || 'Предмет';
+    const topic = document.getElementById('trTopic')?.value || 'Тема';
+    const th = getTheoryEntry(subj, topic);
+    const items = [
+      { expr:`${topic}: ${th.example}`, rule:'add', ans:'Верно' },
+      { expr:`Применение правила по теме «${topic}»`, rule:'mul', ans:'Применено' },
+      { expr:`Ошибка: ${th.bad}`, rule:'none', ans:'Ошибка' }
+    ];
+    return items[randInt(0, items.length - 1)];
+  }
+
   const v = diff === 1 ? 'x' : 'a';
   const kind = ['add','mul','none'][randInt(0, 2)];
   if (diff === 1) {
@@ -1966,11 +2207,11 @@ function nextGameRound() {
   document.getElementById('gameInput').value = '';
 
   if (state.gameMode === 'check') {
-    document.getElementById('gamePrompt').textContent = 'Без подсказок: сразу введите упрощённое выражение:';
+    document.getElementById('gamePrompt').textContent = 'Без подсказок: сразу введите ответ с экранной клавиатуры:';
     document.getElementById('gameRuleBtns').style.display = 'none';
     document.getElementById('gameSimplifyWrap').style.display = 'block';
   } else {
-    document.getElementById('gamePrompt').textContent = 'Сначала выберите правильное действие:';
+    document.getElementById('gamePrompt').textContent = 'Сначала выберите правильное правило / действие:';
     document.getElementById('gameRuleBtns').style.display = 'grid';
     document.getElementById('gameSimplifyWrap').style.display = 'none';
   }
@@ -1990,14 +2231,17 @@ function checkGameRule(rule) {
     state.gameScore++;
     document.getElementById('gameScore').textContent = `Счёт: ${state.gameScore}`;
     fb.className = 'callout rule mt-2';
-    fb.innerHTML = '<strong>Верно!</strong>Теперь упростите выражение с помощью экранной клавиатуры.';
+    fb.innerHTML = '<strong>Верно!</strong>Теперь введите ответ с помощью экранной клавиатуры.';
     document.getElementById('gameSimplifyWrap').style.display = 'block';
   } else {
     fb.className = 'callout bad mt-2';
-    fb.innerHTML = '<strong>Не совсем.</strong>Посмотрите на знак действия и степени букв.';
+    fb.innerHTML = '<strong>Не совсем.</strong>Сверьтесь с карточками правил выше.';
   }
 }
-function kbdAdd(ch) { document.getElementById('gameInput').value += ch; }
+function kbdAdd(ch) {
+  const map = { '²': '^2', '³': '^3' };
+  document.getElementById('gameInput').value += (map[ch] || ch);
+}
 function kbdBack() { const el = document.getElementById('gameInput'); el.value = el.value.slice(0,-1); }
 function kbdClear() { document.getElementById('gameInput').value = ''; }
 function checkGameExpr() {
@@ -2055,7 +2299,7 @@ function genMaterial(type, custom) {
   const t = custom?.topic || document.getElementById('matTopic').value;
   const count = Number(custom?.count || state.matCount || 10);
   const letters = ['а', 'б', 'в', 'г'];
-  const th = THEORY[t] || THEORY.default;
+  const th = getTheoryEntry(s, t);
   const taskType = custom?.taskType || document.getElementById('matTaskType')?.value || 'mixed';
   let tasks = buildTaskList(s, g, t, count);
   if (taskType === 'word') {
@@ -2149,6 +2393,28 @@ function genMaterial(type, custom) {
         subtitle: 'Разбиваем на удобные части',
         body: '• СЛОЖЕНИЕ: дополни первое число до 10, потом прибавь остаток.\n  Пример: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.\n\n• ВЫЧИТАНИЕ: сначала отними до 10, потом остаток.\n  Пример: 14 − 6 = 14 − 4 − 2 = 10 − 2 = 8.',
         accent: '#10b981'
+      });
+    } else if (s === 'Биология') {
+      slides.push({
+        tag: 'Суть темы · Просвещение',
+        title: 'Что это и как устроено',
+        subtitle: `${t} (${g} класс)`,
+        body: `${th.rule}`,
+        accent: '#10b981'
+      });
+      slides.push({
+        tag: 'Примеры из природы',
+        title: 'Разбираем на конкретных объектах',
+        subtitle: 'Ключевые признаки и процессы',
+        body: `${th.example}\n\nГлавный ориентир: ${th.remember}`,
+        accent: '#0284c7'
+      });
+      slides.push({
+        tag: 'Частое заблуждение',
+        title: 'Чего не стоит путать',
+        subtitle: 'Проверка биологической точности',
+        body: `Ошибка: ${th.bad}\n\nКак запомнить: ${th.remember}`,
+        accent: '#f59e0b'
       });
     } else {
       slides.push({
@@ -2564,7 +2830,7 @@ function onRuleTopicChange() {
 }
 
 function buildRuleData(subj, grade, topic, subtopic) {
-  const th = THEORY[topic] || THEORY.default;
+  const th = getTheoryEntry(subj, topic);
   const tLow = (topic || '').toLowerCase();
 
   // Специальный подробный шаблон как на примере пользователя (Алгебра 7 класс — Одночлен)
