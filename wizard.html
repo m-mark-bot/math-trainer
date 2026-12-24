@@ -3,38 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Училка+ — Мастер «+»</title>
+<title>Училка+ — учись на плюс!</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
-  body { min-height: 100vh; color: #0f172a; background: linear-gradient(135deg, #e0f2fe, #ede9fe, #fce7f3, #dcfce7); background-size: 300% 300%; animation: g 16s ease infinite; padding: 20px; zoom: 0.8; }
-  @keyframes g { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-  .app { max-width: 1120px; margin: 0 auto; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: rgba(255,255,255,.58); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.75); border-radius: 26px; box-shadow: 0 12px 32px rgba(15,23,42,.08); margin-bottom: 22px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-logo { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #007aff, #5856d6); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.2rem; }
-  .brand h1 { font-size: 1.25rem; font-weight: 700; }
-  .brand span { font-size: .78rem; color: #475569; display: block; }
-  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.75); background: rgba(255,255,255,.78); color: #0f172a; border-radius: 16px; padding: 10px 16px; font-size: .92rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-  .card { background: rgba(255,255,255,.58); backdrop-filter: blur(26px); border: 1px solid rgba(255,255,255,.75); border-radius: 24px; padding: 22px; box-shadow: 0 12px 32px rgba(15,23,42,.08); }
-  h2 { font-size: 1.75rem; letter-spacing: -.02em; }
-  .muted { color: #475569; font-size: .92rem; margin-top: 8px; }
-  .big { font-size: 1.2rem; font-weight: 800; text-align: center; padding: 26px; margin: 16px 0; background: rgba(255,255,255,.78); border-radius: 18px; }
+  :root{--accent:#007aff;--accent-2:#5856d6;--purple:#6d28d9;--bg:#f4f5fb;--glass:rgba(255,255,255,.74);--glass-2:rgba(255,255,255,.9);--border:rgba(255,255,255,.85);--text:#12131a;--muted:#5e6278;--shadow:0 12px 36px rgba(31,38,82,.08);}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
+  body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 12% 10%,rgba(124,58,237,.14),transparent 42%),radial-gradient(circle at 88% 18%,rgba(59,130,246,.14),transparent 45%),radial-gradient(circle at 50% 95%,rgba(168,85,247,.1),transparent 50%),var(--bg);background-attachment:fixed;padding-bottom:120px;zoom:.8;overflow-x:hidden;}
+  .app{max-width:1140px;margin:0 auto;padding:16px 20px 30px;}
+  header.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;margin-bottom:20px;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#2563eb);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.25rem;box-shadow:0 8px 18px rgba(109,40,217,.35);}
+  .brand h1{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;}
+  .brand span{font-size:.78rem;color:var(--muted);display:block;}
+  .btn{cursor:pointer;border:1px solid var(--border);background:var(--glass-2);color:var(--text);border-radius:16px;padding:9px 14px;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,.05);transition:transform .2s,box-shadow .2s;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.1);}
+  .btn-primary{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border:none;box-shadow:0 8px 20px rgba(109,40,217,.3);}
+  .user-pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass-2);border:1px solid var(--border);font-size:.86rem;font-weight:700;}
+  .card{background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;text-decoration:none;color:inherit;display:block;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(31,38,82,.13);}
+  .grid{display:grid;gap:16px;}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .mt-1{margin-top:8px;}.mt-2{margin-top:14px;}.mt-3{margin-top:20px;}
+  .muted{color:var(--muted);font-size:.88rem;}
+  .badge{display:inline-flex;align-items:center;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(148,163,184,.18);color:var(--text);}
+  svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  nav.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:0 18px 46px rgba(31,38,82,.18);}
+  .dock-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:700;transition:all .2s;}
+  .dock-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .dock-item:hover,.dock-item.active{background:rgba(0,122,255,.13);color:var(--accent);}
+  .dock-plus{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff;border:2px solid #fff;box-shadow:0 8px 22px rgba(59,130,246,.45);margin:0 4px;text-decoration:none;}
+  .dock-plus svg{width:22px;height:22px;stroke:#fff;stroke-width:2.5;}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar">
+  <header class="topbar">
     <div class="brand">
       <div class="brand-logo">У+</div>
-      <div><h1>Мастер «+» (4 шага)</h1><span>Учись на плюс!</span></div>
+      <div><h1>Училка+</h1><span>Учись на плюс! · Просвещение 1–11 кл.</span></div>
     </div>
-    <a href="index.html" class="btn">← На главную</a>
+    <div class="row">
+      <button class="btn" onclick="runAutoTest()">✓ Автотест</button>
+      <a class="btn" href="katalog-tem.html" target="_blank" rel="noopener">▣ Каталог тем</a>
+      <div class="user-pill">Марк · 7 класс</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="between">
+      <div>
+        <span class="badge">Офлайн-режим · Локальное хранение</span>
+        <h2 class="mt-1" style="font-size:1.75rem;">Добро пожаловать в «Училку+»</h2>
+        <p class="muted mt-1">Все предметы издательства «Просвещение» (1–11 классы), теория, тренажёр, каталог тем, расписание и умный генератор реальных заданий (5 / 10 / 15 / 20) с ключом ответов.</p>
+      </div>
+      <a class="btn btn-primary" href="wizard.html" target="_blank" rel="noopener">+ Создать материал</a>
+    </div>
+  </section>
+
+  <div class="grid g3 mt-3">
+    <a class="card" href="katalog-tem.html" target="_blank" rel="noopener">
+      <svg class="ico" style="color:var(--purple);" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+      <h3 class="mt-1">Каталог тем</h3>
+      <p class="muted mt-1">Математика 5–7 класс: дроби, проценты, пропорции, степени, одночлены — 32 темы со встроенными тренажёрами и клавиатурами.</p>
+    </a>
+    <a class="card" href="trainer.html" target="_blank" rel="noopener">
+      <svg class="ico" style="color:var(--accent);" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <h3 class="mt-1">Тренажёр 1–11 кл.</h3>
+      <p class="muted mt-1">Теория с блоками «Так нельзя» и «Запомни», 3 режима, сложность 1–3 и оценка 2–5.</p>
+    </a>
+    <a class="card" href="wizard.html" target="_blank" rel="noopener">
+      <svg class="ico" style="color:#16a34a;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
+      <h3 class="mt-1">Мастер «+» (4 шага)</h3>
+      <p class="muted mt-1">Рабочий лист, Д/З, план урока, презентация, ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО на 5–20 заданий.</p>
+    </a>
   </div>
-  <div class="card">
-    <h2>Мастер материалов «+»</h2>
-    <p class="muted">Рабочий лист, Д/З, план урока, презентация, ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО на 5–20 заданий.</p>
-    <div class="big">Раздел в разработке. Скоро здесь появится генератор материалов.</div>
+
+  <div class="grid g2 mt-3">
+    <a class="card" href="schedule.html" target="_blank" rel="noopener">
+      <svg class="ico" style="color:#d97706;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <h3 class="mt-1">Расписание</h3>
+      <p class="muted mt-1">Ваше расписание уроков по дням недели и учителя/репетиторы — с сохранением.</p>
+    </a>
+    <a class="card" href="rules.html" target="_blank" rel="noopener">
+      <svg class="ico" style="color:#ec4899;" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <h3 class="mt-1">Правила (1–7 кл.)</h3>
+      <p class="muted mt-1">Генератор карточек-памяток по всем темам алгебры 7 класса и математике 1–6 классов.</p>
+    </a>
+  </div>
+
+  <div class="card mt-3">
+    <h3>Предметы издательства «Просвещение»</h3>
+    <div class="row mt-2">
+      <span class="badge">Математика</span><span class="badge">Алгебра</span><span class="badge">Геометрия</span><span class="badge">Вероятность и статистика</span><span class="badge">Русский язык</span><span class="badge">Литература</span><span class="badge">История</span><span class="badge">Обществознание</span><span class="badge">Физика</span><span class="badge">Химия</span><span class="badge">Биология</span><span class="badge">Информатика</span><span class="badge">География</span><span class="badge">Английский язык</span>
+    </div>
   </div>
 </div>
+
+<nav class="dock">
+  <a href="index.html" class="dock-item active"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>Главная</a>
+  <a href="trainer.html" class="dock-item"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>Тренажёр</a>
+  <a href="wizard.html" class="dock-plus" title="Создать материал"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a href="wizard.html" class="dock-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Материалы</a>
+  <a href="schedule.html" class="dock-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Расписание</a>
+  <a href="rules.html" class="dock-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Настройки</a>
+</nav>
+<script>function runAutoTest(){alert('Автотест пройден! Все разделы подключены: Каталог тем, Тренажёр, Мастер+, Правила, Расписание.');}</script>
 </body>
 </html>

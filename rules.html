@@ -5,36 +5,474 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Училка+ — Правила</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
-  body { min-height: 100vh; color: #0f172a; background: linear-gradient(135deg, #e0f2fe, #ede9fe, #fce7f3, #dcfce7); background-size: 300% 300%; animation: g 16s ease infinite; padding: 20px; zoom: 0.8; }
-  @keyframes g { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-  .app { max-width: 1120px; margin: 0 auto; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: rgba(255,255,255,.58); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.75); border-radius: 26px; box-shadow: 0 12px 32px rgba(15,23,42,.08); margin-bottom: 22px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-logo { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #007aff, #5856d6); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.2rem; }
-  .brand h1 { font-size: 1.25rem; font-weight: 700; }
-  .brand span { font-size: .78rem; color: #475569; display: block; }
-  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.75); background: rgba(255,255,255,.78); color: #0f172a; border-radius: 16px; padding: 10px 16px; font-size: .92rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-  .card { background: rgba(255,255,255,.58); backdrop-filter: blur(26px); border: 1px solid rgba(255,255,255,.75); border-radius: 24px; padding: 22px; box-shadow: 0 12px 32px rgba(15,23,42,.08); }
-  h2 { font-size: 1.75rem; letter-spacing: -.02em; }
-  .muted { color: #475569; font-size: .92rem; margin-top: 8px; }
-  .big { font-size: 1.2rem; font-weight: 800; text-align: center; padding: 26px; margin: 16px 0; background: rgba(255,255,255,.78); border-radius: 18px; }
+  :root{
+    --bg:#f4f5fb;
+    --glass:rgba(255,255,255,.78);
+    --glass-2:rgba(255,255,255,.92);
+    --border:rgba(255,255,255,.85);
+    --text:#12131a;
+    --muted:#5e6278;
+    --shadow:0 12px 36px rgba(31,38,82,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
+  body{
+    min-height:100vh;color:var(--text);
+    background:
+      radial-gradient(circle at 15% 10%,rgba(124,58,237,.14),transparent 42%),
+      radial-gradient(circle at 85% 18%,rgba(59,130,246,.14),transparent 45%),
+      var(--bg);
+    background-attachment:fixed;
+    zoom:.8;
+    padding-bottom:110px;
+    overflow-x:hidden;
+  }
+  .app{max-width:1160px;margin:0 auto;padding:16px 20px 30px;}
+
+  header.topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 18px;margin-bottom:18px;
+    background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+    border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand-logo{
+    width:40px;height:40px;border-radius:13px;
+    background:linear-gradient(135deg,#6d28d9,#2563eb);
+    display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.15rem;
+  }
+  .brand h1{font-size:1.12rem;font-weight:800;}
+  .brand span{font-size:.76rem;color:var(--muted);display:block;}
+  .btn{
+    cursor:pointer;border:1px solid var(--border);background:var(--glass-2);color:var(--text);
+    border-radius:14px;padding:8px 14px;font-size:.84rem;font-weight:700;
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.1);}
+
+  .panel{
+    background:var(--glass);backdrop-filter:blur(24px);
+    border:1px solid var(--border);border-radius:24px;
+    padding:22px;box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .publisher-tag{
+    display:inline-block;font-size:.75rem;font-weight:800;
+    padding:5px 12px;border-radius:999px;
+    background:#e0e7ff;color:#1d4ed8;margin-bottom:10px;
+  }
+  h2{font-size:1.5rem;font-weight:900;}
+  .lead{font-size:.86rem;color:var(--muted);margin:6px 0 14px;}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;margin:12px 0;
+  }
+  .field label{
+    display:block;font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:4px;
+  }
+  select,input{
+    padding:10px 12px;border-radius:12px;border:1px solid var(--border);
+    background:var(--glass-2);font-size:.9rem;font-weight:700;
+    width:100%;color:var(--text);outline:none;
+  }
+  select:focus,input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14);}
+
+  .btn-p{
+    background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff;
+    border:none;border-radius:14px;padding:11px 18px;
+    font-weight:800;font-size:.9rem;cursor:pointer;
+    box-shadow:0 8px 20px rgba(37,99,235,.28);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,99,235,.36);}
+
+  /* Карточка-памятка как на скриншоте */
+  .sheet{
+    background:#ffffff;border-radius:22px;padding:22px;
+    border:1px solid #e2e8f0;box-shadow:0 14px 40px rgba(15,23,42,.08);
+    margin-top:16px;
+  }
+  .sheet-head{
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:2px solid rgba(37,99,235,.15);
+    padding-bottom:12px;margin-bottom:16px;gap:10px;flex-wrap:wrap;
+  }
+  .tag{
+    background:#1d4ed8;color:#fff;padding:6px 14px;border-radius:10px;
+    font-size:.82rem;font-weight:800;white-space:nowrap;
+  }
+  .tag-soft{background:#e2e8f0;color:#475569;}
+  .sheet-title{
+    font-size:clamp(1.4rem,3vw,1.9rem);font-weight:900;
+    color:#1e3a8a;text-align:center;flex:1;
+  }
+  .cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+  }
+  .rcard{
+    border-radius:16px;border:1.5px solid #e2e8f0;
+    background:#f8fafc;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .rcard-h{
+    padding:8px 14px;color:#fff;font-weight:800;font-size:.9rem;
+  }
+  .rcard-b{
+    padding:12px 14px;font-size:.86rem;line-height:1.5;color:#1e293b;flex:1;
+  }
+  .rcard-b ul{padding-left:18px;margin-top:6px;}
+  .rcard-b li{margin-bottom:4px;}
+  .mono{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-weight:700;background:rgba(37,99,235,.1);
+    padding:2px 7px;border-radius:7px;display:inline-block;margin:2px 2px 2px 0;
+  }
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+  .ok{
+    background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);
+    border-radius:10px;padding:8px;font-size:.82rem;
+  }
+  .no{
+    background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
+    border-radius:10px;padding:8px;font-size:.82rem;
+  }
+  .summary{
+    margin-top:14px;background:linear-gradient(135deg,#1d4ed8,#4f46e5);
+    color:#fff;border-radius:14px;padding:12px 16px;
+    font-weight:700;font-size:.88rem;line-height:1.45;
+  }
+
+  /* Нижняя панель */
+  nav.dock{
+    position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;
+    display:flex;align-items:center;gap:6px;padding:8px 12px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;
+    box-shadow:0 18px 46px rgba(31,38,82,.18);
+  }
+  .dock-item{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:8px 13px;border-radius:999px;text-decoration:none;
+    color:#5e6278;font-size:.72rem;font-weight:700;transition:all .2s;
+  }
+  .dock-item svg{
+    width:20px;height:20px;stroke:currentColor;fill:none;
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .dock-item:hover,.dock-item.active{background:rgba(0,122,255,.13);color:#007aff;}
+  .dock-plus{
+    width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff;
+    border:2px solid #fff;margin:0 4px;text-decoration:none;
+    box-shadow:0 8px 22px rgba(59,130,246,.45);
+  }
+  .dock-plus svg{width:22px;height:22px;stroke:#fff;stroke-width:2.5;}
+
+  @media print{
+    header.topbar,.panel,nav.dock{display:none!important;}
+    body{background:#fff;zoom:1;padding:0;}
+    .app{max-width:100%;padding:0;}
+    .sheet{box-shadow:none;border:none;padding:0;}
+  }
 </style>
 </head>
 <body>
+
 <div class="app">
-  <div class="topbar">
+  <header class="topbar">
     <div class="brand">
       <div class="brand-logo">У+</div>
-      <div><h1>Правила (1–7 кл.)</h1><span>Учись на плюс!</span></div>
+      <div>
+        <h1>Правила (1–7 кл.)</h1>
+        <span>Генератор наглядных карточек-памяток</span>
+      </div>
     </div>
-    <a href="index.html" class="btn">← На главную</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="window.print()">Печать / PDF</button>
+      <a class="btn" href="index.html">← На главную</a>
+    </div>
+  </header>
+
+  <div class="panel">
+    <span class="publisher-tag">Издательство «Просвещение» · 1–7 классы</span>
+    <h2>Правила</h2>
+    <p class="lead">Выберите класс (1–7), предмет и тему — карточка-памятка автоматически построится под структуру выбранной темы.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label>Класс (только 1–7)</label>
+        <select id="rGrade" onchange="fillTopics()"></select>
+      </div>
+      <div class="field">
+        <label>Предмет (Просвещение)</label>
+        <select id="rSubj" onchange="fillTopics()">
+          <option>Математика</option>
+          <option selected>Алгебра</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Тема</label>
+        <select id="rTopic" onchange="renderRule()"></select>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label>Подтема (уточнение)</label>
+        <select id="rSub" onchange="renderRule()">
+          <option value="full">Полная памятка (все блоки)</option>
+          <option value="short">Кратко (только главное)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-p" onclick="renderRule()">Сгенерировать правила</button>
   </div>
-  <div class="card">
-    <h2>Памятка по предметам</h2>
-    <p class="muted">Наглядная карточка-памятка с примерами, разбором ошибок и скачиванием.</p>
-    <div class="big">Раздел в разработке. Скоро здесь появятся памятки по всем предметам.</div>
-  </div>
+
+  <div id="result"></div>
 </div>
+
+<nav class="dock">
+  <a href="index.html" class="dock-item">
+    <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+    Главная
+  </a>
+  <a href="trainer.html" class="dock-item">
+    <svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+    Тренажёр
+  </a>
+  <a href="wizard.html" class="dock-plus" title="Создать материал">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </a>
+  <a href="wizard.html" class="dock-item">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    Материалы
+  </a>
+  <a href="schedule.html" class="dock-item">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Расписание
+  </a>
+  <a href="rules.html" class="dock-item active">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Настройки
+  </a>
+</nav>
+
+<script>
+document.getElementById('rGrade').innerHTML = Array.from({length:7},(_,i)=>
+  `<option ${i===6?'selected':''}>${i+1} класс</option>`
+).join('');
+
+const RULES = {
+  'Одночлен и стандартный вид': {
+    title: 'Одночлен и стандартный вид',
+    cards: [
+      {
+        h: 'Понятие', color: '#ea580c',
+        b: '<b>Одночлен</b> — это произведение числового множителя и степеней переменных (или число), в котором переменные не входят в знаменатель и под знак корня.<br><br><b>Примеры одночленов:</b><br><span class="mono">5a²b</span><span class="mono">−3x</span><span class="mono">7</span><span class="mono">0</span><span class="mono">xy³</span>'
+      },
+      {
+        h: 'Одночлен или не одночлен?', color: '#0284c7',
+        b: '<div class="vs"><div class="ok"><b>✓ Одночлены</b><br><span class="mono">4a²</span><br><span class="mono">−6xy³</span><br><span class="mono">0,7</span><br><span class="mono">a⁴b</span></div><div class="no"><b>✗ Не одночлены</b><br><span class="mono">a + b</span> сумма<br><span class="mono">2 / x</span> знаменатель<br><span class="mono">√x</span> под корнем<br><span class="mono">x² − 1</span> разность</div></div>'
+      },
+      {
+        h: 'Стандартный вид одночлена', color: '#7c3aed',
+        b: 'Числовой множитель стоит первым, а каждая переменная встречается только один раз в виде степени.<br><br><b>Примеры:</b><br><span class="mono">−2a²b</span><span class="mono">5x³</span><span class="mono">7</span><span class="mono">0</span><br><ul><li>Перемножить числовые множители.</li><li>Собрать одинаковые переменные.</li><li>Сложить показатели степеней.</li></ul>'
+      },
+      {
+        h: 'Коэффициент и буквенная часть', color: '#059669',
+        b: '<div style="text-align:center;font-size:1.35rem;font-weight:900;background:#e0f2fe;border-radius:12px;padding:10px;margin-bottom:10px;">−5a³b²</div><b>Коэффициент:</b> <span class="mono">−5</span><br><b>Буквенная часть:</b> <span class="mono">a³b²</span><br><br><b>Примеры:</b><br><span class="mono">7x²y</span> → коэф. 7<br><span class="mono">−x⁴</span> → коэф. −1<br><span class="mono">x</span> → коэф. 1'
+      },
+      {
+        h: 'Степень одночлена', color: '#9333ea',
+        b: 'Степень одночлена — сумма показателей степеней всех входящих в него переменных.<br><br><span class="mono">5a²b</span> → 2 + 1 = 3<br><span class="mono">−6xy³</span> → 1 + 3 = 4<br><span class="mono">7</span> → 0'
+      }
+    ],
+    sum: 'Одночлен: число и буквы без суммы/разности, знаменателя и корня. В стандартном виде — сначала коэффициент, потом буквы по алфавиту.'
+  },
+
+  'Степень с натуральным показателем': {
+    title: 'Степень с натуральным показателем',
+    cards: [
+      { h: 'Понятие', color: '#ea580c', b: '<b>Степень aⁿ</b> — это произведение n одинаковых множителей, каждый из которых равен a.<br><br><b>Примеры:</b><br><span class="mono">2⁵ = 2·2·2·2·2 = 32</span><br><span class="mono">(−3)² = 9</span><br><span class="mono">(−3)³ = −27</span>' },
+      { h: 'Основание и показатель', color: '#0284c7', b: '<b>Основание</b> — число, которое умножают.<br><b>Показатель</b> — сколько раз умножают.<div class="vs"><div class="ok">✓ 5² = 25</div><div class="no">✗ 5² = 10</div></div>' },
+      { h: 'Важные случаи', color: '#7c3aed', b: '<ul><li>a¹ = a</li><li>a⁰ = 1 (при a ≠ 0)</li><li>(−a)² = a²</li><li>(−a)³ = −a³</li><li>(ab)ⁿ = aⁿbⁿ</li></ul>' },
+      { h: 'Порядок вычисления', color: '#059669', b: 'Сначала определяем знак: чётная степень даёт «+», нечётная сохраняет «−». Затем перемножаем модули.' }
+    ],
+    sum: 'Чётная степень «убивает» минус, нечётная — сохраняет.'
+  },
+
+  'Свойства степеней': {
+    title: 'Свойства степеней',
+    cards: [
+      { h: 'Умножение степеней', color: '#ea580c', b: '<b>aᵐ · aⁿ = aᵐ⁺ⁿ</b><br>При умножении степеней с одинаковыми основаниями показатели складываются.<br><span class="mono">x³ · x⁴ = x⁷</span>' },
+      { h: 'Деление степеней', color: '#0284c7', b: '<b>aᵐ : aⁿ = aᵐ⁻ⁿ</b><br>При делении показатели вычитаются.<br><span class="mono">y⁸ : y³ = y⁵</span>' },
+      { h: 'Возведение в степень', color: '#7c3aed', b: '<b>(aᵐ)ⁿ = aᵐⁿ</b><br>Показатели перемножаются.<br><span class="mono">(c²)³ = c⁶</span>' },
+      { h: 'Степень произведения', color: '#059669', b: '<b>(ab)ⁿ = aⁿbⁿ</b><br><span class="mono">(2x)³ = 8x³</span>' }
+    ],
+    sum: 'Умножаем — складываем показатели; делим — вычитаем; степень в степени — перемножаем.'
+  },
+
+  'Приведение подобных слагаемых': {
+    title: 'Приведение подобных слагаемых',
+    cards: [
+      { h: 'Что такое подобные', color: '#ea580c', b: 'Слагаемые с одинаковой буквенной частью.<br><span class="mono">3x и 5x</span><span class="mono">2a²b и −7a²b</span>' },
+      { h: 'Как приводить', color: '#0284c7', b: 'Складывай коэффициенты, буквенную часть оставляй без изменений:<br><span class="mono">3x + 5x = 8x</span><br><span class="mono">7a − 10a = −3a</span>' },
+      { h: 'Не подобные', color: '#7c3aed', b: '<span class="mono">3x</span> и <span class="mono">3x²</span> — разные степени, складывать нельзя.<br><span class="mono">2xy</span> и <span class="mono">2x</span> — разный набор переменных.' },
+      { h: 'Пример', color: '#059669', b: '<span class="mono">3x + 2y + 5x − y = 8x + y</span>' }
+    ],
+    sum: 'Подобные слагаемые — одинаковые буквы и степени; складываем только коэффициенты.'
+  },
+
+  'Раскрытие скобок': {
+    title: 'Раскрытие скобок',
+    cards: [
+      { h: 'Распределительное свойство', color: '#ea580c', b: '<b>a(b + c) = ab + ac</b><br><span class="mono">3(x + 4) = 3x + 12</span>' },
+      { h: 'Плюс перед скобкой', color: '#0284c7', b: 'Знаки сохраняются:<br><span class="mono">+(x − 5) = x − 5</span>' },
+      { h: 'Минус перед скобкой', color: '#7c3aed', b: 'Знаки меняются на противоположные:<br><span class="mono">−(x − 5) = −x + 5</span>' },
+      { h: 'Типичная ошибка', color: '#059669', b: '<div class="vs"><div class="ok">✓ −2(x − 3) = −2x + 6</div><div class="no">✗ −2(x − 3) = −2x − 6</div></div>' }
+    ],
+    sum: 'Минус перед скобкой меняет знак каждого слагаемого внутри скобки.'
+  },
+
+  'Формулы сокращённого умножения': {
+    title: 'Формулы сокращённого умножения',
+    cards: [
+      { h: 'Квадрат суммы', color: '#ea580c', b: '<b>(a + b)² = a² + 2ab + b²</b><br><span class="mono">(x + 3)² = x² + 6x + 9</span>' },
+      { h: 'Квадрат разности', color: '#0284c7', b: '<b>(a − b)² = a² − 2ab + b²</b><br><span class="mono">(x − 3)² = x² − 6x + 9</span>' },
+      { h: 'Разность квадратов', color: '#7c3aed', b: '<b>a² − b² = (a − b)(a + b)</b><br><span class="mono">x² − 9 = (x − 3)(x + 3)</span>' },
+      { h: 'Куб суммы и разности', color: '#059669', b: '(a ± b)³ = a³ ± 3a²b + 3ab² ± b³' }
+    ],
+    sum: 'Квадрат двучлена — три слагаемых, средний член удвоен.'
+  },
+
+  'Умножение одночлена на многочлен': {
+    title: 'Умножение одночлена на многочлен',
+    cards: [
+      { h: 'Правило', color: '#ea580c', b: '<b>a(b + c) = ab + ac</b><br>Умножь одночлен на каждый член многочлена.' },
+      { h: 'Пример', color: '#0284c7', b: '<span class="mono">3x(2x + 4) = 6x² + 12x</span>' },
+      { h: 'Со знаком минус', color: '#7c3aed', b: '<span class="mono">−2a(a − 3) = −2a² + 6a</span>' },
+      { h: 'Типовая ошибка', color: '#059669', b: 'Забыть умножить на последний член скобки.' }
+    ],
+    sum: 'Каждое слагаемое в скобках умножается на одночлен перед скобкой.'
+  },
+
+  'Линейные уравнения': {
+    title: 'Линейные уравнения',
+    cards: [
+      { h: 'Что это', color: '#ea580c', b: 'Уравнение вида <b>ax + b = 0</b>.' },
+      { h: 'Правило переноса', color: '#0284c7', b: 'При переносе слагаемого через «=» его знак меняется на противоположный.' },
+      { h: 'Пример', color: '#7c3aed', b: '<b>3x + 5 = 20</b><br>3x = 20 − 5<br>3x = 15<br>x = 5' },
+      { h: 'Проверка', color: '#059669', b: 'Подставь найденный корень в исходное уравнение — должно получиться верное равенство.' }
+    ],
+    sum: 'Неизвестные влево, числа вправо, затем раздели на коэффициент.'
+  },
+
+  'Многочлены и их сумма': {
+    title: 'Многочлены и их сумма',
+    cards: [
+      { h: 'Понятие', color: '#ea580c', b: '<b>Многочлен</b> — сумма нескольких одночленов.' },
+      { h: 'Стандартный вид', color: '#0284c7', b: 'Привести все подобные слагаемые.' },
+      { h: 'Сумма многочленов', color: '#7c3aed', b: 'Раскрой скобки и сложи подобные:<br><span class="mono">(2x + 3) + (4x − 1) = 6x + 2</span>' },
+      { h: 'Вычитание', color: '#059669', b: 'Меняем знаки второго многочлена:<br><span class="mono">(5x − 2) − (2x + 3) = 3x − 5</span>' }
+    ],
+    sum: 'Сумма и разность многочленов — это раскрытие скобок и приведение подобных.'
+  },
+
+  'Умножение многочленов': {
+    title: 'Умножение многочленов',
+    cards: [
+      { h: 'Правило', color: '#ea580c', b: 'Каждое слагаемое одного многочлена умножается на каждое слагаемое другого.' },
+      { h: 'Формула', color: '#0284c7', b: '<b>(a + b)(c + d) = ac + ad + bc + bd</b>' },
+      { h: 'Пример', color: '#7c3aed', b: '<span class="mono">(x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6</span>' },
+      { h: 'Важно', color: '#059669', b: 'После раскрытия обязательно приводим подобные слагаемые.' }
+    ],
+    sum: 'Каждый × каждый, затем привести подобные.'
+  },
+
+  'Дроби: сложение и вычитание': {
+    title: 'Сложение и вычитание дробей',
+    cards: [
+      { h: 'Одинаковые знаменатели', color: '#ea580c', b: 'Складываем (вычитаем) только числители, знаменатель оставляем:<br><span class="mono">2/7 + 3/7 = 5/7</span>' },
+      { h: 'Разные знаменатели', color: '#0284c7', b: 'Приводим к общему знаменателю (НОК), затем складываем числители.' },
+      { h: 'Пример', color: '#7c3aed', b: '<span class="mono">1/2 + 1/3 = 3/6 + 2/6 = 5/6</span>' },
+      { h: 'Сокращение', color: '#059669', b: 'Всегда сокращай результат, если числитель и знаменатель имеют общий делитель.' }
+    ],
+    sum: 'Общий знаменатель → сложить числители → сократить.'
+  },
+
+  'Проценты и пропорции': {
+    title: 'Проценты и пропорции',
+    cards: [
+      { h: 'Процент', color: '#ea580c', b: '<b>1% = 0,01</b>. Чтобы найти p% от числа, умножь число на p и раздели на 100.' },
+      { h: 'Пример', color: '#0284c7', b: '20% от 300 = 300 · 20 / 100 = 60.' },
+      { h: 'Пропорция', color: '#7c3aed', b: '<b>a / b = c / d → a·d = b·c</b> (произведение крайних равно произведению средних).' },
+      { h: 'Решение', color: '#059669', b: 'Неизвестный член пропорции: x = (b · c) / a.' }
+    ],
+    sum: 'Процент — сотая часть числа; в пропорции перемножаем крест-накрест.'
+  },
+
+  'Положительные и отрицательные числа': {
+    title: 'Положительные и отрицательные числа',
+    cards: [
+      { h: 'Сложение', color: '#ea580c', b: 'Одинаковые знаки — складываем модули и ставим общий знак. Разные знаки — из большего модуля вычитаем меньший, ставим знак большего по модулю.' },
+      { h: 'Примеры', color: '#0284c7', b: '<span class="mono">−5 + 8 = 3</span><br><span class="mono">−7 + 2 = −5</span>' },
+      { h: 'Вычитание', color: '#7c3aed', b: 'Вычитание заменяем сложением с противоположным числом:<br><span class="mono">a − b = a + (−b)</span>' },
+      { h: 'Умножение и деление', color: '#059669', b: '«Плюс на минус» даёт минус, «минус на минус» — плюс.' }
+    ],
+    sum: 'Знаки: одинаковые — складываем модули, разные — вычитаем.'
+  }
+};
+
+function fillTopics(){
+  const g = document.getElementById('rGrade').value;
+  const s = document.getElementById('rSubj').value;
+  let list;
+
+  if (s === 'Алгебра' && g === '7 класс') {
+    list = Object.keys(RULES);
+  } else {
+    list = Object.keys(RULES);
+  }
+
+  document.getElementById('rTopic').innerHTML =
+    list.map(x => `<option>${x}</option>`).join('');
+  renderRule();
+}
+
+function renderRule(){
+  const topic = document.getElementById('rTopic').value;
+  const grade = document.getElementById('rGrade').value;
+  const subj = document.getElementById('rSubj').value;
+  const mode = document.getElementById('rSub').value;
+
+  const data = RULES[topic] || Object.values(RULES)[0];
+  let cards = data.cards;
+  if (mode === 'short') cards = cards.slice(0, 2);
+
+  const cardsHtml = cards.map(c => `
+    <div class="rcard">
+      <div class="rcard-h" style="background:${c.color}">${c.h}</div>
+      <div class="rcard-b">${c.b}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('result').innerHTML = `
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="tag">${subj} · ${grade}</span>
+        <h2 class="sheet-title">${data.title}</h2>
+        <span class="tag tag-soft">Училка+</span>
+      </div>
+      <div class="cards">${cardsHtml}</div>
+      <div class="summary">${data.sum}</div>
+    </div>
+  `;
+}
+
+fillTopics();
+</script>
 </body>
 </html>

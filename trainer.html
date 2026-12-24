@@ -3,65 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Училка+ — Тренажёр</title>
+<title>Училка+ — Мастер «+»</title>
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
-  body {
-    min-height: 100vh; color: #0f172a;
-    background: linear-gradient(135deg, #e0f2fe, #ede9fe, #fce7f3, #dcfce7);
-    background-size: 300% 300%; animation: g 16s ease infinite;
-    padding: 20px; zoom: 0.8;
-  }
-  @keyframes g { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-  .app { max-width: 1120px; margin: 0 auto; }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 20px; background: rgba(255,255,255,.58);
-    backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255,255,255,.75); border-radius: 26px;
-    box-shadow: 0 12px 32px rgba(15,23,42,.08); margin-bottom: 22px; flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-logo {
-    width: 40px; height: 40px; border-radius: 14px;
-    background: linear-gradient(135deg, #007aff, #5856d6);
-    display: grid; place-items: center; color: #fff;
-    font-weight: 800; font-size: 1.2rem; box-shadow: 0 6px 18px rgba(0,122,255,.32);
-  }
-  .brand h1 { font-size: 1.25rem; font-weight: 700; }
-  .brand span { font-size: .78rem; color: #475569; display: block; }
-  .btn {
-    cursor: pointer; border: 1px solid rgba(255,255,255,.75);
-    background: rgba(255,255,255,.78); color: #0f172a;
-    border-radius: 16px; padding: 10px 16px; font-size: .92rem; font-weight: 600;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .card {
-    background: rgba(255,255,255,.58); backdrop-filter: blur(26px) saturate(190%);
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
-    border: 1px solid rgba(255,255,255,.75); border-radius: 24px;
-    padding: 22px; box-shadow: 0 12px 32px rgba(15,23,42,.08);
-  }
-  h2 { font-size: 1.75rem; letter-spacing: -.02em; }
-  .muted { color: #475569; font-size: .92rem; margin-top: 8px; }
-  .big { font-size: 1.2rem; font-weight: 800; text-align: center; padding: 26px; margin: 16px 0; background: rgba(255,255,255,.78); border-radius: 18px; }
+  :root{--bg:#f4f5fb;--glass:rgba(255,255,255,.78);--glass-2:rgba(255,255,255,.92);--border:rgba(255,255,255,.85);--text:#12131a;--muted:#5e6278;--shadow:0 12px 36px rgba(31,38,82,.08);}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
+  body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.14),transparent 42%),radial-gradient(circle at 85% 18%,rgba(59,130,246,.14),transparent 45%),var(--bg);background-attachment:fixed;zoom:.8;padding:20px;}
+  .app{max-width:960px;margin:0 auto;}
+  header.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;margin-bottom:18px;background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);}
+  .brand{display:flex;align-items:center;gap:11px;}.brand-logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#6d28d9,#2563eb);display:grid;place-items:center;color:#fff;font-weight:900;}
+  .brand h1{font-size:1.12rem;font-weight:800;}.brand span{font-size:.76rem;color:var(--muted);display:block;}
+  .btn{cursor:pointer;border:1px solid var(--border);background:var(--glass-2);color:var(--text);border-radius:14px;padding:8px 13px;font-size:.84rem;font-weight:700;text-decoration:none;}
+  .panel{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow);}
+  .pill{display:inline-block;font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:999px;background:rgba(37,99,235,.14);color:#2563eb;margin-bottom:12px;}
+  h2{font-size:1.4rem;font-weight:900;margin-bottom:12px;}
+  .mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+  .mode-card{text-align:left;padding:16px;border-radius:18px;border:2px solid var(--border);background:var(--glass-2);cursor:pointer;}
+  .mode-card:hover,.mode-card.active{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14);}
+  .mode-card strong{display:block;font-size:.98rem;font-weight:800;margin-bottom:4px;}
+  .mode-card span{font-size:.8rem;color:var(--muted);}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  select,input{padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--glass-2);font-size:.9rem;font-weight:700;color:var(--text);}
+  .btn-p{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border:none;border-radius:14px;padding:10px 18px;font-weight:800;cursor:pointer;}
+  .result{margin-top:16px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--border);white-space:pre-wrap;font-size:.92rem;line-height:1.55;max-height:420px;overflow:auto;}
+  .step{display:none;}.step.active{display:block;}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar">
-    <div class="brand">
-      <div class="brand-logo">У+</div>
-      <div><h1>Тренажёр 1–11 кл.</h1><span>Учись на плюс!</span></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-logo">У+</div><div><h1>Мастер «+» (4 шага)</h1><span>Генератор материалов</span></div></div>
+    <a class="btn" href="index.html">← На главную</a>
+  </header>
+  <div class="panel">
+    <div class="pill" id="stepPill">Шаг 1 из 4</div>
+    <div id="s1" class="step active">
+      <h2>Что хотите создать?</h2>
+      <div class="mode-grid" id="modes"></div>
     </div>
-    <a href="index.html" class="btn">← На главную</a>
-  </div>
-  <div class="card">
-    <h2>Тренажёр по предметам 1–11 класса</h2>
-    <p class="muted">Теория с блоками «Так нельзя» и «Запомни», 3 режима, сложность 1–3 и оценка 2–5.</p>
-    <div class="big">Раздел в разработке. Скоро здесь появится полноценный тренажёр.</div>
-    <p class="muted">А пока можно потренироваться в «Каталоге тем» — там 22 встроенных тренажёра по математике 5–7 класса.</p>
+    <div id="s2" class="step">
+      <h2>Предмет и класс</h2>
+      <div class="row">
+        <select id="subj"><option>Математика</option><option>Алгебра</option><option>Русский язык</option></select>
+        <select id="grade"></select>
+      </div>
+      <div class="row"><button class="btn-p" onclick="goStep(3)">Далее →</button></div>
+    </div>
+    <div id="s3" class="step">
+      <h2>Тема и количество заданий</h2>
+      <div class="row">
+        <input id="topicName" value="Одночлены и подобные слагаемые" style="min-width:260px;">
+        <select id="count"><option value="5">5 заданий</option><option value="10" selected>10 заданий</option><option value="15">15 заданий</option><option value="20">20 заданий</option></select>
+      </div>
+      <div class="row"><button class="btn-p" onclick="generate()">Сгенерировать →</button></div>
+    </div>
+    <div id="s4" class="step">
+      <h2>Готово!</h2>
+      <div class="row">
+        <button class="btn-p" onclick="downloadHtml()">Скачать HTML</button>
+        <button class="btn" onclick="downloadPptx()">Скачать .pptx</button>
+        <button class="btn" onclick="window.print()">Печать</button>
+        <button class="btn" onclick="goStep(1)">← Заново</button>
+      </div>
+      <div class="result" id="out"></div>
+    </div>
   </div>
 </div>
+<script>
+const MODES=[
+  ['worksheet','Рабочий лист','Реальные задания для урока и самопроверки'],
+  ['hw','Д/З','Домашнее задание с примерами и ключом'],
+  ['plan','План урока','Структура урока по ФГОС с примерами по теме'],
+  ['pptx','Презентация (.pptx)','Слайды с теорией, примерами и практикой'],
+  ['oge','ОГЭ / ЕГЭ','Вариант в формате экзамена с ответами'],
+  ['test','Контрольная / Самостоятельная','Проверочная работа на 5 / 10 / 15 / 20 заданий'],
+  ['vpr','ВПР / МЦКО','Диагностическая работа с ключом'],
+  ['trainer','Тренажёр','Открыть основной тренажёр']
+];
+let chosen='worksheet', generatedText='';
+document.getElementById('modes').innerHTML=MODES.map(m=>`<button class="mode-card ${m[0]==='worksheet'?'active':''}" onclick="choose('${m[0]}',this)"><strong>${m[1]}</strong><span>${m[2]}</span></button>`).join('');
+document.getElementById('grade').innerHTML=Array.from({length:11},(_,i)=>`<option ${i===6?'selected':''}>${i+1} класс</option>`).join('');
+function choose(id,el){
+  chosen=id;document.querySelectorAll('.mode-card').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+  if(id==='trainer'){window.open('trainer.html','_blank');return;}
+  setTimeout(()=>goStep(2),120);
+}
+function goStep(n){['s1','s2','s3','s4'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',i+1===n));document.getElementById('stepPill').textContent=`Шаг ${n} из 4`;}
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function makeTasks(n,subj,topic){
+  const list=[],keys=[];
+  for(let i=1;i<=n;i++){
+    if(subj==='Русский язык'){
+      const w=pick([['без_облачный','безоблачный'],['раз_бежаться','разбежаться'],['под_писать','подписать'],['с_делать','сделать']]);
+      list.push(`${i}. Вставьте пропущенную букву: ${w[0]}`);keys.push(`${i}. ${w[1]}`);
+    }else if(topic.toLowerCase().includes('дроб')){
+      const b=ri(2,6),d=ri(2,6),a=ri(1,b-1),c=ri(1,d-1);
+      list.push(`${i}. Вычислите: ${a}/${b} + ${c}/${d}`);
+      const num=a*d+c*b,den=b*d,g=(function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){const t=x%y;x=y;y=t;}return x;})(num,den)||1;
+      keys.push(`${i}. ${num/g}/${den/g}`);
+    }else if(topic.toLowerCase().includes('уравнен')){
+      const a=ri(2,6),x=ri(1,9),b=ri(1,10);list.push(`${i}. Решите: ${a}x + ${b} = ${a*x+b}`);keys.push(`${i}. x = ${x}`);
+    }else if(topic.toLowerCase().includes('степен')){
+      const b=ri(2,5),e=ri(2,4);list.push(`${i}. Вычислите: ${b}^${e}`);keys.push(`${i}. ${Math.pow(b,e)}`);
+    }else{
+      const c1=ri(2,7),c2=ri(2,7),v=pick(['x','a','y']);list.push(`${i}. Упростите: ${c1}${v} + ${c2}${v}`);keys.push(`${i}. ${c1+c2}${v}`);
+    }
+  }
+  return{list,keys};
+}
+function generate(){
+  const mode=MODES.find(m=>m[0]===chosen)[1];
+  const subj=document.getElementById('subj').value,grade=document.getElementById('grade').value,topic=document.getElementById('topicName').value,n=+document.getElementById('count').value;
+  const {list,keys}=makeTasks(n,subj,topic);
+  generatedText=`${mode}\nПредмет: ${subj} · ${grade}\nТема: ${topic}\n\nЗАДАНИЯ:\n${list.join('\n')}\n\nКЛЮЧ ОТВЕТОВ:\n${keys.join('\n')}\n\nСгенерировано в «Училка+»`;
+  document.getElementById('out').textContent=generatedText;goStep(4);
+}
+function downloadHtml(){const blob=new Blob(['<!DOCTYPE html><meta charset=utf-8><title>Училка+</title><pre style="font:16px/1.5 monospace;padding:20px;">'+generatedText.replace(/</g,'&lt;')+'</pre>'],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='uchilka-material.html';a.click();}
+function downloadPptx(){if(typeof PptxGenJS==='undefined'){alert('PPTX не загрузился');return;}const pptx=new PptxGenJS();const slide=pptx.addSlide();slide.addText('Училка+ — '+document.getElementById('topicName').value,{x:0.5,y:0.4,w:9,h:0.8,fontSize:24,bold:true,color:'2563EB'});slide.addText(generatedText.slice(0,1800),{x:0.5,y:1.3,w:9,h:5,fontSize:12});pptx.writeFile({fileName:'uchilka-presentation.pptx'});}
+</script>
 </body>
 </html>
