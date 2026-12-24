@@ -9,91 +9,82 @@
 :root{--ac:#6d28d9;--ac2:#2563eb;--bg:#f4f5fb;--g:rgba(255,255,255,.78);--g2:rgba(255,255,255,.94);--bd:rgba(255,255,255,.88);--tx:#12131a;--mt:#5e6278;--sh:0 10px 30px rgba(31,38,82,.08);--ok:#10b981;--er:#ef4444;}
 body.dark{--bg:#0b0d14;--g:rgba(24,27,42,.78);--g2:rgba(30,34,53,.94);--bd:rgba(255,255,255,.12);--tx:#f3f4fa;--mt:#a1a7c4;--sh:0 10px 30px rgba(0,0,0,.4);}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
-body{min-height:100vh;color:var(--tx);background:radial-gradient(circle at 12% 10%,rgba(124,58,237,.14),transparent 42%),radial-gradient(circle at 88% 18%,rgba(59,130,246,.14),transparent 45%),var(--bg);background-attachment:fixed;zoom:.85;padding-bottom:105px;}
+body{min-height:100vh;color:var(--tx);background:radial-gradient(circle at 12% 10%,rgba(124,58,237,.14),transparent 42%),radial-gradient(circle at 88% 18%,rgba(59,130,246,.14),transparent 45%),var(--bg);background-attachment:fixed;zoom:.85;padding-bottom:100px;}
 .app{max-width:1160px;margin:0 auto;padding:14px 16px 24px;}
-header.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:var(--g);backdrop-filter:blur(24px);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);}
+header.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:var(--g);backdrop-filter:blur(22px);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);}
 .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6d28d9,#2563eb);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.15rem;}
 .brand h1{font-size:1.1rem;font-weight:800;}.brand span{font-size:.74rem;color:var(--mt);display:block;}
-.btn{cursor:pointer;border:1px solid var(--bd);background:var(--g2);color:var(--tx);border-radius:12px;padding:7px 12px;font-size:.84rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.16s;}
+.btn{cursor:pointer;border:1px solid var(--bd);background:var(--g2);color:var(--tx);border-radius:12px;padding:7px 12px;font-size:.84rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.15s;}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,23,42,.1);}
 .btn-p{cursor:pointer;border:none;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border-radius:12px;padding:8px 14px;font-size:.86rem;font-weight:800;box-shadow:0 6px 16px rgba(109,40,217,.25);}
 .pill{padding:6px 12px;border-radius:999px;background:var(--g2);border:1px solid var(--bd);font-size:.82rem;font-weight:700;}
-/* Hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:24px 28px;border-radius:24px;margin-bottom:14px;background:linear-gradient(135deg,rgba(109,40,217,.13),rgba(37,99,235,.11)),var(--g);backdrop-filter:blur(24px);border:1px solid var(--bd);box-shadow:var(--sh);}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:22px 26px;border-radius:24px;margin-bottom:14px;background:linear-gradient(135deg,rgba(109,40,217,.13),rgba(37,99,235,.11)),var(--g);backdrop-filter:blur(22px);border:1px solid var(--bd);box-shadow:var(--sh);}
 .hero.sm{padding:14px 18px;border-radius:20px;margin-bottom:12px;}
-.hero.sm .hv{min-height:100px;}.hero.sm .uc{width:70px;height:70px;font-size:2rem;border-radius:20px;}
+.hero.sm .hv{min-height:96px;}.hero.sm .uc{width:68px;height:68px;font-size:1.9rem;border-radius:20px;}
 .eye{display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);background:rgba(109,40,217,.12);padding:4px 10px;border-radius:999px;margin-bottom:8px;}
-.hero h1,.hero h2{font-size:clamp(1.5rem,3.4vw,2.5rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px;}
-.hero p{color:var(--mt);font-size:.9rem;max-width:480px;margin-bottom:12px;}
-.hv{position:relative;min-height:180px;border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(124,58,237,.22),transparent 70%);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;overflow:hidden;}
-.uc{position:relative;width:110px;height:110px;border-radius:32px;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;display:grid;place-items:center;font-size:3.2rem;font-weight:900;transform:rotate(-6deg);box-shadow:0 18px 44px rgba(79,70,229,.4);}
-.uc span{position:absolute;top:-8px;right:-8px;width:38px;height:38px;border-radius:12px;background:#fff;color:var(--ac);display:grid;place-items:center;font-size:1.4rem;font-weight:900;}
-.ft{position:absolute;padding:4px 10px;border-radius:999px;background:var(--g2);border:1px solid var(--bd);font-size:.74rem;font-weight:700;}
+.hero h1,.hero h2{font-size:clamp(1.4rem,3.2vw,2.3rem);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px;}
+.hero p{color:var(--mt);font-size:.88rem;max-width:480px;margin-bottom:12px;}
+.hv{position:relative;min-height:170px;border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(124,58,237,.22),transparent 70%);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;overflow:hidden;}
+.uc{position:relative;width:104px;height:104px;border-radius:30px;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;display:grid;place-items:center;font-size:3rem;font-weight:900;transform:rotate(-6deg);box-shadow:0 18px 44px rgba(79,70,229,.4);}
+.uc span{position:absolute;top:-8px;right:-8px;width:36px;height:36px;border-radius:12px;background:#fff;color:var(--ac);display:grid;place-items:center;font-size:1.3rem;font-weight:900;}
+.ft{position:absolute;padding:4px 10px;border-radius:999px;background:var(--g2);border:1px solid var(--bd);font-size:.72rem;font-weight:700;}
 .f1{top:10%;left:7%;color:var(--ac);}.f2{top:14%;right:7%;color:var(--ac2);}.f3{bottom:12%;right:8%;color:var(--ac);}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:16px 14px;}}
-.card{background:var(--g);backdrop-filter:blur(22px);border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:var(--sh);}
-.grid{display:grid;gap:12px;}.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.card{background:var(--g);backdrop-filter:blur(20px);border:1px solid var(--bd);border-radius:20px;padding:15px;box-shadow:var(--sh);}
+.grid{display:grid;gap:12px;}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-.mt1{margin-top:6px;}.mt2{margin-top:10px;}.mt3{margin-top:16px;}.mt{color:var(--mt);font-size:.84rem;}
+.mt1{margin-top:6px;}.mt2{margin-top:10px;}.mt3{margin-top:15px;}.mt{color:var(--mt);font-size:.83rem;}
 .badge{display:inline-flex;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(148,163,184,.18);}
 .section{display:none;}.section.active{display:block;animation:f .2s ease;}
 @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* Catalog */
 .search{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--g2);font-size:.88rem;outline:none;margin:8px 0;color:var(--tx);}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
 .chip{cursor:pointer;border:1px solid var(--bd);background:var(--g2);color:var(--tx);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;}
 .chip.active{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border-color:transparent;}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
 .tcard{background:var(--g2);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh);cursor:pointer;display:flex;flex-direction:column;gap:5px;text-align:left;color:var(--tx);}
 .tcard:hover{transform:translateY(-3px);}
-.tprev{height:56px;border-radius:10px;background:linear-gradient(135deg,rgba(109,40,217,.09),rgba(37,99,235,.09));display:grid;place-items:center;font-size:1.15rem;font-weight:900;color:#6d28d9;}
-.tkind{font-size:.72rem;font-weight:800;color:#6d28d9;}
-.tcard strong{font-size:.92rem;font-weight:800;}.tdesc{font-size:.76rem;color:var(--mt);}
-.tgo{font-size:.78rem;font-weight:800;color:#6d28d9;margin-top:auto;}
-/* Trainer & Common */
-.rule{padding:10px 12px;border-radius:12px;background:rgba(0,122,255,.09);border:1px solid rgba(0,122,255,.22);font-size:.84rem;color:var(--mt);margin:8px 0;line-height:1.4;}
+.tprev{height:52px;border-radius:10px;background:linear-gradient(135deg,rgba(109,40,217,.09),rgba(37,99,235,.09));display:grid;place-items:center;font-size:1.1rem;font-weight:900;color:#6d28d9;}
+.tkind{font-size:.7rem;font-weight:800;color:#6d28d9;}
+.tcard strong{font-size:.9rem;font-weight:800;}.tdesc{font-size:.75rem;color:var(--mt);}
+.tgo{font-size:.76rem;font-weight:800;color:#6d28d9;margin-top:auto;}
+.rule{padding:10px 12px;border-radius:12px;background:rgba(0,122,255,.09);border:1px solid rgba(0,122,255,.22);font-size:.83rem;color:var(--mt);margin:8px 0;line-height:1.4;}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;}
-.stat{padding:6px;border-radius:10px;background:var(--g2);border:1px solid var(--bd);text-align:center;font-size:.76rem;color:var(--mt);font-weight:700;}
+.stat{padding:6px;border-radius:10px;background:var(--g2);border:1px solid var(--bd);text-align:center;font-size:.75rem;color:var(--mt);font-weight:700;}
 .stat b{display:block;font-size:1.05rem;color:#6d28d9;}
-.problem{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:900;text-align:center;padding:18px 12px;border-radius:14px;background:var(--g2);border:1px solid var(--bd);margin:8px 0;}
+.problem{font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:900;text-align:center;padding:16px 12px;border-radius:14px;background:var(--g2);border:1px solid var(--bd);margin:8px 0;}
 .input-row{display:flex;gap:8px;flex-wrap:wrap;}
-input.ans,select.ans{padding:9px 12px;border-radius:12px;border:2px solid rgba(109,40,217,.28);background:var(--g2);font-size:.9rem;font-weight:700;outline:none;color:var(--tx);}
-input.ans{flex:1;min-width:160px;font-size:1rem;font-weight:800;} select.ans{width:100%;}
-.fb{min-height:20px;margin-top:6px;font-weight:800;font-size:.86rem;}.fb.ok{color:var(--ok);}.fb.err{color:var(--er);}
-.field label{display:block;font-size:.76rem;color:var(--mt);font-weight:700;margin-bottom:2px;}
-/* Unified Compact Keyboard */
+input.ans,select.ans{padding:9px 12px;border-radius:12px;border:2px solid rgba(109,40,217,.28);background:var(--g2);font-size:.88rem;font-weight:700;outline:none;color:var(--tx);}
+input.ans{flex:1;min-width:150px;font-size:.98rem;font-weight:800;} select.ans{width:100%;}
+.fb{min-height:20px;margin-top:6px;font-weight:800;font-size:.85rem;}.fb.ok{color:var(--ok);}.fb.err{color:var(--er);}
+.field label{display:block;font-size:.75rem;color:var(--mt);font-weight:700;margin-bottom:2px;}
 .ukbd{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:10px;}
-.ukbd button{cursor:pointer;border:1px solid var(--bd);background:var(--g2);padding:8px 2px;border-radius:9px;font-size:.86rem;font-weight:800;color:var(--tx);text-align:center;}
+.ukbd button{cursor:pointer;border:1px solid var(--bd);background:var(--g2);padding:8px 2px;border-radius:9px;font-size:.84rem;font-weight:800;color:var(--tx);text-align:center;}
 .ukbd button.acc{background:rgba(109,40,217,.12);color:#6d28d9;border-color:rgba(109,40,217,.25);}
 .ukbd button.ok{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border:none;grid-column:span 2;}
 .ukbd button.cmd{background:rgba(239,68,68,.1);color:#ef4444;}
 @media(max-width:640px){.ukbd{grid-template-columns:repeat(6,1fr);}.ukbd button.ok{grid-column:span 3;}}
-/* Eq layout */
 .eq-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;}
 @media(max-width:760px){.eq-layout{grid-template-columns:1fr;}}
 .eq-box{background:var(--g2);border:1px solid var(--bd);border-radius:16px;padding:14px;}
-.eq-expr{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;color:var(--ac);}
-.eq-pill{display:inline-flex;padding:4px 9px;border-radius:8px;font-size:.74rem;font-weight:800;background:var(--g2);border:1px solid var(--bd);color:var(--mt);}
-/* Wizard */
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+.eq-expr{font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:900;color:var(--ac);}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;}
 .mcard{text-align:left;padding:12px;border-radius:14px;border:2px solid var(--bd);background:var(--g2);cursor:pointer;color:var(--tx);}
 .mcard.active{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14);}
-.mcard strong{display:block;font-size:.9rem;font-weight:800;margin-bottom:2px;}
-.mcard span{font-size:.76rem;color:var(--mt);}
-.mat-res{background:#fff;color:#12131a;border-radius:14px;padding:14px;border:1px solid #e2e8f0;white-space:pre-wrap;line-height:1.45;font-size:.84rem;max-height:400px;overflow:auto;margin-top:10px;}
+.mcard strong{display:block;font-size:.88rem;font-weight:800;margin-bottom:2px;}
+.mcard span{font-size:.75rem;color:var(--mt);}
+.mat-res{background:#fff;color:#12131a;border-radius:14px;padding:14px;border:1px solid #e2e8f0;white-space:pre-wrap;line-height:1.45;font-size:.83rem;max-height:400px;overflow:auto;margin-top:10px;}
 body.dark .mat-res{background:#111421;color:#f3f4fa;border-color:rgba(255,255,255,.1);}
-/* Rules */
 .sheet{background:#fff;border-radius:16px;padding:14px;border:1px solid #e2e8f0;color:#12131a;margin-top:10px;}
 .sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid rgba(37,99,235,.15);padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap;}
-.sheet-t{font-size:1.3rem;font-weight:900;color:#1e3a8a;text-align:center;flex:1;}
-.tag{background:#1d4ed8;color:#fff;padding:4px 9px;border-radius:8px;font-size:.74rem;font-weight:800;}
-.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}
+.sheet-t{font-size:1.25rem;font-weight:900;color:#1e3a8a;text-align:center;flex:1;}
+.tag{background:#1d4ed8;color:#fff;padding:4px 9px;border-radius:8px;font-size:.72rem;font-weight:800;}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;}
 .rc{border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;overflow:hidden;}
 .rc-h{padding:6px 10px;color:#fff;font-weight:800;font-size:.8rem;}
-.rc-b{padding:8px 10px;font-size:.8rem;line-height:1.4;}
-.summary{margin-top:10px;background:linear-gradient(135deg,#1d4ed8,#4f46e5);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:.82rem;}
-/* Dock */
+.rc-b{padding:8px 10px;font-size:.79rem;line-height:1.4;}
+.summary{margin-top:10px;background:linear-gradient(135deg,#1d4ed8,#4f46e5);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:.81rem;}
 nav.dock{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:4px;padding:6px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:0 14px 38px rgba(31,38,82,.18);}
 body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.14);}
 .ditem{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--mt);font-size:.68rem;font-weight:700;}
@@ -115,7 +106,6 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
   </div>
 </header>
 
-<!-- HOME -->
 <section id="sec-home" class="section active">
   <div class="hero">
     <div>
@@ -128,79 +118,76 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
         <a class="btn" href="#wizard">Мастер «+»</a>
       </div>
     </div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">a² + b² = c²</div><div class="ft f2">y = kx + b</div><div class="ft f3">π · x²</div><div class="uc">y<span>+</span></div></div>
+    <div class="hv"><div class="ft f1">a² + b² = c²</div><div class="ft f2">y = kx + b</div><div class="ft f3">π · x²</div><div class="uc">y<span>+</span></div></div>
   </div>
   <div class="card">
     <div class="between">
-      <div><span class="badge">Офлайн-режим · Локальное хранение</span><h2 class="mt1" style="font-size:1.5rem;">Добро пожаловать в «Училку+»</h2><p class="mt mt1">Все предметы «Просвещение» (1–11 кл.), тренажёр, каталог тем 5–7 кл. (40 тем), Мастер «+» с реальными презентациями, правила, расписание и профиль.</p></div>
+      <div><span class="badge">Офлайн-режим · Локальное хранение</span><h2 class="mt1" style="font-size:1.45rem;">Добро пожаловать в «Училку+»</h2><p class="mt mt1">Просвещение 1–11 кл., 36 тем в каталоге, реальные презентации .pptx, единая клавиатура со степенями, профиль и расписание.</p></div>
       <a class="btn-p" href="#wizard">+ Создать материал</a>
     </div>
   </div>
   <div class="grid g3 mt3">
-    <a class="card" href="#catalog"><h3>Каталог тем</h3><p class="mt mt1">Математика 5–7 класс: 40 тем, у каждой — свои настройки сложности, режим «Изучаю/Тренируюсь» и единая клавиатура.</p></a>
+    <a class="card" href="#catalog"><h3>Каталог тем</h3><p class="mt mt1">5–7 класс: 36 тем, у каждой свой выбор сложности, режим «Изучаю/Тренируюсь» и единая клавиатура.</p></a>
     <a class="card" href="#trainer"><h3>Тренажёр 1–11 кл.</h3><p class="mt mt1">Темы по классам, «Решаю уравнения» (6 уровней), настройки для каждой темы.</p></a>
-    <a class="card" href="#wizard"><h3>Мастер «+»</h3><p class="mt mt1">Рабочий лист, Д/З, план урока, настоящая презентация (.pptx) с теорией и практикой, контрольная, ВПР/МЦКО.</p></a>
+    <a class="card" href="#wizard"><h3>Мастер «+»</h3><p class="mt mt1">Рабочий лист, Д/З, план урока, полная презентация .pptx (теория + примеры + практика), контрольная.</p></a>
   </div>
   <div class="grid g2 mt3">
-    <a class="card" href="#schedule"><h3>Расписание</h3><p class="mt mt1">Уроки по дням недели и учителя/репетиторы — с сохранением.</p></a>
-    <a class="card" href="#rules"><h3>Правила (1–11 кл.)</h3><p class="mt mt1">Карточки-памятки по темам математики и алгебры.</p></a>
+    <a class="card" href="#schedule"><h3>Расписание</h3><p class="mt mt1">Уроки по дням недели и учителя/репетиторы.</p></a>
+    <a class="card" href="#rules"><h3>Правила (1–11 кл.)</h3><p class="mt mt1">Карточки-памятки по любой теме.</p></a>
   </div>
 </section>
 
-<!-- CATALOG -->
 <section id="sec-catalog" class="section">
   <div class="hero sm">
-    <div><div class="eye">Учись на плюс</div><h2>Каталог тем (40 тем)</h2><p class="mt" style="margin:0;">Математика 5–7 класс. Нажми на тему — откроются настройки сложности, режим и клавиатура.</p></div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">a² + b² = c²</div><div class="ft f2">y = kx + b</div><div class="uc">y<span>+</span></div></div>
+    <div><div class="eye">Учись на плюс</div><h2>Каталог тем</h2><p class="mt" style="margin:0;">Нажми на тему — откроется тренажёр с настройками сложности, режимом и клавиатурой.</p></div>
+    <div class="hv"><div class="ft f1">a² + b² = c²</div><div class="ft f2">y = kx + b</div><div class="uc">y<span>+</span></div></div>
   </div>
   <div class="card">
-    <div class="between"><h2 style="font-size:1.3rem;">Выбери класс или тему</h2><a class="btn" href="#home">← На главную</a></div>
+    <div class="between"><h2 style="font-size:1.25rem;">Выбери класс или тему</h2><a class="btn" href="#home">← На главную</a></div>
     <input class="search" id="catSearch" placeholder="Найти тему: дроби, проценты, одночлены, уравнения...">
     <div class="chips" id="catGChips"></div>
-    <div class="chips" id="catTChips"></div>
     <p class="mt" id="catStatus"></p>
   </div>
   <div class="tgrid mt2" id="catGrid"></div>
 </section>
 
-<!-- TRAINER -->
 <section id="sec-trainer" class="section">
   <div class="hero sm">
-    <div><div class="eye" id="trEye">1–11 класс</div><h2>Тренажёр</h2><p class="mt" style="margin:0;">Выбери класс, предмет и тему. У каждой темы свои настройки сложности и режима.</p></div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">−x − 8 = −14</div><div class="ft f2">7x − 61 = −2x − 7</div><div class="uc">x<span>+</span></div></div>
+    <div><div class="eye">1–11 класс</div><h2>Тренажёр</h2><p class="mt" style="margin:0;">Класс, предмет и тема подстраиваются под профиль. У каждой темы свои настройки.</p></div>
+    <div class="hv"><div class="ft f1">−x − 8 = −14</div><div class="ft f2">7x − 61 = −2x − 7</div><div class="uc">x<span>+</span></div></div>
   </div>
   <div class="card" id="trSetup">
-    <div class="between"><h2 style="font-size:1.3rem;">Настройки тренировки</h2><a class="btn" href="#home">← На главную</a></div>
+    <div class="between"><h2 style="font-size:1.25rem;">Настройки тренировки</h2><a class="btn" href="#home">← На главную</a></div>
     <div class="grid g3 mt2">
       <div class="field"><label>Класс (1–11)</label><select id="trGrade" class="ans" onchange="onTrGrade()"></select></div>
       <div class="field"><label>Предмет</label><select id="trSubj" class="ans" onchange="onTrSubj()"></select></div>
       <div class="field"><label>Тема</label><select id="trTopic" class="ans"></select></div>
     </div>
-    <div class="row mt3"><button class="btn-p" onclick="startTrainer()">Открыть тренажёр →</button><a class="btn" href="#catalog">Каталог тем</a></div>
+    <div class="row mt3"><button class="btn-p" onclick="startTr()">Открыть тренажёр →</button><a class="btn" href="#catalog">Каталог тем</a></div>
   </div>
 
   <div id="trPlay" style="display:none;">
     <div class="card">
       <div class="between">
-        <div><span class="tkind" id="trPlayG">5 класс</span><h2 id="trPlayT">Тема</h2></div>
+        <div><span class="tkind" id="trPlayG"></span><h2 id="trPlayT">Тема</h2></div>
         <button class="btn" onclick="backTr()">← К выбору темы</button>
       </div>
       <div class="rule" id="trRule"></div>
-      <div class="grid g2 mt2" id="trSettings">
-        <div class="field"><label id="trVarLbl">Уровень сложности / вариант</label><select id="trVariant" class="ans" onchange="applyTrSettings()"></select></div>
-        <div class="field"><label>Режим работы</label><select id="trMode" class="ans" onchange="applyTrSettings()"><option value="learn">Изучаю (с подсказками)</option><option value="train">Тренируюсь</option></select></div>
+      <div class="grid g2 mt2">
+        <div class="field"><label id="trVarLbl">Уровень сложности / вариант</label><select id="trVar" class="ans" onchange="applyTr()"></select></div>
+        <div class="field"><label>Режим работы</label><select id="trMode" class="ans" onchange="applyTr()"><option value="learn">Изучаю (с подсказками)</option><option value="train">Тренируюсь</option></select></div>
       </div>
       <div class="stats mt2"><div class="stat">Верно <b id="stOk">0</b></div><div class="stat">Всего <b id="stTot">0</b></div><div class="stat">Серия <b id="stStr">0</b></div></div>
-      <div id="trRegular">
+      <div id="trReg">
         <div class="problem" id="trProb"></div>
-        <div id="trHintBox" class="rule" style="display:none;"></div>
+        <div id="trHint" class="rule" style="display:none;"></div>
         <div class="input-row"><input class="ans" id="trInp" placeholder="Введи ответ…"><button class="btn-p" onclick="checkTr()">Проверить</button></div>
         <div class="fb" id="trFb"></div>
       </div>
-      <div id="trEqWrap" style="display:none;">
+      <div id="trEq" style="display:none;">
         <div class="eq-layout">
           <div class="eq-box"><div class="mt" style="font-weight:800;margin-bottom:4px;">Решение</div><div class="eq-expr" id="eqCur"></div><hr style="border:none;border-top:2px solid rgba(109,40,217,.2);margin-top:12px;"></div>
-          <div class="eq-box"><h4 style="font-weight:900;margin-bottom:4px;">Следующий шаг</h4><div id="eqHint" style="font-weight:700;font-size:.86rem;margin-bottom:8px;"></div><input id="eqInp" class="ans" style="width:100%;margin-bottom:6px;" placeholder="Введите шаг или x = ..."><div class="row" style="margin-bottom:6px;"><button class="btn-p" onclick="checkEq()">Проверить шаг</button><button class="btn" onclick="showEqAns()">Показать ответ</button></div><div class="fb" id="eqFb"></div></div>
+          <div class="eq-box"><h4 style="font-weight:900;margin-bottom:4px;">Следующий шаг</h4><div id="eqHint" style="font-weight:700;font-size:.85rem;margin-bottom:8px;"></div><input id="eqInp" class="ans" style="width:100%;margin-bottom:6px;" placeholder="Введи шаг или x = ..."><div class="row" style="margin-bottom:6px;"><button class="btn-p" onclick="checkEq()">Проверить шаг</button><button class="btn" onclick="showEqAns()">Ответ</button></div><div class="fb" id="eqFb"></div></div>
         </div>
       </div>
       <div class="ukbd" id="trKbd"></div>
@@ -209,11 +196,10 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
   </div>
 </section>
 
-<!-- WIZARD -->
 <section id="sec-wizard" class="section">
   <div class="hero sm">
-    <div><div class="eye">Учись на плюс</div><h2>Мастер «+»</h2><p class="mt" style="margin:0;">Рабочий лист, Д/З, план урока, настоящая презентация (.pptx), ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО.</p></div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">Рабочий лист</div><div class="ft f2">Д/З</div><div class="ft f3">Презентация</div><div class="uc">+<span>У+</span></div></div>
+    <div><div class="eye">Учись на плюс</div><h2>Мастер «+»</h2><p class="mt" style="margin:0;">Рабочий лист, Д/З, план урока, настоящая презентация .pptx, ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО.</p></div>
+    <div class="hv"><div class="ft f1">Рабочий лист</div><div class="ft f2">Д/З</div><div class="ft f3">Презентация</div><div class="uc">+<span>У+</span></div></div>
   </div>
   <div class="card">
     <div class="between"><h2>Что хотите создать?</h2><a class="btn" href="#home">← На главную</a></div>
@@ -238,29 +224,27 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
   </div>
 </section>
 
-<!-- RULES -->
 <section id="sec-rules" class="section">
   <div class="hero sm">
-    <div><div class="eye">Просвещение · 1–11 классы</div><h2>Правила</h2><p class="mt" style="margin:0;">Карточки-памятки по темам математики и алгебры.</p></div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">a² + b² = c²</div><div class="ft f3">Правила</div><div class="uc">П<span>+</span></div></div>
+    <div><div class="eye">Просвещение · 1–11 классы</div><h2>Правила</h2><p class="mt" style="margin:0;">Карточки-памятки по любой теме математики и алгебры.</p></div>
+    <div class="hv"><div class="ft f1">a² + b² = c²</div><div class="ft f3">Правила</div><div class="uc">П<span>+</span></div></div>
   </div>
   <div class="card">
     <div class="between"><h2>Генератор правил</h2><a class="btn" href="#home">← На главную</a></div>
     <div class="grid g3 mt2">
       <div class="field"><label>Класс</label><select id="rGrade" class="ans" onchange="onRGrade()"></select></div>
       <div class="field"><label>Предмет</label><select id="rSubj" class="ans" onchange="onRSubj()"></select></div>
-      <div class="field"><label>Тема</label><select id="rTopic" class="ans"></select></div>
+      <div class="field"><label>Тема</label><select id="rTopic" class="ans" onchange="renderRule()"></select></div>
     </div>
-    <button class="btn-p mt2" onclick="renderRule()">Сгенерировать правила</button>
+    <button class="btn-p mt2" onclick="renderRule()">Обновить правила</button>
     <div id="rRes" class="mt2"></div>
   </div>
 </section>
 
-<!-- SCHEDULE -->
 <section id="sec-schedule" class="section">
   <div class="hero sm">
     <div><div class="eye">Учись на плюс</div><h2>Расписание</h2><p class="mt" style="margin:0;">Уроки по дням недели, учителя и репетиторы.</p></div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">Пн · 08:30</div><div class="ft f2" id="schHeroS">Математика</div><div class="uc">📅<span>+</span></div></div>
+    <div class="hv"><div class="ft f1">Пн · 08:30</div><div class="ft f2" id="schHeroS">Математика</div><div class="uc">📅<span>+</span></div></div>
   </div>
   <div class="card">
     <div class="between"><h2>Моё расписание</h2><span class="mt" id="schProf"></span></div>
@@ -276,11 +260,10 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
   </div>
 </section>
 
-<!-- SETTINGS -->
 <section id="sec-settings" class="section">
   <div class="hero sm">
     <div><div class="eye">Учись на плюс</div><h2>Настройки</h2><p class="mt" style="margin:0;">Профиль, тема, масштаб и перенос данных.</p></div>
-    <div class="hv" aria-hidden="true"><div class="ft f1">Тёмная / светлая</div><div class="ft f3">85% / 100%</div><div class="uc">⚙<span>+</span></div></div>
+    <div class="hv"><div class="ft f1">Тёмная / светлая</div><div class="ft f3">85% / 100%</div><div class="uc">⚙<span>+</span></div></div>
   </div>
   <div class="card">
     <div class="between"><h2>Профиль</h2><a class="btn" href="#home">← На главную</a></div>
@@ -298,7 +281,7 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
     </div>
     <div class="grid g2 mt3">
       <div class="card"><h3>Тема</h3><div class="row mt2"><button class="btn" onclick="setTheme(false)">Светлая</button><button class="btn" onclick="setTheme(true)">Тёмная</button></div></div>
-      <div class="card"><h3>Масштаб</h3><div class="row mt2"><button class="btn" onclick="document.body.style.zoom='0.85'">85%</button><button class="btn" onclick="document.body.style.zoom='0.9'">90%</button><button class="btn" onclick="document.body.style.zoom='1'">100%</button></div></div>
+      <div class="card"><h3>Масштаб</h3><div class="row mt2"><button class="btn" onclick="document.body.style.zoom='.85'">85%</button><button class="btn" onclick="document.body.style.zoom='.9'">90%</button><button class="btn" onclick="document.body.style.zoom='1'">100%</button></div></div>
       <div class="card"><h3>Расписание</h3><div class="row mt2"><button class="btn" onclick="clearSch()">Сбросить расписание</button></div></div>
       <div class="card"><h3>Правила</h3><div class="row mt2"><a class="btn" href="#rules">Открыть Правила ↗</a></div></div>
     </div>
@@ -316,288 +299,213 @@ body.dark nav.dock{background:rgba(24,27,42,.94);border-color:rgba(255,255,255,.
 </nav>
 
 <script>
-/* ===== STORAGE & PROFILE ===== */
-const PK='uchilka_profile_v1', SK='uchilka_sched_v2';
+const PK='uchilka_profile_v1',SK='uchilka_sched_v2';
 let profile=JSON.parse(localStorage.getItem(PK)||'null')||{name:'Марк',role:'student',grade:7,subject:'Алгебра'};
-function saveProfStore(){localStorage.setItem(PK,JSON.stringify(profile));}
-function pillText(){return profile.role==='student'?`${profile.name} · ${profile.grade} класс`:`${profile.name} · ${profile.role==='teacher'?'Учитель':'Репетитор'}`;}
-function renderPill(){document.getElementById('userPill').textContent=pillText();}
+const saveP=()=>localStorage.setItem(PK,JSON.stringify(profile));
+const pill=()=>profile.role==='student'?`${profile.name} · ${profile.grade} класс`:`${profile.name} · ${profile.role==='teacher'?'Учитель':'Репетитор'}`;
+const renderPill=()=>document.getElementById('userPill').textContent=pill();
 
-/* ===== ROUTING ===== */
 const SECS={home:'sec-home',catalog:'sec-catalog',trainer:'sec-trainer',wizard:'sec-wizard',rules:'sec-rules',schedule:'sec-schedule',settings:'sec-settings'};
-function showSection(){
-  const h=(location.hash||'#home').replace('#',''), id=SECS[h]||'sec-home';
+function showSec(){
+  const h=(location.hash||'#home').replace('#',''),id=SECS[h]||'sec-home';
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.ditem').forEach(a=>a.classList.remove('active'));
-  const a=document.querySelector('.ditem[href="#'+h+'"]'); if(a)a.classList.add('active');
+  const a=document.querySelector('.ditem[href="#'+h+'"]');if(a)a.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(h==='trainer') backTr();
-  if(h==='rules') renderRule();
-  if(h==='settings') initSettingsForm();
+  if(h==='catalog')renderCat();
+  if(h==='trainer')backTr();
+  if(h==='rules')initRule();
+  if(h==='settings')initSet();
+  if(h==='schedule')fillSch();
 }
-window.addEventListener('hashchange',showSection);
+window.addEventListener('hashchange',showSec);
 
-/* ===== MATH HELPERS ===== */
-const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[Math.floor(Math.random()*a.length)];
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
 const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
 const fmt=x=>(Math.round(x*10000)/10000).toString().replace('.',',');
 const SUPS={'⁰':'^0','¹':'^1','²':'^2','³':'^3','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9'};
 const norm=s=>String(s).split('').map(c=>SUPS[c]||c).join('');
-function parseNum(s){s=String(s).trim().replace(/\s+/g,'').replace(/,/g,'.');if(!s)return NaN;if(s.includes('/')){const[p,q]=s.split('/');const P=Number(p),Q=Number(q);return(isFinite(P)&&isFinite(Q)&&Q!==0)?P/Q:NaN;}const v=Number(s);return isFinite(v)?v:NaN;}
-const varKey=v=>Object.keys(v).filter(k=>v[k]).sort().map(k=>k+'^'+v[k]).join('*');
-function mkm(...ts){const m=new Map();for(const t of ts){const k=varKey(t.vars);m.set(k,(m.get(k)||0)+t.coef);}for(const[k,v]of[...m])if(Math.abs(v)<1e-9)m.delete(k);return m;}
-function parseMono(t){const ps=t.split('*').filter(Boolean);let c=1;const v={};for(const p of ps){let m;if((m=p.match(/^(\d+(?:[.,]\d+)?)$/))){c*=+m[1].replace(',','.');continue;}if((m=p.match(/^(\d+(?:[.,]\d+)?)([a-z])(?:\^(\d+))?$/))){c*=+m[1].replace(',','.');v[m[2]]=(v[m[2]]||0)+(m[3]?+m[3]:1);continue;}if((m=p.match(/^([a-z])(?:\^(\d+))?$/))){v[m[1]]=(v[m[1]]||0)+(m[2]?+m[2]:1);continue;}return null;}return{coef:c,vars:v};}
-function parseExpr(s){s=norm(String(s).toLowerCase().replace(/\s+/g,'').replace(/[·×]/g,'*').replace(/[−–—]/g,'-').replace(/,/g,'.'));if(!s)return null;if(s[0]==='+')s=s.slice(1);const ts=s.match(/[+-]?[^+-]+/g);if(!ts)return null;const m=new Map();for(let t of ts){let sg=1;if(t[0]==='+')t=t.slice(1);else if(t[0]==='-'){sg=-1;t=t.slice(1);}if(!t)return null;const p=parseMono(t);if(!p)return null;p.coef*=sg;const k=varKey(p.vars);m.set(k,(m.get(k)||0)+p.coef);}for(const[k,v]of[...m])if(Math.abs(v)<1e-9)m.delete(k);return m;}
+function parseNum(s){s=String(s).trim().replace(/\s+/g,'').replace(/,/g,'.');if(!s)return NaN;if(s.includes('/')){const[p,q]=s.split('/');const P=+p,Q=+q;return(isFinite(P)&&isFinite(Q)&&Q!==0)?P/Q:NaN;}const v=Number(s);return isFinite(v)?v:NaN;}
+const vk=v=>Object.keys(v).filter(k=>v[k]).sort().map(k=>k+'^'+v[k]).join('*');
+function mkm(...ts){const m=new Map();for(const t of ts){const k=vk(t.vars);m.set(k,(m.get(k)||0)+t.coef);}for(const[k,v]of[...m])if(Math.abs(v)<1e-9)m.delete(k);return m;}
+function pMono(t){const ps=t.split('*').filter(Boolean);let c=1;const v={};for(const p of ps){let m;if((m=p.match(/^(\d+(?:[.,]\d+)?)$/))){c*=+m[1].replace(',','.');continue;}if((m=p.match(/^(\d+(?:[.,]\d+)?)([a-z])(?:\^(\d+))?$/))){c*=+m[1].replace(',','.');v[m[2]]=(v[m[2]]||0)+(m[3]?+m[3]:1);continue;}if((m=p.match(/^([a-z])(?:\^(\d+))?$/))){v[m[1]]=(v[m[1]]||0)+(m[2]?+m[2]:1);continue;}return null;}return{coef:c,vars:v};}
+function parseExpr(s){s=norm(String(s).toLowerCase().replace(/\s+/g,'').replace(/[·×]/g,'*').replace(/[−–—]/g,'-').replace(/,/g,'.'));if(!s)return null;if(s[0]==='+')s=s.slice(1);const ts=s.match(/[+-]?[^+-]+/g);if(!ts)return null;const m=new Map();for(let t of ts){let sg=1;if(t[0]==='+')t=t.slice(1);else if(t[0]==='-'){sg=-1;t=t.slice(1);}if(!t)return null;const p=pMono(t);if(!p)return null;p.coef*=sg;const k=vk(p.vars);m.set(k,(m.get(k)||0)+p.coef);}for(const[k,v]of[...m])if(Math.abs(v)<1e-9)m.delete(k);return m;}
 const sgS=v=>v>=0?`+ ${v}`:`− ${Math.abs(v)}`;
+const studySubs=g=>g<=6?['Математика']:g<=9?['Алгебра','Геометрия']:['Алгебра и начала анализа','Геометрия'];
 
-/* ===== SUBJECTS & TOPICS ===== */
-function studySubs(g){return g<=6?['Математика']:g<=9?['Алгебра','Геометрия']:['Алгебра и начала анализа','Геометрия'];}
-function schSubs(g,role){if(role!=='student')return['Математика','Алгебра','Геометрия','Русский язык','Литература','История','Физика','Химия','Биология','Английский язык'];if(g<=4)return['Математика','Русский язык','Литературное чтение','Окружающий мир','ИЗО','Музыка','Технология','Физкультура'];if(g<=6)return['Математика','Русский язык','Литература','История','Биология','География','Английский язык','Информатика'];return['Алгебра','Геометрия','Русский язык','Литература','История','Обществознание','Биология','География','Физика','Химия','Английский язык','Информатика'];}
-
-/* ===== TOPIC REGISTRY (40 topics) ===== */
 const TOPICS=[
- // 5 class
- {id:'cden',g:5,s:'Математика',title:'Общий знаменатель',ex:'2/3',desc:'Приведение дробей',rule:'Общий знаменатель — НОК знаменателей.',variants:['Обычный','Сложный'],gen:'cden'},
- {id:'fadd',g:5,s:'Математика',title:'Сложение и вычитание дробей',ex:'¾+⅙',desc:'Разные знаменатели',rule:'Приведи к общему знаменателю и сложи/вычти числители.',variants:['Обычный','Сокращение','Смешанные'],gen:'fadd'},
- {id:'fmul',g:5,s:'Математика',title:'Умножение дробей',ex:'⅗×⅔',desc:'Умножение дробей',rule:'Числитель×числитель, знаменатель×знаменатель.',variants:['Обычный','Сокращение'],gen:'fmul'},
- {id:'fdiv',g:5,s:'Математика',title:'Деление дробей',ex:'⅗:⅔',desc:'Деление дробей',rule:'Умножь на перевёрнутую дробь.',variants:['Обычный','С сокращением'],gen:'fdiv'},
- {id:'dec',g:5,s:'Математика',title:'Десятичные дроби',ex:'0,75',desc:'Сложение и вычитание',rule:'Запятая под запятой.',variants:['Сложение','Вычитание','Сложный'],gen:'dec'},
- {id:'fcomma',g:5,s:'Математика',title:'Плавающая запятая',ex:'0,01',desc:'× и ÷ на 10, 100, 1000',rule:'Вправо при умножении, влево при делении.',variants:['× 10/100','÷ 10/100','× 1000'],gen:'fcomma'},
- {id:'perc5',g:5,s:'Математика',title:'Проценты (5 кл)',ex:'%',desc:'Процент от числа',rule:'1% = 0,01. p% от N = N·p/100.',variants:['От числа','Скидка'],gen:'perc5'},
- {id:'eq5',g:5,s:'Математика',title:'Уравнения (5 кл)',ex:'x=?',desc:'Простые уравнения',rule:'Найди неизвестное действие.',variants:['x+a=b','a−x=b','a·x=b'],gen:'eq5'},
- {id:'area',g:5,s:'Математика',title:'Площадь и периметр',ex:'S,P',desc:'Прямоугольник',rule:'S=a·b, P=2(a+b).',variants:['Периметр','Площадь','Обратная'],gen:'area'},
- // 6 class
- {id:'divrule',g:6,s:'Математика',title:'Признаки делимости',ex:'÷2,3,5',desc:'На 2, 3, 5, 9, 10',rule:'Сумма цифр делится на 3/9; последняя цифра на 2/5/10.',variants:['На 2 и 5','На 3 и 9','Смешанно'],gen:'divrule'},
- {id:'gcd',g:6,s:'Математика',title:'НОД',ex:'НОД',desc:'Наибольший общий делитель',rule:'Наибольшее число, на которое делятся оба.',variants:['Два числа','Три числа'],gen:'gcd'},
- {id:'lcm',g:6,s:'Математика',title:'НОК',ex:'НОК',desc:'Наименьшее общее кратное',rule:'Наименьшее число, кратное обоим.',variants:['Два числа','Три числа'],gen:'lcm'},
- {id:'signedadd',g:6,s:'Математика',title:'Отрицательные: сложение',ex:'-5+8',desc:'Сложение и вычитание',rule:'Одинаковые знаки — модули складываем.',variants:['Сложение','Вычитание','Смешанно'],gen:'signedadd'},
- {id:'signedmul',g:6,s:'Математика',title:'Отрицательные: умножение',ex:'-3·-4',desc:'× и ÷ со знаком',rule:'Минус на минус — плюс.',variants:['Умножение','Деление','Смешанно'],gen:'signedmul'},
- {id:'modul',g:6,s:'Математика',title:'Модуль числа',ex:'|x|',desc:'Модуль и расстояние',rule:'|a| — расстояние от 0, всегда ≥ 0.',variants:['Вычисление','Уравнения |x|=a'],gen:'modul'},
- {id:'prop',g:6,s:'Математика',title:'Пропорции',ex:'a:b=c:d',desc:'Основное свойство',rule:'a·d = b·c.',variants:['Найти x','Задачи'],gen:'prop'},
- {id:'ppr',g:6,s:'Математика',title:'Пропорциональность',ex:'y=kx',desc:'Прямая и обратная',rule:'Прямая: больше—больше; обратная: больше—меньше.',variants:['Прямая','Обратная','Задачи'],gen:'ppr'},
- {id:'perc6',g:6,s:'Математика',title:'Проценты (6 кл)',ex:'%',desc:'Число по проценту и задачи',rule:'N = часть·100/p.',variants:['Число по %','На сколько %','Задачи'],gen:'perc6'},
- {id:'expand6',g:6,s:'Математика',title:'Раскрытие скобок (6 кл)',ex:'-(a-b)',desc:'Знаки перед скобками',rule:'Минус меняет знаки всех слагаемых.',variants:['Плюс','Минус','Сложный'],gen:'expand6'},
- // 7 class algebra
- {id:'pow',g:7,s:'Алгебра',title:'Степень с натуральным показателем',ex:'2⁵',desc:'Вычисление степеней',rule:'aⁿ — произведение n множителей a.',variants:['Квадраты','Кубы','До ⁵','Сложные основания'],gen:'pow'},
- {id:'powmul',g:7,s:'Алгебра',title:'Свойства степеней: × и ÷',ex:'aᵐ·aⁿ',desc:'Умножение и деление',rule:'aᵐ·aⁿ=aᵐ⁺ⁿ; aᵐ:aⁿ=aᵐ⁻ⁿ.',variants:['Умножение','Деление','Смешанно'],gen:'powmul'},
- {id:'powdeg',g:7,s:'Алгебра',title:'Возведение степени в степень',ex:'(aᵐ)ⁿ',desc:'Степень в степени',rule:'(aᵐ)ⁿ=aᵐⁿ; (ab)ⁿ=aⁿbⁿ.',variants:['(aᵐ)ⁿ','(ab)ⁿ','Сложный'],gen:'powdeg'},
- {id:'mono',g:7,s:'Алгебра',title:'Одночлен и стандартный вид',ex:'5a²b',desc:'Коэффициент и стандартный вид',rule:'Коэффициент первым, буквы по алфавиту.',variants:['Коэффициент','Стандартный вид','Степень одночлена'],gen:'mono'},
- {id:'monomul',g:7,s:'Алгебра',title:'Умножение одночленов',ex:'2a·3a²',desc:'Перемножение',rule:'Коэффициенты перемножаем, показатели складываем.',variants:['1 буква','2 буквы','С минусом'],gen:'monomul'},
- {id:'monodiv',g:7,s:'Алгебра',title:'Деление одночленов',ex:'6a³:a',desc:'Деление',rule:'Коэффициенты делим, показатели вычитаем.',variants:['База','Со степенями'],gen:'monodiv'},
- {id:'pot',g:7,s:'Алгебра',title:'Сложить или умножить?',ex:'+ или ×',desc:'Различение действий',rule:'Сложение — коэффициенты складываются; умножение — перемножаются.',variants:['Лёгкий','Средний (со степенями)','Сложный (2 буквы)'],gen:'pot'},
- {id:'like',g:7,s:'Алгебра',title:'Приведение подобных',ex:'3x+2y+5x',desc:'Упрощение выражений',rule:'Складываем только одинаковую буквенную часть.',variants:['2 слагаемых','3 слагаемых','С минусом'],gen:'like'},
- {id:'expand7',g:7,s:'Алгебра',title:'Раскрытие скобок',ex:'3(x+4)',desc:'Распределительное свойство',rule:'a(b+c)=ab+ac; минус меняет знаки.',variants:['Плюс','Минус','С коэффициентом'],gen:'expand7'},
- {id:'psum',g:7,s:'Алгебра',title:'Многочлены: сумма и разность',ex:'P±Q',desc:'Сложение многочленов',rule:'Раскрой скобки и приведи подобные.',variants:['Сумма','Разность','Сложный'],gen:'psum'},
- {id:'mpoly',g:7,s:'Алгебра',title:'Одночлен на многочлен',ex:'x(a+b)',desc:'Умножение одночлена',rule:'Умножь одночлен на каждый член.',variants:['Базовый','С минусом','2 переменные'],gen:'mpoly'},
- {id:'pmul',g:7,s:'Алгебра',title:'Умножение многочленов',ex:'(a+b)(c+d)',desc:'Почленное умножение',rule:'Каждый на каждый + подобные.',variants:['Базовый','Сложный'],gen:'pmul'},
- {id:'fsu1',g:7,s:'Алгебра',title:'ФСУ: квадрат суммы/разности',ex:'(a±b)²',desc:'Формулы сокращённого умножения',rule:'(a±b)²=a²±2ab+b².',variants:['Сумма','Разность','Сложный'],gen:'fsu1'},
- {id:'fsu2',g:7,s:'Алгебра',title:'ФСУ: разность квадратов',ex:'a²-b²',desc:'Разложение и свёртка',rule:'a²−b²=(a−b)(a+b).',variants:['Раскрыть','Разложить'],gen:'fsu2'},
- {id:'lineq',g:7,s:'Алгебра',title:'Линейные уравнения',ex:'ax+b=c',desc:'Простые уравнения',rule:'Неизвестные влево, числа вправо.',variants:['Базовый','С дробями','Со скобками'],gen:'lineq'},
- {id:'eqcat',g:7,s:'Алгебра',title:'Решаю уравнения',ex:'x=?',desc:'Пошаговая тренировка · 6 уровней',rule:'Собери x на одной стороне, числа — на другой.',variants:['1 · Простой перенос','2 · Иксы с двух сторон','3 · Подобные слагаемые','4 · Раскрытие скобок','5 · Скобки с двух сторон','6 · Умножение многочленов'],gen:'eqcat',isEq:true},
- {id:'wordeq',g:7,s:'Алгебра',title:'Задачи с уравнениями',ex:'задача',desc:'Текстовые задачи',rule:'Обозначь неизвестное за x и составь уравнение.',variants:['Возраст','Скорость','Числа'],gen:'wordeq'},
- {id:'sys',g:7,s:'Алгебра',title:'Системы уравнений',ex:'{x+y=a',desc:'Сложение и подстановка',rule:'Сложи уравнения или вырази одну переменную.',variants:['Сложение','Подстановка'],gen:'sys'}
+ // 1-4 (для тренажёра/правил/мастера)
+ {id:'m1a',g:1,s:'Математика',t:'Сложение до 10',ex:'2+3',d:'Устный счёт',r:'Складываем числа до 10.',v:['До 5','До 10'],gen:'m1a'},
+ {id:'m1b',g:1,s:'Математика',t:'Вычитание до 10',ex:'7-3',d:'Устный счёт',r:'Вычитаем числа до 10.',v:['До 5','До 10'],gen:'m1b'},
+ {id:'m1c',g:1,s:'Математика',t:'Сравнение чисел',ex:'5>3',d:'Больше/меньше',r:'Сравниваем числа.',v:['До 10','До 20'],gen:'m1c'},
+ {id:'m2a',g:2,s:'Математика',t:'Сложение до 100',ex:'25+34',d:'Двузначные',r:'Складываем десятки и единицы.',v:['Без перехода','С переходом'],gen:'m2a'},
+ {id:'m2b',g:2,s:'Математика',t:'Умножение до 5',ex:'3·4',d:'Таблица до 5',r:'Таблица умножения.',v:['До 5','До 9'],gen:'m2b'},
+ {id:'m3a',g:3,s:'Математика',t:'Внетабличное умножение',ex:'12·3',d:'Умножение',r:'Умножай по разрядам.',v:['На однозн.','На 10/100'],gen:'m3a'},
+ {id:'m4a',g:4,s:'Математика',t:'Многозначные числа',ex:'123+456',d:'Сложение',r:'В столбик по разрядам.',v:['Сложение','Вычитание'],gen:'m4a'},
+ {id:'m4b',g:4,s:'Математика',t:'Умножение столбиком',ex:'24·3',d:'Умножение',r:'По разрядам справа налево.',v:['На 2–5','На 6–9'],gen:'m4b'},
+ // 5
+ {id:'cden',g:5,s:'Математика',t:'Общий знаменатель',ex:'2/3',d:'Приведение дробей',r:'Общий знаменатель — НОК знаменателей.',v:['Обычный','Сложный'],gen:'cden'},
+ {id:'fadd',g:5,s:'Математика',t:'Сложение и вычитание дробей',ex:'¾+⅙',d:'Разные знаменатели',r:'Приведи к общему знаменателю.',v:['Сложение','Вычитание','Смешанные'],gen:'fadd'},
+ {id:'fmul',g:5,s:'Математика',t:'Умножение дробей',ex:'⅗×⅔',d:'Умножение',r:'Числитель×числитель.',v:['Обычный','Сокращение'],gen:'fmul'},
+ {id:'fdiv',g:5,s:'Математика',t:'Деление дробей',ex:'⅗:⅔',d:'Деление',r:'Переверни вторую дробь.',v:['Обычный','С сокращением'],gen:'fdiv'},
+ {id:'dec',g:5,s:'Математика',t:'Десятичные дроби',ex:'0,75',d:'Сложение и вычитание',r:'Запятая под запятой.',v:['Сложение','Вычитание','Сложный'],gen:'dec'},
+ {id:'fcomma',g:5,s:'Математика',t:'Плавающая запятая',ex:'0,01',d:'× и ÷ на 10/100/1000',r:'Вправо при умножении, влево при делении.',v:['× 10/100','÷ 10/100','× 1000'],gen:'fcomma'},
+ {id:'perc5',g:5,s:'Математика',t:'Проценты',ex:'%',d:'Процент от числа',r:'p% от N = N·p/100.',v:['От числа','Скидка'],gen:'perc5'},
+ {id:'eq5',g:5,s:'Математика',t:'Уравнения (5 кл)',ex:'x=?',d:'Простые уравнения',r:'Найди неизвестное действие.',v:['x+a=b','a−x=b','a·x=b'],gen:'eq5'},
+ // 6
+ {id:'divrule',g:6,s:'Математика',t:'Признаки делимости',ex:'÷2,3,5',d:'На 2,3,5,9,10',r:'Сумма цифр на 3/9; последняя цифра на 2/5.',v:['На 2 и 5','На 3 и 9','Смешанно'],gen:'divrule'},
+ {id:'gcd',g:6,s:'Математика',t:'НОД',ex:'НОД',d:'Наибольший общий делитель',r:'Наибольшее общее делимое.',v:['Два числа','Три числа'],gen:'gcd'},
+ {id:'lcm',g:6,s:'Математика',t:'НОК',ex:'НОК',d:'Наименьшее общее кратное',r:'Наименьшее кратное обоим.',v:['Два числа','Три числа'],gen:'lcm'},
+ {id:'signedadd',g:6,s:'Математика',t:'Отрицательные: сложение',ex:'-5+8',d:'Сложение и вычитание',r:'Одинаковые знаки — модули складываем.',v:['Сложение','Вычитание','Смешанно'],gen:'signedadd'},
+ {id:'signedmul',g:6,s:'Математика',t:'Отрицательные: умножение',ex:'-3·-4',d:'× и ÷ со знаком',r:'Минус на минус — плюс.',v:['Умножение','Деление','Смешанно'],gen:'signedmul'},
+ {id:'modul',g:6,s:'Математика',t:'Модуль числа',ex:'|x|',d:'Модуль',r:'|a| — расстояние до 0, ≥0.',v:['Вычисление','Уравнения |x|=a'],gen:'modul'},
+ {id:'prop',g:6,s:'Математика',t:'Пропорции',ex:'a:b=c:d',d:'Основное свойство',r:'a·d = b·c.',v:['Найти x','Задачи'],gen:'prop'},
+ {id:'ppr',g:6,s:'Математика',t:'Пропорциональность',ex:'y=kx',d:'Прямая и обратная',r:'Прямая: больше—больше; обратная: больше—меньше.',v:['Прямая','Обратная'],gen:'ppr'},
+ // 7
+ {id:'pow',g:7,s:'Алгебра',t:'Степень с натуральным показателем',ex:'2⁵',d:'Вычисление степеней',r:'aⁿ — произведение n множителей a.',v:['Квадраты','Кубы','До ⁵','Сложные'],gen:'pow'},
+ {id:'powmul',g:7,s:'Алгебра',t:'Свойства степеней: × и ÷',ex:'aᵐ·aⁿ',d:'Умножение и деление',r:'aᵐ·aⁿ=aᵐ⁺ⁿ; aᵐ:aⁿ=aᵐ⁻ⁿ.',v:['Умножение','Деление','Смешанно'],gen:'powmul'},
+ {id:'powdeg',g:7,s:'Алгебра',t:'Возведение степени в степень',ex:'(aᵐ)ⁿ',d:'Степень в степени',r:'(aᵐ)ⁿ=aᵐⁿ; (ab)ⁿ=aⁿbⁿ.',v:['(aᵐ)ⁿ','(ab)ⁿ'],gen:'powdeg'},
+ {id:'mono',g:7,s:'Алгебра',t:'Одночлен и стандартный вид',ex:'5a²b',d:'Коэффициент и вид',r:'Коэффициент первым, буквы по алфавиту.',v:['Коэффициент','Степень одночлена'],gen:'mono'},
+ {id:'monomul',g:7,s:'Алгебра',t:'Умножение одночленов',ex:'2a·3a²',d:'Перемножение',r:'Коэффициенты перемножаем, показатели складываем.',v:['1 буква','2 буквы'],gen:'monomul'},
+ {id:'pot',g:7,s:'Алгебра',t:'Сложить или умножить?',ex:'+ или ×',d:'Различение действий',r:'Сложение — коэффициенты складываются; умножение — перемножаются.',v:['Лёгкий','Со степенями','Сложный'],gen:'pot'},
+ {id:'like',g:7,s:'Алгебра',t:'Приведение подобных',ex:'3x+2y+5x',d:'Упрощение',r:'Складываем одинаковую буквенную часть.',v:['2 слагаемых','3 слагаемых','С минусом'],gen:'like'},
+ {id:'expand7',g:7,s:'Алгебра',t:'Раскрытие скобок',ex:'3(x+4)',d:'Распределительное',r:'a(b+c)=ab+ac; минус меняет знаки.',v:['Плюс','Минус','С коэффициентом'],gen:'expand7'},
+ {id:'psum',g:7,s:'Алгебра',t:'Многочлены: сумма и разность',ex:'P±Q',d:'Сложение',r:'Раскрой скобки и приведи подобные.',v:['Сумма','Разность'],gen:'psum'},
+ {id:'mpoly',g:7,s:'Алгебра',t:'Одночлен на многочлен',ex:'x(a+b)',d:'Умножение',r:'Умножь одночлен на каждый член.',v:['Базовый','С минусом'],gen:'mpoly'},
+ {id:'pmul',g:7,s:'Алгебра',t:'Умножение многочленов',ex:'(a+b)(c+d)',d:'Почленное',r:'Каждый на каждый + подобные.',v:['Базовый','Сложный'],gen:'pmul'},
+ {id:'fsu1',g:7,s:'Алгебра',t:'ФСУ: квадрат суммы/разности',ex:'(a±b)²',d:'Формулы',r:'(a±b)²=a²±2ab+b².',v:['Сумма','Разность'],gen:'fsu1'},
+ {id:'fsu2',g:7,s:'Алгебра',t:'ФСУ: разность квадратов',ex:'a²-b²',d:'Разложение',r:'a²−b²=(a−b)(a+b).',v:['Раскрыть','Разложить'],gen:'fsu2'},
+ {id:'lineq',g:7,s:'Алгебра',t:'Линейные уравнения',ex:'ax+b=c',d:'Простые уравнения',r:'Неизвестные влево, числа вправо.',v:['Базовый','С дробями'],gen:'lineq'},
+ {id:'eqcat',g:7,s:'Алгебра',t:'Решаю уравнения',ex:'x=?',d:'Пошаговая тренировка · 6 уровней',r:'Собери x с одной стороны, числа с другой.',v:['1 · Простой перенос','2 · Иксы с двух сторон','3 · Подобные слагаемые','4 · Раскрытие скобок','5 · Скобки с двух сторон','6 · Умножение многочленов'],gen:'eqcat'},
+ {id:'wordeq',g:7,s:'Алгебра',t:'Задачи с уравнениями',ex:'задача',d:'Текстовые задачи',r:'Обозначь неизвестное за x.',v:['Возраст','Числа'],gen:'wordeq'}
 ];
-// Добавляем 1-4 классы для тренера/правил/мастера
-const EXTRA=[
- {id:'m1a',g:1,s:'Математика',title:'Сложение до 10',ex:'2+3',desc:'Устный счёт',rule:'Складываем числа до 10.',variants:['До 5','До 10'],gen:'m1a'},
- {id:'m1b',g:1,s:'Математика',title:'Вычитание до 10',ex:'7-3',desc:'Устный счёт',rule:'Вычитаем числа до 10.',variants:['До 5','До 10'],gen:'m1b'},
- {id:'m1c',g:1,s:'Математика',title:'Сравнение чисел',ex:'5>3',desc:'Больше/меньше',rule:'Сравниваем числа.',variants:['До 10','До 20'],gen:'m1c'},
- {id:'m2a',g:2,s:'Математика',title:'Сложение до 100',ex:'25+34',desc:'Двузначные числа',rule:'Складываем десятки и единицы.',variants:['Без перехода','С переходом'],gen:'m2a'},
- {id:'m2b',g:2,s:'Математика',title:'Умножение до 5',ex:'3·4',desc:'Таблица до 5',rule:'Таблица умножения.',variants:['До 5','До 9'],gen:'m2b'},
- {id:'m3a',g:3,s:'Математика',title:'Внетабличное умножение',ex:'12·3',desc:'Умножение двузначных',rule:'Умножай по разрядам.',variants:['На однозначное','На 10/100'],gen:'m3a'},
- {id:'m3b',g:3,s:'Математика',title:'Площадь и периметр (3 кл)',ex:'S',desc:'Фигуры',rule:'S=a·b, P=2(a+b).',variants:['Периметр','Площадь'],gen:'m3b'},
- {id:'m4a',g:4,s:'Математика',title:'Многозначные числа',ex:'1234+567',desc:'Сложение и вычитание',rule:'Записывай в столбик по разрядам.',variants:['Сложение','Вычитание'],gen:'m4a'},
- {id:'m4b',g:4,s:'Математика',title:'Умножение столбиком',ex:'24·3',desc:'Умножение на однозначное',rule:'Умножай по разрядам справа налево.',variants:['На 2–5','На 6–9'],gen:'m4b'},
- {id:'m4c',g:4,s:'Математика',title:'Задачи на движение',ex:'v·t',desc:'Скорость, время, путь',rule:'S = v·t.',variants:['Путь','Скорость','Время'],gen:'m4c'},
- {id:'m4d',g:4,s:'Математика',title:'Доли',ex:'1/4',desc:'Часть числа',rule:'1/n от числа = число/n.',variants:['Найти долю','Найти число'],gen:'m4d'}
-];
-const ALL_TOPICS=[...EXTRA,...TOPICS];
-function topicsByGradeSubj(g,s){return ALL_TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));}
 
-/* ===== UNIVERSAL TASK GENERATOR (level, mode) ===== */
-function genTask(topic, level=0, mode='train'){
-  const t=topic.gen, R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, p=pick;
-  // 1-4
-  if(t==='m1a'){const mx=level===1?5:10;const a=R(1,mx-1),b=R(1,mx-a);return{q:`${a}+${b}`,ans:a+b,type:'num',ex:`${a}+${b}=${a+b}`,steps:[`Возьми ${a} и прибавь ${b}.`]};}
-  if(t==='m1b'){const mx=level===1?5:10;const a=R(2,mx),b=R(1,a);return{q:`${a}−${b}`,ans:a-b,type:'num',ex:`${a}−${b}=${a-b}`,steps:[`Отними от ${a} число ${b}.`]};}
-  if(t==='m1c'){const mx=level===1?10:20,a=R(1,mx),b=R(1,mx);return{q:`Введи большее из ${a} и ${b}`,ans:Math.max(a,b),type:'num',ex:`max(${a},${b})=${Math.max(a,b)}`,steps:['Сравни числа.']};}
-  if(t==='m2a'){const a=R(11,level===0?50:80),b=R(11,20);return{q:`${a}+${b}`,ans:a+b,type:'num',ex:`${a+b}`,steps:['Сложи десятки и единицы.']};}
-  if(t==='m2b'){const mx=level===0?5:9,a=R(2,mx),b=R(2,mx);return{q:`${a}·${b}`,ans:a*b,type:'num',ex:`${a*b}`,steps:['Умножь по таблице.']};}
-  if(t==='m3a'){const a=R(11,level===0?29:49),b=R(2,level===0?5:9);return{q:`${a}·${b}`,ans:a*b,type:'num',ex:`${a*b}`,steps:['Умножь десятки и единицы.']};}
-  if(t==='m3b'){const a=R(3,12),b=R(3,12);return level===0?{q:`Периметр ${a}×${b}`,ans:2*(a+b),type:'num',ex:`2·(${a}+${b})=${2*(a+b)}`,steps:['P=2(a+b)']}:{q:`Площадь ${a}×${b}`,ans:a*b,type:'num',ex:`${a}·${b}=${a*b}`,steps:['S=a·b']};}
-  if(t==='m4a'){const a=R(100,999),b=R(100,999);return level===0?{q:`${a}+${b}`,ans:a+b,type:'num',ex:`${a+b}`,steps:['Сложи в столбик.']}:{q:`${a+b}−${a}`,ans:b,type:'num',ex:`${b}`,steps:['Вычти в столбик.']};}
-  if(t==='m4b'){const a=R(11,49),b=R(2,level===0?5:9);return{q:`${a}·${b}`,ans:a*b,type:'num',ex:`${a*b}`,steps:['Умножь по разрядам.']};}
-  if(t==='m4c'){const v=R(3,9),tt=R(2,5);return level===0?{q:`v=${v}, t=${tt}. Путь?`,ans:v*tt,type:'num',ex:`${v*tt}`,steps:['S=v·t']}:{q:`S=${v*tt}, v=${v}. Время?`,ans:tt,type:'num',ex:`${tt}`,steps:['t=S/v']};}
-  if(t==='m4d'){const n=R(2,5),k=R(2,8);return level===0?{q:`1/${n} от ${n*k}`,ans:k,type:'num',ex:`${k}`,steps:[`Раздели ${n*k} на ${n}`]}:{q:`1/${n} числа равны ${k}. Найди число.`,ans:n*k,type:'num',ex:`${n*k}`,steps:[`Умножь ${k} на ${n}`]};}
-
-  // 5
-  if(t==='cden'){const d=level===0?[2,3,4,5,6]:[6,8,9,10,12];let a=p(d),b=p(d);while(a===b)b=p(d);return{q:`НОК знаменателей ${a} и ${b}`,ans:lcm(a,b),type:'num',ex:`НОК(${a},${b})=${lcm(a,b)}`,steps:['Найди наименьшее общее кратное.']};}
-  if(t==='fadd'||t==='fmul'||t==='fdiv'){
-    let d=level===0?[2,3,4,5,6]:[4,5,6,8,9,10,12];const b=p(d),c=p(d);let a=R(1,b-1),e=R(1,c-1),num,den,op='+';
-    if(t==='fadd'){op=level===1?p(['+','-']):'+';num=op==='+'?a*c+e*b:a*c-e*b;den=b*c;}
-    if(t==='fmul'){op='*';num=a*e;den=b*c;}
-    if(t==='fdiv'){op=':';num=a*c;den=b*e;}
-    const g=gcd(Math.abs(num),den)||1;num/=g;den/=g;if(den<0){den=-den;num=-num;}
-    return{q:`${a}/${b} ${op==='*'?'·':op} ${e}/${c}`,ans:num/den,type:'num',ex:`${den===1?num:num+'/'+den}`,steps:['Выполни действие с дробями и сократи.']};
-  }
-  if(t==='dec'){const op=level===0?'+':level===1?'-':p(['+','-']);const a=R(10,99)/10,b=R(10,99)/100,r=op==='+'?a+b:a-b;return{q:`${fmt(a)} ${op} ${fmt(b)}`,ans:r,type:'num',ex:`${fmt(r)}`,steps:['Запиши столбиком, запятая под запятой.']};}
-  if(t==='fcomma'){if(level===0){const k=p([10,100]),a=R(10,99)/10;return{q:`${fmt(a)} · ${k}`,ans:a*k,type:'num',ex:`${fmt(a*k)}`,steps:['Запятая вправо.']};}else if(level===1){const k=p([10,100]),a=R(100,999)/10;return{q:`${fmt(a)} : ${k}`,ans:a/k,type:'num',ex:`${fmt(a/k)}`,steps:['Запятая влево.']};}else{const a=R(1,9)/10,b=R(1,9)/100;return{q:`${fmt(a)} · 1000`,ans:a*1000,type:'num',ex:`${fmt(a*1000)}`,steps:['На 3 знака вправо.']};}}
-  if(t==='perc5'){const pc=p([10,20,25,50]),n=p([100,200,300,400]);return{q:`${pc}% от ${n}`,ans:n*pc/100,type:'num',ex:`${n*pc/100}`,steps:[`${n}·${pc}/100`]};}
-  if(t==='eq5'){if(level===0){const a=R(2,9),x=R(2,10);return{q:`x + ${a} = ${x+a}`,ans:x,type:'num',ex:`x=${x}`,steps:['Вычти число справа.']};}else if(level===1){const a=R(2,9),x=R(2,10);return{q:`${x+a} − x = ${a}? Найди вычитаемое: ${x+a} − ? = ${a}`,ans:x,type:'num',ex:`${x}`,steps:['Найди неизвестное вычитаемое.']};}else{const a=R(2,6),x=R(2,9);return{q:`${a}·x = ${a*x}`,ans:x,type:'num',ex:`x=${x}`,steps:['Раздели на коэффициент.']};}}
-  if(t==='area'){const a=R(3,12),b=R(3,12);return level===0?{q:`P прямоугольника ${a}×${b}`,ans:2*(a+b),type:'num',ex:`${2*(a+b)}`,steps:['P=2(a+b)']}:level===1?{q:`S прямоугольника ${a}×${b}`,ans:a*b,type:'num',ex:`${a*b}`,steps:['S=a·b']}:{q:`S=${a*b}, a=${a}. Найди b`,ans:b,type:'num',ex:`${b}`,steps:['b=S/a']};}
-
-  // 6
-  if(t==='divrule'){const n=R(100,999);return{q:`Делится ли ${n} на 3? Введи 1 — да, 0 — нет`,ans:n%3===0?1:0,type:'num',ex:n%3===0?'Да':'Нет',steps:['Сумма цифр кратна 3.']};}
-  if(t==='gcd'){const a=R(12,60),b=R(12,60);return{q:`НОД(${a}; ${b})`,ans:gcd(a,b),type:'num',ex:`${gcd(a,b)}`,steps:['Найди общие делители.']};}
-  if(t==='lcm'){const a=R(4,18),b=R(4,18);return{q:`НОК(${a}; ${b})`,ans:lcm(a,b),type:'num',ex:`${lcm(a,b)}`,steps:['Найди наименьшее общее кратное.']};}
-  if(t==='signedadd'){const a=R(2,20),b=R(2,20),x=p([1,-1])*a,y=p([1,-1])*b,op=level===0?'+':level===1?'-':p(['+','-']);const r=op==='+'?x+y:x-y;return{q:`${x} ${op} ${y<0?`(${y})`:y}`,ans:r,type:'num',ex:`${r}`,steps:['Определи знаки и выполни действие.']};}
-  if(t==='signedmul'){const a=R(2,12),b=R(2,12),x=p([1,-1])*a,y=p([1,-1])*b,op=level===0?'*':'/';const r=op==='*'?x*y:x/y;return{q:`${x} ${op==='*'?'·':':'} ${y<0?`(${y})`:y}`,ans:r,type:'num',ex:`${r}`,steps:['Правило знаков.']};}
-  if(t==='modul'){const a=R(-20,20);return level===0?{q:`|${a}|`,ans:Math.abs(a),type:'num',ex:`${Math.abs(a)}`,steps:['Модуль — расстояние до 0.']}:{q:`|x| = ${Math.abs(a)}. Найди положительный корень`,ans:Math.abs(a),type:'num',ex:`${Math.abs(a)}`,steps:['x = ±a, возьми положительный.']};}
-  if(t==='prop'){const k=R(2,5),a=R(2,9),c=R(2,9),b=k*c,x=k*a;return{q:`x/${a} = ${b}/${c}`,ans:x,type:'num',ex:`${x}`,steps:['x·c = a·b']};}
-  if(t==='ppr'){if(level===0){const k=R(2,8),a=R(2,8),b=R(2,8);return{q:`${a} кг стоят ${a*k} ₽. Сколько стоят ${b} кг?`,ans:b*k,type:'num',ex:`${b*k}`,steps:['Сначала цена 1 кг.']};}else{const d=p([12,18,24]),m=p([2,3]),a=R(2,6),b=a*m;return{q:`${a} раб. за ${d} дн. За сколько ${b} раб.?`,ans:d/m,type:'num',ex:`${d/m}`,steps:['Обратная пропорциональность.']};}}
-  if(t==='perc6'){const n=p([100,200,300,400]),pc=p([10,20,25,50]);return level===0?{q:`Найди число, если ${pc}% = ${n*pc/100}`,ans:n,type:'num',ex:`${n}`,steps:['Раздели на процент и умножь на 100.']}:{q:`Число ${n} увеличили на ${pc}%. Стало?`,ans:n*(1+pc/100),type:'num',ex:`${n*(1+pc/100)}`,steps:[`${n} + ${n*pc/100}`]};}
-  if(t==='expand6'){const a=R(1,10),b=R(1,10);return level===0?{q:`+(${a} − ${b})`,ans:a-b,type:'num',ex:`${a-b}`,steps:['Знаки сохраняются.']}:{q:`−(${a} − ${b})`,ans:b-a,type:'num',ex:`${b-a}`,steps:['Знаки меняются.']};}
-
-  // 7
-  if(t==='pow'){let b=R(2,level===0?4:6),e=level===0?2:level===1?3:R(2,4);if(level===3){b=R(2,3)*p([1,-1]);}return{q:`${b}<sup>${e}</sup>`,ans:Math.pow(b,e),type:'num',ex:`${Math.pow(b,e)}`,steps:[`${b} умножаем ${e} раз.`]};}
-  if(t==='powmul'){if(level===0){const m=R(2,6),n=R(2,6);return{q:`a<sup>${m}</sup>·a<sup>${n}</sup>=a<sup>?</sup>`,ans:m+n,type:'num',ex:`${m+n}`,steps:['Показатели складываются.']};}if(level===1){const m=R(4,8),n=R(1,3);return{q:`a<sup>${m}</sup>:a<sup>${n}</sup>=a<sup>?</sup>`,ans:m-n,type:'num',ex:`${m-n}`,steps:['Показатели вычитаются.']};}const m=R(2,5),n=R(2,5),k=R(2,4);return{q:`${k}a<sup>${m}</sup>·a<sup>${n}</sup> = ?a<sup>?</sup>? Введи показатель`,ans:m+n,type:'num',ex:`${m+n}`,steps:['Коэффициент отдельно, степени отдельно.']};}
-  if(t==='powdeg'){if(level===0){const m=R(2,4),n=R(2,3);return{q:`(a<sup>${m}</sup>)<sup>${n}</sup>=a<sup>?</sup>`,ans:m*n,type:'num',ex:`${m*n}`,steps:['Показатели перемножаются.']};}const k=R(2,4),n=R(2,3);return{q:`(${k}x)<sup>${n}</sup> = ${Math.pow(k,n)}x<sup>?</sup>. Введи показатель`,ans:n,type:'num',ex:`${n}`,steps:['Возведи коэффициент и букву.']};}
-  if(t==='mono'){const v=p(['a','x','m','b']),c=R(2,7)*p([1,-1]),e=R(1,3);return level===0?{q:`Коэффициент одночлена ${c}${v}<sup>${e}</sup>`,ans:c,type:'num',ex:`${c}`,steps:['Числовой множитель.']}:{q:`Какой коэффициент у ${c}${v}<sup>${e}</sup>? Введи модуль`,ans:Math.abs(c),type:'num',ex:`${Math.abs(c)}`,steps:['Модуль коэффициента.']};}
-  if(t==='monomul'){const v=p(['a','x','m']),c1=R(2,5),c2=R(2,5),e1=R(1,2),e2=R(1,2);const ans=mkm({coef:c1*c2,vars:{[v]:e1+e2}});return{q:`${c1}${v}${e1>1?'^'+e1:''}·${c2}${v}${e2>1?'^'+e2:''}`,ans,type:'expr',ex:`${c1*c2}${v}${e1+e2>1?'^'+(e1+e2):''}`,steps:['Перемножь коэффициенты, сложи показатели.']};}
-  if(t==='monodiv'){const v=p(['a','x']),c2=R(2,4),e2=R(1,2),c1=c2*R(2,5),e1=e2+R(1,2);const ans=mkm({coef:c1/c2,vars:{[v]:e1-e2}});return{q:`${c1}${v}<sup>${e1}</sup> : ${c2}${v}<sup>${e2}</sup>`,ans,type:'expr',ex:`${c1/c2}${v}${e1-e2>1?'^'+(e1-e2):''}`,steps:['Раздели коэффициенты, вычти показатели.']};}
-  if(t==='pot'){const v=p(['x','a','b']),c1=R(2,6),c2=R(2,6);if(level===0){return{q:`${c1}${v} ${p(['+','·'])} ${c2}${v} = ?`,choices:[`${c1+c2}${v}`,`${c1*c2}${v}`],correctIndex:0,type:'choice',ex:`Если +, то ${c1+c2}${v}`,steps:['Определи знак действия.']};}if(level===1){const e1=R(1,2),e2=R(1,2);return{q:`${c1}${v}${e1>1?'²':''} · ${c2}${v}${e2>1?'²':''} = ?`,choices:[`${c1*c2}${v}${e1+e2>1?'^'+(e1+e2):''}`,`${c1+c2}${v}${e1+e2>1?'^'+(e1+e2):''}`],correctIndex:0,type:'choice',ex:`Умножение: ${c1*c2}${v}${e1+e2>1?'^'+(e1+e2):''}`,steps:['При умножении показатели складываются.']};}return{q:`${c1}${v}${p(['+','·'])}${c2}${v} — коэффициенты ${c1} и ${c2}. Сложить или умножить? Введи 1 — сложить, 2 — умножить`,ans:0,type:'num',ex:'Смотри на знак',steps:[]};}
-  if(t==='like'){const v1=p(['x','a','m']),v2=p(['y','b','n']),c1=R(1,6)*p([1,-1]),c2=R(1,6)*p([1,-1]),c3=R(1,6)*p([1,-1]);return{q:`${c1}${v1} ${sgS(c2)}${v2} ${sgS(c3)}${v1}`,ans:mkm({coef:c1+c3,vars:{[v1]:1}},{coef:c2,vars:{[v2]:1}}),type:'expr',ex:`${c1+c3}${v1} ${sgS(c2)}${v2}`,steps:[`Подобные: ${c1}${v1} и ${c3}${v1}.`]};}
-  if(t==='expand7'){const k=R(2,6)*p([1,-1]),a=R(1,5),b=R(1,8)*p([1,-1]);return{q:`${k}(${a}x ${sgS(b)})`,ans:mkm({coef:k*a,vars:{x:1}},{coef:k*b,vars:{}}),type:'expr',ex:`${k*a}x ${sgS(k*b)}`,steps:[`Умножь ${k} на ${a}x и на ${b}.`]};}
-  if(t==='psum'){const v=p(['x','a']),c1=R(1,5),c2=R(1,5),c3=R(1,5),c4=R(1,5);return level===0?{q:`(${c1}${v}+${c2})+(${c3}${v}+${c4})`,ans:mkm({coef:c1+c3,vars:{[v]:1}},{coef:c2+c4,vars:{}}),type:'expr',ex:`${c1+c3}${v}+${c2+c4}`,steps:['Раскрой скобки и сложи подобные.']}:{q:`(${c1}${v}+${c2})−(${c3}${v}+${c4})`,ans:mkm({coef:c1-c3,vars:{[v]:1}},{coef:c2-c4,vars:{}}),type:'expr',ex:`${c1-c3}${v}+${c2-c4}`,steps:['Минус меняет знаки.']};}
-  if(t==='mpoly'){const v=p(['x','a']),k=R(2,5),c1=R(1,4),c2=R(1,4);return{q:`${k}${v}(${c1}${v}+${c2})`,ans:mkm({coef:k*c1,vars:{[v]:2}},{coef:k*c2,vars:{[v]:1}}),type:'expr',ex:`${k*c1}${v}^2+${k*c2}${v}`,steps:['Умножь одночлен на каждый член.']};}
-  if(t==='pmul'){const v=p(['x','a']),c1=R(1,4),c2=R(1,4),c3=R(1,4),c4=R(1,4);return{q:`(${c1}${v}+${c2})(${c3}${v}+${c4})`,ans:mkm({coef:c1*c3,vars:{[v]:2}},{coef:c1*c4+c2*c3,vars:{[v]:1}},{coef:c2*c4,vars:{}}),type:'expr',ex:`${c1*c3}${v}^2+${c1*c4+c2*c3}${v}+${c2*c4}`,steps:['Каждый на каждый и подобные.']};}
-  if(t==='fsu1'){const a=R(2,7);return level===0?{q:`(x+${a})²`,ans:mkm({coef:1,vars:{x:2}},{coef:2*a,vars:{x:1}},{coef:a*a,vars:{}}),type:'expr',ex:`x^2+${2*a}x+${a*a}`,steps:['(a+b)²=a²+2ab+b²']}:{q:`(x−${a})²`,ans:mkm({coef:1,vars:{x:2}},{coef:-2*a,vars:{x:1}},{coef:a*a,vars:{}}),type:'expr',ex:`x^2−${2*a}x+${a*a}`,steps:['(a−b)²=a²−2ab+b²']};}
-  if(t==='fsu2'){const a=R(2,7);return level===0?{q:`(x−${a})(x+${a})`,ans:mkm({coef:1,vars:{x:2}},{coef:-a*a,vars:{}}),type:'expr',ex:`x^2−${a*a}`,steps:['Разность квадратов.']}:{q:`x²−${a*a}. Найди положительный корень`,ans:a,type:'num',ex:`${a}`,steps:[`x²=${a*a}`]};}
-  if(t==='lineq'){const a=R(2,6),b=R(1,10),x0=R(1,10);return{q:`${a}x ${sgS(b)} = ${a*x0+b}`,ans:x0,type:'num',ex:`x=${x0}`,steps:['Перенеси число вправо и раздели.']};}
-  if(t==='wordeq'){const x0=R(5,15),d=R(2,5);return{q:`Петя задумал число, прибавил ${d} и получил ${x0+d}. Какое число?`,ans:x0,type:'num',ex:`${x0}`,steps:['x + d = сумма']};}
-  if(t==='sys'){const x0=R(2,8),y0=R(2,8);return{q:`x+y=${x0+y0}, x−y=${x0-y0}. Найди x`,ans:x0,type:'num',ex:`x=${x0}`,steps:['Сложи уравнения.']};}
-
-  return{q:`2+2`,ans:4,type:'num',ex:'4',steps:['Сложение.']};
+function genTask(tp,lv=0,mode='train'){
+  const g=tp.gen,R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,p=pick;
+  if(g==='m1a'){const m=lv?10:5,a=R(1,m-1),b=R(1,m-a);return{q:`${a}+${b}`,ans:a+b,type:'num',ex:`${a+b}`,st:[`Прибавь ${b} к ${a}.`]};}
+  if(g==='m1b'){const m=lv?10:5,a=R(2,m),b=R(1,a);return{q:`${a}−${b}`,ans:a-b,type:'num',ex:`${a-b}`,st:[`Отними ${b} от ${a}.`]};}
+  if(g==='m1c'){const m=lv?20:10,a=R(1,m),b=R(1,m);return{q:`Введи большее из ${a} и ${b}`,ans:Math.max(a,b),type:'num',ex:`${Math.max(a,b)}`,st:['Сравни числа.']};}
+  if(g==='m2a'){const a=R(11,lv?80:50),b=R(11,20);return{q:`${a}+${b}`,ans:a+b,type:'num',ex:`${a+b}`,st:['Сложи десятки и единицы.']};}
+  if(g==='m2b'){const m=lv?9:5,a=R(2,m),b=R(2,m);return{q:`${a}·${b}`,ans:a*b,type:'num',ex:`${a*b}`,st:['Умножь по таблице.']};}
+  if(g==='m3a'){const a=R(11,lv?49:29),b=R(2,lv?9:5);return{q:`${a}·${b}`,ans:a*b,type:'num',ex:`${a*b}`,st:['Умножь по разрядам.']};}
+  if(g==='m4a'){const a=R(100,999),b=R(100,999);return lv?{q:`${a+b}−${a}`,ans:b,type:'num',ex:`${b}`,st:['Вычти в столбик.']}:{q:`${a}+${b}`,ans:a+b,type:'num',ex:`${a+b}`,st:['Сложи в столбик.']};}
+  if(g==='m4b'){const a=R(11,49),b=R(2,lv?9:5);return{q:`${a}·${b}`,ans:a*b,type:'num',ex:`${a*b}`,st:['Умножь по разрядам.']};}
+  if(g==='cden'){const d=lv?[6,8,9,10,12]:[2,3,4,5,6];let a=p(d),b=p(d);while(a===b)b=p(d);return{q:`НОК знаменателей ${a} и ${b}`,ans:lcm(a,b),type:'num',ex:`${lcm(a,b)}`,st:['Найди НОК.']};}
+  if(g==='fadd'||g==='fmul'||g==='fdiv'){let d=lv?[4,5,6,8,9,10,12]:[2,3,4,5,6],b=p(d),c=p(d),a=R(1,b-1),e=R(1,c-1),num,den,op='+';if(g==='fadd'){op=lv===1?'-':'+';num=op==='+'?a*c+e*b:a*c-e*b;den=b*c;}if(g==='fmul'){op='*';num=a*e;den=b*c;}if(g==='fdiv'){op=':';num=a*c;den=b*e;}const gg=gcd(Math.abs(num),den)||1;num/=gg;den/=gg;if(den<0){den=-den;num=-num;}return{q:`${a}/${b} ${op==='*'?'·':op} ${e}/${c}`,ans:num/den,type:'num',ex:`${den===1?num:num+'/'+den}`,st:['Выполни действие и сократи.']};}
+  if(g==='dec'){const op=lv===1?'-':'+',a=R(10,99)/10,b=R(10,99)/100,r=op==='+'?a+b:a-b;return{q:`${fmt(a)} ${op} ${fmt(b)}`,ans:r,type:'num',ex:`${fmt(r)}`,st:['Запятая под запятой.']};}
+  if(g==='fcomma'){if(lv===0){const k=p([10,100]),a=R(10,99)/10;return{q:`${fmt(a)} · ${k}`,ans:a*k,type:'num',ex:`${fmt(a*k)}`,st:['Запятая вправо.']};}if(lv===1){const k=p([10,100]),a=R(100,999)/10;return{q:`${fmt(a)} : ${k}`,ans:a/k,type:'num',ex:`${fmt(a/k)}`,st:['Запятая влево.']};}const a=R(1,9)/10;return{q:`${fmt(a)} · 1000`,ans:a*1000,type:'num',ex:`${fmt(a*1000)}`,st:['На 3 знака вправо.']};}
+  if(g==='perc5'){const pc=p([10,20,25,50]),n=p([100,200,300,400]);return{q:`${pc}% от ${n}`,ans:n*pc/100,type:'num',ex:`${n*pc/100}`,st:[`${n}·${pc}/100`]};}
+  if(g==='eq5'){const a=R(2,9),x=R(2,10);return lv?{q:`${a}·x = ${a*x}`,ans:x,type:'num',ex:`${x}`,st:['Раздели на a.']}:{q:`x + ${a} = ${x+a}`,ans:x,type:'num',ex:`${x}`,st:['Вычти a.']};}
+  if(g==='divrule'){const n=R(100,999);return{q:`Делится ли ${n} на 3? Введи 1 — да, 0 — нет`,ans:n%3===0?1:0,type:'num',ex:n%3===0?'Да':'Нет',st:['Сумма цифр кратна 3.']};}
+  if(g==='gcd'){const a=R(12,60),b=R(12,60);return{q:`НОД(${a}; ${b})`,ans:gcd(a,b),type:'num',ex:`${gcd(a,b)}`,st:['Наибольший общий делитель.']};}
+  if(g==='lcm'){const a=R(4,18),b=R(4,18);return{q:`НОК(${a}; ${b})`,ans:lcm(a,b),type:'num',ex:`${lcm(a,b)}`,st:['Наименьшее общее кратное.']};}
+  if(g==='signedadd'){const a=R(2,20),b=R(2,20),x=p([1,-1])*a,y=p([1,-1])*b,op=lv===1?'-':'+',r=op==='+'?x+y:x-y;return{q:`${x} ${op} ${y<0?`(${y})`:y}`,ans:r,type:'num',ex:`${r}`,st:['Определи знаки.']};}
+  if(g==='signedmul'){const a=R(2,12),b=R(2,12),x=p([1,-1])*a,y=p([1,-1])*b,op=lv===1?':':'*',r=op==='*'?x*y:x/y;return{q:`${x} ${op==='*'?'·':':'} ${y<0?`(${y})`:y}`,ans:r,type:'num',ex:`${r}`,st:['Правило знаков.']};}
+  if(g==='modul'){const a=R(-20,20);return lv?{q:`|x| = ${Math.abs(a)}. Положительный корень`,ans:Math.abs(a),type:'num',ex:`${Math.abs(a)}`,st:['x=±a.']}:{q:`|${a}|`,ans:Math.abs(a),type:'num',ex:`${Math.abs(a)}`,st:['Расстояние до 0.']};}
+  if(g==='prop'){const k=R(2,5),a=R(2,9),c=R(2,9),b=k*c,x=k*a;return{q:`x/${a} = ${b}/${c}`,ans:x,type:'num',ex:`${x}`,st:['x·c=a·b.']};}
+  if(g==='ppr'){const k=R(2,8),a=R(2,8),b=R(2,8);return{q:`${a} кг стоят ${a*k} ₽. Сколько ${b} кг?`,ans:b*k,type:'num',ex:`${b*k}`,st:['Цена 1 кг.']};}
+  if(g==='pow'){let b=R(2,lv>1?6:4),e=lv===0?2:lv===1?3:R(2,4);return{q:`${b}<sup>${e}</sup>`,ans:Math.pow(b,e),type:'num',ex:`${Math.pow(b,e)}`,st:[`${b} в степени ${e}.`]};}
+  if(g==='powmul'){if(lv===0){const m=R(2,6),n=R(2,6);return{q:`a<sup>${m}</sup>·a<sup>${n}</sup>=a<sup>?</sup>`,ans:m+n,type:'num',ex:`${m+n}`,st:['Складываем показатели.']};}const m=R(4,8),n=R(1,3);return{q:`a<sup>${m}</sup>:a<sup>${n}</sup>=a<sup>?</sup>`,ans:m-n,type:'num',ex:`${m-n}`,st:['Вычитаем показатели.']};}
+  if(g==='powdeg'){const m=R(2,4),n=R(2,3);return{q:`(a<sup>${m}</sup>)<sup>${n}</sup>=a<sup>?</sup>`,ans:m*n,type:'num',ex:`${m*n}`,st:['Перемножаем показатели.']};}
+  if(g==='mono'){const v=p(['a','x','m','b']),c=R(2,7)*p([1,-1]),e=R(1,3);return lv?{q:`Степень одночлена ${c}${v}<sup>${e}</sup>`,ans:e,type:'num',ex:`${e}`,st:['Сумма показателей.']}:{q:`Коэффициент ${c}${v}<sup>${e}</sup>`,ans:c,type:'num',ex:`${c}`,st:['Числовой множитель.']};}
+  if(g==='monomul'){const v=p(['a','x','m']),c1=R(2,5),c2=R(2,5),e1=R(1,2),e2=R(1,2);return{q:`${c1}${v}${e1>1?'^'+e1:''}·${c2}${v}${e2>1?'^'+e2:''}`,ans:mkm({coef:c1*c2,vars:{[v]:e1+e2}}),type:'expr',ex:`${c1*c2}${v}${e1+e2>1?'^'+(e1+e2):''}`,st:['Перемножь коэффициенты, сложи степени.']};}
+  if(g==='pot'){const v=p(['x','a','b']),c1=R(2,6),c2=R(2,6);if(lv===0)return{q:`${c1}${v} + ${c2}${v}`,ans:mkm({coef:c1+c2,vars:{[v]:1}}),type:'expr',ex:`${c1+c2}${v}`,st:['Коэффициенты складываются.']};const e1=R(1,2),e2=R(1,2);return{q:`${c1}${v}${e1>1?'^'+e1:''} · ${c2}${v}${e2>1?'^'+e2:''}`,ans:mkm({coef:c1*c2,vars:{[v]:e1+e2}}),type:'expr',ex:`${c1*c2}${v}${e1+e2>1?'^'+(e1+e2):''}`,st:['Коэффициенты перемножаются, показатели складываются.']};}
+  if(g==='like'){const v1=p(['x','a','m']),v2=p(['y','b','n']),c1=R(1,6)*p([1,-1]),c2=R(1,6)*p([1,-1]),c3=R(1,6)*p([1,-1]);return{q:`${c1}${v1} ${sgS(c2)}${v2} ${sgS(c3)}${v1}`,ans:mkm({coef:c1+c3,vars:{[v1]:1}},{coef:c2,vars:{[v2]:1}}),type:'expr',ex:`${c1+c3}${v1} ${sgS(c2)}${v2}`,st:[`Подобные ${c1}${v1} и ${c3}${v1}.`]};}
+  if(g==='expand7'){const k=R(2,6)*p([1,-1]),a=R(1,5),b=R(1,8)*p([1,-1]);return{q:`${k}(${a}x ${sgS(b)})`,ans:mkm({coef:k*a,vars:{x:1}},{coef:k*b,vars:{}}),type:'expr',ex:`${k*a}x ${sgS(k*b)}`,st:[`Умножь ${k} на каждый член.`]};}
+  if(g==='psum'){const v=p(['x','a']),c1=R(1,5),c2=R(1,5),c3=R(1,5),c4=R(1,5);return lv?{q:`(${c1}${v}+${c2})−(${c3}${v}+${c4})`,ans:mkm({coef:c1-c3,vars:{[v]:1}},{coef:c2-c4,vars:{}}),type:'expr',ex:`${c1-c3}${v}+${c2-c4}`,st:['Минус меняет знаки.']}:{q:`(${c1}${v}+${c2})+(${c3}${v}+${c4})`,ans:mkm({coef:c1+c3,vars:{[v]:1}},{coef:c2+c4,vars:{}}),type:'expr',ex:`${c1+c3}${v}+${c2+c4}`,st:['Сложи подобные.']};}
+  if(g==='mpoly'){const v=p(['x','a']),k=R(2,5),c1=R(1,4),c2=R(1,4);return{q:`${k}${v}(${c1}${v}+${c2})`,ans:mkm({coef:k*c1,vars:{[v]:2}},{coef:k*c2,vars:{[v]:1}}),type:'expr',ex:`${k*c1}${v}^2+${k*c2}${v}`,st:['Умножь на каждый член.']};}
+  if(g==='pmul'){const v=p(['x','a']),c1=R(1,4),c2=R(1,4),c3=R(1,4),c4=R(1,4);return{q:`(${c1}${v}+${c2})(${c3}${v}+${c4})`,ans:mkm({coef:c1*c3,vars:{[v]:2}},{coef:c1*c4+c2*c3,vars:{[v]:1}},{coef:c2*c4,vars:{}}),type:'expr',ex:`${c1*c3}${v}^2+${c1*c4+c2*c3}${v}+${c2*c4}`,st:['Каждый на каждый.']};}
+  if(g==='fsu1'){const a=R(2,7);return lv?{q:`(x−${a})²`,ans:mkm({coef:1,vars:{x:2}},{coef:-2*a,vars:{x:1}},{coef:a*a,vars:{}}),type:'expr',ex:`x^2−${2*a}x+${a*a}`,st:['(a−b)²=a²−2ab+b²']}:{q:`(x+${a})²`,ans:mkm({coef:1,vars:{x:2}},{coef:2*a,vars:{x:1}},{coef:a*a,vars:{}}),type:'expr',ex:`x^2+${2*a}x+${a*a}`,st:['(a+b)²=a²+2ab+b²']};}
+  if(g==='fsu2'){const a=R(2,7);return lv?{q:`x²−${a*a}. Положительный корень`,ans:a,type:'num',ex:`${a}`,st:['x²=a²']}:{q:`(x−${a})(x+${a})`,ans:mkm({coef:1,vars:{x:2}},{coef:-a*a,vars:{}}),type:'expr',ex:`x^2−${a*a}`,st:['Разность квадратов.']};}
+  if(g==='lineq'){const a=R(2,6),b=R(1,10),x0=R(1,10);return{q:`${a}x ${sgS(b)} = ${a*x0+b}`,ans:x0,type:'num',ex:`${x0}`,st:['Перенеси число и раздели.']};}
+  if(g==='wordeq'){const x0=R(5,15),d=R(2,5);return{q:`Задумали число, прибавили ${d}, получили ${x0+d}. Какое число?`,ans:x0,type:'num',ex:`${x0}`,st:['x + d = сумма']};}
+  return{q:`2+2`,ans:4,type:'num',ex:'4',st:['Сложение.']};
 }
 
-/* ===== EQUATIONS (6 LEVELS, STEP-BY-STEP) ===== */
-const EQL={1:'Перенос чисел и деление на коэффициент при x.',2:'Собери x на одной стороне, числа — на другой.',3:'Приведи подобные слагаемые, затем перенеси.',4:'Раскрой скобки, затем приведи подобные.',5:'Раскрой скобки с двух сторон и собери x.',6:'Раскрой скобки и приведи подобные.'};
-let eqSolved=0,eqState=null;
-function genEq(lv){
-  const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, sg=sgS;
-  if(lv===1){let a=R(2,7)*p([1,-1]);if(!a)a=2;const x0=R(-9,9),b=R(-15,15),c=a*x0+b;return{start:`${a}x ${sg(b)} = ${c}`,steps:[{t:`${a}x = ${c} ${sg(-b)}`,h:'Перенеси число вправо.'},{t:`x = ${x0}`,h:'Раздели на коэффициент.'}],ans:x0};}
-  if(lv===2){let a=R(2,6),c=R(1,6);while(a===c)c=R(1,6);const x0=R(-8,8),b=R(-20,20),d=(a-c)*x0+b;return{start:`${a}x ${sg(b)} = ${c}x ${sg(d)}`,steps:[{t:`${a-c}x = ${d} ${sg(-b)}`,h:'Собери x слева.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};}
-  if(lv===3){const a=R(2,6),b=R(2,6),x0=R(-8,8),c=R(-15,15),d=(a+b)*x0+c;return{start:`${a}x + ${b}x ${sg(c)} = ${d}`,steps:[{t:`${a+b}x = ${d} ${sg(-c)}`,h:'Приведи подобные.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};}
-  if(lv===4){const k=R(2,5),m=R(-6,6),x0=R(-8,8),n=k*(x0+m);return{start:`${k}(x ${sg(m)}) = ${n}`,steps:[{t:`${k}x ${sg(k*m)} = ${n}`,h:'Раскрой скобки.'},{t:`${k}x = ${n-k*m}`,h:'Перенеси число.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};}
-  if(lv===5){let kk=R(2,4),pp=R(2,4);while(kk===pp)pp=R(2,4);let xx=R(-6,6),mm=0,qq=0;for(let i=0;i<40;i++){mm=R(-5,5);const num=(kk-pp)*xx+kk*mm;if(num%pp===0){qq=num/pp;break;}}return{start:`${kk}(x ${sg(mm)}) = ${pp}(x ${sg(qq)})`,steps:[{t:`${kk}x ${sg(kk*mm)} = ${pp}x ${sg(pp*qq)}`,h:'Раскрой скобки.'},{t:`${kk-pp}x = ${pp*qq-kk*mm}`,h:'Собери x и числа.'},{t:`x = ${xx}`,h:'Раздели.'}],ans:xx};}
-  const a=R(2,4),b=R(-4,4),c=R(2,4),d=R(-4,4),x0=R(-6,6),e=a*(x0+b)+c*(x0+d);
-  return{start:`${a}(x ${sg(b)}) + ${c}(x ${sg(d)}) = ${e}`,steps:[{t:`${a}x ${sg(a*b)} + ${c}x ${sg(c*d)} = ${e}`,h:'Раскрой скобки.'},{t:`${a+c}x = ${e-a*b-c*d}`,h:'Приведи подобные.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};
+/* UNIFIED KEYBOARD */
+const UK=[['7','n'],['8','n'],['9','n'],['x','a'],['a','a'],['b','a'],['y','a'],['⌫','c'],['C','c'],['4','n'],['5','n'],['6','n'],['m','a'],['n','a'],['+','a'],['-','a'],['×','a'],['÷','a'],['1','n'],['2','n'],['3','n'],['0','n'],[',','n'],['(','a'],[')','a'],['^','a'],['/','a'],['²','a'],['³','a'],['⁴','a'],['⁵','a'],['⁶','a'],['⁷','a'],['⁸','a'],['⁹','a'],['OK','ok']];
+function mkKbd(elId){
+  const w=document.getElementById(elId);if(!w)return;
+  w.innerHTML=UK.map(([k,c])=>k==='OK'?`<button class="ok" onclick="doCheck()">Проверить</button>`:`<button class="${c==='a'?'acc':c==='c'?'cmd':''}" onclick="tapK('${k}')">${k}</button>`).join('');
 }
-
-/* ===== UNIFIED KEYBOARD ===== */
-const UKEYS=[
- ['7','num'],['8','num'],['9','num'],['x','acc'],['a','acc'],['b','acc'],['y','acc'],['⌫','cmd'],['C','cmd'],
- ['4','num'],['5','num'],['6','num'],['m','acc'],['n','acc'],['+','acc'],['-','acc'],['×','acc'],['/','acc'],
- ['1','num'],['2','num'],['3','num'],['0','num'],[',','num'],['(','acc'],[')','acc'],['^','acc'],[':','acc'],
- ['²','acc'],['³','acc'],['⁴','acc'],['⁵','acc'],['⁶','acc'],['⁷','acc'],['⁸','acc'],['⁹','acc'],['OK','ok']
-];
-function renderUnifiedKbd(containerId){
-  const w=document.getElementById(containerId);if(!w)return;
-  w.innerHTML=UKEYS.map(([k,c])=>{
-    if(k==='OK') return `<button class="ok" onclick="checkCurrent()">Проверить</button>`;
-    const cls=c==='cmd'?'cmd':c==='acc'?'acc':'';
-    return `<button class="${cls}" onclick="pressKbd('${k}')">${k}</button>`;
-  }).join('');
-}
-let currentInputEl=null;
-function setKbdTarget(el){currentInputEl=el;}
-function pressKbd(k){
-  let el=currentInputEl;
-  if(!el || !document.body.contains(el)){
-    el=document.getElementById('trInp')||document.getElementById('eqInp');
-  }
+function tapK(k){
+  const eqOn=document.getElementById('trEq').style.display!=='none';
+  const el=eqOn?document.getElementById('eqInp'):document.getElementById('trInp');
   if(!el)return;
-  if(k==='⌫') el.value=el.value.slice(0,-1);
-  else if(k==='C') el.value='';
-  else if(k==='×') el.value+='*';
+  if(k==='⌫')el.value=el.value.slice(0,-1);
+  else if(k==='C')el.value='';
+  else if(k==='×')el.value+='*';
+  else if(k==='÷')el.value+=':';
   else el.value+=k;
   el.focus();
 }
-function checkCurrent(){
-  if(document.getElementById('trEqWrap') && document.getElementById('trEqWrap').style.display!=='none'){checkEq();}
-  else{checkTr();}
-}
+function doCheck(){if(document.getElementById('trEq').style.display!=='none')checkEq();else checkTr();}
 
-/* ===== CATALOG & TRAINER LOGIC ===== */
-let cs={g:0,t:'Все'};
+/* CATALOG */
+let catG=0,catQ='';
 function renderCat(){
   const gs=[0,5,6,7];
-  document.getElementById('catGChips').innerHTML=gs.map(g=>`<button class="chip ${cs.g===g?'active':''}" onclick="cs.g=${g};renderCat()">${g===0?'Все классы':g+' класс'}</button>`).join('');
-  const list=TOPICS.filter(x=>(cs.g===0||x.g===cs.g)&&(!cs.q||x.title.toLowerCase().includes(cs.q)||x.desc.toLowerCase().includes(cs.q)));
-  document.getElementById('catStatus').textContent=`Найдено тем: ${list.length} из ${TOPICS.length}`;
-  document.getElementById('catGrid').innerHTML=list.map(x=>`<button class="tcard" onclick="openCatalogTopic('${x.id}')"><div class="tprev">${x.ex}</div><div class="tkind">${x.g} класс · ${x.s}</div><strong>${x.title}</strong><div class="tdesc">${x.desc}</div><div class="tgo">Открыть ↗</div></button>`).join('');
+  document.getElementById('catGChips').innerHTML=gs.map(g=>`<button class="chip ${catG===g?'active':''}" onclick="catG=${g};renderCat()">${g===0?'Все классы':g+' класс'}</button>`).join('');
+  const list=TOPICS.filter(x=>x.g>=5&&(catG===0||x.g===catG)&&(!catQ||x.t.toLowerCase().includes(catQ)||x.d.toLowerCase().includes(catQ)));
+  document.getElementById('catStatus').textContent=`Найдено тем: ${list.length} из ${TOPICS.filter(x=>x.g>=5).length}`;
+  document.getElementById('catGrid').innerHTML=list.map(x=>`<button class="tcard" onclick="openCat('${x.id}')"><div class="tprev">${x.ex}</div><div class="tkind">${x.g} класс · ${x.s}</div><strong>${x.t}</strong><div class="tdesc">${x.d}</div><div class="tgo">Открыть ↗</div></button>`).join('');
 }
-document.getElementById('catSearch').addEventListener('input',e=>{cs.q=e.target.value.toLowerCase();renderCat();});
-function openCatalogTopic(id){
+document.getElementById('catSearch').addEventListener('input',e=>{catQ=e.target.value.toLowerCase();renderCat();});
+function openCat(id){
   const t=TOPICS.find(x=>x.id===id);if(!t)return;
   location.hash='#trainer';
   setTimeout(()=>{
     document.getElementById('trGrade').value=t.g;onTrGrade();
     document.getElementById('trSubj').value=t.s;onTrSubj();
-    document.getElementById('trTopic').value=t.title;
-    startTrainer();
+    document.getElementById('trTopic').value=t.id;startTr();
   },40);
 }
 
-let activeTopic=null, trTask=null, trSt={ok:0,tot:0,str:0};
+/* TRAINER */
+let curTp=null,curTask=null,trSt={ok:0,tot:0,str:0};
 function onTrGrade(){
-  const g=+document.getElementById('trGrade').value, subs=studySubs(g);
-  const sEl=document.getElementById('trSubj');
+  const g=+document.getElementById('trGrade').value,subs=studySubs(g),sEl=document.getElementById('trSubj');
   sEl.innerHTML=subs.map(s=>`<option ${s===profile.subject?'selected':''}>${s}</option>`).join('');
   if(!subs.includes(sEl.value))sEl.value=subs[0];
   onTrSubj();
 }
 function onTrSubj(){
-  const g=+document.getElementById('trGrade').value, s=document.getElementById('trSubj').value;
-  const list=ALL_TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));
-  document.getElementById('trTopic').innerHTML=list.map(t=>`<option value="${t.id}">${t.title}</option>`).join('');
+  const g=+document.getElementById('trGrade').value,s=document.getElementById('trSubj').value;
+  const list=TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));
+  document.getElementById('trTopic').innerHTML=list.map(t=>`<option value="${t.id}">${t.t}</option>`).join('');
 }
-function startTrainer(){
-  const g=+document.getElementById('trGrade').value, s=document.getElementById('trSubj').value, id=document.getElementById('trTopic').value;
-  const t=ALL_TOPICS.find(x=>x.id===id)||ALL_TOPICS[0];
-  activeTopic=t;
+function startTr(){
+  const g=+document.getElementById('trGrade').value,s=document.getElementById('trSubj').value,id=document.getElementById('trTopic').value;
+  const t=TOPICS.find(x=>x.id===id)||TOPICS[0];
+  curTp=t;
   document.getElementById('trSetup').style.display='none';
   document.getElementById('trPlay').style.display='block';
   document.getElementById('trPlayG').textContent=`${g} класс · ${s}`;
-  document.getElementById('trPlayT').textContent=t.title;
-  document.getElementById('trRule').innerHTML=t.rule;
-  const vSel=document.getElementById('trVariant');
-  vSel.innerHTML=t.variants.map((v,i)=>`<option value="${i}">${v}</option>`).join('');
+  document.getElementById('trPlayT').textContent=t.t;
+  document.getElementById('trRule').innerHTML=t.r;
+  document.getElementById('trVar').innerHTML=t.v.map((v,i)=>`<option value="${i}">${v}</option>`).join('');
   document.getElementById('trMode').value='train';
   trSt={ok:0,tot:0,str:0};
-  document.getElementById('stOk').textContent='0';document.getElementById('stTot').textContent='0';document.getElementById('stStr').textContent='0';
-  renderUnifiedKbd('trKbd');
-  applyTrSettings();
+  document.getElementById('stOk').textContent=0;document.getElementById('stTot').textContent=0;document.getElementById('stStr').textContent=0;
+  mkKbd('trKbd');
+  applyTr();
 }
-function applyTrSettings(){
-  const t=activeTopic;if(!t)return;
-  const lv=+document.getElementById('trVariant').value;
-  const mode=document.getElementById('trMode').value;
-  const isEq = t.isEq || (t.gen==='eqcat' && mode==='learn');
+function applyTr(){
+  const t=curTp;if(!t)return;
+  const lv=+document.getElementById('trVar').value,mode=document.getElementById('trMode').value;
   if(t.gen==='eqcat'){
-    document.getElementById('trRegular').style.display='none';
-    document.getElementById('trEqWrap').style.display='block';
+    document.getElementById('trReg').style.display='none';
+    document.getElementById('trEq').style.display='block';
     eqState={lv:lv+1,mode,data:genEq(lv+1),step:0};
     document.getElementById('eqCur').textContent=eqState.data.start;
-    document.getElementById('eqHint').textContent=mode==='learn'?eqState.data.steps[0].h:'Реши уравнение: введи значение x.';
+    document.getElementById('eqHint').textContent=mode==='learn'?eqState.data.steps[0].h:'Реши уравнение: введи x.';
     document.getElementById('eqInp').value='';document.getElementById('eqFb').textContent='';
-    setKbdTarget(document.getElementById('eqInp'));
     return;
   }
-  document.getElementById('trRegular').style.display='block';
-  document.getElementById('trEqWrap').style.display='none';
+  document.getElementById('trReg').style.display='block';
+  document.getElementById('trEq').style.display='none';
   nextTr();
 }
 function backTr(){
@@ -605,73 +513,71 @@ function backTr(){
   document.getElementById('trSetup').style.display='block';
 }
 function nextTr(){
-  if(!activeTopic)return;
-  const lv=+document.getElementById('trVariant').value;
-  const mode=document.getElementById('trMode').value;
-  trTask=genTask(activeTopic,lv,mode);
-  document.getElementById('trProb').innerHTML=trTask.q;
+  if(!curTp)return;
+  const lv=+document.getElementById('trVar').value,mode=document.getElementById('trMode').value;
+  curTask=genTask(curTp,lv,mode);
+  document.getElementById('trProb').innerHTML=curTask.q;
   document.getElementById('trFb').textContent='';
-  const hb=document.getElementById('trHintBox');
-  if(mode==='learn'){hb.style.display='block';hb.innerHTML='<b>Подсказка:</b> '+trTask.steps.join(' ');}
+  const hb=document.getElementById('trHint');
+  if(mode==='learn'){hb.style.display='block';hb.innerHTML='<b>Подсказка:</b> '+curTask.st.join(' ');}
   else hb.style.display='none';
-  const inp=document.getElementById('trInp');inp.value='';inp.placeholder='Введи ответ…';
-  setKbdTarget(inp);
-  if(trTask.type==='choice' && trTask.choices){
-    document.getElementById('trProb').innerHTML=trTask.q+'<div class="row mt2">'+trTask.choices.map((c,i)=>`<button class="btn" onclick="pickChoice(${i})">${c}</button>`).join('')+'</div>';
-  }
-}
-function pickChoice(i){
-  if(!trTask)return;
-  const ok=i===trTask.correctIndex;
-  trSt.tot++;if(ok){trSt.ok++;trSt.str++;}else trSt.str=0;
-  const fb=document.getElementById('trFb');fb.textContent=(ok?'Верно! ':'Неверно. ')+(trTask.ex||'');fb.className='fb '+(ok?'ok':'err');
-  document.getElementById('stOk').textContent=trSt.ok;document.getElementById('stTot').textContent=trSt.tot;document.getElementById('stStr').textContent=trSt.str;
+  const i=document.getElementById('trInp');i.value='';i.placeholder='Введи ответ…';i.focus();
 }
 function checkTr(){
-  if(!trTask)return;
+  if(!curTask)return;
   const raw=document.getElementById('trInp').value.trim();if(!raw)return;
   let ok=false;
-  if(trTask.type==='num'){const v=parseNum(raw);ok=isFinite(v)&&Math.abs(v-trTask.ans)<1e-6;}
-  else if(trTask.type==='expr'){const p=parseExpr(raw);if(p&&p.size===trTask.ans.size){ok=true;for(const[k,v]of trTask.ans)if(Math.abs((p.get(k)||0)-v)>1e-6){ok=false;break;}}}
+  if(curTask.type==='num'){const v=parseNum(raw);ok=isFinite(v)&&Math.abs(v-curTask.ans)<1e-6;}
+  else if(curTask.type==='expr'){const p=parseExpr(raw);if(p&&p.size===curTask.ans.size){ok=true;for(const[k,v]of curTask.ans)if(Math.abs((p.get(k)||0)-v)>1e-6){ok=false;break;}}}
   trSt.tot++;if(ok){trSt.ok++;trSt.str++;}else trSt.str=0;
-  const fb=document.getElementById('trFb');fb.textContent=(ok?'Верно! ':'Неверно. ')+(trTask.ex||'');fb.className='fb '+(ok?'ok':'err');
+  const fb=document.getElementById('trFb');fb.textContent=(ok?'Верно! ':'Неверно. ')+(curTask.ex||'');fb.className='fb '+(ok?'ok':'err');
   document.getElementById('stOk').textContent=trSt.ok;document.getElementById('stTot').textContent=trSt.tot;document.getElementById('stStr').textContent=trSt.str;
+}
+
+/* EQUATIONS */
+let eqState=null;
+const sgE=v=>v>=0?`+ ${v}`:`− ${Math.abs(v)}`;
+function genEq(lv){
+  const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  if(lv===1){let a=R(2,7)*pick([1,-1]);if(!a)a=2;const x0=R(-9,9),b=R(-15,15),c=a*x0+b;return{start:`${a}x ${sgE(b)} = ${c}`,steps:[{t:`${a}x = ${c} ${sgE(-b)}`,h:'Перенеси число вправо.'},{t:`x = ${x0}`,h:'Раздели на коэффициент.'}],ans:x0};}
+  if(lv===2){let a=R(2,6),c=R(1,6);while(a===c)c=R(1,6);const x0=R(-8,8),b=R(-20,20),d=(a-c)*x0+b;return{start:`${a}x ${sgE(b)} = ${c}x ${sgE(d)}`,steps:[{t:`${a-c}x = ${d} ${sgE(-b)}`,h:'Собери x слева.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};}
+  if(lv===3){const a=R(2,6),b=R(2,6),x0=R(-8,8),c=R(-15,15),d=(a+b)*x0+c;return{start:`${a}x + ${b}x ${sgE(c)} = ${d}`,steps:[{t:`${a+b}x = ${d} ${sgE(-c)}`,h:'Приведи подобные.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};}
+  if(lv===4){const k=R(2,5),m=R(-6,6),x0=R(-8,8),n=k*(x0+m);return{start:`${k}(x ${sgE(m)}) = ${n}`,steps:[{t:`${k}x ${sgE(k*m)} = ${n}`,h:'Раскрой скобки.'},{t:`${k}x = ${n-k*m}`,h:'Перенеси число.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};}
+  if(lv===5){let kk=R(2,4),pp=R(2,4);while(kk===pp)pp=R(2,4);let xx=R(-6,6),mm=0,qq=0;for(let i=0;i<40;i++){mm=R(-5,5);const num=(kk-pp)*xx+kk*mm;if(num%pp===0){qq=num/pp;break;}}return{start:`${kk}(x ${sgE(mm)}) = ${pp}(x ${sgE(qq)})`,steps:[{t:`${kk}x ${sgE(kk*mm)} = ${pp}x ${sgE(pp*qq)}`,h:'Раскрой скобки.'},{t:`${kk-pp}x = ${pp*qq-kk*mm}`,h:'Собери x и числа.'},{t:`x = ${xx}`,h:'Раздели.'}],ans:xx};}
+  const a=R(2,4),b=R(-4,4),c=R(2,4),d=R(-4,4),x0=R(-6,6),e=a*(x0+b)+c*(x0+d);
+  return{start:`${a}(x ${sgE(b)}) + ${c}(x ${sgE(d)}) = ${e}`,steps:[{t:`${a}x ${sgE(a*b)} + ${c}x ${sgE(c*d)} = ${e}`,h:'Раскрой скобки.'},{t:`${a+c}x = ${e-a*b-c*d}`,h:'Приведи подобные.'},{t:`x = ${x0}`,h:'Раздели.'}],ans:x0};
 }
 function checkEq(){
   if(!eqState)return;
   const raw=document.getElementById('eqInp').value.trim().toLowerCase().replace(/\s+/g,'');if(!raw)return;
   const fb=document.getElementById('eqFb');
   if(eqState.mode==='train'){
-    const m=raw.match(/^x=(-?\d+(?:[.,]\d+)?)$/);
-    const val=m?parseNum(m[1]):parseNum(raw);
-    if(isFinite(val)&&Math.abs(val-eqState.data.ans)<1e-6){fb.textContent='Верно! x = '+eqState.data.ans;fb.className='fb ok';eqSolved++;document.getElementById('eqSolved')&&(document.getElementById('eqSolved').textContent=eqSolved);setTimeout(()=>{eqState.data=genEq(eqState.lv);eqState.step=0;applyTrSettings();},700);}
+    const m=raw.match(/^x=(-?\d+(?:[.,]\d+)?)$/),val=m?parseNum(m[1]):parseNum(raw);
+    if(isFinite(val)&&Math.abs(val-eqState.data.ans)<1e-6){fb.textContent='Верно! x = '+eqState.data.ans;fb.className='fb ok';setTimeout(()=>{eqState.data=genEq(eqState.lv);eqState.step=0;applyTr();},700);}
     else{fb.textContent='Неверно. Попробуй ещё.';fb.className='fb err';}
     return;
   }
-  if(eqState.step>=eqState.data.steps.length){fb.textContent='Уже решено. Нажми «Следующее задание».';return;}
-  const exp=eqState.data.steps[eqState.step].t.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-');
-  const nr=raw.replace(/−/g,'-');
-  const isFinal=eqState.step===eqState.data.steps.length-1;
-  const m=nr.match(/^x=(-?\d+)$/);
-  if(nr===exp||(isFinal&&m&&+m[1]===eqState.data.ans)){
-    eqState.step++;
-    fb.textContent=eqState.step>=eqState.data.steps.length?'Уравнение решено!':'Верно! Следующий шаг.';fb.className='fb ok';
+  if(eqState.step>=eqState.data.steps.length){fb.textContent='Уже решено.';return;}
+  const exp=eqState.data.steps[eqState.step].t.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-'),nr=raw.replace(/−/g,'-');
+  const isFin=eqState.step===eqState.data.steps.length-1,m=nr.match(/^x=(-?\d+)$/);
+  if(nr===exp||(isFin&&m&&+m[1]===eqState.data.ans)){
+    eqState.step++;fb.textContent=eqState.step>=eqState.data.steps.length?'Решено!':'Верно! Следующий шаг.';fb.className='fb ok';
     setTimeout(()=>{document.getElementById('eqCur').textContent=eqState.step===0?eqState.data.start:eqState.data.steps[eqState.step-1].t;document.getElementById('eqHint').textContent=eqState.step<eqState.data.steps.length?eqState.data.steps[eqState.step].h:'Готово!';document.getElementById('eqInp').value='';},400);
-  }else{fb.textContent='Пока не то. Подсказка: '+eqState.data.steps[eqState.step].h;fb.className='fb err';}
+  }else{fb.textContent='Подсказка: '+eqState.data.steps[eqState.step].h;fb.className='fb err';}
 }
 function showEqAns(){if(!eqState)return;document.getElementById('eqFb').textContent='Ответ: x = '+eqState.data.ans;document.getElementById('eqFb').className='fb ok';}
 
-/* ===== WIZARD (with REAL PPTX) ===== */
+/* WIZARD */
 const WM=[['ws','Рабочий лист','Задания и ключ'],['hw','Д/З','Домашнее задание'],['plan','План урока','ФГОС структура'],['ppt','Презентация (.pptx)','Теория + примеры + практика (реальные слайды)'],['oge','ОГЭ / ЕГЭ','Экзаменационный вариант'],['ctrl','Контрольная','5/10/15/20 заданий'],['vpr','ВПР / МЦКО','Диагностика'],['tr','Тренажёр','Открыть тренажёр']];
-let wizMode='ws', matTasks=[], matText='', matTopicObj=null;
+let wizMode='ws',matTasks=[],matText='',matTp=null;
 function renderWizModes(){document.getElementById('wzModes').innerHTML=WM.map(m=>`<button class="mcard ${m[0]===wizMode?'active':''}" onclick="chooseWz('${m[0]}',this)"><strong>${m[1]}</strong><span>${m[2]}</span></button>`).join('');}
 function chooseWz(id,el){
   wizMode=id;document.querySelectorAll('.mcard').forEach(x=>x.classList.remove('active'));el.classList.add('active');
   if(id==='tr'){location.hash='#trainer';return;}
   document.getElementById('wzTitle').textContent=WM.find(x=>x[0]===id)[1];
-  initWzSelects();goWz(2);
+  initWz();goWz(2);
 }
-function initWzSelects(){
+function initWz(){
   document.getElementById('wzGrade').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===profile.grade?'selected':''}>${i+1} класс</option>`).join('');
   onWzGrade();
 }
@@ -683,78 +589,57 @@ function onWzGrade(){
 }
 function onWzSubj(){
   const g=+document.getElementById('wzGrade').value,s=document.getElementById('wzSubj').value;
-  const list=ALL_TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));
-  document.getElementById('wzTopic').innerHTML=list.map(t=>`<option value="${t.id}">${t.title}</option>`).join('');
+  const list=TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));
+  document.getElementById('wzTopic').innerHTML=list.map(t=>`<option value="${t.id}">${t.t}</option>`).join('');
 }
 function goWz(n){['wz1','wz2','wz3'].forEach((id,i)=>document.getElementById(id).style.display=(i+1===n?'block':'none'));}
 function genMat(){
   const g=+document.getElementById('wzGrade').value,s=document.getElementById('wzSubj').value,id=document.getElementById('wzTopic').value;
   const n=+document.getElementById('wzCnt').value,d=+document.getElementById('wzDiff').value;
-  matTopicObj=ALL_TOPICS.find(t=>t.id===id)||ALL_TOPICS[0];
+  matTp=TOPICS.find(t=>t.id===id)||TOPICS[0];
   matTasks=[];
-  for(let i=1;i<=n;i++){
-    const task=genTask(matTopicObj,d-1,'train');
-    matTasks.push({i,q:task.q.replace(/<sup>/g,'^').replace(/<\/sup>/g,'').replace(/<[^>]+>/g,''),ex:String(task.ex),steps:(task.steps||[]).join(' ')});
-  }
-  const m=WM.find(x=>x[0]===wizMode)[1];
-  const qs=matTasks.map(x=>`${x.i}. ${x.q}`).join('\n');
-  const ks=matTasks.map(x=>`${x.i}. ${x.ex}`).join('\n');
-  if(wizMode==='plan'){
-    matText=`План урока по ФГОС\nКласс: ${g} · ${s}\nТема: ${matTopicObj.title}\n\nЦель: сформировать умение по теме «${matTopicObj.title}».\nПравило: ${matTopicObj.rule}\n\nЭтапы урока:\n1. Оргмомент (2 мин)\n2. Актуализация знаний (7 мин)\n3. Объяснение нового материала (15 мин)\n4. Первичное закрепление (10 мин)\n5. Самостоятельная работа (8 мин)\n6. Рефлексия и Д/З (3 мин)\n\nПримеры заданий на уроке:\n${matTasks.slice(0,5).map(x=>`${x.i}. ${x.q}`).join('\n')}\n\nКлюч:\n${matTasks.slice(0,5).map(x=>`${x.i}. ${x.ex}`).join('\n')}`;
-  }else if(wizMode==='hw'){
-    matText=`Домашнее задание\nКласс: ${g} · ${s}\nТема: ${matTopicObj.title}\nПравило: ${matTopicObj.rule}\n\n${qs}\n\nКлюч:\n${ks}`;
-  }else if(wizMode==='ppt'){
-    matText=`Презентация (.pptx) — ПОЛНАЯ\nКласс: ${g} · ${s}\nТема: ${matTopicObj.title}\n\nСлайд 1: Титульный\nСлайд 2: Теория (${matTopicObj.rule})\nСлайд 3: Разобранные примеры\nСлайды 4–5: Практика (${n} заданий)\nСлайд 6: Ключ ответов\n\nЗадания:\n${qs}\n\nКлюч:\n${ks}`;
-  }else{
-    matText=`${m}\nКласс: ${g} · ${s}\nТема: ${matTopicObj.title}\nСложность: ${d}\nПравило: ${matTopicObj.rule}\n\nЗадания:\n${qs}\n\nКлюч ответов:\n${ks}`;
-  }
+  for(let i=1;i<=n;i++){const task=genTask(matTp,d-1,'train');matTasks.push({i,q:task.q.replace(/<sup>/g,'^').replace(/<\/sup>/g,'').replace(/<[^>]+>/g,''),ex:String(task.ex),st:(task.st||[]).join(' ')});}
+  const m=WM.find(x=>x[0]===wizMode)[1],qs=matTasks.map(x=>`${x.i}. ${x.q}`).join('\n'),ks=matTasks.map(x=>`${x.i}. ${x.ex}`).join('\n');
+  if(wizMode==='plan') matText=`План урока по ФГОС\nКласс: ${g} · ${s}\nТема: ${matTp.t}\nПравило: ${matTp.r}\n\n1. Оргмомент (2 мин)\n2. Актуализация (7 мин)\n3. Изучение нового (15 мин)\n4. Закрепление (10 мин)\n5. Самостоятельная (8 мин)\n6. Рефлексия и Д/З (3 мин)\n\nПримеры заданий:\n${matTasks.slice(0,5).map(x=>`${x.i}. ${x.q}`).join('\n')}\n\nКлюч:\n${matTasks.slice(0,5).map(x=>`${x.i}. ${x.ex}`).join('\n')}`;
+  else if(wizMode==='hw') matText=`Домашнее задание\nКласс: ${g} · ${s}\nТема: ${matTp.t}\nПравило: ${matTp.r}\n\n${qs}\n\nКлюч:\n${ks}`;
+  else if(wizMode==='ppt') matText=`Презентация (.pptx) — ПОЛНАЯ\nКласс: ${g} · ${s}\nТема: ${matTp.t}\n\nСлайд 1: Титульный\nСлайд 2: Теория (${matTp.r})\nСлайд 3: Разобранные примеры\nСлайды 4+: Практика (${n} заданий)\nПоследний слайд: Ключ\n\nЗадания:\n${qs}\n\nКлюч:\n${ks}`;
+  else matText=`${m}\nКласс: ${g} · ${s}\nТема: ${matTp.t}\nСложность: ${d}\nПравило: ${matTp.r}\n\nЗадания:\n${qs}\n\nКлюч ответов:\n${ks}`;
   document.getElementById('wzResTitle').textContent=m+' — готово';
   document.getElementById('wzRes').textContent=matText;
   goWz(3);
 }
 function dlHTML(){
-  const blob=new Blob(['<!DOCTYPE html><meta charset=utf-8><title>Училка+</title><pre style="font:15px/1.5 monospace;padding:20px;white-space:pre-wrap;">'+matText.replace(/</g,'&lt;')+'</pre>'],{type:'text/html'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='uchilka-material.html';a.click();
+  const b=new Blob(['<!DOCTYPE html><meta charset=utf-8><title>Училка+</title><pre style="font:15px/1.5 monospace;padding:20px;white-space:pre-wrap;">'+matText.replace(/</g,'&lt;')+'</pre>'],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='uchilka-material.html';a.click();
 }
 function dlPPTX(){
-  if(typeof PptxGenJS==='undefined'){alert('Библиотека PptxGenJS не загрузилась');return;}
-  const pptx=new PptxGenJS();
-  const topicName=matTopicObj?matTopicObj.title:document.getElementById('wzTopic').value;
-  const rule=matTopicObj?matTopicObj.rule:'';
-  const g=document.getElementById('wzGrade').value, s=document.getElementById('wzSubj').value;
-  // 1 Title
+  if(typeof PptxGenJS==='undefined'){alert('PPTX не загрузилась');return;}
+  const pptx=new PptxGenJS(),tName=matTp?matTp.t:document.getElementById('wzTopic').value,rule=matTp?matTp.r:'',g=document.getElementById('wzGrade').value,s=document.getElementById('wzSubj').value;
   let sl=pptx.addSlide();sl.background={color:'F4F5FB'};
-  sl.addText('Училка+',{x:0.5,y:0.4,w:9,h:0.4,fontSize:14,bold:true,color:'6D28D9'});
-  sl.addText(topicName,{x:0.5,y:1.1,w:9,h:1,fontSize:30,bold:true,color:'12131A'});
-  sl.addText(`${g} класс · ${s}`,{x:0.5,y:2.3,w:9,h:0.5,fontSize:18,color:'5E6278'});
-  sl.addText('Материалы сгенерированы в «Училка+»',{x:0.5,y:4.8,w:9,h:0.4,fontSize:12,color:'94A3B8'});
-  // 2 Theory
+  sl.addText('Училка+',{x:.5,y:.4,w:9,h:.4,fontSize:14,bold:true,color:'6D28D9'});
+  sl.addText(tName,{x:.5,y:1.1,w:9,h:1,fontSize:30,bold:true,color:'12131A'});
+  sl.addText(`${g} класс · ${s}`,{x:.5,y:2.3,w:9,h:.5,fontSize:18,color:'5E6278'});
+  sl.addText('Сгенерировано в «Училка+»',{x:.5,y:4.8,w:9,h:.4,fontSize:12,color:'94A3B8'});
   sl=pptx.addSlide();sl.background={color:'FFFFFF'};
-  sl.addText('Теория и правило',{x:0.5,y:0.4,w:9,h:0.6,fontSize:24,bold:true,color:'2563EB'});
-  sl.addText(rule.replace(/<[^>]+>/g,''),{x:0.5,y:1.2,w:9,h:1.2,fontSize:18,color:'12131A'});
-  sl.addText('Ключевые формулы и шаги решения:',{x:0.5,y:2.6,w:9,h:0.4,fontSize:16,bold:true,color:'6D28D9'});
-  sl.addText('• Внимательно прочитай условие.\n• Примени правило темы.\n• Проверь знаки и порядок действий.\n• Сделай проверку.',{x:0.5,y:3.1,w:9,h:1.5,fontSize:16,color:'334155'});
-  // 3 Worked examples
+  sl.addText('Теория и правило',{x:.5,y:.4,w:9,h:.6,fontSize:24,bold:true,color:'2563EB'});
+  sl.addText(rule.replace(/<[^>]+>/g,''),{x:.5,y:1.2,w:9,h:1.2,fontSize:18,color:'12131A'});
+  sl.addText('Шаги решения:\n• Прочитай условие.\n• Примени правило.\n• Проверь знаки.\n• Сделай проверку.',{x:.5,y:2.8,w:9,h:1.8,fontSize:16,color:'334155'});
   sl=pptx.addSlide();sl.background={color:'F8FAFC'};
-  sl.addText('Разобранные примеры',{x:0.5,y:0.4,w:9,h:0.6,fontSize:24,bold:true,color:'2563EB'});
-  const exLines=matTasks.slice(0,3).map(x=>`Пример ${x.i}: ${x.q}\nРешение/ответ: ${x.ex} ${x.steps?'('+x.steps+')':''}`).join('\n\n');
-  sl.addText(exLines,{x:0.5,y:1.2,w:9,h:4.5,fontSize:15,color:'12131A',valign:'top'});
-  // 4+ Practice
-  const chunks=[];for(let i=0;i<matTasks.length;i+=5)chunks.push(matTasks.slice(i,i+5));
-  chunks.forEach((ch,idx)=>{
-    const s2=pptx.addSlide();s2.background={color:'FFFFFF'};
-    s2.addText(`Практика — часть ${idx+1}`,{x:0.5,y:0.4,w:9,h:0.6,fontSize:24,bold:true,color:'6D28D9'});
-    s2.addText(ch.map(x=>`${x.i}. ${x.q}`).join('\n\n'),{x:0.5,y:1.2,w:9,h:4.5,fontSize:18,color:'12131A',valign:'top'});
-  });
-  // Last Key
+  sl.addText('Разобранные примеры',{x:.5,y:.4,w:9,h:.6,fontSize:24,bold:true,color:'2563EB'});
+  sl.addText(matTasks.slice(0,3).map(x=>`Пример ${x.i}: ${x.q}\nОтвет: ${x.ex} ${x.st?'('+x.st+')':''}`).join('\n\n'),{x:.5,y:1.2,w:9,h:4.5,fontSize:15,color:'12131A',valign:'top'});
+  for(let i=0;i<matTasks.length;i+=5){
+    sl=pptx.addSlide();sl.background={color:'FFFFFF'};
+    sl.addText(`Практика — часть ${Math.floor(i/5)+1}`,{x:.5,y:.4,w:9,h:.6,fontSize:24,bold:true,color:'6D28D9'});
+    sl.addText(matTasks.slice(i,i+5).map(x=>`${x.i}. ${x.q}`).join('\n\n'),{x:.5,y:1.2,w:9,h:4.5,fontSize:18,color:'12131A',valign:'top'});
+  }
   sl=pptx.addSlide();sl.background={color:'EEF2FF'};
-  sl.addText('Ключ ответов',{x:0.5,y:0.4,w:9,h:0.6,fontSize:24,bold:true,color:'2563EB'});
-  sl.addText(matTasks.map(x=>`${x.i}. ${x.ex}`).join('\n'),{x:0.5,y:1.2,w:9,h:4.5,fontSize:16,color:'12131A',valign:'top'});
+  sl.addText('Ключ ответов',{x:.5,y:.4,w:9,h:.6,fontSize:24,bold:true,color:'2563EB'});
+  sl.addText(matTasks.map(x=>`${x.i}. ${x.ex}`).join('\n'),{x:.5,y:1.2,w:9,h:4.5,fontSize:16,color:'12131A',valign:'top'});
   pptx.writeFile({fileName:'uchilka-presentation.pptx'});
 }
 
-/* ===== RULES ===== */
-function initRuleSelects(){
+/* RULES */
+function initRule(){
   document.getElementById('rGrade').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===profile.grade?'selected':''}>${i+1} класс</option>`).join('');
   onRGrade();
 }
@@ -766,17 +651,97 @@ function onRGrade(){
 }
 function onRSubj(){
   const g=+document.getElementById('rGrade').value,s=document.getElementById('rSubj').value;
-  const list=ALL_TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));
-  document.getElementById('rTopic').innerHTML=list.map(t=>`<option value="${t.id}">${t.title}</option>`).join('');
+  const list=TOPICS.filter(t=>t.g===g&&(t.s===s||!t.s));
+  document.getElementById('rTopic').innerHTML=list.map(t=>`<option value="${t.id}">${t.t}</option>`).join('');
   renderRule();
 }
 function renderRule(){
-  const id=document.getElementById('rTopic').value;
-  const t=ALL_TOPICS.find(x=>x.id===id);
+  const id=document.getElementById('rTopic').value,t=TOPICS.find(x=>x.id===id);
   if(!t)return;
-  const g=document.getElementById('rGrade').value,s=document.getElementById('rSubj').value;
-  const ex=genTask(t,0,'learn');
+  const g=document.getElementById('rGrade').value,s=document.getElementById('rSubj').value,ex=genTask(t,0,'learn');
   document.getElementById('rRes').innerHTML=`<div class="sheet">
-    <div class="sheet-h"><span class="tag">${s} · ${g} класс</span><h2 class="sheet-t">${t.title}</h2><span class="tag" style="background:#e2e8f0;color:#475569;">Училка+</span></div>
+    <div class="sheet-h"><span class="tag">${s} · ${g} класс</span><h2 class="sheet-t">${t.t}</h2><span class="tag" style="background:#e2e8f0;color:#475569;">Училка+</span></div>
     <div class="rcards">
-      <div class="rc"><div class="rc-h" style="background:#ea580c">Правило</div><
+      <div class="rc"><div class="rc-h" style="background:#ea580c">Правило</div><div class="rc-b">${t.r}</div></div>
+      <div class="rc"><div class="rc-h" style="background:#0284c7">Пример</div><div class="rc-b">${ex.q.replace(/<sup>/g,'^').replace(/<\/sup>/g,'')} → ${ex.ex}</div></div>
+      <div class="rc"><div class="rc-h" style="background:#7c3aed">Шаги</div><div class="rc-b">${(ex.st||[]).join(' ')}</div></div>
+      <div class="rc"><div class="rc-h" style="background:#059669">Типичная ошибка</div><div class="rc-b">Не забывай про знаки и порядок действий.</div></div>
+    </div>
+    <div class="summary">Класс ${g} · ${s} · тема «${t.t}». Тренируйся в разделе «Тренажёр».</div>
+  </div>`;
+}
+
+/* SCHEDULE */
+let sched=JSON.parse(localStorage.getItem(SK)||'[]');
+const saveSch=()=>localStorage.setItem(SK,JSON.stringify(sched));
+function fillSch(){
+  const list=profile.role!=='student'?['Математика','Алгебра','Геометрия','Русский язык','Физика','Химия','Биология','История','Английский язык']:(profile.grade<=4?['Математика','Русский язык','Чтение','Окружающий мир','ИЗО','Музыка','Технология']:profile.grade<=6?['Математика','Русский язык','Литература','История','Биология','География','Английский язык']:['Алгебра','Геометрия','Русский язык','Литература','История','Обществознание','Физика','Химия','Биология','Английский язык']);
+  document.getElementById('schSubj').innerHTML=list.map(s=>`<option>${s}</option>`).join('');
+  document.getElementById('schHeroS').textContent=list[0];
+  document.getElementById('schProf').textContent=pill();
+  renderSch();
+}
+function addLesson(){
+  const day=document.getElementById('schDay').value,time=document.getElementById('schTime').value,subj=document.getElementById('schSubj').value,teacher=document.getElementById('schTeacher').value.trim(),room=document.getElementById('schRoom').value.trim();
+  if(!time)return;
+  sched.push({id:Date.now(),day,time,subj,teacher,room});saveSch();renderSch();
+  document.getElementById('schTeacher').value='';document.getElementById('schRoom').value='';
+}
+function delLesson(id){sched=sched.filter(x=>x.id!==id);saveSch();renderSch();}
+function clearSch(){if(confirm('Сбросить расписание?')){sched=[];saveSch();renderSch();}}
+function renderSch(){
+  const box=document.getElementById('schList');if(!box)return;
+  if(!sched.length){box.innerHTML='<div class="mt">Расписание пустое. Добавьте первый урок выше.</div>';return;}
+  const days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];let h='';
+  for(const d of days){
+    const items=sched.filter(x=>x.day===d).sort((a,b)=>a.time.localeCompare(b.time));if(!items.length)continue;
+    h+=`<div style="margin-top:10px;"><div style="font-weight:900;color:#6d28d9;margin-bottom:4px;">${d}</div>`;
+    for(const it of items) h+=`<div style="background:var(--g2);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div><b>${it.time} — ${it.subj}</b><div class="mt" style="font-size:.78rem;">${it.teacher?'Учитель: '+it.teacher+' · ':''}${it.room?'Каб. '+it.room:''}</div></div><button class="btn" onclick="delLesson(${it.id})" style="color:#ef4444;">Удалить</button></div>`;
+    h+='</div>';
+  }
+  box.innerHTML=h;
+}
+
+/* SETTINGS */
+function initSet(){
+  document.getElementById('pName').value=profile.name||'';
+  document.getElementById('pRole').value=profile.role||'student';
+  document.getElementById('pGrade').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===profile.grade?'selected':''}>${i+1} класс</option>`).join('');
+  onPGrade();
+}
+function onPGrade(){
+  const g=+document.getElementById('pGrade').value,subs=studySubs(g),sEl=document.getElementById('pSubj');
+  sEl.innerHTML=subs.map(s=>`<option ${s===profile.subject?'selected':''}>${s}</option>`).join('');
+  if(!subs.includes(sEl.value))sEl.value=subs[0];
+}
+function saveProf(){
+  profile.name=document.getElementById('pName').value.trim()||'Ученик';
+  profile.role=document.getElementById('pRole').value;
+  profile.grade=+document.getElementById('pGrade').value;
+  profile.subject=document.getElementById('pSubj').value;
+  saveP();renderPill();applyAll();alert('Профиль сохранён: '+pill());
+}
+function applyAll(){
+  document.getElementById('trGrade').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}" ${i+1===profile.grade?'selected':''}>${i+1} класс</option>`).join('');
+  onTrGrade();initRule();fillSch();
+}
+function exportProf(){
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(profile))));
+  if(navigator.clipboard) navigator.clipboard.writeText(code).then(()=>alert('Код профиля скопирован!')).catch(()=>prompt('Код:',code));
+  else prompt('Код:',code);
+}
+function importProf(){
+  const code=prompt('Вставь код профиля:');if(!code)return;
+  try{const p=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!p.name||!p.role||!p.grade)throw 0;profile=p;saveP();renderPill();applyAll();initSet();alert('Профиль загружен: '+pill());}
+  catch(e){alert('Неверный код профиля');}
+}
+function setTheme(d){document.body.classList.toggle('dark',d);try{localStorage.setItem('uchilka_theme',d?'dark':'light');}catch(e){}}
+
+/* INIT */
+try{if(localStorage.getItem('uchilka_theme')==='dark')document.body.classList.add('dark');}catch(e){}
+renderPill();renderWizModes();applyAll();showSec();
+document.getElementById('trInp').addEventListener('keydown',e=>{if(e.key==='Enter')checkTr();});
+document.getElementById('eqInp').addEventListener('keydown',e=>{if(e.key==='Enter')checkEq();});
+</script>
+</body>
+</html>
