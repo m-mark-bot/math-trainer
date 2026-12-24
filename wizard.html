@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Училка+ — Мастер «+»</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+  body { min-height: 100vh; color: #0f172a; background: linear-gradient(135deg, #e0f2fe, #ede9fe, #fce7f3, #dcfce7); background-size: 300% 300%; animation: g 16s ease infinite; padding: 20px; zoom: 0.8; }
+  @keyframes g { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .app { max-width: 1120px; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: rgba(255,255,255,.58); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,.75); border-radius: 26px; box-shadow: 0 12px 32px rgba(15,23,42,.08); margin-bottom: 22px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #007aff, #5856d6); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.2rem; }
+  .brand h1 { font-size: 1.25rem; font-weight: 700; }
+  .brand span { font-size: .78rem; color: #475569; display: block; }
+  .btn { cursor: pointer; border: 1px solid rgba(255,255,255,.75); background: rgba(255,255,255,.78); color: #0f172a; border-radius: 16px; padding: 10px 16px; font-size: .92rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .card { background: rgba(255,255,255,.58); backdrop-filter: blur(26px); border: 1px solid rgba(255,255,255,.75); border-radius: 24px; padding: 22px; box-shadow: 0 12px 32px rgba(15,23,42,.08); }
+  h2 { font-size: 1.75rem; letter-spacing: -.02em; }
+  .muted { color: #475569; font-size: .92rem; margin-top: 8px; }
+  .big { font-size: 1.2rem; font-weight: 800; text-align: center; padding: 26px; margin: 16px 0; background: rgba(255,255,255,.78); border-radius: 18px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">У+</div>
+      <div><h1>Мастер «+» (4 шага)</h1><span>Учись на плюс!</span></div>
+    </div>
+    <a href="index.html" class="btn">← На главную</a>
+  </div>
+  <div class="card">
+    <h2>Мастер материалов «+»</h2>
+    <p class="muted">Рабочий лист, Д/З, план урока, презентация, ОГЭ/ЕГЭ, контрольная, ВПР/МЦКО на 5–20 заданий.</p>
+    <div class="big">Раздел в разработке. Скоро здесь появится генератор материалов.</div>
+  </div>
+</div>
+</body>
+</html>
